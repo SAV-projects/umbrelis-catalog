@@ -1,0 +1,156 @@
+{
+  "models": [
+    "ideogram-remove-background"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "An image-only cutout tool that returns a transparent PNG; comparisons show useful fine-detail retention in some cases, but edge halos and weaker complex or thin cutouts need review.",
+  "describes": {
+    "ideogram-remove-background": {
+      "name": "Ideogram Remove Background"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The API isolates the foreground and returns a transparent PNG, suited to compositing or reuse.",
+      "source": "vendor-remove",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Ideogram's single furniture-scene comparison, its cutout retained the narrow lamp stem, base, and trailing cord.",
+      "source": "vendor-practice",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a four-image comparison, Ideogram tied Pixelcut at 19/20 on a frosted-glass bottle and scored 69/80 overall, one point behind Pixelcut.",
+      "source": "sceneos",
+      "date": "2026-10-18",
+      "kind": "independent"
+    },
+    {
+      "text": "In a 203-image alpha benchmark, Ideogram's transparent-object MAE was lower than the listed non-experimental comparison models: 0.0343 versus 0.0358 for Lucida v7, 0.0725 for InSPyReNet, 0.0741 for RMBG 2.0, and 0.0687 for BiRefNet-HR.",
+      "source": "lucida",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "A four-image test found a pale halo around loose hair; it was easy to miss on a light checkerboard and visible on blue.",
+      "source": "sceneos",
+      "date": "2026-10-18",
+      "kind": "independent"
+    },
+    {
+      "text": "In that test, turnaround took 12–41 seconds across four inputs; Pixelcut took about 5 seconds.",
+      "source": "sceneos",
+      "date": "2026-10-18",
+      "kind": "independent"
+    },
+    {
+      "text": "In a 203-image alpha benchmark, Ideogram had the highest overall MAE among listed methods (0.0507) and higher MAE than every listed comparator on complex scenes and thin structures; this is benchmark-specific.",
+      "source": "lucida",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a prompt for the remover: the documented request takes an uploaded image and exposes no text-prompt field.",
+      "source": "vendor-remove",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the task needs a newly generated background, route it to Ideogram's Replace Background endpoint, which takes a prompt describing that background.",
+      "source": "vendor-replace",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When preparing an image for removal, use a plain background whose color contrasts with the subject.",
+      "source": "sceneos",
+      "date": "2026-10-18",
+      "kind": "independent"
+    },
+    {
+      "text": "Use the largest source image available; the comparison review warns that small or heavily compressed inputs can soften or block out fine edges.",
+      "source": "sceneos",
+      "date": "2026-10-18",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "If the result must stay out of the public gallery, set private=true. If omitted, privacy follows the plan setting, or defaults to public when no plan setting exists.",
+      "source": "vendor-remove",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A synchronous call can fail after streaming starts and still return HTTP 200; inspect the response body for error and status_code before treating it as an image.",
+      "source": "vendor-remove",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Inspect the exported PNG at 100% on both white and black backgrounds; check missing narrow parts, interior gaps, and pale or dark edge halos.",
+      "source": "vendor-practice",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Ideogram API v2",
+      "values": {
+        "input.formats": "JPEG, PNG, WebP",
+        "input.max_size_mb": 25,
+        "async": false,
+        "dry_run": false
+      },
+      "note": "Upload the image as multipart form data. The default synchronous call returns the foreground image; async=true returns a generation_id to poll. dry_run=true validates and prices the request but does not run it or perform safety review.",
+      "source": "vendor-remove",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-remove",
+      "label": "Ideogram v2 Remove Background API reference",
+      "url": "https://developer.ideogram.ai/v2/api-reference/images/remove-background/ideogram-1",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-replace",
+      "label": "Ideogram v2 Replace Background API reference",
+      "url": "https://developer.ideogram.ai/v2/api-reference/images/replace-background/ideogram-3",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-practice",
+      "label": "Ideogram background remover comparison and inspection guidance",
+      "url": "https://ideogram.ai/blog/best-free-background-remover-tools/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "sceneos",
+      "label": "SceneOS four-image background-removal comparison",
+      "url": "https://sceneos.io/kb/remove-background-battle/",
+      "date": "2026-10-18",
+      "kind": "independent"
+    },
+    {
+      "id": "lucida",
+      "label": "203-image alpha benchmark results table",
+      "url": "https://github.com/egeorcun/lucida/blob/main/docs/benchmark-results.md",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ]
+}

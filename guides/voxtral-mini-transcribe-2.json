@@ -1,0 +1,237 @@
+{
+  "models": [
+    "voxtral-mini-transcribe-2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Voxtral Mini Transcribe 2 is an API batch transcriber with useful diarization, timestamps and vocabulary biasing; it covers 13 languages, has mixed peer results and is now deprecated.",
+  "describes": {
+    "voxtral-mini-transcribe-2": {
+      "name": "Voxtral Mini Transcribe 2"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Its strongest fit is batch audio where speaker labels, word-level timestamps and vocabulary biasing matter; Mistral supports recordings up to three hours per request.",
+      "source": "mistral-release",
+      "date": "2026-02-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Mistral reports about 4% average WER on the top ten FLEURS languages and claims lower WER than GPT-4o mini Transcribe, Gemini 2.5 Flash, Assembly Universal and Deepgram Nova.",
+      "source": "mistral-release",
+      "date": "2026-02-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "In AssemblyAI's pre-recorded API evaluation using default settings, its mean diarization error rate was fourth-lowest among nine systems.",
+      "source": "assembly-benchmark",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the same diarization evaluation, its mean cpWER was second-highest among nine systems; this metric combines transcript and speaker-assignment errors.",
+      "source": "assembly-benchmark",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Mistral says overlapping speech typically results in only one speaker being transcribed.",
+      "source": "mistral-release",
+      "date": "2026-02-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Mistral's V2 guide lists 13 supported languages, limiting use on recordings outside that set.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Mistral's migration guide says transcription covers more languages in Voxtral 3, so V2 has narrower language coverage than its successor.",
+      "source": "mistral-migration",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Multiple commenters in the discussion identify the same language-coverage issue: unsupported speech may be mapped to a supported language, with Bengali-to-Hindi and Ukrainian-to-Russian examples.",
+      "source": "hn-discussion",
+      "date": "2026-02-04",
+      "kind": "community"
+    },
+    {
+      "text": "Compared with Voxtral Small's audio chat path, this model is transcription-only and is not the choice for open-ended questions about a recording.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "In the Python SDK, pass vocabulary guidance through `context_bias`; the documented transcription call also exposes `language`, `diarize` and `timestamp_granularities` as request fields.",
+      "source": "mistral-python-sdk",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Route transcript-only work through the dedicated audio transcriptions endpoint; use Voxtral Small's chat-audio path for questions about the recording.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Upload the audio file when practical; Mistral recommends uploads for faster transcription than other input methods.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the language is known, send its two-letter code; omit `language` to let the service detect it.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add proper names and domain terms to `context_bias` when their spelling matters; it accepts up to 100 words or phrases, is optimized for English, and is experimental for other languages.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Request `word` granularity for word times or `segment` granularity for segment boundaries.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Mistral now marks the exact V2 model deprecated and recommends Voxtral Mini Transcribe 3 for new integrations.",
+      "source": "mistral-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The V2 guide says `language` and `timestamp_granularities` are incompatible; choose one for a request.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "After migrating to Voxtral 3, word timestamp requests return a 400 error; the successor accepts segment timestamps only.",
+      "source": "mistral-migration",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not mistake Voxtral Mini 4B Realtime for this model: Realtime is the separate streaming, open-weight model; Mini Transcribe 2 is the batch API model.",
+      "source": "mistral-release",
+      "date": "2026-02-04",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Mistral API /v1/audio/transcriptions",
+      "values": {
+        "model": "voxtral-mini-2602"
+      },
+      "note": "Use this dated identifier for the exact V2 model; the current model page marks it deprecated.",
+      "source": "mistral-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Mistral API /v1/audio/transcriptions",
+      "values": {
+        "language": "en"
+      },
+      "note": "Example for known English audio; use the matching two-letter code or omit for automatic detection. Do not combine with timestamp_granularities.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Mistral API /v1/audio/transcriptions",
+      "values": {
+        "context_bias": "[\"Chicago\", \"Joplin\", \"Boston\"]"
+      },
+      "note": "Example list shown as one string; replace with relevant spellings or domain terms, up to 100 words or phrases.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Mistral API /v1/audio/transcriptions",
+      "values": {
+        "timestamp_granularities": "[\"word\"]"
+      },
+      "note": "Use [\"segment\"] for segment boundaries; the API docs say not to combine this with language.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Mistral API /v1/audio/transcriptions",
+      "values": {
+        "diarize": true
+      },
+      "note": "Enable to return speaker labels.",
+      "source": "mistral-v2-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mistral-release",
+      "label": "Mistral Voxtral Transcribe 2 announcement and feature claims",
+      "url": "https://mistral.ai/news/voxtral-transcribe-2/",
+      "date": "2026-02-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "mistral-model",
+      "label": "Mistral Voxtral Mini Transcribe 2 model and lifecycle page",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-26-02",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mistral-v2-guide",
+      "label": "Archived Mistral Voxtral 2 offline transcription guide",
+      "url": "https://docs.mistral.ai/studio/audio/deprecated/speech_to_text/offline_transcription",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mistral-python-sdk",
+      "label": "Mistral Python SDK transcription reference",
+      "url": "https://github.com/mistralai/client-python/blob/main/docs/sdks/transcriptions/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mistral-migration",
+      "label": "Mistral Voxtral 2 to Voxtral 3 migration guide",
+      "url": "https://docs.mistral.ai/studio/audio/migrate-from-voxtral-2",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "assembly-benchmark",
+      "label": "AssemblyAI pre-recorded API benchmark",
+      "url": "https://www.assemblyai.com/benchmarks",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "hn-discussion",
+      "label": "Hacker News Voxtral Transcribe 2 discussion",
+      "url": "https://news.ycombinator.com/item?id=46886735",
+      "date": "2026-02-04",
+      "kind": "community"
+    }
+  ]
+}

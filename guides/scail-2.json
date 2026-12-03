@@ -1,0 +1,266 @@
+{
+  "models": [
+    "scail-2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "End-to-end character animation for motion transfer, replacement and multi-character shots; reliable use depends on correct masks and prompts that describe the finished video.",
+  "describes": {
+    "scail-2": {
+      "name": "SCAIL-2",
+      "released": "2026-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against the compared methods, SCAIL-2's clearest edge is cross-identity, simultaneous multi-character animation and replacement; in the reported replacement study, users preferred it to Wan-Animate and MoCha.",
+      "source": "scail-paper",
+      "date": "2026-06-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When depth, contact or occlusion matters, use the end-to-end visual driver: replacing it with skeletons lowered motion fidelity in the model's ablation.",
+      "source": "scail-paper",
+      "date": "2026-06-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For hand and facial detail, the Bias-Aware DPO LoRA improves hand-motion consistency and reduces hand distortion, with reported gains to lip and eye synchronization.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Animal-driven motion and SAM3D-Body mesh-rendered controls work zero-shot, extending beyond human-only pose inputs.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Multi-reference adds visual evidence but is not optimized and can reduce video quality; add views only to resolve a specific missing detail.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with MiniMax-H3, SCAIL-2 is reported to lose facial detail and struggle more with complex moving scenes; comments disagree on consistency, so judge it by the scene.",
+      "source": "reddit-comparison",
+      "date": "2026-11-08",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the generated video itself, not an instruction to transfer, replace or animate the character.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "For replacement, describe the shot as if the swap has already happened, including the new character's visible appearance and clothing.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the objects the character holds, touches or stays close to when those interactions should remain in the generated shot.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a detailed description of the subject and motion; short or empty prompts run, but detailed prompts usually work better.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a limb is hard to distinguish from the torso, name the required pose and make the driver or reference show that cue clearly.",
+      "source": "issue-41",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "If using the optional replacement prompt enhancer, put the swap instruction in its instruction input and send its resulting positive video description to SCAIL-2.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Masks matter in Animation mode too: black hides the background, white preserves it, and color binds corresponding character regions; a wrong mask can make some animation inputs behave like Replacement.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official ComfyUI template starts in Replacement mode; for Animation, set replace_mode=false in both Base and Extend paths and use the matching animation masks.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For non-standard resolutions, keep both height and width divisible by 32.",
+      "source": "scail-card",
+      "date": "2026-06-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a second character enters later, a main reference showing both from the start can make the entrant appear too soon; use a main reference with only the initial character, an additional view with both, and matching mask colors introduced at entry.",
+      "source": "issue-32",
+      "date": "2026-08-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "Close arm-to-torso poses and synthetic drivers unlike the training inputs can hide motion; expose the limb in the driver or reference and describe its pose.",
+      "source": "issue-41",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Looped sampling can accumulate brightness and quality drift; changing the random seed between chunks may mitigate it.",
+      "source": "issue-11",
+      "date": "2026-06-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's official template does not auto-loop long clips: run Base and each Extend segment manually, pass prior frames, and increment segment_index.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "SCAIL-2 official generate.py",
+      "values": {
+        "sample_steps": 40,
+        "sample_shift": 3,
+        "sample_guide_scale": 5,
+        "sample_solver": "unipc"
+      },
+      "note": "These are the inference script defaults; use them as the baseline before changing the sampling setup.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SCAIL-2 official generate.py with LightX2V LoRA",
+      "values": {
+        "sample_steps": 8,
+        "sample_shift": 1,
+        "sample_guide_scale": 1,
+        "lora_alpha": 1,
+        "lora": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank128_bf16.safetensors"
+      },
+      "note": "The repository's LightX2V example pairs this LoRA with these sampling values; keep the pairing intact.",
+      "source": "scail-repo",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "end_to_end_resolution": "512p or 704p",
+        "pose_driven_and_replacement_resolution": "704p",
+        "height_width_multiple": 32
+      },
+      "note": "Use 704p for pose-driven or replacement runs; both dimensions must be divisible by 32.",
+      "source": "scail-card",
+      "date": "2026-06-22",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (official template, distill LoRA enabled)",
+      "values": {
+        "steps": 6,
+        "cfg": 1,
+        "sampler": "euler",
+        "model_sampling_shift": 5,
+        "distill_lora": true,
+        "frame_count": 81,
+        "previous_frame_count": 5
+      },
+      "note": "The template enables its distillation path by default; long-video extension retains five prior frames.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (official template, distill LoRA disabled)",
+      "values": {
+        "steps": 40,
+        "cfg": 5,
+        "sampler": "euler",
+        "model_sampling_shift": 5,
+        "distill_lora": false,
+        "frame_count": 81,
+        "previous_frame_count": 5
+      },
+      "note": "With the template's distillation switch off, it selects 40 steps and CFG 5; the template uses Euler and shift 5.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "scail-repo",
+      "label": "Official SCAIL-2 inference guide and repository README",
+      "url": "https://github.com/zai-org/SCAIL-2/blob/wan-scail2/README.md",
+      "date": "2026-08-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "scail-card",
+      "label": "Official SCAIL-2 Hugging Face model card",
+      "url": "https://huggingface.co/zai-org/SCAIL-2",
+      "date": "2026-06-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "scail-paper",
+      "label": "SCAIL-2 authors' technical report and evaluations",
+      "url": "https://arxiv.org/abs/2606.10804",
+      "date": "2026-06-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-template",
+      "label": "ComfyUI official SCAIL-2 character-replacement workflow template",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan21_scail2_character_replacement.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-41",
+      "label": "Developer response on missing upper-body poses",
+      "url": "https://github.com/zai-org/SCAIL-2/issues/41",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-32",
+      "label": "Developer response on multi-character entrance timing",
+      "url": "https://github.com/zai-org/SCAIL-2/issues/32",
+      "date": "2026-08-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-11",
+      "label": "Developer response on looped-sampling drift",
+      "url": "https://github.com/zai-org/SCAIL-2/issues/11",
+      "date": "2026-06-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-comparison",
+      "label": "r/StableDiffusion comparison thread on SCAIL-2 and MiniMax-H3",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1xq2wze/scail2_vs_minimax_for_motion_control_rtx_5090/",
+      "date": "2026-11-08",
+      "kind": "community"
+    }
+  ]
+}

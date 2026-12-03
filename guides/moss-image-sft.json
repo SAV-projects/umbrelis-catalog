@@ -1,0 +1,297 @@
+{
+  "models": [
+    "moss-image-sft"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use MOSS-Image-SFT for structured text-and-object layouts; start from its 50-step, CFG 3 recipe, spell out panel copy and placement, and proofread text and backgrounds before using the result.",
+  "describes": {
+    "moss-image-sft": {
+      "name": "MOSS-Image SFT",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with MOSS-Image-Base, SFT gives clearer text grouping and a more organized whiteboard layout in the developers’ side-by-side example.",
+      "source": "official-sft-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The SFT card supports natural-language prompts, tag sequences, and JSON layouts; the structured layout path controls text placement and object arrangement.",
+      "source": "official-sft-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one independent ComfyUI review, faces, natural scenery, and cultural scenes were the most convincing examples.",
+      "source": "independent-review",
+      "date": "2026-11-03",
+      "kind": "independent"
+    },
+    {
+      "text": "The developers say MOSS-Image accepts text prompts up to 4K tokens.",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Across a Reddit comparison discussion, users commonly described MOSS as less sharp and consistent than Krea 2 but more varied or interesting; they disagreed on the overall winner.",
+      "source": "reddit-quality-thread",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "A recent 12-image test found shallow-focus backgrounds in all 12 tested group-photo examples despite explicit deep-focus wording.",
+      "source": "independent-blur-test",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "One independent SFT ComfyUI review found a layout mirrored horizontally and mixed-language signs that were wrong, misplaced, or missing.",
+      "source": "independent-review",
+      "date": "2026-11-03",
+      "kind": "independent"
+    },
+    {
+      "text": "In an eight-scene hand-checked test, short prompts garbled text in several text-heavy scenes or added unrequested words.",
+      "source": "independent-text-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose natural language, a tag sequence, or JSON layout; use JSON when text or objects need explicit placement.",
+      "source": "official-sft-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prefer English for the broadest training coverage; the guide says Chinese and other languages are also supported.",
+      "source": "official-user-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For tag prompts, order them Quality → Score → Meta → Year → Character → Series → Artist → General.",
+      "source": "official-user-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For text-heavy panels, avoid a one-line prompt; in a small independent test, expanded prompts made several otherwise garbled scenes readable.",
+      "source": "independent-text-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "Put the overall scene and style in summary.caption, then describe each text or object element in items; put literal copy in a text item’s text field.",
+      "source": "official-user-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Quote required titles, names, prices, dates, and dialogue exactly as they should appear.",
+      "source": "independent-text-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "For controlled line breaks, insert \\n or actual line breaks directly into the prompt.",
+      "source": "official-user-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give long titles enough box width or split them over two lines; narrow boxes squeezed wide letterforms in the hand-checked layout test.",
+      "source": "independent-layout-notes",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "text": "When removing text from a layout, remove its description as well; the test found old words could return otherwise.",
+      "source": "independent-layout-notes",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "text": "Review any automatic prompt expansion for invented copy before using it; readable expansion sometimes added text that was not requested.",
+      "source": "independent-text-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "Treat a fixed seed as layout-stabilizing, not pixel-locking; changing a title changed unrelated image details in the test.",
+      "source": "independent-layout-notes",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "text": "A typeface name only asks the model to imitate a style; use final typesetting when a wordmark or exact font matters.",
+      "source": "independent-text-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "If installed, the official prompt-enhancer skill can turn an idea into a detailed caption or Layout prompt; paste its output into the positive prompt and keep the same generation dimensions.",
+      "source": "official-sft-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Model-facing layout boxes use absolute coordinates centered on the canvas with yxyx order; editable drafts use top-left xyxy coordinates. Convert drafts with the official compiler or translate them before prompting.",
+      "source": "official-user-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When moving from the repository plugin to native ComfyUI, import a native workflow; the plugin’s ModelSamplingSD3 node cannot be reused unchanged because the native model has a different timestep multiplier.",
+      "source": "official-comfyui-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Python API image dimensions must be positive multiples of 16; invalid dimensions raise an error.",
+      "source": "official-sft-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official repository links community DeBand LoRAs for vertical color banding in SFT and notes that stripe reduction can change image details.",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Small generated text can remain thin or uneven; inspect required copy at its actual display or print size.",
+      "source": "independent-text-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "Changing or deleting one text element can alter unrelated image details even with a fixed seed; recheck names, prices, and untouched background elements after edits.",
+      "source": "independent-text-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Diffusers",
+      "values": {
+        "steps": 50,
+        "cfg": 3,
+        "sampler": "Flow-matching Euler",
+        "shift": 5,
+        "uncond_skip_layers": "[22]",
+        "negative_prompt": "",
+        "resolution": "1024x1024"
+      },
+      "note": "The SFT card’s runnable example and sampling defaults; Python API dimensions must be positive multiples of 16.",
+      "source": "official-sft-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "steps": 50,
+        "cfg": "3.0–6.0; 3.0 is generally enough for long prompts, raise as needed for short prompts",
+        "sampler": "Euler",
+        "shift": 5,
+        "negative_branch.skip_layer": 22,
+        "resolution": "1M, 1.5M, or 2M total pixels; arbitrary aspect ratios; dimensions divisible by 16"
+      },
+      "note": "OpenMOSS’s shared sampling and resolution recommendations.",
+      "source": "official-user-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI repository plugin workflow",
+      "values": {
+        "steps": 50,
+        "cfg": 3,
+        "sampler": "Euler",
+        "scheduler": "sgm_uniform",
+        "shift": 5,
+        "uncond_skip_layers": "[22]",
+        "resolution": "1024x1024"
+      },
+      "note": "The example plugin workflow uses these values; native ComfyUI support uses a different timestep multiplier and needs its native workflow.",
+      "source": "official-comfyui-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-sft-card",
+      "label": "OpenMOSS-Team MOSS-Image-SFT model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-user-guide",
+      "label": "OpenMOSS user guide linked by the SFT card for sampling and prompt recommendations",
+      "url": "https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-comfyui-guide",
+      "label": "OpenMOSS ComfyUI installation and workflow guide",
+      "url": "https://github.com/OpenMOSS/MOSS-Image/blob/main/comfyui/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-repo",
+      "label": "OpenMOSS MOSS-Image repository and community projects",
+      "url": "https://github.com/OpenMOSS/MOSS-Image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-text-test",
+      "label": "Eight-scene, 131-image hand-checked text and design review",
+      "url": "https://mossimages.com/research/moss-image-text-accuracy/",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "id": "independent-review",
+      "label": "Hands-on MOSS-Image-SFT layout, text, and realism review in ComfyUI",
+      "url": "https://goremy.ai/blog/articles/moss-image-layout-control-text-rendering-test",
+      "date": "2026-11-03",
+      "kind": "independent"
+    },
+    {
+      "id": "independent-layout-notes",
+      "label": "131-image layout and text trial with box-sizing and edit notes, shared on Hugging Face",
+      "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/discussions/16",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "id": "independent-blur-test",
+      "label": "Twelve-image deep-focus test reported in the OpenMOSS issue tracker",
+      "url": "https://github.com/OpenMOSS/MOSS-Image/issues/35",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-quality-thread",
+      "label": "r/StableDiffusion comparison discussion on MOSS and Krea 2, including replies",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1xgmzas/moss_quality_vs_krea_2_quality/",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "models": [
+    "real-esrgan-video-upscaler"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Framewise video restoration is controlled by checkpoint and scale choices, not text prompts; match the model family to the footage and inspect playback before a long render.",
+  "describes": {
+    "real-esrgan-video-upscaler": {
+      "name": "Real-ESRGAN Video Upscaler"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "AnimeVideo-v3 is the video-specific anime choice when speed matters: developers report faster, better results than waifu2x and Real-CUGAN on their comparison clips, with improved naturalness, color fidelity, texture and background restoration.",
+      "source": "anime-comparisons",
+      "date": "2022-04-24",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a compressed Big Buck Bunny test, x4plus looked much sharper than Lanczos: the benchmark measured 448.6 vs 22.6 average Laplacian sharpness and reported clearer tree-root and stone detail.",
+      "source": "hf-benchmark",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "In that same CPU run, general-x4v3 was about 8.5× faster than x4plus and roughly 4.5× sharper than Lanczos, a practical option for general clips when CPU time matters.",
+      "source": "hf-benchmark",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the measured clip, x4plus scored lower PSNR and SSIM than Lanczos and bicubic; its GAN-generated detail can look sharper while landing on pixels that differ from the reference.",
+      "source": "hf-benchmark",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "x4plus showed more frame-to-frame texture change than Lanczos or general-x4v3 in that test; on playback, texture crawled across areas meant to stay still.",
+      "source": "hf-benchmark",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a text prompt: the ComfyUI video workflow routes video-frame images through ImageUpscaleWithModel and rebuilds a video; control comes from the upscaler checkpoint and workflow, not prose.",
+      "source": "comfy-workflow",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Python video script defaults to realesr-animevideov3; verify model_name when processing footage outside its stated anime-video use.",
+      "source": "video-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python script ignores denoise_strength unless model_name is realesr-general-x4v3, so changing it with AnimeVideo-v3 or x4plus has no effect.",
+      "source": "video-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python script turns face_enhance off for anime models after printing a warning; GFPGAN will not enhance faces in that run.",
+      "source": "video-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Python video inference defaults to tile=0. If CUDA runs out of memory, the script recommends lowering --tile.",
+      "source": "video-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Recent ComfyUI video-upscaling commenters identify hair shimmer as temporal flicker and agree on checking a short preview before a full render; they note per-frame image upscalers can flicker too.",
+      "source": "reddit-comfy",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "Keep the published ComfyUI workflow's audio and FPS connections into CreateVideo when editing it; both are passed through from the input video.",
+      "source": "comfy-workflow",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "UpscaleModelLoader.model_name": "RealESRGAN_x4plus.safetensors"
+      },
+      "note": "The Comfy-Org model card packages this checkpoint for ComfyUI under models/upscale_models.",
+      "source": "hf-comfy-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Real-ESRGAN Python video script",
+      "values": {
+        "model_name": "realesr-animevideov3",
+        "outscale": 2
+      },
+      "note": "The developers' anime-video example uses 2× output; their guide says the model supports 1×, 2×, 3× and 4× output scales.",
+      "source": "video-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Real-ESRGAN Python video script",
+      "values": {
+        "model_name": "realesr-general-x4v3",
+        "denoise_strength": 0.5
+      },
+      "note": "For general scenes, denoise_strength defaults to 0.5; 0 keeps more noise and 1 applies stronger denoising. This control only applies to this checkpoint.",
+      "source": "video-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "anime-comparisons",
+      "label": "Developers' AnimeVideo-v3 comparisons and release notes",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/docs/anime_comparisons.md",
+      "date": "2022-04-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-benchmark",
+      "label": "Hugging Face community benchmark of Real-ESRGAN video upscaling",
+      "url": "https://huggingface.co/blog/Jacob123222/ai-video-upscaling-with-real-esrgan-and-ffmpeg-a-m",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "id": "hf-comfy-card",
+      "label": "Comfy-Org Hugging Face model card for the repackaged x4plus checkpoint",
+      "url": "https://huggingface.co/Comfy-Org/Real-ESRGAN",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-workflow",
+      "label": "Comfy-Org video upscaling workflow template",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/utility-gan_upscaler.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "video-guide",
+      "label": "Real-ESRGAN developers' anime video model guide",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/docs/anime_video_model.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "video-script",
+      "label": "Real-ESRGAN developers' Python video inference script",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/inference_realesrgan_video.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-comfy",
+      "label": "Recent ComfyUI discussion of shimmer in video upscaling",
+      "url": "https://www.reddit.com/r/comfyui/comments/1xb2mij/upscale_issues/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

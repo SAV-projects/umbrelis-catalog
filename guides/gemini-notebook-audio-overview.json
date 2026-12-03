@@ -1,0 +1,228 @@
+{
+  "models": [
+    "gemini-notebook-audio-overview"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Choose the source scope, focus prompt, format, language, and length deliberately; treat the generated audio as a study aid and verify important details against source citations.",
+  "describes": {
+    "gemini-notebook-audio-overview": {
+      "name": "Gemini Notebook Audio Overview"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Deep Dive is the default for an in-depth, two-host discussion that unpacks and connects topics across the uploaded sources.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Brief gives a quick alternative: one speaker presents key takeaways in under two minutes.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Critique is for constructive evaluation of material such as an essay or design document; Debate is for exploring multiple perspectives through a formal two-host exchange.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "You can keep listening while exploring relevant source quotes, opening citations, or asking questions about the notebook.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Google warns that generated content and voices may contain inaccuracies or audio glitches; check important claims against source quotes or citations.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Limit the source set to the material you want covered; the mobile customization panel can select or deselect sources, and the API accepts source IDs.",
+      "source": "mobile-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the specific topics you want emphasized in the custom prompt; the API exposes the same intent as episodeFocus.",
+      "source": "api-guide",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the listener's expertise level in the prompt when you want the hosts to adjust how they explain the material.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Select the format that matches the task: Deep Dive for an in-depth discussion, Brief for quick takeaways, Critique for feedback, or Debate for multiple perspectives.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose the output language in its control; the default is your Google Account's preferred language.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the Shorter, Default, or Longer control to steer duration; Google documents these length choices for English output only.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "If you do not choose an output language, Gemini Notebook uses your Google Account's preferred language.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Shorter, Default, and Longer duration choices are documented for English output only.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Interactive mode is English only and applies only to newly generated Audio Overviews.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Enterprise API allows only one Audio Overview per notebook; create succeeds only when none exists, so delete the existing overview before creating another through this API.",
+      "source": "api-guide",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a recent r/notebooklm discussion, users reported runtimes ranging from about 20 to 82 minutes; a Long setting plus a detailed prompt was one user's recipe, but others still reported shorter results. Treat duration as approximate, not guaranteed.",
+      "source": "reddit-length",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "format": "Deep Dive (default); Brief; Critique; Debate"
+      },
+      "note": "Deep Dive is an in-depth two-host conversation; Brief is a single-speaker summary under two minutes; Critique gives constructive feedback; Debate explores multiple perspectives.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "length": "Shorter; Default; Longer (English only)"
+      },
+      "note": "Choose the desired duration in the generation panel; the length choices are documented for English only.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "output_language_default": "Google Account preferred language"
+      },
+      "note": "Choose another output language in the generation panel when needed; Gemini Notebook lists support for 80+ languages.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "interactive_mode": "English only; newly generated overviews only"
+      },
+      "note": "Interactive mode is available when generating a new overview; existing overviews do not gain the feature retroactively.",
+      "source": "ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook mobile app",
+      "values": {
+        "source_selection": "Select or deselect sources"
+      },
+      "note": "Use the customization control to choose which notebook sources the overview covers.",
+      "source": "mobile-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook Enterprise API",
+      "values": {
+        "sourceIds": "Optional; omit to use all notebook sources"
+      },
+      "note": "Provide source IDs to restrict the overview to selected sources.",
+      "source": "api-guide",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook Enterprise API",
+      "values": {
+        "episodeFocus": "String describing topics or content to highlight"
+      },
+      "note": "Use this field to steer the overview's focus.",
+      "source": "api-guide",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook Enterprise API",
+      "values": {
+        "languageCode": "Requested language code"
+      },
+      "note": "Set the language for the requested audio overview.",
+      "source": "api-guide",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ui-help",
+      "label": "Gemini Notebook Help: Generate Audio Overview",
+      "url": "https://support.google.com/gemininotebook/answer/16212820?hl=en",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mobile-help",
+      "label": "Gemini Notebook Help: Mobile app features",
+      "url": "https://support.google.com/gemininotebook/answer/16296687?hl=en",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-guide",
+      "label": "Google Cloud Gemini Notebook Enterprise Audio Overview API guide",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-audio-overview",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-length",
+      "label": "r/notebooklm discussion about Audio Overview runtime variation",
+      "url": "https://www.reddit.com/r/notebooklm/comments/1xd66fh/82_minutes_for_the_audio_overview_an_all_time/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

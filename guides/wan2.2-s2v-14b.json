@@ -1,0 +1,221 @@
+{
+  "models": [
+    "wan2.2-s2v-14b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Wan2.2-S2V-14B when audio should drive a person in a reference image; describe the scene and motion in prose, then choose a quality or speed path per engine.",
+  "describes": {
+    "wan2.2-s2v-14b": {
+      "name": "Wan2.2-S2V-14B",
+      "released": "2025-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose S2V when a reference image should perform to supplied speech, singing, or performance audio; the authors position it for synchronized facial expression and body movement.",
+      "source": "wan-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the authors' comparison with five audio-driven character models, S2V has the best listed FID, SSIM, PSNR, and CSIM scores, and the second-best EFID score.",
+      "source": "wan-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The vendor lists portrait, half-body, full-body, and cartoon characters as supported inputs for the Alibaba Cloud API.",
+      "source": "alibaba-api",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "S2V does not lead every reported sync metric: its Sync-C score is 4.51, below Hunyuan-Avatar at 4.71 and EMO2 at 4.58 in the authors' table.",
+      "source": "wan-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's four-step fast path uses a T2V Lightning LoRA that was not trained specifically for S2V; Comfy warns it can lose motion dynamics and quality versus the original path.",
+      "source": "comfy-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Give it the actual speech, song, or performance audio; the model authors describe audio as the driver for synchronized facial expression and action, while the text prompt is optional.",
+      "source": "wan-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the visible action and expression in prose; the authors' examples pair actions such as walking or singing with a clear emotional beat.",
+      "source": "wan-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add the setting and camera behavior you want, such as a passing train, selfie perspective, or a slow camera orbit; these appear in the authors' example prompts.",
+      "source": "wan-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a particular pose sequence matters, supply pose video with the image and audio; the upstream repository identifies pose video as the pose-driven input.",
+      "source": "wan-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Alibaba Cloud Model Studio API, submit clear, loud human-voice audio with ambient noise, background music, and other interference removed, as the endpoint specifies.",
+      "source": "alibaba-api",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The upstream Python CLI defaults to task t2v-A14B; explicitly set --task s2v-14B to run this model.",
+      "source": "wan-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the upstream Python engine, omitting --num_clip lets duration follow the audio; --num_clip limits the preview to no more than the audio length. infer_frames is the per-clip frame count, not total duration.",
+      "source": "wan-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Alibaba Cloud API requires audio under 20 seconds and under 15 MB in WAV or MP3; longer audio must be split into sub-20-second requests and concatenated afterward.",
+      "source": "alibaba-api",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Alibaba Cloud page lists singing as supported but also asks for human speech without background music; it does not clarify whether music-backed singing meets that input requirement.",
+      "source": "alibaba-api",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI's documented workflow, audio conditions motion but the exported MP4 is typically silent; mux the audio into the video afterward.",
+      "source": "comfy-workflow",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Some VAEs overbake the first decoded frame in ComfyUI. Keep the workflow's first-frame fix enabled if it appears; it duplicates the first latent and discards the first decoded frame.",
+      "source": "comfy-workflow",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the Alibaba Cloud API, 480P and 720P are pixel-count tiers, not fixed output dimensions; the response may use dimensions different from the example sizes.",
+      "source": "alibaba-api",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Wan-Video Python reference implementation",
+      "values": {
+        "sample_steps": 40,
+        "sample_guide_scale": 4.5,
+        "sample_shift": 3,
+        "sample_solver": "unipc",
+        "sample_fps": 16,
+        "infer_frames": 80,
+        "supported_sizes": "480*832, 832*480, 720*1280, 1280*720, 1024*704, 704*1024, 704*1280, 1280*704"
+      },
+      "note": "Upstream S2V defaults and accepted sizes. infer_frames is a per-clip frame count and must be a multiple of 4; size selects pixel area while output aspect ratio follows the reference image.",
+      "source": "wan-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "steps": 20,
+        "cfg": 6
+      },
+      "note": "Comfy's standard path without the four-step Lightning LoRA; use this when the fast path's quality is too poor.",
+      "source": "comfy-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "steps": 4,
+        "cfg": 1,
+        "lora": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors"
+      },
+      "note": "Comfy's fast template path; the T2V LoRA speeds generation but is not S2V-specific and can reduce motion and quality.",
+      "source": "comfy-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "diffusion_model_precision": "BF16"
+      },
+      "note": "Comfy says its FP8-scaled model uses less VRAM, while BF16 can reduce quality degradation.",
+      "source": "comfy-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API",
+      "values": {
+        "resolution": "480P (default) or 720P"
+      },
+      "note": "This API uses resolution tiers and adjusts pixel count while trying to preserve the input image aspect ratio.",
+      "source": "alibaba-api",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "wan-project",
+      "label": "Wan-S2V project page and authors' comparison table",
+      "url": "https://humanaigc.github.io/wan-s2v-webpage/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "wan-repo",
+      "label": "Official Wan2.2 repository: README, S2V code, and inference defaults",
+      "url": "https://github.com/Wan-Video/Wan2.2",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-docs",
+      "label": "ComfyUI Wan2.2-S2V workflow guide",
+      "url": "https://docs.comfy.org/tutorials/video/wan/wan2-2-s2v",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-workflow",
+      "label": "ComfyUI Wan2.2-S2V workflow details and troubleshooting",
+      "url": "https://comfy.org/hub/workflows/wan2-2-s2v-audio-driven-video-generation-02b3722db38c/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "alibaba-api",
+      "label": "Alibaba Cloud Model Studio Wan2.2-S2V API reference, updated 2026-10-27",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/wan-s2v-api",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    }
+  ]
+}

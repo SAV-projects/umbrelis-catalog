@@ -1,0 +1,200 @@
+{
+  "models": [
+    "bria-rmbg-2.0"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use automatic still-image cutouts by default; use the Bria API's plain-language prompt for guided keep/drop, then inspect the soft matte on its destination background.",
+  "describes": {
+    "bria-rmbg-2.0": {
+      "name": "Bria RMBG 2.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Fuser's two-image, 1024 px default comparison with Rembg, RMBG 2.0 separated individual backlit curls without Rembg's green fringe and kept the perfume bottle's gold cap that Rembg dropped.",
+      "source": "fuser-compare",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "text": "It returns an 8-bit soft alpha matte, so edge pixels can remain partly transparent for smoother compositing instead of being forced into a binary cut.",
+      "source": "bria-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On an independent 8-photo ground-truth CPU run through rembg, it tied BiRefNet-general on IoU (0.995), scored slightly higher on boundary F (0.991 vs 0.990), and had slightly higher edge-band error (0.041 vs 0.038).",
+      "source": "buffermint-benchmark",
+      "date": "2026-10-28",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In Fuser's clear-glass test, RMBG 2.0 cut around the glass but left it opaque with the original table and café colors; it did not make the glass see-through.",
+      "source": "fuser-compare",
+      "date": "2026-09-29",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For local Transformers inference, send the image tensor; Bria's official example has no text-prompt input.",
+      "source": "bria-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For the Bria API's ordinary full cutout, leave the optional prompt blank; a missing or blank prompt returns the standard cutout.",
+      "source": "bria-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a guided API cutout, use plain words to name what to keep, drop, or narrow, such as 'only the chair' or 'the woman at her desk without the lamp.'",
+      "source": "bria-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat a guided prompt as alpha selection over the original image: dropped items become transparent, and the API does not repaint the remaining pixels.",
+      "source": "bria-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In the current 1038lab AILab_RMBG node source, the sensitivity tooltip says higher is more aggressive, but the code multiplies alpha by 1 + (1 - sensitivity) before clamping. Lower values therefore strengthen the mask; the default 1.0 leaves it unchanged.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "The current AILab_RMBG node resizes every input to process_res by process_res before inference, then resizes the mask back. Non-square images are warped during the model pass.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "Older ComfyUI-RMBG releases had Transformers 5.x loading crashes affecting RMBG-2.0; the node pack lists the compatibility fixes in v3.2.0. Update the wrapper before diagnosing a failed load as a model problem.",
+      "source": "comfy-update",
+      "date": "2026-09-30",
+      "kind": "community"
+    },
+    {
+      "text": "The Hugging Face weights are gated for non-commercial use under CC BY-NC 4.0; Bria says commercial self-hosting requires a separate agreement.",
+      "source": "bria-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Transformers (local Python)",
+      "values": {
+        "image_size": "1024x1024"
+      },
+      "note": "Bria recommends 1024x1024 input and resizing the predicted mask back to the original image dimensions.",
+      "source": "hf-size",
+      "date": "2025-03-16",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers (local Python)",
+      "values": {
+        "normalization": "mean 0.485/0.456/0.406; std 0.229/0.224/0.225"
+      },
+      "note": "Use the normalization shown in Bria's official inference example.",
+      "source": "bria-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Bria API /remove_background",
+      "values": {
+        "sync": false,
+        "preserve_alpha": true
+      },
+      "note": "These are API defaults. Prompted requests take about 15 to 20 seconds, so retain asynchronous mode; preserve_alpha only affects inputs that already have an alpha channel.",
+      "source": "bria-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (1038lab/ComfyUI-RMBG AILab_RMBG)",
+      "values": {
+        "model": "RMBG-2.0",
+        "process_res": 1024,
+        "sensitivity": 1,
+        "mask_blur": 0,
+        "mask_offset": 0,
+        "invert_output": false,
+        "refine_foreground": false,
+        "background": "Alpha"
+      },
+      "note": "These are the node's current defaults. Higher process_res uses more VRAM and may take longer; see the sensitivity tooltip/code mismatch in traps.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bria-api",
+      "label": "Bria API Remove Background guide",
+      "url": "https://docs.bria.ai/image-editing/editing/background-remove",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bria-card",
+      "label": "Bria RMBG 2.0 Hugging Face model card",
+      "url": "https://huggingface.co/briaai/RMBG-2.0",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bria-repo",
+      "label": "Bria RMBG 2.0 GitHub repository README",
+      "url": "https://github.com/Bria-AI/RMBG-2.0",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-size",
+      "label": "Bria staff answer on recommended inference size",
+      "url": "https://huggingface.co/briaai/RMBG-2.0/discussions/25",
+      "date": "2025-03-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "fuser-compare",
+      "label": "Fuser comparison of Bria RMBG 2.0 and Rembg",
+      "url": "https://fuser.studio/articles/best-ai-background-removers",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "id": "buffermint-benchmark",
+      "label": "BufferMint 8-image background-removal benchmark",
+      "url": "https://buffermint.com/articles/remove-background-browser-models",
+      "date": "2026-10-28",
+      "kind": "independent"
+    },
+    {
+      "id": "comfy-node",
+      "label": "1038lab ComfyUI-RMBG AILab_RMBG node implementation",
+      "url": "https://github.com/1038lab/ComfyUI-RMBG/blob/main/py/AILab_RMBG.py",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-update",
+      "label": "1038lab ComfyUI-RMBG release notes for v3.2.0",
+      "url": "https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md",
+      "date": "2026-09-30",
+      "kind": "community"
+    }
+  ]
+}

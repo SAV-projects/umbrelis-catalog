@@ -1,0 +1,257 @@
+{
+  "models": [
+    "kimodo-soma-rp-v1.2"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Kimodo-SOMA-RP-v1.2 generates SOMA skeletal motion from concise action prompts, with constraints for spatial control and post-processing for cleaner contacts; it remains limited to learned human behaviors.",
+  "describes": {
+    "kimodo-soma-rp-v1.2": {
+      "name": "Kimodo-SOMA-RP-v1.2",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against the SOMA-SEED variants, NVIDIA recommends the full Bones Rigplay-trained models for general generation and describes the 288-hour SEED models as less capable; this RP model uses the 700-hour Rigplay set.",
+      "source": "quick-start",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with RP v1.1, the v1.2 model card reports less foot skating and matched constraint accuracy; the corrected split removes BONES-SEED test sequences that had leaked into v1.1 training, making v1.2 the benchmark reference.",
+      "source": "hf-card",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Across content overview, single-timeline, and multi-timeline tests, standard RP v1.2 has lower foot-skate error than companion ArdyRep v1.2 (3.331/3.191/2.965 vs 3.580/3.387/3.133).",
+      "source": "benchmark",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "NVIDIA lists locomotion, gestures, combat, dancing, and everyday activities among the model's stronger behavior areas.",
+      "source": "hf-card",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In content overview results, companion ArdyRep v1.2 has better text-alignment metrics (R@3 80.70 vs 79.83; FID 0.034 vs 0.037, where higher R@3 and lower FID are better).",
+      "source": "benchmark",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card says v1.2's text-following metrics are slightly lower than v1.1 after correcting the split; v1.1 included leaked test sequences, so the comparison is not like-for-like.",
+      "source": "hf-card",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Foot skating can remain, text instructions are not always followed, and actions outside the documented training behaviors can produce poor results.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model is not aware of objects in the scene, is designed for realistic human motion rather than cartoon or non-physical motion, and each model variation outputs its trained skeleton.",
+      "source": "hf-card",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Begin each prompt with “A person…” to make the subject and motion intent clear in a form close to the training captions.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe one or at most two behaviors with medium detail: a bare action can be vague, while a long body-part-by-body-part script can overwhelm the model.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Favor documented behavior areas—locomotion, gestures, everyday and common-object activities, videogame combat, dancing, and the listed motion styles—over unusual specialties.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the action is what matters, describe it in neutral physical terms rather than relying on demographic adjectives; NVIDIA gives this as a way to reduce stereotype risk.",
+      "source": "hf-card",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a long routine, split it into sequential prompts with a duration for each segment instead of packing many actions into one prompt.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Make each later segment self-contained by restating the subject and current action; a fragment such as “Then the person stops” lacks enough context.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use pose, waypoint, path, or hand/foot constraints for exact spatial targets, and let the text describe the overall action.",
+      "source": "constraints",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep sparse constraints below 20 keyframes per constraint type; dense 2D root paths are the stated exception.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Avoid text and constraints that contradict each other; if their priorities compete, adjust the independent text and constraint CFG weights.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When foot contact or exact constraint hits matter, enable post-processing for foot-skate cleanup and constraint optimization.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The CLI page says the latest default is v1.2 in its overview but still labels the --model argument default as v1; explicitly select Kimodo-SOMA-RP-v1.2 to ensure this checkpoint.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A prompt can generate at most 10 seconds of motion; keep constrained frames below 20 per type except for root-path constraints.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Conflicting text and constraints can cause artifacts or cause constraints to be ignored.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a multi-prompt sequence, the transition begins at the start of each later segment, so that segment spends some of its duration blending and has less time for its new action.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Post-processing reduces foot skating and constraint error, but the model can still skate and may not hit constraints exactly.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Kimodo CLI",
+      "values": {
+        "model": "Kimodo-SOMA-RP-v1.2",
+        "duration": 5,
+        "diffusion_steps": 100,
+        "num_samples": 1,
+        "num_transition_frames": 5
+      },
+      "note": "These are the CLI argument defaults for duration, steps, samples, and transition frames; set the exact model name because the page's implicit-model description and argument table disagree.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Kimodo CLI/API/demo",
+      "values": {
+        "cfg_type": "separated",
+        "cfg_weight": "[2.0, 2.0]"
+      },
+      "note": "Separated CFG is the project's usual mode for independent text and constraint strengths. The 2.0 pair is a documented API example, not a stated universal default.",
+      "source": "parameters",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Kimodo CLI/demo",
+      "values": {
+        "post_processing": true
+      },
+      "note": "Enable when foot contact and constraint accuracy matter; it improves cleanup but does not guarantee perfect contacts or exact constraints.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Kimodo CLI/API/demo",
+      "values": {
+        "first_heading_angle": 0
+      },
+      "note": "Zero faces +Z. Constraint coordinates use Y-up meters, with the root starting at XZ=(0,0) on frame 0.",
+      "source": "constraints",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "NVIDIA Kimodo-SOMA-RP-v1.2 model card on Hugging Face",
+      "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.2",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "best-practices",
+      "label": "NVIDIA Kimodo best practices and limitations",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/key_concepts/limitations.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "benchmark",
+      "label": "NVIDIA Kimodo benchmark results",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/benchmark/results.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "quick-start",
+      "label": "NVIDIA Kimodo quick start and model comparison",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/getting_started/quick_start.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "cli",
+      "label": "NVIDIA Kimodo command-line guide",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/user_guide/cli.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "parameters",
+      "label": "NVIDIA Kimodo generation parameters",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/user_guide/configuration.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "constraints",
+      "label": "NVIDIA Kimodo constraint guide",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/key_concepts/constraints.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "models": [
+    "universr-57m"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical guidance for supplying audio, choosing controls, and recognizing model limits.",
+  "describes": {
+    "universr-57m": {
+      "name": "UniverSR 57M",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against AudioSR and FlashSR, the authors' tests show UniverSR (57M parameters, no separate vocoder) scoring better on music and sound effects across all four input rates and both reported metrics; the baselines use 639–672M parameters.",
+      "source": "paper",
+      "date": "2026-02-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "The general-audio checkpoint covers speech, music, and sound effects; its Hugging Face card recommends it for general use and points to a speech-only checkpoint for speech-only evaluation such as VCTK.",
+      "source": "hf-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the authors' comparison, speech results are competitive on high-band LSD but fall below the top baseline on 2f at 8 and 24 kHz.",
+      "source": "paper",
+      "date": "2026-02-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official repo cautions that high-frequency reconstruction can weaken at higher input rates, especially 24 kHz, because the training mix is 70% 8 kHz and its downsample/upsample path can alias near the cutoff.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It reconstructs the missing upper band while retaining observed low-frequency bins; it is bandwidth extension rather than low-frequency repair.",
+      "source": "paper",
+      "date": "2026-02-05",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a natural-language prompt: the published `enhance()` interface accepts audio plus sampling-rate and solver controls, with no text-prompt argument.",
+      "source": "inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give the call an explicit `input_sr` for tensor or array audio; for a 48 kHz file with content capped at 8 kHz, the official example uses `input_sr=16000`.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "A 48 kHz WAV does not reveal its effective bandwidth: omitting `input_sr` raises ValueError. Supply the effective rate, such as 16000 for content limited to 8 kHz.",
+      "source": "inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For tensor and ndarray input, `input_sr` is mandatory; WAV auto-detection only handles native 8, 12, 16, or 24 kHz files, and unsupported effective rates are rejected.",
+      "source": "inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The default `seed=None` samples fresh noise on each call; pin an integer seed before comparing guidance or solver settings.",
+      "source": "inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On pre-v0.1.4 code, a report on speech weights found GPU memory growth after 2,000+ 15–20 second files; the maintainer traced it to retained ODE trajectory storage and says v0.1.4 fixed it.",
+      "source": "memory",
+      "date": "2026-09-14",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official Python API",
+      "values": {
+        "input_sr": "8000|12000|16000|24000",
+        "target_sr": 48000,
+        "ode_method": "midpoint",
+        "ode_steps": 4,
+        "guidance_scale": 1.5,
+        "seed": "None"
+      },
+      "note": "The supported input rates are 8/12/16/24 kHz; target_sr, midpoint, four steps, guidance 1.5, and seed=None are the published call defaults. Set an integer seed for repeatable output.",
+      "source": "inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Python API",
+      "values": {
+        "guidance_scale": "speech=1.0–1.5; music=1.5–2.0; sound effects=1.5"
+      },
+      "note": "The repo says higher guidance creates denser high-frequency structure but deviates more from the reference; None or 0 disables classifier-free guidance.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-audio",
+      "label": "Official general-audio Hugging Face model card",
+      "url": "https://huggingface.co/woongzip1/universr-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "Official UniverSR repository README",
+      "url": "https://github.com/woongzip1/UniverSR",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference",
+      "label": "Official Python inference implementation",
+      "url": "https://github.com/woongzip1/UniverSR/blob/master/universr/inference.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "UniverSR paper, version 2",
+      "url": "https://arxiv.org/html/2510.00771v2",
+      "date": "2026-02-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "memory",
+      "label": "Maintainer follow-up on the high-volume inference memory report",
+      "url": "https://github.com/woongzip1/UniverSR/issues/9",
+      "date": "2026-09-14",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "models": [
+    "prism-preview-alpha"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Prism-preview-alpha is the stable-labeled joint video/audio preview; use chronological shot descriptions with tagged sound and dialogue, then inspect the rendered picture and audio.",
+  "describes": {
+    "prism-preview-alpha": {
+      "name": "Prism-preview-alpha",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The released preview supports joint video-and-audio generation at 720p, 1080p and 2K, making it suited to clips that need picture and sound in one output.",
+      "source": "prism-readme",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developers report 2.5× faster training and higher generation quality than full attention in their experiments.",
+      "source": "prism-readme",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an RTX 5080 16GB test of the community INT8 plus FreeVideo High path, a 5-second clip took about 4.6 minutes at 848×480 and 10.5 minutes at 1280×720; this enables local trials on a converted, accelerated build.",
+      "source": "vram16-test",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The official inference guide says 720p needs one 80GB GPU and 1080p or 2K needs at least four 80GB GPUs, putting the unmodified high-resolution path beyond a typical desktop GPU.",
+      "source": "prism-readme",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the tested RTX 5080 16GB INT8 setup, the native 50-step path took about 1 hour 48 minutes for a 5-second 848×480 clip; FreeVideo High took about 4.6 minutes for the same size and duration.",
+      "source": "vram16-test",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "text": "In one 5-second Japanese-dialogue test, FreeVideo High produced Japanese-sounding speech but not real Japanese words; do not rely on this path for Japanese dialogue without listening to the result.",
+      "source": "vram16-test",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe shot framing, camera angle, setting, lighting and the subject's visible details; the official examples use these concrete visual anchors.",
+      "source": "prism-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write motion in temporal order and state camera movement explicitly, using transitions such as ‘initially’, ‘then’ and ‘finally’.",
+      "source": "prism-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Wrap sound effects, music and dialogue in `<sfx>`, `<music>` and `<speech>` tags; the official inference interface lists these tags.",
+      "source": "prism-readme",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put requested words verbatim inside `<speech>…</speech>` and identify the speaker and language nearby; the project examples demonstrate this pattern.",
+      "source": "prism-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Wrap exact lettering in `<text>…</text>` when it must appear in-frame; official prompt examples use the tag for visible labels.",
+      "source": "prism-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a separate `--audio_prompt` when the sound needs a different description from the visual prompt; the official CLI accepts both.",
+      "source": "prism-readme",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the T8mars FreeVideo sampler, an empty audio prompt reuses the video prompt; leave it empty when the same text should guide both.",
+      "source": "t8-acceleration",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The official FSDP example loads `preview_beta`; change `--resume_ckpt` to the alpha checkpoint when following this guide.",
+      "source": "prism-fsdp",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official single-GPU example passes 848×480 explicitly; change its height and width before expecting a 720p result.",
+      "source": "prism-single",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official CLI auto-snaps frame counts that fail `(n−1)%4==0`; choose a valid count or verify the resulting duration.",
+      "source": "prism-readme",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "The single-GPU script sets `ENABLE_IVPQ_DYNAMIC_BLOCK=false`; adaptive block assignment is therefore off in that launch sample.",
+      "source": "prism-single",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the ComfyUI acceleration workflow, the node title is only a label; the `quality` dropdown selects Light, Standard, High or Max.",
+      "source": "t8-acceleration",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "FreeVideo is a separate distilled path: High needs two additional Wan 2.2 LightX2V LoRAs and is not numerically identical to the native sampler.",
+      "source": "t8-acceleration",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "The first FreeVideo run prepares a 36.30 GiB cache; leave that much extra disk space before starting it.",
+      "source": "t8-acceleration",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "The T8mars integration docs report audio degradation for some prompt, seed and reference-image combinations; listen to the rendered track rather than trusting a successful decode or transcript.",
+      "source": "t8-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "The T8 ComfyUI sampler requires dimensions divisible by 16 and at least 5 frames with `(frames-1)%4==0`; choose valid values before running.",
+      "source": "t8-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "An independent FreeVideo High test at 1280×720 and 205 frames showed meaningless subtitle-like text despite a negative prompt containing `subtitles`; inspect long renders for stray text.",
+      "source": "vram16-test",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "text": "The ComfyUI build uses seven separate model files that must come from the same bundle and be loaded with the Prism-specific loaders.",
+      "source": "t8-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "official PyTorch single-GPU/DeepSpeed launch script",
+      "values": {
+        "height": 480,
+        "width": 848,
+        "num_frames": 205,
+        "seed": 42,
+        "cfg_scale": 5,
+        "visual_shift": 9,
+        "audio_shift": 7,
+        "enable_bsa": true,
+        "bsa_sparsity": 0.75,
+        "enable_ivpq_dynamic_block": false,
+        "enable_tiling": false,
+        "offload": "cpu"
+      },
+      "note": "Checked-in alpha launch example; it explicitly uses 848×480 and 205 frames. Set the dimensions for the intended output resolution.",
+      "source": "prism-single",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official PyTorch FSDP launch script",
+      "values": {
+        "height": 1072,
+        "width": 1920,
+        "seed": 42,
+        "cfg_scale": 5,
+        "visual_shift": 9,
+        "audio_shift": 7,
+        "enable_bsa": true,
+        "bsa_sparsity": 0.75,
+        "enable_ivpq_dynamic_block": true,
+        "enable_tiling": false,
+        "offload": "cpu",
+        "sp_size": 8
+      },
+      "note": "The FSDP sample targets 1080p and currently points its resume checkpoint at preview_beta; change that path when using preview-alpha.",
+      "source": "prism-fsdp",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (T8mars Prism T8 native I2VA)",
+      "values": {
+        "height": 720,
+        "width": 1280,
+        "num_frames": 205,
+        "fps": 24,
+        "num_inference_steps": 50,
+        "seed": 42,
+        "backend": "portable W8A16",
+        "attention": "dense SDPA"
+      },
+      "note": "Community INT8 ConvRot workflow 01_native_i2va; this setting applies to that seven-component converted bundle.",
+      "source": "t8-workflows",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI (T8mars Prism T8 FreeVideo High)",
+      "values": {
+        "height": 720,
+        "width": 1280,
+        "num_frames": 205,
+        "fps": 24,
+        "video_steps": 8,
+        "first_video_step_cfg": 2,
+        "audio_substeps": 4,
+        "audio_integration": "full base teacher",
+        "vram_budget_gib": 18,
+        "ram_budget_gib": 20,
+        "reference_image_required": true,
+        "distilled_loras_required": true
+      },
+      "note": "Community accelerated path; requires two LightX2V high/low LoRAs and builds a 36.30 GiB cache on first run.",
+      "source": "t8-acceleration",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "prism-readme",
+      "label": "Tencent Hunyuan Prism repository README",
+      "url": "https://github.com/Tencent-Hunyuan/Prism/blob/main/README.md",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "prism-project",
+      "label": "Official Prism project page and prompt examples",
+      "url": "https://francis-rings.github.io/Prism/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "prism-single",
+      "label": "Official single-GPU/DeepSpeed inference script",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Prism/main/prism_infer.sh",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "prism-fsdp",
+      "label": "Official FSDP inference script",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Prism/main/prism_infer_fsdp.sh",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "t8-node",
+      "label": "T8mars Prism T8 ComfyUI integration README",
+      "url": "https://github.com/T8mars/Comfyui-Prism-T8",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "t8-workflows",
+      "label": "T8mars ComfyUI example workflow settings",
+      "url": "https://github.com/T8mars/Comfyui-Prism-T8/blob/main/examples/README.md",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "t8-acceleration",
+      "label": "T8mars Prism FreeVideo acceleration guide",
+      "url": "https://github.com/T8mars/Comfyui-Prism-T8/blob/main/ACCELERATION.md",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "vram16-test",
+      "label": "VRAM16 Prism INT8 and FreeVideo benchmark",
+      "url": "https://vram16.ullu-egg.com/en/models/prism/",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ]
+}

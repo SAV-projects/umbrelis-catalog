@@ -1,0 +1,187 @@
+{
+  "models": [
+    "auk"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "AuK base pairs reference-voice cloning with description-led TTS; use explicit task instructions, set duration deliberately, and listen for voice-description leakage.",
+  "describes": {
+    "auk": {
+      "name": "AuK",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In the vendor's three-run Seed-TTS-Eval, AuK had the lowest average recognition error (2.65%) and highest average speaker similarity (0.795) among the compared systems; the test used benchmark templates and no Prompt Enhancer.",
+      "source": "auk-report",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "AuK did not lead every instruction-TTS metric: on English DSD it scored 81.60, below Qwen3-TTS-VD (82.40) and MOSS-VoiceGenerator (82.00) in the vendor's evaluation.",
+      "source": "auk-report",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Arbitrary free-form requests can be unreliable: the vendor reports its more linguistically diverse editing instructions did not generalize robustly, and says free-form requests still need task routing, control normalization, and prompt rewriting.",
+      "source": "auk-report",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose zero-shot TTS when a reference voice should carry through: connect the reference audio and use the instruction pattern `Say the following with the same voice: \"{text}\"`.",
+      "source": "auk-cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For zero-shot TTS, a reference transcript is optional; AuK transcribes the reference audio internally.",
+      "source": "auk-report",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose Instruct TTS when there is no reference clip: describe the voice, then state the exact content to speak as a separate quoted part of the instruction.",
+      "source": "auk-cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Make voice descriptions concrete; the vendor's annotations cover age, speaking rate, clarity, fluency, vocal state, intonation, loudness, timbre, pitch, accent, emotion, and personality.",
+      "source": "auk-report",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a free-form request, use Prompt Enhancer to route the task, turn it into explicit instructions, and estimate duration; canonical task-template instructions can go directly to AuK.",
+      "source": "auk-report",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In CLI zero-shot TTS, provide both `ref_text` and `gen_text` to estimate duration from text, or set `gen_seconds` explicitly; an explicit duration takes precedence.",
+      "source": "auk-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a fuller voice description instead of a short tag: an independent real-weight test reported short descriptions leaking into speech on both variants, while longer descriptions were clean on AuK Base for 2 of 2 seeds in that small test.",
+      "source": "auk-live-test",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In ComfyUI, `generation_seconds=0` enables automatic duration estimation only with Prompt Enhancer enabled; with it disabled, enter a positive duration.",
+      "source": "auk-comfyui",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The bundled ComfyUI workflow has Prompt Enhancer off, while newly added Generate / Edit nodes default it on; check the toggle before relying on the workflow's duration behavior.",
+      "source": "auk-comfyui",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI nodes do not load AuK's `.env` automatically; load the shared environment into the launch shell before starting ComfyUI if Prompt Enhancer needs its configuration.",
+      "source": "auk-comfyui",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI enforces a combined 30-second source/reference plus target duration limit and does not split long audio automatically.",
+      "source": "auk-comfyui",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "auk-infer CLI (AuK Base)",
+      "values": {
+        "nfe": 32,
+        "cfg": 2,
+        "sway": -1,
+        "dtype": "bf16"
+      },
+      "note": "AuK Base CLI defaults; the parser says these sampling values apply as-is to Base.",
+      "source": "auk-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (bundled AuK Base workflow)",
+      "values": {
+        "nfe_steps": 32,
+        "cfg_strength": 2,
+        "sway_sampling_coef": -1
+      },
+      "note": "Sampling values shown in the official bundled Base workflow.",
+      "source": "auk-workflow",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (AuK Generate / Edit with Prompt Enhancer)",
+      "values": {
+        "use_prompt_enhancer": true,
+        "generation_seconds": 0
+      },
+      "note": "With Prompt Enhancer enabled, zero asks it to estimate target duration; a positive value overrides that estimate.",
+      "source": "auk-comfyui",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "auk-report",
+      "label": "AuK Technical Report",
+      "url": "https://arxiv.org/abs/2609.08936",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "auk-cookbook",
+      "label": "Official AuK inference cookbook",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/blob/main/docs/COOKBOOK.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "auk-cli",
+      "label": "Official AuK inference CLI settings",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/blob/main/src/auk/infer/infer_cli.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "auk-comfyui",
+      "label": "Official AuK ComfyUI guide",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/blob/main/docs/COMFYUI.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "auk-workflow",
+      "label": "Official bundled ComfyUI workflow",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/blob/main/comfyui/workflows/auk.json",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "auk-live-test",
+      "label": "Independent real-weight AuK test log",
+      "url": "https://github.com/HartsyAI/HartsyInference/blob/main/docs/Checklists/MODEL_STATUS_AUDIO.md",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

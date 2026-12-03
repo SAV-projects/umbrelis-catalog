@@ -1,0 +1,156 @@
+{
+  "models": [
+    "qwen3.5-9b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Qwen3.5-9B is strong on visual math, OCR, and spatial benchmarks; pair the image with a precise request, state the output shape, and configure the serving engine’s thinking switch for direct replies.",
+  "describes": {
+    "qwen3.5-9b": {
+      "name": "Qwen3.5 9B",
+      "released": "2026-03"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Qwen's vision table, Qwen3.5-9B scores above Qwen3.5-4B and Qwen3-VL-30B-A3B on MathVision (78.9 vs 74.6 vs 65.7) and OCRBench (89.2 vs 85.0 vs 83.9).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It scores above Qwen3-VL-30B-A3B on RealWorldQA (80.3 vs 77.4) and MMBench (90.1 vs 88.9) in Qwen's comparison.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Qwen's spatial benchmarks, 9B scores above Qwen3-VL-30B-A3B on ERQA (55.5 vs 45.3) and CountBench (97.2 vs 90.0).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On SimpleVQA, 9B scores below Qwen3-VL-30B-A3B (51.2 vs 54.3), though above Qwen3.5-4B (43.4); this is a benchmark-specific relative weakness.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put the image and text request together in one user message as separate image and text content parts; Qwen's examples use this format for visual questions.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For captions, state the desired granularity explicitly; Qwen's example asks, \"Describe this image in one sentence.\"",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When an answer must be parsed, specify the output schema or field in the prompt; Qwen's multiple-choice example requests an `answer` field containing only the choice letter.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When building multi-turn history outside Qwen's Jinja chat template, keep only prior assistant final answers and omit their thinking content.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Qwen3.5 does not officially support Qwen3's `/think` or `/nothink` soft switches; change the engine's API or chat-template setting to disable thinking.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Qwen's card lists conflicting non-thinking reasoning presets: its API section gives top_p 0.95, top_k 20, and presence_penalty 1.5, while Best Practices gives 1.0, 40, and 2.0; do not treat these as one universal preset.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A higher presence_penalty may reduce repetition, but Qwen warns it can also cause language mixing and slightly lower performance.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The native context is 262,144 tokens; only enable YaRN scaling for longer inputs, since static scaling can affect performance on shorter ones.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "vLLM/SGLang OpenAI-compatible API",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1,
+        "chat_template_kwargs.enable_thinking": true
+      },
+      "note": "Qwen's recommended thinking-mode preset for general tasks; thinking is enabled by default.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM/SGLang OpenAI-compatible API",
+      "values": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1,
+        "chat_template_kwargs.enable_thinking": false
+      },
+      "note": "Qwen's recommended non-thinking preset for general tasks; set the API template option for a direct response.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API",
+      "values": {
+        "enable_thinking": false
+      },
+      "note": "Model Studio uses this parameter to disable thinking instead of the vLLM/SGLang chat-template field.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers image-text-to-text",
+      "values": {
+        "max_new_tokens": 256
+      },
+      "note": "This is the output cap used in Qwen's image-question quickstart example.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-card",
+      "label": "Qwen3.5-9B official Hugging Face model card and model repository",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

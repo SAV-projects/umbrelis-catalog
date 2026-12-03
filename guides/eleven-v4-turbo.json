@@ -1,0 +1,293 @@
+{
+  "models": [
+    "eleven-v4-turbo"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use v4 Turbo for expressive, low-latency agent speech; route it through Text to Dialogue, steer delivery with inline tags and punctuation, and flush short turns when buffering would delay them.",
+  "describes": {
+    "eleven-v4-turbo": {
+      "name": "Eleven v4 Turbo"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For live support agents, assistants, and interactive characters, this variant pairs v4's expressive speech with about 100 ms median inference latency and 90+ languages; standard eleven_v4 is the quality-first option.",
+      "source": "models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Turbo's median time to first speech was about 150 ms, versus 262–814 ms for the tested alternatives.",
+      "source": "launch",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "With flush on a short sentence, first audio arrived in about 90 ms on Turbo and about 256 ms on v3 Conversational.",
+      "source": "micdrop",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "text": "The v4 family supports high-fidelity voice cloning and 90+ languages, compared with v3's 70+ languages.",
+      "source": "models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ElevenAgents, Expressive mode keeps conversational context across turns and adapts delivery to the exchange's tone and intent.",
+      "source": "expressive",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For voiceovers, audiobooks, or the highest-quality output, use standard eleven_v4; Turbo is for real-time agent work.",
+      "source": "models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A Turbo Text to Dialogue connection supports one registered voice; standard v4 supports up to ten, so Turbo is a poorer fit for multi-character dialogue on one connection.",
+      "source": "dialogue-ws",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose a voice whose trained delivery and accent already resemble the target; directions that match its training are easier to reproduce, though v4 can attempt unfamiliar deliveries.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give the spoken lines enough surrounding context: v4 uses the wider text and conversation to shape emotional delivery, rather than treating every sentence as isolated.",
+      "source": "tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Place short square-bracket audio tags inline where delivery should change, such as [curious], [whispers], or [laughs]; Turbo supports v4's tag syntax.",
+      "source": "audio-tags",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Make tags unambiguous and describe vocal quality when needed, such as [low, gravelly voice]; unclear cues can be interpreted as sound effects instead of delivery direction.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use punctuation for pacing and emphasis: ellipses add pauses and weight, capitalization emphasizes words, and standard punctuation supplies natural rhythm.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For pauses, use audio tags such as [pause] or [long pause], ellipses, or text structure; v4 does not support SSML break tags.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Where target-language pronunciation and intonation matter, choose a voice trained in that language and accent for better results.",
+      "source": "tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ElevenAgents, put broad tone guidance or specific trigger rules in the system prompt; Expressive mode can interpret context without requiring a tag for every moment.",
+      "source": "expressive",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Test unfamiliar tags with the chosen voice before production; tags for delivery outside the voice's training data and experimental tags may be less reliable.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Text to Speech stream-input WebSocket excludes the v4 family; eleven_v4_turbo belongs on Text to Dialogue. Its first client message must register voices.",
+      "source": "ttd-vs-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Short inputs can sit in the server buffer until roughly 40 characters and 8 words arrive; send flush: true or slightly more text to force earlier audio.",
+      "source": "dialogue-ws",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Text to Dialogue connection closes after 20 seconds without a client message; send keep_alive to retain an idle session.",
+      "source": "dialogue-ws",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Text to Dialogue response fields use snake_case, such as is_final; a parser expecting camelCase fields will not match the documented response shape.",
+      "source": "dialogue-ws",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "V4 does not offer Style or Speed settings and does not support SSML; attempts to use those controls or SSML break tags will not steer delivery.",
+      "source": "tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An unclear audio tag can be taken as a sound-effect request rather than a vocal direction; specify voice quality clearly and check the generated audio.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "V4 Turbo has no Style or Speed controls and does not support SSML; attempts to use those controls or SSML break tags will not steer delivery.",
+      "source": "dev-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The verified ElevenLabs Hugging Face organization currently lists no public models, so do not expect a downloadable public checkpoint for this model.",
+      "source": "hf-profile",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ElevenLabs Text to Dialogue WebSocket",
+      "values": {
+        "model_id": "eleven_v4_turbo"
+      },
+      "note": "Use the Text to Dialogue stream-input route for this real-time model.",
+      "source": "dialogue-ws",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs Text to Dialogue WebSocket",
+      "values": {
+        "flush": true
+      },
+      "note": "Use on a short turn or boundary when audio should start before more text arrives; the server otherwise buffers about 40 characters and 8 words.",
+      "source": "dialogue-ws",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs API voice settings",
+      "values": {
+        "stability": 0.5,
+        "similarity_boost": 0.75
+      },
+      "note": "Baseline defaults: stability 0.5 and similarity 0.75. Stability controls variation versus consistency; similarity controls closeness to the reference voice.",
+      "source": "voice-settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs API, v4-fine-tuned Professional Voice Clones",
+      "values": {
+        "clone_strength": 0
+      },
+      "note": "Applies only to a Professional Voice Clone fine-tuned for the selected v4 model; start at 0 and raise it only if the default behavior needs correction.",
+      "source": "voice-settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "models",
+      "label": "ElevenLabs models overview",
+      "url": "https://elevenlabs.io/docs/overview/models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "launch",
+      "label": "Eleven v4 and v4 Turbo launch announcement",
+      "url": "https://elevenlabs.io/blog/eleven-v4",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "prompt-guide",
+      "label": "ElevenLabs text-to-speech best practices and v4 prompting guide",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "audio-tags",
+      "label": "ElevenLabs help page on v3 and v4 audio tags",
+      "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "dialogue-ws",
+      "label": "ElevenLabs real-time Text to Dialogue WebSocket guide",
+      "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/websockets/realtime-tdd",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ttd-vs-tts",
+      "label": "ElevenLabs Text to Speech versus Text to Dialogue WebSocket guide",
+      "url": "https://elevenlabs.io/docs/eleven-api/guides/how-to/websockets/tts-vs-ttd-websockets",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "tts-guide",
+      "label": "ElevenLabs Text to Speech product guide",
+      "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "expressive",
+      "label": "ElevenLabs Expressive mode documentation",
+      "url": "https://elevenlabs.io/docs/eleven-agents/customization/voice/expressive-mode",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "voice-settings",
+      "label": "ElevenLabs API voice settings reference",
+      "url": "https://elevenlabs.io/docs/api-reference/voices/settings/get",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-profile",
+      "label": "Verified ElevenLabs Hugging Face organization model listing",
+      "url": "https://huggingface.co/elevenlabs/models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "micdrop",
+      "label": "Independent launch-day v4 Turbo real-time agent test",
+      "url": "https://micdrop.dev/blog/eleven-v4-turbo-voice-agent",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "id": "dev-repo",
+      "label": "ElevenLabs official text-to-speech settings reference repository",
+      "url": "https://github.com/elevenlabs/skills/blob/main/text-to-speech/references/voice-settings.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "models": [
+    "auk-flash"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Fast four-step speech synthesis with two prompt paths: copy a reference voice or design one from text, and set an explicit output length.",
+  "describes": {
+    "auk-flash": {
+      "name": "AuK-Flash",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On the authors’ Seed-TTS-Eval zero-shot TTS benchmark, AuK-Flash scores 2.85% average WER and 0.790 speaker SIM; against Qwen3-TTS in the same table, that is lower WER (3.07%) and higher SIM (0.745).",
+      "source": "report",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Within the AuK family, Flash is the fast choice: the authors report 4.5× wall-clock speed over base AuK under matched hardware, output duration and batch size.",
+      "source": "report",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "It covers both reference-voice and described-voice TTS, plus speech editing, enhancement and separation through one natural-language instruction interface.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with base AuK, Flash trails on the authors’ average zero-shot metrics: base scores 2.65% WER and 0.795 SIM versus Flash at 2.85% and 0.790. Choose Flash for speed rather than assuming it beats base on quality.",
+      "source": "report",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "The project maintainer says AuK does not support Polish; do not assume Polish zero-shot speech works on this checkpoint.",
+      "source": "polish-support",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one independent hands-on trial, Spanish voice-design output was partly garbled; the review did not establish broader multilingual reliability.",
+      "source": "review",
+      "date": "2026-10-17",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For voice cloning, attach the reference recording and quote the exact target script: `Say the following with the same voice: \"{text}\"`.",
+      "source": "cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For voice design, omit reference audio and provide both a voice description and the exact words to speak; the vendor’s Instruct TTS template pairs these in one instruction.",
+      "source": "cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "To reduce description words being spoken aloud, try `Based on the following description: \"{voice}\", generate speech content \"{text}\".` One reviewer’s small English sample produced 7/8 exact outputs with this wording; inspect the audio and transcript.",
+      "source": "review",
+      "date": "2026-10-17",
+      "kind": "independent"
+    },
+    {
+      "text": "Set a positive target duration for TTS. The cookbook calls for `gen_seconds` on TTS, content edits and speed edits; tasks that preserve source duration may omit it.",
+      "source": "cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a free-form request, the authors recommend Prompt Enhancer to prepare the model instruction, target duration and any required audio preprocessing.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The CLI/Python runtime fixes Flash at four steps, CFG off and its checkpoint time grid; supplied sampling knobs are ignored. Its source warns that re-adding CFG makes amplitude clip.",
+      "source": "runtime",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Without `gen_seconds`, the CLI/Python runtime falls back to the source clip’s duration. With no reference audio, that is zero and the code clamps generation to one latent frame; set a positive duration for text-only TTS.",
+      "source": "runtime",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "One reviewer found the Cookbook English voice-design wording leaked description words in 8/8 outputs; one long output also repeated a phrase. Treat this as a reported failure mode and check the generated speech.",
+      "source": "review",
+      "date": "2026-10-17",
+      "kind": "independent"
+    },
+    {
+      "text": "New ComfyUI Generate / Edit nodes default Prompt Enhancer on, while the included workflow has it off. The nodes do not load `.env` automatically; load the AuK environment in the ComfyUI shell before using Prompt Enhancer.",
+      "source": "comfyui",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The MIT license covers AuK’s own components, not the required Qwen2.5-Omni-3B encoder; the project maintainer says third-party license terms still apply. Check the encoder license before commercial use.",
+      "source": "encoder-license",
+      "date": "2026-09-13",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "CLI and Python API",
+      "values": {
+        "gen_seconds": "positive target duration in seconds for TTS"
+      },
+      "note": "TTS has no source length to preserve. Supply the target length; same-length source-audio tasks may omit it.",
+      "source": "cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "checkpoint_path": "ckpts/AuK-Flash/auk_flash.safetensors",
+        "nfe_steps": 4,
+        "cfg_strength": 0,
+        "sway_sampling_coef": -1,
+        "generation_seconds": "0 with Prompt Enhancer enabled; positive seconds otherwise"
+      },
+      "note": "These are the vendor’s Flash settings. The ComfyUI integration limits source/reference plus target audio to 30 seconds and does not split longer clips.",
+      "source": "comfyui",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "card",
+      "label": "Tencent AuK-Flash model card",
+      "url": "https://huggingface.co/tencent/AuK-Flash",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cookbook",
+      "label": "Tencent AuK inference cookbook",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/blob/main/docs/COOKBOOK.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "report",
+      "label": "AuK technical report by the authors",
+      "url": "https://arxiv.org/abs/2609.08936",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "Tencent AuK repository README",
+      "url": "https://github.com/Tencent-Hunyuan/AuK",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui",
+      "label": "Tencent AuK ComfyUI guide",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/blob/main/docs/COMFYUI.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "runtime",
+      "label": "Tencent AuK inference implementation",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/blob/main/src/auk/infer/infer_auk.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "review",
+      "label": "InferenceKey hands-on AuK-Flash report",
+      "url": "https://inferencekey.com/news/auk-speech-generation-editing-one",
+      "date": "2026-10-17",
+      "kind": "independent"
+    },
+    {
+      "id": "polish-support",
+      "label": "AuK maintainer response on Polish support in issue 17",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/issues/17",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "encoder-license",
+      "label": "AuK maintainer clarification on the required encoder license in issue 13",
+      "url": "https://github.com/Tencent-Hunyuan/AuK/issues/13",
+      "date": "2026-09-13",
+      "kind": "vendor"
+    }
+  ]
+}

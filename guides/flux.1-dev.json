@@ -1,0 +1,246 @@
+{
+  "models": [
+    "flux.1-dev"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "A guidance-distilled text-to-image model: give it an ordered visual brief with concrete relationships and lighting, then check counts and placement in the result.",
+  "describes": {
+    "flux.1-dev": {
+      "name": "FLUX.1 [dev]"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "BFL positions FLUX.1 [dev] just below [pro] for output quality and describes its prompt following as competitive with closed-source alternatives; guidance distillation makes it more efficient.",
+      "source": "bfl-model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Z.ai's posted GenEval table, FLUX.1-dev scored 0.73 on counting, versus 0.47 for DALL-E 3 and 0.72 for SD3-Medium.",
+      "source": "zai-geneval",
+      "date": "2025-03-04",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In that GenEval table, FLUX.1-dev scored 0.22 on position, below DALL-E 3 at 0.43 and SD3-Medium at 0.33; check exact object placement in the image.",
+      "source": "zai-geneval",
+      "date": "2025-03-04",
+      "kind": "independent"
+    },
+    {
+      "text": "For typography-heavy work, BFL's model-selection guide directs users to FLUX.2 [flex], which it designates for readable text.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put the main subject and action first; BFL says FLUX gives earlier prompt elements priority.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a clear description in ordinary language rather than a pile of tags; write sentences when a relationship matters, such as who holds what or what is behind another object.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Build the brief in this order: subject, action or pose, style or medium, setting, lighting, then camera or technical details; skip parts that do not matter to the image.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name concrete visible details and placements, such as foreground, left, or background, instead of relying on vague quality words.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify the lighting you want; BFL's guide calls lighting the strongest image-quality lever.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For text in the image, put the exact words in quotation marks and describe their placement and appearance.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the standard CFG-1 route, phrase exclusions as the visible state you want, such as a bare head instead of 'no hat'.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use 30–80 words as BFL's typical starting range, not a target to pad; the guide warns that overly long prompts can lose focus.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Iterate from a simple subject-and-action prompt, changing one important detail at a time so you can see what affected the image.",
+      "source": "bfl-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The recurring advice in an r/FluxAI prompt thread is to use ordinary language and iterate; commenters also report that short prompts can work, so add detail where you want control instead of padding.",
+      "source": "reddit-prompt-thread",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In Diffusers, a negative_prompt is ignored unless true_cfg_scale is greater than 1 and a negative prompt is supplied; filling the field alone may have no effect.",
+      "source": "diffusers-flux-api",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "text": "In the r/StableDiffusion discussion, the recurring distinction is between the standard CFG-1 path, where the negative branch is inactive, and optional true-CFG-above-1 workflows; comments vary on which UI handles this and whether the slowdown is worthwhile, so check the active engine.",
+      "source": "reddit-negative-thread",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "BFL warns that the model can miss prompt details and is not intended to provide factual information; inspect the generated image instead of assuming every requested element was followed.",
+      "source": "bfl-model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Diffusers (BFL model-card example)",
+      "values": {
+        "num_inference_steps": 50,
+        "guidance_scale": 3.5,
+        "max_sequence_length": 512,
+        "width": 1024,
+        "height": 1024,
+        "torch_dtype": "bfloat16"
+      },
+      "note": "BFL's model-card example; use as a documented starting point, not an engine-wide default.",
+      "source": "hf-dev-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (single-file FP8 checkpoint)",
+      "values": {
+        "cfg": 1
+      },
+      "note": "ComfyUI's example specifies CFG 1.0 for this checkpoint.",
+      "source": "comfyui-flux-examples",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI (FluxGuidance node)",
+      "values": {
+        "guidance": 3.5
+      },
+      "note": "This is the FluxGuidance node's default value.",
+      "source": "comfyui-guidance-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "engine": "Stable Diffusion WebUI Forge (flux1-dev-bnb-nf4-v2)",
+      "values": {
+        "steps": 20,
+        "cfg": 1,
+        "distilled_cfg_scale": 3.5,
+        "sampler": "Euler",
+        "scheduler": "Simple",
+        "resolution": "896x1152"
+      },
+      "note": "Forge's sanity-check setup for this checkpoint, provided as a reproducible example rather than a universal optimum.",
+      "source": "forge-flux-guide",
+      "date": "2024-08-11",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bfl-prompt-guide",
+      "label": "BFL FLUX best-practices guide for agents",
+      "url": "https://github.com/black-forest-labs/skills/blob/master/skills/flux-image-best-practices/AGENTS.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-model-card",
+      "label": "BFL FLUX.1 [dev] model card",
+      "url": "https://github.com/black-forest-labs/flux/blob/main/model_cards/FLUX.1-dev.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-dev-card",
+      "label": "BFL-authored Hugging Face model card and Diffusers example",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-flux-examples",
+      "label": "ComfyUI FLUX workflow examples",
+      "url": "https://github.com/comfyanonymous/ComfyUI_examples/blob/master/flux/README.md",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "comfyui-guidance-node",
+      "label": "ComfyUI FluxGuidance node reference",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/site/knowledge/nodes/core/advanced/FluxGuidance.md",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "forge-flux-guide",
+      "label": "Forge maintainer's FLUX guidance and sanity-check discussion",
+      "url": "https://github.com/lllyasviel/stable-diffusion-webui-forge/discussions/981",
+      "date": "2024-08-11",
+      "kind": "community"
+    },
+    {
+      "id": "diffusers-flux-api",
+      "label": "Hugging Face Diffusers FluxPipeline API",
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/flux",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "id": "zai-geneval",
+      "label": "Z.ai CogView4 model card's GenEval comparison table",
+      "url": "https://huggingface.co/zai-org/CogView4-6B/commit/71306a52791a40b0d43e3b2f17015c9074806e3e",
+      "date": "2025-03-04",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-negative-thread",
+      "label": "r/StableDiffusion discussion of FLUX.1 negative prompts and CFG",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1fn014f/so_is_negative_prompt_possible_in_flux_and_what/",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-prompt-thread",
+      "label": "r/FluxAI prompting discussion with short-prompt and iteration advice",
+      "url": "https://www.reddit.com/r/FluxAI/comments/1esrp72/how_to_prompt_on_flux/",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ]
+}

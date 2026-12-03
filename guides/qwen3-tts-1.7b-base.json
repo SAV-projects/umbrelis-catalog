@@ -1,0 +1,175 @@
+{
+  "models": [
+    "qwen3-tts-1.7b-base"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use Base for reference-voice cloning: the independent test favors ICL for clean, verified transcripts and X-Vector when timing matters.",
+  "describes": {
+    "qwen3-tts-1.7b-base": {
+      "name": "Qwen3-TTS-1.7B-Base",
+      "released": "2026-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In an independent four-corpus English benchmark, the exact 12Hz-1.7B-Base in ICL mode had the highest mean speaker-similarity score (49.2/100) among five tested systems, though another system led on individual corpora.",
+      "source": "benchmark",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "text": "Qwen's Seed-TTS zero-shot table gives this checkpoint the lowest listed English WER (1.24); its Chinese WER (0.77) is slightly above CosyVoice 3 (0.71).",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the same independent test, prosody and timing were its relative weakness: Chatterbox and XTTS-v2 matched real timing more closely on three of four corpora.",
+      "source": "benchmark",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "text": "Compared with its VoiceDesign and CustomVoice siblings, Base lacks instruction control and expects a reference voice, so it is a poor fit for voice-by-description or instruction-led style control.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For a clone, pass the requested words as `text`; provide a reference clip as `ref_audio` and, for default ICL mode, its transcript as `ref_text`.",
+      "source": "qwen-readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose ICL for a clean reference with a verified transcript longer than 10 words when timbre match is the priority; choose X-Vector for short, noisy, or untranscribed references, or when timing matters.",
+      "source": "benchmark",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "text": "Check `ref_text` against the reference audio before ICL; the benchmark found that errors in short reference transcripts sharply increased hallucination risk.",
+      "source": "benchmark",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "text": "Pass the target `language` when known; the official Python wrapper otherwise falls back to `Auto` when the language is omitted.",
+      "source": "qwen-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multiple lines in one voice, build a prompt once with `create_voice_clone_prompt` and pass it as `voice_clone_prompt` to avoid recomputing prompt features.",
+      "source": "qwen-readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a voice described in words instead of supplied as audio, route to VoiceDesign; the Base card lists reference-audio cloning and no instruction control.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In the independent test, wrong words in short ICL reference transcripts sharply raised hallucinations; when an injected word leaked, it usually appeared near the start of the generated speech.",
+      "source": "benchmark",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "text": "Several contributors in GitHub issue #80 report occasional speaker-identity drift with Base, including English and Spanish examples; listen to outputs before treating a reference as a stable speaker preset.",
+      "source": "github-drift",
+      "date": "2026-09-07",
+      "kind": "community"
+    },
+    {
+      "text": "The official Base Gradio demo can hit browser microphone-permission problems over HTTP, especially for remote access; Qwen recommends or requires serving it over HTTPS.",
+      "source": "qwen-readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Qwen3-TTS official Python package / Transformers",
+      "values": {
+        "do_sample": true,
+        "repetition_penalty": 1.05,
+        "temperature": 0.9,
+        "top_p": 1,
+        "top_k": 50,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_p": 1,
+        "subtalker_top_k": 50,
+        "max_new_tokens": 8192
+      },
+      "note": "These are the checkpoint's stored generation defaults; Qwen's evaluation README uses `max_new_tokens` 2048 and takes the other sampling values from the checkpoint.",
+      "source": "hf-config",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Qwen3-TTS official Python package / Transformers",
+      "values": {
+        "x_vector_only_mode": false,
+        "language": "Auto"
+      },
+      "note": "The Python wrapper defaults to ICL and Auto language detection when omitted; ICL requires `ref_text`.",
+      "source": "qwen-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-readme",
+      "label": "Qwen3-TTS official GitHub README",
+      "url": "https://github.com/QwenLM/Qwen3-TTS/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Qwen3-TTS-12Hz-1.7B-Base Hugging Face model card",
+      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-config",
+      "label": "Qwen3-TTS-12Hz-1.7B-Base generation_config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/blob/main/generation_config.json",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-code",
+      "label": "Qwen3-TTS official Python inference implementation",
+      "url": "https://github.com/QwenLM/Qwen3-TTS/blob/main/qwen_tts/inference/qwen3_tts_model.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "benchmark",
+      "label": "Beyond the Benchmark: Conditioning, Domains and Failure Modes of Qwen3-TTS",
+      "url": "https://arxiv.org/abs/2610.23678",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "id": "github-drift",
+      "label": "Qwen3-TTS GitHub issue #80, multiple reports of Base speaker-identity drift",
+      "url": "https://github.com/QwenLM/Qwen3-TTS/issues/80",
+      "date": "2026-09-07",
+      "kind": "community"
+    }
+  ]
+}

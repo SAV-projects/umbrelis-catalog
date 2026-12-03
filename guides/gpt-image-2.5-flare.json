@@ -1,0 +1,226 @@
+{
+  "models": [
+    "gpt-image-2.5-flare"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Flare is the speed-focused everyday model; use concrete briefs and narrow edits, then check text, preserved details, and transparency in the finished image.",
+  "describes": {
+    "gpt-image-2.5-flare": {
+      "name": "GPT Image 2.5 Flare"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "OpenAI describes Flare as its fastest GPT Image 2.5 model for everyday generation; it accepts text or image inputs and returns images.",
+      "source": "openai-flare",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI reports that Flare produces higher-quality images than GPT Image 2 at 50% lower latency, making it a speed-oriented upgrade when GPT Image 2 already meets your quality bar.",
+      "source": "openai-announcement",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Rapidata's human-vote benchmark across 56 text-to-image models, Flare led the photorealism and scene-composition slices (ELO 1242 and 1230).",
+      "source": "rapidata-human",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For complex tasks where quality requirements dominate, OpenAI's guide starts with Sunburst; keep Flare only if it meets the same quality bar on matching prompts and inputs while improving latency.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "LMArena's latest image-edit preference rankings put Flare second to Sunburst in both overall and multi-image edits.",
+      "source": "lmarena-edits",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "In Rapidata's human ratings, Flare ranked below Sunburst for text coherence (#13 vs #8) and visual preference (#10 vs #5); proofread lettering and inspect the finish.",
+      "source": "rapidata-human",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Lead with the deliverable and subject; state its intended use, composition, aspect ratio, and important placement. For complex briefs, label scene, subject, details, and constraints.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe visible choices such as material, lighting, color, and medium. Say \"photorealistic\" when that is the goal; treat camera specifications as appearance cues, not a guarantee of exact simulation.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For people and actions, specify framing, relative scale, gaze, and interaction with objects; state when hands or feet must stay in frame.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put required wording in quotes, give its position and typography, ask for no extra text, and spell unusual names letter by letter; check spelling and legibility in the result.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For each reference, name its image number and role (such as subject, style, clothing, or background), then say how the inputs should combine and which elements should move.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent comparison of four prompt guides, including two Reddit guides, found a shared edit rule: name one change and list what must stay.",
+      "source": "prompt-review",
+      "date": "2026-09-13",
+      "kind": "independent"
+    },
+    {
+      "text": "Refine one change at a time: pass the previous output back as the next input, keep the follow-up narrow, and inspect each result.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not send the legacy input_fidelity parameter: a direct Flare edit request with input_fidelity=high returned HTTP 400 invalid_input_fidelity.",
+      "source": "flare-fidelity-study",
+      "date": "2026-10-24",
+      "kind": "independent"
+    },
+    {
+      "text": "Repeated edits can still alter details meant to stay fixed. Restate constraints and inspect each result; if any region must remain pixel-identical, composite the approved edit into the original.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A drawn checkerboard is not transparency. Set background=transparent, use PNG or WebP, and verify the decoded alpha channel around edges, hair, glass, and shadows.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not assume matching quality labels produce matching quality or latency across models, or that a higher tier always improves an image; compare on the actual prompt and inputs.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenAI Images API",
+      "values": {
+        "model": "gpt-image-2.5-flare-2026-09-08"
+      },
+      "note": "Pin the dated snapshot for reproducible model selection; the undated model ID is also accepted.",
+      "source": "openai-flare",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Images API",
+      "values": {
+        "quality": "auto"
+      },
+      "note": "Default. Supported choices are low, medium, high, xhigh, and max. Use the same explicit quality for Flare/Sunburst comparisons; raise quality only to fix a requirement, then test lower tiers if they still pass.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Images API",
+      "values": {
+        "quality": "high"
+      },
+      "note": "OpenAI recommends high for dense labels and diagrams; for small text or multiple fonts, compare medium and high and verify the wording.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Images API",
+      "values": {
+        "size": "1024x1024"
+      },
+      "note": "A common square size. Custom dimensions must be multiples of 16, no side over 3,840 px, ratio at most 3:1, and 655,360–8,294,400 total pixels; outputs above 3,686,400 pixels are experimental.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Images API",
+      "values": {
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "note": "Use for a transparent cutout; WebP also supports transparency. Preserve and verify the returned alpha channel.",
+      "source": "openai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "openai-flare",
+      "label": "OpenAI API model reference for GPT Image 2.5 Flare",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "openai-prompt",
+      "label": "OpenAI image prompting guide, GPT Image 2.5 section",
+      "url": "https://developers.openai.com/api/docs/guides/image-prompting?model=gpt-image-2.5",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "openai-announcement",
+      "label": "OpenAI announcement for Images 2.5 in the API and ChatGPT",
+      "url": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "rapidata-human",
+      "label": "Rapidata human-rating benchmark dataset on Hugging Face",
+      "url": "https://huggingface.co/datasets/Rapidata/text-to-image-human-feedback-benchmark/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "id": "lmarena-edits",
+      "label": "LMArena image-edit leaderboard data on Hugging Face",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/image_edit/latest",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "prompt-review",
+      "label": "Independent comparison of GPT Image 2.5 prompt guides, including Reddit guides",
+      "url": "https://flarevssunburst.com/prompt-rules",
+      "date": "2026-09-13",
+      "kind": "independent"
+    },
+    {
+      "id": "flare-fidelity-study",
+      "label": "GPT Image 2.5 editing evaluation with direct Flare API tests",
+      "url": "https://borowiecki.dev/pdf/2609.13617",
+      "date": "2026-10-24",
+      "kind": "independent"
+    }
+  ]
+}

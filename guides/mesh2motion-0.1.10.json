@@ -1,0 +1,130 @@
+{
+  "models": [
+    "mesh2motion-0.1.10"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Mesh2Motion is a visual rigging and animation tool: fit a supported skeleton to a model, preview library clips, and export the selected set.",
+  "describes": {
+    "mesh2motion-0.1.10": {
+      "name": "Mesh2Motion 0.1.10",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with hosted fixed-pipeline tools such as Mixamo, it suits users who want to inspect or extend the code and art sources; its code is MIT-licensed and the Blender source assets are separate and available.",
+      "source": "independent-review",
+      "date": "2026-10-06",
+      "kind": "independent"
+    },
+    {
+      "text": "It provides a direct path from an imported character to a fitted skeleton and selected animation clips, with a preview step before export.",
+      "source": "app-v010",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its stock library includes spider and snake rigs with their own animations, which makes it useful for those supported nonhuman character types.",
+      "source": "developer-news",
+      "date": "2026-04-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with video-to-motion tools such as DeepMotion Animate 3D, Mesh2Motion does not create motion from footage; it applies existing clips to a fitted skeleton.",
+      "source": "independent-review",
+      "date": "2026-10-06",
+      "kind": "independent"
+    },
+    {
+      "text": "Compared with service-backed animation libraries, its clip catalog is smaller and less polished; choose it for editable code and supported rigs over clip breadth.",
+      "source": "independent-review",
+      "date": "2026-10-06",
+      "kind": "independent"
+    },
+    {
+      "text": "Skeleton fitting is manual, so characters with unusual proportions need more adjustment before animations look right.",
+      "source": "independent-review",
+      "date": "2026-10-06",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat it as a panel operation, not text-to-motion generation: the developer says no LLM runs in the app.",
+      "source": "official-site",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give the agent a GLB or GLTF model and name the intended skeleton type; the version-pinned guide lists those formats and starts with model import followed by skeleton choice.",
+      "source": "app-v010",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Request skeleton fitting and animation previews before naming the clips to keep; the documented flow adjusts the skeleton and tests animations before selection and export.",
+      "source": "app-v010",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Ask for the selected clips to be exported as GLB or GLTF; those are the output formats listed by the version-pinned guide.",
+      "source": "app-v010",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The app README pinned by desktop v0.1.10 lists GLB and GLTF only for import and export; verify the installed build before planning around other formats.",
+      "source": "app-v010",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The desktop README says animation downloads go straight to the Downloads folder instead of opening a Save As dialog; check there after export.",
+      "source": "desktop-v010",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "app-v010",
+      "label": "App README pinned by the Mesh2Motion Desktop v0.1.10 release",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/e66f13ccf00ba0afc07e82d876af016e40792422/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "desktop-v010",
+      "label": "Mesh2Motion Desktop v0.1.10 tagged repository README",
+      "url": "https://github.com/Mesh2Motion/mesh2motion-desktop/tree/v0.1.10",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-site",
+      "label": "Mesh2Motion official product page and AI transparency statement",
+      "url": "https://mesh2motion.org/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "developer-news",
+      "label": "Developer release notes, including the spider and snake rigs",
+      "url": "https://mesh2motion.org/news",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-review",
+      "label": "Independent Mesh2Motion review and comparison with adjacent tools",
+      "url": "https://hysenlabs.com/projects/mesh2motion-mesh2motion-app",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ]
+}

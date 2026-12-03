@@ -1,0 +1,132 @@
+{
+  "models": [
+    "cube3d-v0.5"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Describe the object and its defining shape, add a plausible XYZ box when proportions matter, and inspect the result.",
+  "describes": {
+    "cube3d-v0.5": {
+      "name": "Cube3D v0.5",
+      "released": "2025-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Roblox highlights v0.5's better text adherence and higher-fidelity compound shapes; examples include a paper-craft Victorian rabbit and a mechanical lobster with tank treads.",
+      "source": "hf-card",
+      "date": "2025-07-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "v0.5 adds XYZ bounding-box conditioning for overall proportions; the model balances that aspect-ratio input against the text prompt.",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Very extreme box dimensions can pull the result away from the prompt: Roblox's cat example has disconnected components or lies diagonally to fit the box.",
+      "source": "hf-card",
+      "date": "2025-07-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "For input-mesh and user-defined part-schema control, the repository points to newer CubePart; v0.5 is documented as text-to-shape generation.",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The open-weight v0.5 CLI outputs an OBJ shape; texture generation and scene layout remain on the repository's upcoming-features list.",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Name the object and its defining physical attributes directly; the official example is ‘Broad-winged flying red dragon, elongated, folded legs.’",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a compound object, state how its concepts fit together in one description; the v0.5 example is a mechanical lobster with mechanical tank treads.",
+      "source": "hf-card",
+      "date": "2025-07-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "When proportions matter, pair the text prompt with `--bounding-box-xyz`; the box is a second conditioning input that influences the overall aspect ratio.",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "`--fast-inference` is optional, CUDA-only, and unsupported on macOS; Roblox recommends at least 24 GB VRAM for fast inference and 16 GB otherwise.",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The `--render-gif` turntable option requires Blender 4.3 or newer available on PATH.",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent review found no validation step in the CLI workflow and recommends checking the mesh before relying on it as a production asset.",
+      "source": "hysen-review",
+      "date": "2026-10-20",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Python API (EngineFast.t2s example)",
+      "values": {
+        "resolution_base": 8
+      },
+      "note": "The documented top_p default is None (deterministic); the example uses 0.9 for sampling variation. The API example uses resolution_base 8.0; if decoding is slow, lower it within 4.0–9.0 for faster, coarser output.",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "CLI (cube3d.generate)",
+      "values": {
+        "bounding_box_xyz": "1, 2, 1.5"
+      },
+      "note": "This is the repository's tall-pagoda example, not a universal default. Use the XYZ box to condition the overall proportions alongside the prompt.",
+      "source": "roblox-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "Roblox Cube 3D v0.5 Hugging Face model card (updated 2025-07-20)",
+      "url": "https://huggingface.co/Roblox/cube3d-v0.5",
+      "date": "2025-07-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "roblox-repo",
+      "label": "Roblox/cube README and inference instructions (read 2026-11-09; v0.5 section dated July 2025)",
+      "url": "https://github.com/Roblox/cube",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hysen-review",
+      "label": "Hysen Labs independent review of the Roblox Cube repository (updated 2026-10-20)",
+      "url": "https://hysenlabs.com/projects/roblox-cube",
+      "date": "2026-10-20",
+      "kind": "independent"
+    }
+  ]
+}

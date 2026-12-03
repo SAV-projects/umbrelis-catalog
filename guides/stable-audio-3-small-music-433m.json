@@ -1,0 +1,225 @@
+{
+  "models": [
+    "stable-audio-3-small-music-433m"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A fast, CPU-capable instrumental music specialist for tracks and stems up to two minutes; prompt with a clear style, instruments, rhythm, mood and BPM, and use the longer Medium model when needed.",
+  "describes": {
+    "stable-audio-3-small-music-433m": {
+      "name": "Stable Audio 3 Small-Music 433M",
+      "released": "2026-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Small-Music is the compact music option: 433M parameters, CPU-capable inference, and outputs up to 120 seconds; Medium is 1.4B and reaches 380 seconds.",
+      "source": "upstream-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Stable Audio 3 generates variable-length audio proportional to the requested duration; compared with Stable Audio 2.5's fixed 190-second sequence, short requests avoid computing a full-length sequence.",
+      "source": "tech-report",
+      "date": "2026-05-18",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Stability's 120-second instrumental comparison, Small-Music scored higher text relevance than ACE-Step 1.5 XL-Turbo (3.60 vs 3.30), matched its musicality score (3.15 each), and generated in 0.45 seconds on an H200.",
+      "source": "tech-report",
+      "date": "2026-05-18",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "At the same 120-second listening test, Small-Music scored 3.20 overall quality and 3.15 musicality; Medium scored 4.20 and 4.15, and Stable Audio 2.5 scored 3.90 and 3.70.",
+      "source": "tech-report",
+      "date": "2026-05-18",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its single-generation ceiling is 120 seconds; Medium and Large run to 380 seconds.",
+      "source": "upstream-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Small-Music supports music and stems/solo parts, not sound effects; use Small-SFX for effects or Medium when one checkpoint must cover both.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is not designed for speech or intelligible voice generation; vocal-like textures may occur, but the model card describes them as non-lexical.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model is trained on English descriptions; Stability says prompts in other languages will underperform.",
+      "source": "model-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Write the prompt in English; the model is trained on English descriptions, and other languages will underperform.",
+      "source": "model-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a full music idea, start with genre or style; name the main instruments and rhythmic elements, then describe mood, arrangement, and production character.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe what each instrument plays and how it sounds or feels instead of only listing instruments.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add a BPM value, such as `120 BPM`, when a specific tempo matters.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a full instrumental track, prefix `TrackType: Music, VocalType: Instrumental`; Stability reports this tends to improve quality and semantic coherence.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an isolated instrument or stem, begin with `TrackType: Instrument`; use `Format: Duo` when you want two instruments together.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use metadata-style tags such as `Genre: Funk` or `Instruments: Guitar`; the guide says multiple genre tags can be combined.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add playing technique, room sound, mic perspective, or effects when those details matter to the target recording.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose a duration that fits the described piece; the prompt guide says a realistic length tends to work better than simply using the model maximum.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For audio-to-audio, describe the desired change and lower the noise level to preserve more of the source; higher values create a larger variation.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For inpainting or continuation, make the prompt plausible beside the surrounding audio; if you need a larger change, mask a wider region first and refine it with a smaller selection.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Seed -1 selects a random seed, so the same prompt can produce a different result on the next run; set a fixed seed when comparing prompt edits.",
+      "source": "inference-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ordinary inference, load the post-trained `small-music` checkpoint; `small-music-base` is the base checkpoint intended as the starting point for LoRA training.",
+      "source": "model-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A very small inpainting mask may barely change the result because surrounding audio constrains it; widen the mask if the prompt appears ignored.",
+      "source": "prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Stable Audio 3 Python/Gradio",
+      "values": {
+        "duration_seconds": 120,
+        "steps": 8,
+        "cfg_scale": 1,
+        "seed": -1
+      },
+      "note": "Official post-trained defaults. Set a fitting duration; more than 8 steps does not necessarily improve post-trained quality. Try CFG 7.0 when stronger prompt adherence is wanted. Seed -1 is random.",
+      "source": "inference-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "stable-audio-tools",
+      "values": {
+        "seconds_total": 120,
+        "steps": 8,
+        "cfg_scale": 1,
+        "sampler_type": "pingpong"
+      },
+      "note": "The Hugging Face card's direct generation example for the exact Small-Music checkpoint; it is an example configuration, not a stated optimum.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "prompt-guide",
+      "label": "Stability AI Stable Audio 3 Prompt Guide",
+      "url": "https://kb.stability.ai/knowledge-base/stable-audio-3-prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-overview",
+      "label": "Stability AI Stable Audio 3 Model Overview",
+      "url": "https://github.com/Stability-AI/stable-audio-3/blob/main/docs/guides/model-overview.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Stability AI Small-Music model card on Hugging Face",
+      "url": "https://huggingface.co/stabilityai/stable-audio-3-small-music",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference-guide",
+      "label": "Stability AI Stable Audio 3 Inference Methods",
+      "url": "https://github.com/Stability-AI/stable-audio-3/blob/main/docs/workflows/inference.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "tech-report",
+      "label": "Stable Audio 3 technical report, version 1",
+      "url": "https://arxiv.org/html/2605.17991",
+      "date": "2026-05-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "upstream-repo",
+      "label": "Stability AI Stable Audio 3 repository",
+      "url": "https://github.com/Stability-AI/stable-audio-3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

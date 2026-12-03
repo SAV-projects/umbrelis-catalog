@@ -1,0 +1,280 @@
+{
+  "models": [
+    "moonshine-small-streaming-english"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Moonshine Small Streaming as low-latency English ASR; give Moonshine Voice curated vocabulary hints, cap Transformer output by audio duration, and treat partial lines as provisional.",
+  "describes": {
+    "moonshine-small-streaming-english": {
+      "name": "Moonshine Small Streaming English",
+      "released": "2024-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The model is intended for low-latency, on-device English transcription on constrained hardware; its card gives target budgets of roughly 0.1–1 TOPS and under 1 GB of memory.",
+      "source": "hf-small-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Within Moonshine Streaming English, Small is the size/accuracy middle: 123M parameters and 7.84% average WER across eight Open ASR datasets, between Tiny (34M, 12.00%) and Medium (245M, 6.65%).",
+      "source": "model-table",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the developer's Open ASR comparison, Small Streaming scores 7.84% average WER with 123M parameters versus Whisper Small's 8.59% with 244M parameters.",
+      "source": "runtime-latency",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The vendor's CPU latency table reports phrase-end-to-final-text times of 38 ms on MacBook Pro, 165 ms on Linux x86, 527 ms on Raspberry Pi 5, 234 ms on Pixel 10a, and 95 ms on iPad A16; treat these as benchmark-specific results.",
+      "source": "runtime-latency",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Moonshine Voice supports runtime `keyterms` and passage-based `context` hints for streaming models, so an app can bias recognition toward current domain vocabulary without retraining.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The card lists English as the supported language and says the model has not been robustly evaluated outside English ASR; do not rely on it for other languages or tasks.",
+      "source": "hf-small-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Small gives up accuracy to Medium in the vendor's eight-dataset average (7.84% versus 6.65% WER); choose Medium when transcription accuracy matters more than model size.",
+      "source": "model-table",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The autoregressive decoder's full-output latency grows with transcript length, and the model card warns that short or noisy segments can hallucinate or repeat words.",
+      "source": "hf-small-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent M4 test measured 26.9% WER for Small on 20 phrases read by one speaker, versus 19.9% for Medium and 45.5% for Tiny; the one-speaker sample is too small for a universal ranking, so check your own audio.",
+      "source": "real-voice-review",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "The model card says these models are not intended for speaker identification or high-stakes decision-making.",
+      "source": "hf-small-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For Moonshine Voice, use its documented vocabulary controls: `keyterms` biases named terms, while `context` supplies a passage from which the runtime selects terms.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use `keyterms` for exact words and multiword names, and spell and capitalize them exactly as you want them transcribed.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use `context` when a relevant passage is available; its tokenizer selects unusual single words and takes their capitalization from the passage.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put multiword names and terms containing digits directly in `keyterms`: passage-based `context` selects single words and skips digit-containing words.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep hints curated: a longer list spends accuracy on words that were not requested, and stronger bias increases false alarms.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start with the default `keyterm_boost` of 2.0; test 3.0 when listed-term recall matters more than surrounding words, and do not exceed 4.0.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Hints work only for streaming architectures and take effect on the next transcription; they do not revise text already emitted.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Vocabulary hints help only with words the model can already spell; adapting to a new accent, dialect, or acoustic environment requires retraining.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Moonshine Voice defaults to Medium Streaming for English; set `model_arch` to `SMALL_STREAMING` or the runtime may load a different model than this guide covers.",
+      "source": "live-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat `on_text` or line-text updates as provisional: they can change until `on_line` or `LineCompleted` provides the finished segment.",
+      "source": "live-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Although the checkpoint is streaming, the current Transformers path does not implement fully efficient streaming; its model card says it relies on sliding-window attention when available.",
+      "source": "hf-small-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A maintainer-confirmed Moonshine Voice bug can emit a phantom first line if a Small Streaming session is stopped mid-speech and its stream is reused; the issue reports the code unchanged in v0.1.6 and a fix being prepared for v0.1.7.",
+      "source": "stream-reuse-issue",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not compare the 7.84% Open ASR average with the 2.61% quantized LibriSpeech-clean result as if they measured the same test set.",
+      "source": "accuracy-notes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "language": "en",
+        "model_arch": "SMALL_STREAMING"
+      },
+      "note": "Select Small explicitly: Moonshine Voice's recommended English model defaults to Medium Streaming.",
+      "source": "live-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "keyterm_boost": 2
+      },
+      "note": "Default balance. In the vendor's 100-term sample, Small's WER on listed words fell from 9.69% to 7.06%, while WER on other words moved from 4.70% to 4.85%.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "keyterm_boost": 3
+      },
+      "note": "Use when recognition of listed terms matters more than nearby words; the vendor advises staying at or below 4.0.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "context_max_terms": 200
+      },
+      "note": "Default cap on terms extracted from a context passage; keep the cap modest because long lists cost accuracy on other words.",
+      "source": "domain-hints",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "update_interval": 0.5
+      },
+      "note": "Default transcription update interval in seconds; changing it adjusts interim updates, while phrase-end processing still runs automatically for streaming models.",
+      "source": "live-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Transformers",
+      "values": {
+        "max_length": "int((inputs.attention_mask.sum(dim=-1) * 6.5 / processor.feature_extractor.sampling_rate).max().item())"
+      },
+      "note": "The model card uses this audio-duration-based output limit to reduce hallucination loops; use the processor's sampling rate.",
+      "source": "hf-small-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-small-card",
+      "label": "Moonshine Small Streaming English model card",
+      "url": "https://huggingface.co/moonshine-ai/moonshine-streaming-small",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-table",
+      "label": "Moonshine repository available models and English WER table",
+      "url": "https://github.com/moonshine-ai/moonshine/blob/main/docs/models/available-models.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "accuracy-notes",
+      "label": "Moonshine repository accuracy methodology and quantized results",
+      "url": "https://github.com/moonshine-ai/moonshine/blob/main/docs/models/accuracy.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "live-api",
+      "label": "Moonshine transcription API guide",
+      "url": "https://github.com/moonshine-ai/moonshine/blob/main/docs/using/transcription.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "domain-hints",
+      "label": "Moonshine runtime domain customization guide",
+      "url": "https://github.com/moonshine-ai/moonshine/blob/main/docs/models/domain-customization.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "runtime-latency",
+      "label": "Moonshine's comparison of streaming models and Whisper",
+      "url": "https://github.com/moonshine-ai/moonshine/blob/main/docs/moonshine-vs-whisper.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "real-voice-review",
+      "label": "Walkie on-device speech-to-text benchmark with one-speaker real-audio test",
+      "url": "https://trywalkie.com/en/blog/on-device-speech-to-text-benchmark",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "stream-reuse-issue",
+      "label": "Moonshine issue on reusing a Small Streaming voice stream after mid-speech stop",
+      "url": "https://github.com/moonshine-ai/moonshine/issues/231",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

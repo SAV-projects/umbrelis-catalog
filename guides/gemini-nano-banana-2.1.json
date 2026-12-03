@@ -1,0 +1,225 @@
+{
+  "models": [
+    "gemini-nano-banana-2.1"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "High-efficiency image generation and editing with strong multi-character and multi-reference results; small text, exact spatial relations, and masked edits still need close visual review.",
+  "describes": {
+    "gemini-nano-banana-2.1": {
+      "name": "Gemini Nano Banana 2.1"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Side-by-side scores put Thinking Nano Banana 2.1 above Nano Banana 2 and Nano Banana Pro for overall text-to-image preference (1050 vs 990 and 935) and multi-character consistency (1106 vs 978 and 1011).",
+      "source": "google-model-card",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Strong use cases include precise image creation and editing with quick iterations, clear text in posters and intricate diagrams, and localized text rendering.",
+      "source": "google-model-card",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "The overall image leaderboard places it 9th overall and 6th for multi-image editing, ahead of Nano Banana Pro and Nano Banana 2 in the overall list.",
+      "source": "hf-lmarena-image",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Small text is often blurry at 1K; long paragraphs and page-length text remain weak, even though posters and diagrams are intended uses.",
+      "source": "google-model-card",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Character consistency scores are stronger than the neighboring image models in the available comparison, but identity across reference images is still not perfect.",
+      "source": "google-model-card",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Masked or doodle edits can partially miss instructions or preserve ink marks; edits can also rarely retain the source subject’s pose.",
+      "source": "google-model-card",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Left/right localization, advanced 3D reasoning, real-world knowledge, and factuality can fail; verify spatial and factual details in the finished panel.",
+      "source": "google-model-card",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For ambiguous requests, explicitly ask to generate or update an image; the guide warns that unclear prompts can return text without an image.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an edit, provide the source image and name the concrete change; continue with follow-up turns to refine the result.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "When character identity or object fidelity matters, provide reference images; the model supports up to 4 character references and 10 object references.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a visual story or illustrated steps, ask for an image for each scene or step; the model supports interleaved text and image output.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "For artwork containing copy, finalize the text first, then include that text with the image-generation request.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the target language for visible text in the prompt; the guide says a direct language instruction works even without a language code.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "For current or factual imagery, enable Google Search grounding; Nano Banana 2.1 supports the search tool.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "To make a poster or representative image from footage, provide video with a prompt describing the image you want; Nano Banana 2.1 accepts video input.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "An ambiguous prompt can return text only with finish reason NO_IMAGE; explicitly request an image or an image update.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "At HIGH thinking, reasoning and interim drafts can exhaust the 32,768-token output ceiling before an image is emitted, returning MAX_TOKENS with no usable image. Retry or use MEDIUM; HTTP-200 usage is billed.",
+      "source": "google-forum-high-thinking",
+      "date": "2026-10-14",
+      "kind": "vendor"
+    },
+    {
+      "text": "Resolution values require an uppercase K suffix: 1K, 2K, or 4K; lowercase forms such as 1k are rejected.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Generation may stop partway through; the guide recommends retrying or trying a different prompt.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "A prompt the safety system judges potentially unsafe may return a refusal with finish reason STOP instead of an image.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI’s Google partner node, the Nano Banana 2.1 route omits temperature and top_p from its request configuration; do not expect those controls to tune its output there.",
+      "source": "comfyui-partner-node",
+      "date": "2026-10-06",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Firebase AI Logic",
+      "values": {
+        "imageSize": "1K (default), 2K, 4K",
+        "aspectRatio": "1:1, 1:4, 1:8, 2:3, 3:2, 3:4, 4:1, 4:3, 4:5, 5:4, 8:1, 9:16, 16:9, 21:9",
+        "responseModalities": "IMAGE or TEXT+IMAGE"
+      },
+      "note": "Default output is square at 1K; include IMAGE in response modalities and use uppercase K in the size value.",
+      "source": "firebase-image-guide",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API (Interactions)",
+      "values": {
+        "thinkingLevel": "minimal, medium (default), high"
+      },
+      "note": "These are the supported values; medium is the documented default.",
+      "source": "google-gemini-migration",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI Google Partner Node (Vertex API)",
+      "values": {
+        "model.resolution": "1K, 2K, 4K",
+        "model.thinking_level": "MINIMAL, MEDIUM, HIGH (default MEDIUM)"
+      },
+      "note": "The merged Google partner node exposes these choices for Nano Banana 2.1.",
+      "source": "comfyui-partner-node",
+      "date": "2026-10-06",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "google-model-card",
+      "label": "Google DeepMind model card for Nano Banana 2.1",
+      "url": "https://deepmind.google/models/model-cards/nano-banana-2-1/",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "firebase-image-guide",
+      "label": "Firebase AI Logic guide to Nano Banana image generation, editing, references, and settings",
+      "url": "https://firebase.google.com/docs/ai-logic/generate-images-gemini",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-gemini-migration",
+      "label": "Google Gemini skills repository migration reference for Nano Banana 2.1",
+      "url": "https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-api-dev/references/migration.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-forum-high-thinking",
+      "label": "Google AI Developers Forum answer on MAX_TOKENS at HIGH thinking",
+      "url": "https://discuss.ai.google.dev/t/nano-banana-2-1-intermittent-max-tokens-with-only-5-326-tokens-used-against-a-32-768-limit-no-image-returned-billing-clarification/187401",
+      "date": "2026-10-14",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-lmarena-image",
+      "label": "Hugging Face-hosted LM Arena image leaderboard dataset",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/image_edit/latest",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "comfyui-partner-node",
+      "label": "Merged ComfyUI Google Partner Node pull request adding Nano Banana 2.1",
+      "url": "https://github.com/Comfy-Org/ComfyUI/pull/16822",
+      "date": "2026-10-06",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "models": [
+    "lavasr-v2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "LavaSR v2 is a fast speech bandwidth extender with an audio input path, not a text prompt; configure denoising and crossover controls deliberately, then check outputs for artifacts and batch padding.",
+  "describes": {
+    "lavasr-v2": {
+      "name": "LavaSR v2"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The vendor card ranks v2 highest quality among its listed BWE alternatives and reports 5,000× GPU real-time; its table reports <400× for AP-BWE, <3,600× for NovaSR and <1× for AudioSR.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For speech bandwidth extension, the vendor lists 8–48 kHz input and 48 kHz output, and names low-quality speech datasets, TTS/ASR and voice calls as use cases.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Lowering the Linkwitz–Riley crossover may produce a metallic sound, according to the developer's usage guide.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The repository documents VCTK speech training and lists music/audio-trained weights as future work; it does not establish general music-restoration performance.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The maintainer describes the current model as non-causal and streaming as future work; its real-time factor is not a live-streaming guarantee.",
+      "source": "streaming-issue",
+      "date": "2026-02-27",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a text prompt: provide an audio file or waveform, then express denoising and long-file handling through the available controls.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The README advanced example defines cutoff but omits cutoff=cutoff from load_audio; changing that local variable alone leaves the automatic crossover in effect.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "LavaEnhance2 inherits enhance() with denoise=True; pass denoise=False explicitly when you want bandwidth extension without denoising.",
+      "source": "python-implementation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The batch path stores pad_size but never uses it to trim the flattened output; check output duration and tail after batch processing.",
+      "source": "python-implementation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Python (LavaEnhance2)",
+      "values": {
+        "input_sr": 16000
+      },
+      "note": "This is the load_audio default; documented input rates are 8–48 kHz and output is 48 kHz.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python (LavaEnhance2)",
+      "values": {
+        "stage.denoise": false
+      },
+      "note": "The advanced usage example uses false; enable denoising only when you want noise filtered.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python (LavaEnhance2)",
+      "values": {
+        "batch": true
+      },
+      "note": "Enable for very long audio; the guide does not give a length threshold.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python (LavaEnhance2)",
+      "values": {
+        "stage.lr_refiner.cutoff": "None"
+      },
+      "note": "None selects roughly half the input sample rate. Lowering it may sound metallic; pass a changed cutoff to load_audio.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (ComfyUI-LavaSR, Enhance Audio node)",
+      "values": {
+        "stage.denoise": true,
+        "batch_mode": false,
+        "stage.lr_refiner.cutoff_hz": 8000
+      },
+      "note": "These are the node's widget defaults; its code says to set the crossover near half the input sample rate.",
+      "source": "comfyui-node-code",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI (ComfyUI-LavaSR, Enhance Audio File node)",
+      "values": {
+        "stage.denoise": true,
+        "batch_mode": false,
+        "input_sr": 16000,
+        "stage.lr_refiner.cutoff_hz": 0
+      },
+      "note": "File-node defaults; cutoff_hz 0 selects half of input_sr, so set input_sr to the source rate when needed.",
+      "source": "comfyui-node-code",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI (ComfyUI-LavaSR)",
+      "values": {
+        "batch_mode": true
+      },
+      "note": "Enable for long files; the node guide says this avoids memory spikes.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-readme",
+      "label": "LavaSR upstream README: usage, comparison and roadmap",
+      "url": "https://github.com/ysharma3501/LavaSR/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "YatharthS/LavaSR Hugging Face model card",
+      "url": "https://huggingface.co/YatharthS/LavaSR",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "python-implementation",
+      "label": "LavaSR upstream Python inference implementation",
+      "url": "https://github.com/ysharma3501/LavaSR/blob/main/LavaSR/model.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-guide",
+      "label": "Community ComfyUI-LavaSR node guide",
+      "url": "https://github.com/marduk191/ComfyUI-LavaSR",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "comfyui-node-code",
+      "label": "Community ComfyUI-LavaSR widget defaults and processing code",
+      "url": "https://github.com/marduk191/ComfyUI-LavaSR/blob/main/nodes.py",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "streaming-issue",
+      "label": "Upstream GitHub issue #8: maintainer answer about causality and streaming",
+      "url": "https://github.com/ysharma3501/LavaSR/issues/8",
+      "date": "2026-02-27",
+      "kind": "vendor"
+    }
+  ]
+}

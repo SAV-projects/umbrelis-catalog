@@ -1,0 +1,207 @@
+{
+  "models": [
+    "charactersheet-quadview"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "CharacterSheet QuadView turns a character reference into a face close-up plus front, side and back full-body sheet, with separate FLUX.2 Klein 9B and Krea 2 workflows.",
+  "describes": {
+    "charactersheet-quadview": {
+      "name": "CharacterSheet QuadView",
+      "released": "2026-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with its TripleView sibling, QuadView adds a face close-up to the front, side and back full-body views; use it when one sheet needs both a portrait panel and a turnaround.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "The creator lists its sheets for character turnarounds, dataset preparation, CharacterID workflows and LTX reference pipelines.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The creator says the FLUX.2 Klein 9B four-view result was inferior to its three-view sibling and speculates that the added close-up draws attention away from the full-body views.",
+      "source": "civarchive-klein",
+      "date": "2026-07-14",
+      "kind": "vendor"
+    },
+    {
+      "text": "Anatomy, faces, clothing, accessories or proportions can differ between the reference and generated views; inspect each panel before relying on the sheet for exact identity.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Side and back views may need additional generations or manual cleanup.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Detailed accessories, asymmetric designs, hands and complex garments can be difficult to preserve exactly.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Human characters were the primary training focus; stylized and nonhuman subjects may be less predictable.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For FLUX.2 Klein 9B QuadView, use the exact trigger “Convert the character in the image to a Character Sheet showing a face close-up, front, side and back full body views”.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Krea 2 QuadView, use the exact trigger “Convert the character in the image to a Character Sheet showing a face close-up, front full body, side full body and back full body views”.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "The CivitAI version note says a clothing description can follow the trigger.",
+      "source": "civarchive-klein",
+      "date": "2026-11-01",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a clear, well-framed character reference; the creator says this generally produces a more consistent sheet.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "These files are LoRAs, not standalone checkpoints; load the variant with its matching base model and workflow.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "The included workflow's LoRA filename may differ from the repository filename; select the downloaded file in the LoRA Loader.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "The author removed an earlier README example for outfit, style, material, pose and presentation constraints as unsupported; do not rely on its pose, accessory or background instructions.",
+      "source": "hf-prompt-removal",
+      "date": "2026-07-31",
+      "kind": "vendor"
+    },
+    {
+      "text": "Krea 2 Raw has a separate starting point from Turbo: around 40 steps and CFG 3-4; do not carry over Turbo's 10-step, CFG 1 preset unchanged.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI / FLUX.2 Klein 9B",
+      "values": {
+        "resolution": "1536x1024",
+        "steps": 8,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "lora_strength": 1
+      },
+      "note": "Recommended starting settings for the included QuadView Klein workflow.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI / Krea 2 Turbo",
+      "values": {
+        "resolution": "1536x1024",
+        "steps": 10,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "lora_strength": 1
+      },
+      "note": "Recommended balanced starting settings for the included Krea 2 workflow.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI / Krea 2 Turbo",
+      "values": {
+        "steps": 8
+      },
+      "note": "The workflow note says 8 steps can favor composition and instruction adherence.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI / Krea 2 Turbo",
+      "values": {
+        "steps": 12
+      },
+      "note": "The workflow note says 12 steps can improve facial detail.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI / Krea 2 Raw",
+      "values": {
+        "steps": 40,
+        "cfg": "3-4"
+      },
+      "note": "Creator's suggested starting point when using Raw instead of Turbo.",
+      "source": "hf-card",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI / FLUX.2 Klein 9B",
+      "values": {
+        "input_resolution": "1536x1024"
+      },
+      "note": "The creator's version note says this input size improves result quality.",
+      "source": "civarchive-klein",
+      "date": "2026-11-01",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "Alissonerdx CharacterSheet model card and repository README",
+      "url": "https://huggingface.co/Alissonerdx/CharacterSheet/blob/41643be3fdb9736066fc1ece3641113fabb8f6de/README.md",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "civarchive-klein",
+      "label": "CivArchive mirror of the creator's FLUX.2 Klein 9B QuadView listing and version notes",
+      "url": "https://civarchive.com/models/2764727?modelVersionId=3128511",
+      "date": "2026-11-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-prompt-removal",
+      "label": "Alissonerdx README revision removing unsupported prompt-extension advice",
+      "url": "https://huggingface.co/Alissonerdx/CharacterSheet/commit/3571d03a2eff207b1658eced2a096f362cf6e6c7",
+      "date": "2026-07-31",
+      "kind": "vendor"
+    }
+  ]
+}

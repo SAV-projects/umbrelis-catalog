@@ -1,0 +1,243 @@
+{
+  "models": [
+    "gemini-omni-1.1-flash"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical guidance for prompting, configuring, and checking Gemini Omni 1.1 Flash video generation and editing.",
+  "describes": {
+    "gemini-omni-1.1-flash": {
+      "name": "Gemini Omni 1.1 Flash"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with earlier Omni Flash, 1.1 can condition an extension on up to 10 seconds of prior video rather than only the final second, then extend in 10-second steps up to 40 seconds total.",
+      "source": "omni11-guide",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "First and last frames can guide continuous camera orbits, zoom transitions, and looping transitions.",
+      "source": "omni11-guide",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "Short video references can supply visual context and character cues; Google's 1.1 examples use references up to three seconds long.",
+      "source": "omni11-guide",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with Omni 1.2, 1.1 tops out at 10 seconds per native clip; 1.2 generates clips up to 15 seconds, so longer 1.1 shots require extension turns.",
+      "source": "omni12-announcement",
+      "date": "2026-11-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with 1.2, 1.1 follows reference details and preserves character or scene consistency less well; Google's 1.2 comparison shows less drift and morphing.",
+      "source": "omni12-announcement",
+      "date": "2026-11-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "At 720p Gemini API pricing, Omni 1.2 costs 30% less per second than 1.1, at $0.07 per second.",
+      "source": "omni12-announcement",
+      "date": "2026-11-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card lists complete consistency through edits, complex motion, and perfectly accurate text as known challenges for Omni Flash.",
+      "source": "omni-model-card",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For a new shot, describe framing and camera movement, the action, style, lighting, and location; leave minor details for Omni to fill in.",
+      "source": "omni-prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you need one uninterrupted shot, say so explicitly with wording such as ‘one continuous shot’ or ‘no scene cuts.’",
+      "source": "omni-prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For first-and-last-frame transitions, describe the opening image, the exact camera path, and what the final frame should reveal.",
+      "source": "omni-prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For conversational edits, request a specific change without re-describing the whole clip; let the existing video carry details you want to preserve.",
+      "source": "omni-prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an extension, state what happens next and describe any change to music or other sound when it matters.",
+      "source": "omni-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write exclusions such as ‘no dialogue’ in the main prompt; the Gemini API has no separate negative-prompt field.",
+      "source": "omni-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "For Gemini API video requests, use Interactions; the Omni API guide does not support GenerateContent for this model.",
+      "source": "omni-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Gemini API, system instructions, temperature, top_p, stop sequences, and negative-prompt controls are unsupported; put exclusions in the prompt body.",
+      "source": "omni-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Video extensions append to the end of a clip; they cannot prepend footage or change a middle segment.",
+      "source": "omni-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Audio in video-reference clips is ignored; describe intended music or sound in text instead.",
+      "source": "omni-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Google Cloud's 1.1 entry is a deprecated Preview model with the ID `gemini-omni-1.1-flash-preview`; the page directs Cloud users to 1.2.",
+      "source": "cloud-omni11",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Google's current Gemini Skills migration guide maps 1.1 to 1.2 as the replacement for new or migrated API work.",
+      "source": "google-migration-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A recurring r/GoogleFlow concern is prompt portability: participants report that prompts working on 1.1 can fail or change on 1.2, so re-test saved prompts when switching.",
+      "source": "reddit-prompt-compat",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini API",
+      "values": {
+        "model": "gemini-omni-1.1-flash",
+        "endpoint": "/v1beta/interactions"
+      },
+      "note": "The Gemini API guide uses the stable 1.1 model ID with the Interactions endpoint for video generation and editing.",
+      "source": "omni-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API",
+      "values": {
+        "resolution": "360p"
+      },
+      "note": "Use for drafts: Google reports up to 60% faster generation and one-third the cost of 720p; render selected work at 1080p or 4K.",
+      "source": "omni11-guide",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Google Cloud Agent Platform",
+      "values": {
+        "model": "gemini-omni-1.1-flash-preview"
+      },
+      "note": "This engine's 1.1 listing is a deprecated Preview model and directs users to Omni 1.2.",
+      "source": "cloud-omni11",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Google Cloud Agent Platform",
+      "values": {
+        "temperature": 1,
+        "topP": 0.95,
+        "candidateCount": 1
+      },
+      "note": "Documented defaults for this Cloud model listing; its page also gives the supported parameter ranges.",
+      "source": "cloud-omni11",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "omni11-guide",
+      "label": "Gemini Omni 1.1 Flash developer launch guide",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-omni-1-1-flash/",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "omni-model-card",
+      "label": "Google DeepMind Gemini Omni Flash model card",
+      "url": "https://deepmind.google/models/model-cards/gemini-omni-flash/",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "omni-prompt-guide",
+      "label": "Google DeepMind Gemini Omni prompt guide",
+      "url": "https://deepmind.google/models/gemini-omni/prompt-guide/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "omni-api-guide",
+      "label": "Gemini API guide to generating and editing video with Omni Flash",
+      "url": "https://ai.google.dev/gemini-api/docs/omni",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "omni12-announcement",
+      "label": "Gemini Omni 1.2 Flash developer announcement",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+      "date": "2026-11-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "cloud-omni11",
+      "label": "Google Cloud Agent Platform Gemini Omni 1.1 Preview model page",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-1-flash",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-migration-guide",
+      "label": "Google Gemini Skills API migration guide",
+      "url": "https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-api-dev/references/migration.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-prompt-compat",
+      "label": "r/GoogleFlow discussion of 1.1 prompt compatibility with 1.2",
+      "url": "https://www.reddit.com/r/GoogleFlow/comments/1xqkgmw/the_same_prompts_with_omniflash_12_fail_when_with/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "models": [
+    "ddcolor"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Treat DDColor as automatic image colorization: choose a checkpoint for the target domain, then inspect the guessed colors; text prompts and color hints do not steer the upstream model.",
+  "describes": {
+    "ddcolor": {
+      "name": "DDColor",
+      "released": "2023-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In the authors' study of 50 ImageNet validation images judged by 20 participants, DDColor was preferred more often than DeOldify, BigColor, CT2, and ColorFormer.",
+      "source": "paper",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent 256×256 benchmark, DDColor had the lowest FID of seven colorizers on COCO and the second-lowest on ImageNet; BigColor had the lower ImageNet FID.",
+      "source": "survey",
+      "date": "2024-10-03",
+      "kind": "independent"
+    },
+    {
+      "text": "The same benchmark measured 0.0779 seconds per 256×256 image on an RTX 4090, faster than five of the six other tested methods; Colorful Colorization was slightly faster at 0.0749 seconds.",
+      "source": "survey",
+      "date": "2024-10-03",
+      "kind": "independent"
+    },
+    {
+      "text": "For images outside ImageNet, the authors recommend ddcolor_modelscope as the default; it uses their cleaned training scheme and is described as producing better qualitative results with little FID degradation.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ddcolor_artistic variant adds private artistic training data and omits colorfulness loss; the authors offer it for alternate results and say it may reduce unreasonable color artifacts.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "ddcolor_paper_tiny is the lightest variant and follows the paper model's training scheme, so it is the family option when a smaller model matters most.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "DDColor predicts chroma while retaining the input lightness channel, making it suited to adding color while keeping the source luminance anchored.",
+      "source": "paper",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It cannot take user color guidance: text prompts, color graffiti, and other controls are listed by the authors as future work, unlike guided colorizers.",
+      "source": "paper",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "Grayscale does not determine a unique true color; the authors describe colorization as ill-posed, so plausible output colors can still be historically wrong.",
+      "source": "paper",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "For stronger saturation, it may be a poor fit: an independent evaluation described DDColor's output as relatively soft, while UniColor and BigColor produced higher-saturation results.",
+      "source": "survey",
+      "date": "2024-10-03",
+      "kind": "independent"
+    },
+    {
+      "text": "The authors show failure cases with transparent or translucent objects, which may receive visible color artifacts.",
+      "source": "paper",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "For video, an independent SIGGRAPH study found DDColor's single-frame colorizations lacked extensive temporal stability compared with cross-frame approaches.",
+      "source": "video-study",
+      "date": "2024-08-01",
+      "kind": "independent"
+    },
+    {
+      "text": "Automatic colorization can miss fine details: an independent evaluation says interactive methods work better for detailed control and shows pattern errors such as orange patterned fur and red car paint across the tested methods.",
+      "source": "survey",
+      "date": "2024-10-03",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Send a grayscale image for colorization; DDColor predicts the missing chroma from image features rather than generating a new scene from text.",
+      "source": "paper",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not spend prompt text on target colors, negative prompts, or style words: the released method has no text-color control, and the authors list prompt guidance as future work.",
+      "source": "paper",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a general image outside ImageNet, start with the ddcolor_modelscope checkpoint, which the authors recommend as their default for that use.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose ddcolor_paper only when reproducing images from the paper; the authors do not recommend it as the general out-of-ImageNet checkpoint.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "To explore an alternate, more artistic colorization, compare ddcolor_artistic; it was trained with extra artistic images and without colorfulness loss.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Select ddcolor_paper_tiny when model footprint is the priority; it is the lightest variant and uses the paper model's training scheme.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If exact object colors or a matching reference palette matter, route the task to a guided colorizer or manual edit; DDColor cannot accept those controls.",
+      "source": "paper",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The colorfulness loss can create unpleasant color blocks, including red artifacts; the authors say the artistic checkpoint omits that loss and may reduce them.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When loading a local tiny checkpoint with the official --model_path option, set --model_size tiny; the script otherwise builds the large model by default.",
+      "source": "pytorch-infer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official inference CLI exposes model selection and input size, not diffusion steps, CFG, or sampler controls; those panel values do not apply to this path.",
+      "source": "pytorch-infer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Kijai's ComfyUI node defaults to ddcolor_paper_tiny.pth; verify the checkpoint field before comparing its output with another variant.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "Kijai's ComfyUI node resizes every input to a square for inference, then resizes predicted chroma back to the original dimensions; wide or tall images therefore change aspect ratio during color prediction.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI (Kijai DDColor node)",
+      "values": {
+        "model_input_size": 512,
+        "checkpoint": "ddcolor_paper_tiny.pth"
+      },
+      "note": "These are the node's current defaults, not a quality recommendation.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "official PyTorch inference script",
+      "values": {
+        "input_size": 512,
+        "model_size": "large"
+      },
+      "note": "CLI defaults; model_size is used with --model_path, so set it to tiny when loading a tiny local checkpoint.",
+      "source": "pytorch-infer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "paper",
+      "label": "DDColor authors' paper",
+      "url": "https://arxiv.org/abs/2212.11613",
+      "date": "2023-09-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-zoo",
+      "label": "DDColor authors' checkpoint model zoo",
+      "url": "https://github.com/piddnad/DDColor/blob/master/MODEL_ZOO.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "survey",
+      "label": "Independent colorization benchmark and survey",
+      "url": "https://arxiv.org/html/2410.02288",
+      "date": "2024-10-03",
+      "kind": "independent"
+    },
+    {
+      "id": "video-study",
+      "label": "SIGGRAPH study comparing image and video colorization methods",
+      "url": "https://cgl.ethz.ch/Downloads/Publications/Papers/2024/Boz24a/Boz24a.pdf",
+      "date": "2024-08-01",
+      "kind": "independent"
+    },
+    {
+      "id": "pytorch-infer",
+      "label": "DDColor official PyTorch inference CLI",
+      "url": "https://github.com/piddnad/DDColor/blob/master/scripts/infer.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-node",
+      "label": "Kijai ComfyUI DDColor node implementation",
+      "url": "https://github.com/kijai/ComfyUI-DDColor/blob/main/nodes.py",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

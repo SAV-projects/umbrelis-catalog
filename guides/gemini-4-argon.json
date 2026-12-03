@@ -1,0 +1,246 @@
+{
+  "models": [
+    "gemini-4-argon"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Argon for difficult, long-context work; put reusable context first, choose a supported thinking level, and verify tool runs and visual actions.",
+  "describes": {
+    "gemini-4-argon": {
+      "name": "Gemini 4 Argon"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Google positions Argon for complex engineering, multi-turn investigations, math and science, finance and legal work, cyber defense, and multimodal document analysis. In its GraphWalks BFS test at 256k–1M tokens, Argon scored 84.2% F1, above the listed peers (65.0–71.8%).",
+      "source": "argon-card",
+      "date": "2026-10-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "On ONESTRUCTION's construction benchmark, Argon ranked first for BIM editing and second overall; consider it for natural-language IFC edits, while other tested categories had different winners.",
+      "source": "hf-construction",
+      "date": "2026-11-07",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against Gemini 3.8 Flash, Google lists Argon as moderate speed and Flash as fast; Flash is its recommended everyday default, so Argon is a weaker fit for routine, low-latency requests.",
+      "source": "aistudio-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Interactive Visual Gym, Argon had the highest task success but completed only 53.4% of tasks within the time limit; measured latency cut CookSim success from 60.9% to 33.1%, and interaction quality trailed Astra, Sol, and Flash. Verify UI actions against the current state.",
+      "source": "visual-gym",
+      "date": "2026-11-05",
+      "kind": "independent"
+    },
+    {
+      "text": "Google's model card warns that Argon can hallucinate and occasionally be slow or time out; verify factual claims and check that long-running work completed.",
+      "source": "argon-card",
+      "date": "2026-10-13",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put static repository or long-document context at the start of the prompt; Argon can implicitly cache a shared prefix of 4,096 tokens or more.",
+      "source": "gemini4-start",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For machine-readable output, define a `response_schema`; the Argon developer guide demonstrates schema-constrained JSON output.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Before a function call, separate inline instructions with a blank line and avoid unstructured text; use a dedicated function declaration to record intermediate state.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-step tool work, prefer sequential tool turns and match each function result to the preceding call's id, name, and order.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Custom `temperature`, `top_p`, and `top_k` values are ignored; they do not tune Argon. Use `thinking_level` for reasoning level and `response_schema` for output format.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "`thinking_budget` and `MINIMAL` are unsupported and return HTTP 400; use LOW, MEDIUM, or HIGH in GenerateContent, or lowercase low, medium, or high in Interactions.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Input, thinking, function calls, and final text share a 1,048,576-token limit. For output beyond one segment, use long decode and continuation; on Gemini Enterprise Agent Platform, continuation requires the `v1beta1` API.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Explicit context caching is unsupported; only implicit caching is available for shared prefixes of at least 4,096 tokens. Do not send explicit cached-content requests.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The managed Antigravity agent defaults to Gemini 3.8 Flash; set `agent_config.model` to `gemini-4-argon` when you intend to use Argon.",
+      "source": "google-gemini-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Several developers on Antigravity/Cloud Code reported repeated commentary in long-context tool sessions, with one report also describing duplicate tool calls; inspect streamed text and verify tool actions before trusting completion.",
+      "source": "forum-repeat",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "Recent Gemini App/Pro Reddit replies report very different allowance use, including exhaustion after three prompts and 47% of weekly use after four or five; treat the displayed quota as variable and leave margin.",
+      "source": "reddit-quota",
+      "date": "2026-11-07",
+      "kind": "community"
+    },
+    {
+      "text": "In the 9router Antigravity bridge issue, several users reported Argon 404s while Gemini 3.8 worked; a later reply said updating the router fixed it. If routed calls fail, verify the wrapper version and selected model route before changing the prompt.",
+      "source": "9router-issue",
+      "date": "2026-11-04",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Google AI Studio",
+      "values": {
+        "thinking_level": "Medium"
+      },
+      "note": "Medium is the default; the picker offers Low, Medium, and High.",
+      "source": "aistudio-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API / GenerateContent",
+      "values": {
+        "thinkingConfig.thinkingLevel": "MEDIUM"
+      },
+      "note": "Default on Argon; valid values are LOW, MEDIUM, and HIGH.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API / Interactions",
+      "values": {
+        "thinking_level": "medium"
+      },
+      "note": "Use lowercase low, medium, or high; medium is the default.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API / GenerateContent streaming foreground request",
+      "values": {
+        "maxOutputTokens": 65536
+      },
+      "note": "A single foreground segment can return up to 65,536 output tokens; thinking and function calls count toward the shared input/output window. Use long decode for more.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API / GenerateContent non-streaming foreground request",
+      "values": {
+        "maxOutputTokens": 32768
+      },
+      "note": "A single non-streaming foreground segment can return up to 32,768 output tokens; use long decode for more.",
+      "source": "argon-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "argon-guide",
+      "label": "Google Cloud developer guide to Gemini 4 Argon",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-4-argon",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "argon-card",
+      "label": "Google DeepMind Gemini 4 Argon model card",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-argon/",
+      "date": "2026-10-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "aistudio-models",
+      "label": "Google AI Studio latest-model page with model-picker comparison",
+      "url": "https://aistudio.google.com/docs/latest-model.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemini4-start",
+      "label": "Google Cloud get-started guide for Gemini 4",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-gemini-skill",
+      "label": "Google Gemini API development skill repository",
+      "url": "https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-api-dev/SKILL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-construction",
+      "label": "ONESTRUCTION construction AI benchmark on Hugging Face",
+      "url": "https://huggingface.co/blog/ONESTRUCTION/construction-ai-leaderboard",
+      "date": "2026-11-07",
+      "kind": "independent"
+    },
+    {
+      "id": "visual-gym",
+      "label": "Interactive Visual Gym paper and benchmark results",
+      "url": "https://arxiv.org/html/2611.08286",
+      "date": "2026-11-05",
+      "kind": "independent"
+    },
+    {
+      "id": "forum-repeat",
+      "label": "Google AI Developers Forum thread on repeated Argon output in long-context tool sessions",
+      "url": "https://discuss.ai.google.dev/t/antigravity-cloud-code-gemini-4-argon-repeats-passages-in-a-single-sse-response/191326",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-quota",
+      "label": "Reddit discussion reporting variable Gemini App Argon quota use",
+      "url": "https://www.reddit.com/r/GeminiAI/comments/1xqg2x9/has_argon_usage_increased/",
+      "date": "2026-11-07",
+      "kind": "community"
+    },
+    {
+      "id": "9router-issue",
+      "label": "GitHub issue and replies about Argon 404s through the 9router Antigravity bridge",
+      "url": "https://github.com/decolua/9router/issues/5043",
+      "date": "2026-11-04",
+      "kind": "community"
+    }
+  ]
+}

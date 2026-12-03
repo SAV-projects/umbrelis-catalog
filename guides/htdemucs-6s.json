@@ -1,0 +1,188 @@
+{
+  "models": [
+    "htdemucs-6s"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use htdemucs_6s when named guitar and piano outputs matter; skip it for basic four-stem work and audition the piano result.",
+  "describes": {
+    "htdemucs-6s": {
+      "name": "htdemucs_6s",
+      "released": "2022-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The upstream guide distinguishes htdemucs_6s from htdemucs and htdemucs_ft by its added guitar and piano sources; use it when a six-label mix, especially guitar, is needed.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On the 100-track MVSep vocal/instrumental benchmark, six-stem HT scored 14.48/8.17 instrumental/vocal SDR. The two four-stem Demucs HT variants scored 14.49/8.18 and 14.73/8.42, so six-stem did not improve those shared tasks.",
+      "source": "mvsep-benchmark",
+      "date": "2026-11-04",
+      "kind": "independent"
+    },
+    {
+      "text": "On MVSep's 30-track guitar benchmark, six-stem HT scored 5.24 SDR, below the listed public MDX23C result of 6.34.",
+      "source": "mvsep-benchmark",
+      "date": "2026-11-04",
+      "kind": "independent"
+    },
+    {
+      "text": "On MVSep's 50-track piano benchmark, six-stem HT scored 2.23 SDR, below listed public alternatives including MDX23C at 5.59, MelBand Roformer at 5.71 and SCNet Large at 5.89.",
+      "source": "mvsep-benchmark",
+      "date": "2026-11-04",
+      "kind": "independent"
+    },
+    {
+      "text": "The developers describe the piano source as poor, with substantial bleed and artifacts.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "The documented interface takes audio and selects a model and source by label; it has no natural-language prompt parameter. Instruct the caller to run the mix and select a fixed label such as guitar or piano.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The exact checkpoint records a 7.8-second model segment (39/5) in its metadata.",
+      "source": "htdemucs-meta",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "The CLI's --segment override is an integer and the code rejects values longer than the selected model's trained segment; check this checkpoint's limit before using generic memory examples.",
+      "source": "demucs-cli-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The README's segment advice conflicts: it recommends at least 10 seconds, then caps Hybrid Transformer models at 7.8 seconds. Do not apply the generic 10-second recommendation to this model.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "The generic README output paragraph lists four WAVs while its htdemucs_6s entry adds guitar and piano; use the selected model's source list to interpret the output count.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "Default rescale can change relative volume between stems while avoiding clipping, so do not use stem loudness alone to judge separation quality.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face card describes this as a bag of one model; the 6s name refers to six source outputs, not six separate models.",
+      "source": "htdemucs-card",
+      "date": "2026-08-31",
+      "kind": "vendor"
+    },
+    {
+      "text": "MVSep states that SDR may not correlate well with human perception, and its piano test includes some random mixtures that may differ from real mixes; listen to actual outputs before relying on a ranking.",
+      "source": "mvsep-benchmark",
+      "date": "2026-11-04",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "model": "htdemucs_6s"
+      },
+      "note": "Selects the checkpoint with six outputs: drums, bass, other, vocals, guitar and piano.",
+      "source": "htdemucs-meta",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "two-stems": "guitar"
+      },
+      "note": "Writes guitar and no_guitar. The CLI still separates the full mix before combining the other sources, so this does not reduce runtime or memory.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "shifts": 1
+      },
+      "note": "Default. More shifts improve quality but increase separation time in proportion; use only when the extra GPU and runtime cost is acceptable.",
+      "source": "demucs-cli-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "overlap": 0.25
+      },
+      "note": "Default; the maintainer says reducing it to 0.1 can improve speed slightly.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "clip-mode": "rescale"
+      },
+      "note": "Default clipping strategy; it rescales outputs to avoid clipping.",
+      "source": "demucs-guide",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "demucs-guide",
+      "label": "Maintainer Demucs README and usage guide",
+      "url": "https://github.com/adefossez/demucs",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "demucs-cli-code",
+      "label": "Maintainer Demucs CLI implementation",
+      "url": "https://github.com/adefossez/demucs/blob/main/demucs/separate.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "htdemucs-card",
+      "label": "Developer Hugging Face model card",
+      "url": "https://huggingface.co/adefossez/HTDemucs-6s",
+      "date": "2026-08-31",
+      "kind": "vendor"
+    },
+    {
+      "id": "htdemucs-meta",
+      "label": "Exact HTDemucs-6s checkpoint metadata",
+      "url": "https://huggingface.co/adefossez/HTDemucs-6s/blob/main/5c90dfd2.json",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "mvsep-benchmark",
+      "label": "Peer-reviewed MVSep source separation benchmarks",
+      "url": "https://doi.org/10.5334/tismir.366",
+      "date": "2026-11-04",
+      "kind": "independent"
+    }
+  ]
+}

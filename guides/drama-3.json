@@ -1,0 +1,225 @@
+{
+  "models": [
+    "drama-3"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Drama 3 is a directed-performance TTS model: inline plain-language cues and speaker markers suit scripted scenes; verify model selection and audition long self-hosted output.",
+  "describes": {
+    "drama-3": {
+      "name": "Drama 3",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Artificial Analysis's Provider Voice Arena, which compares each TTS model using its provider's native voices, Drama 3 ranks first among open-weight models (Elo 1271±17 across 1,672 samples).",
+      "source": "aa-open",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Compared with Fish Audio S2-Pro, the developers describe Drama 3 as stronger at expressive delivery and long-form scenes; it also adds multi-turn revision and word-level inpainting that S2-Pro lacks.",
+      "source": "fish-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "One script can carry up to 16 speaker IDs, while long text is chunked automatically and can stream per chunk.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with Fish Audio S2-Pro, Drama 3 has a larger model footprint (35B total, 3B active, versus 4B) and the developers describe S2-Pro as faster at inference.",
+      "source": "fish-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Self-hosting is less flexible: Fish Speech documents Drama 3 for NVIDIA GPUs only and says it does not support --compile; S2-Pro supports CPU and GPU.",
+      "source": "fish-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the current provider-voice board, Drama 3 sits in overall rank band 6–11 rather than leading all models.",
+      "source": "aa-all",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Spoken-language switching is experimental and is not guaranteed across every language or voice.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose a voice that fits the role; Fish Audio says voice choice is key to getting the best out of Drama 3.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For voice cloning, provide the reference audio with its matching transcript; the model-card examples pass both together.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put a plain-language direction in square brackets before the words it applies to; describe emotion, intent, pacing, or who the character is addressing.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Place a bracketed sound or pause cue exactly where it should happen, such as a sigh, laugh, breath, or short pause.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the delivery changes mid-line, add the next direction at that transition so the performance turns where the script does.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "To change only a word span, wrap it in a supported paired tag: <whisper>, <emphasis>, <soft>, <fast>, <slow>, <stress>, or <forceful>.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write directions as natural language instead of searching for a complete tag inventory; Fish Audio says tags cannot describe every delivery.",
+      "source": "hf-tags",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write the delivery direction in any language; it does not need to match the spoken line's language.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a spoken-language switch, wrap only the phrase that changes language, use a voice fluent in both languages, and test the result because accuracy varies.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a pronunciation that must be pinned, wrap its phonemes in <|phoneme_start|> and <|phoneme_end|>; use the phoneme system for that language, such as CMU Arpabet for English.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-speaker dialogue, start each turn with <|speaker:N|> and pass one reference ID per speaker; <|speaker:0|> uses the first ID, and character names in a draft script are replaced by these markers in the request.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a self-hosted continuation edit, pass the earlier take text in previous_takes; the model card demonstrates chaining edits by retaining earlier takes as context.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "On Fish Audio's hosted API, a missing or misspelled model header does not fail the request; it silently falls back to s2.1-pro. Set model: drama-3 explicitly and verify it.",
+      "source": "fish-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the self-hosted Fish Speech runtime, repetition_penalty is accepted for compatibility but ignored by Drama 3; changing it will not alter sampling.",
+      "source": "fish-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A self-hosted issue thread reports runaway or silent/omitted speech in French, with users describing similar long gaps or missing speech in Russian and German; one German comparison completed through the hosted API with the same reference. These are setup-specific reports, not a model-wide failure rate; audition long local renders.",
+      "source": "gh-1356",
+      "date": "2026-10-15",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Fish Speech self-hosted native CLI/API",
+      "values": {
+        "temperature": 0.7,
+        "top_p": 0.7,
+        "top_k": 30
+      },
+      "note": "Documented native sampling defaults; check GET /v1/tts/defaults for the loaded model's values.",
+      "source": "fish-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "fish-guide",
+      "label": "Fish Audio Drama 3 developer guide",
+      "url": "https://docs.fish.audio/features/text-to-speech/drama-3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model",
+      "label": "Fish Audio Drama 3 Hugging Face model card",
+      "url": "https://huggingface.co/fishaudio/drama-3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "fish-repo",
+      "label": "Fish Speech repository and model comparison",
+      "url": "https://github.com/fishaudio/fish-speech",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-tags",
+      "label": "Hugging Face discussion about supported tags, with Fish Audio's reply",
+      "url": "https://huggingface.co/fishaudio/drama-3/discussions/6",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "fish-inference",
+      "label": "Fish Speech self-hosted inference guide",
+      "url": "https://speech.fish.audio/inference/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "aa-open",
+      "label": "Artificial Analysis Provider Voice Arena open-weights leaderboard",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice/open-weights",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "aa-all",
+      "label": "Artificial Analysis Provider Voice Arena full leaderboard",
+      "url": "https://artificialanalysis.ai/embed/text-to-speech-leaderboard/leaderboard/provider-voice",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "gh-1356",
+      "label": "Fish Speech issue thread with multilingual reports of runaway or silent self-hosted output",
+      "url": "https://github.com/fishaudio/fish-speech/issues/1356",
+      "date": "2026-10-15",
+      "kind": "community"
+    }
+  ]
+}

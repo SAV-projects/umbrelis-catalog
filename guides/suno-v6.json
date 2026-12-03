@@ -1,0 +1,238 @@
+{
+  "models": [
+    "suno-v6"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "An official-first guide to choosing among Suno’s v6 variants, steering a song with clear musical instructions, and checking the Create controls and longer renders.",
+  "describes": {
+    "suno-v6": {
+      "name": "Suno v6"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Suno recommends standard v6 for most songs and describes it as the precise, reliable choice when you know what you want.",
+      "source": "v6-model-picker",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "v6-wild is the more experimental, less predictable variant for surprise and genre blending; v6-mini is the faster, lighter option for quick ideas.",
+      "source": "v6-current-models",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The v6 family accepts directions about vocals, instruments, structure and mood, and Suno supports starting from text, audio, images or video, including multiple references in one request.",
+      "source": "v6-faq",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On WildSongBench’s 192-prompt results, v6 edged v6-wild on SongBench quality (6.56 vs 6.42) and Q3O prompt control (4.63 vs 4.59); candidate-selection protocols were not matched.",
+      "source": "wildsongbench",
+      "date": "2026-09-12",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On the same benchmark, v6 trailed v6-wild on audio-text similarity (MuQ-MuLan 0.492 vs 0.500; AllMusicCaps 0.430 vs 0.432) and phoneme error (7.58% vs 7.45%); treat these small gaps as directional.",
+      "source": "wildsongbench",
+      "date": "2026-09-12",
+      "kind": "independent"
+    },
+    {
+      "text": "Community tests describe rock and metal as weaker v6 genres and report that v6-wild can help with exploration there; judge the actual target genre rather than assuming one family-wide result.",
+      "source": "community-sweep",
+      "date": "2026-09-10",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "In Styles, order details as genre, BPM and feel, production era, lead vocal, drums and bass, textures, arrangement, mix placement and ending.",
+      "source": "session-sheet",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "Describe concrete instrument roles and placements instead of relying on vague mood or quality words; say what carries the hook and where the vocal sits.",
+      "source": "session-sheet",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "Keep Styles near 800 characters and front-load the key details; the field cuts off around 1,000 characters, and late details carry less weight.",
+      "source": "session-sheet",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "Put sounds to avoid in the Exclude Styles field as short category terms; do not write a negative such as “no trap hi-hats” in Styles.",
+      "source": "session-sheet",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "Give each lyric section a bracketed performance cue and repeat any crucial section direction in Styles.",
+      "source": "session-sheet",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "Write repeated chorus lyrics out in full instead of relying on shorthand such as “[Repeat Chorus]” or “(x2)”.",
+      "source": "session-sheet",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "For a deliberate ending, name it in the last Styles sentence and add a final lyric cue such as “[End | clean ending]”.",
+      "source": "session-sheet",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "For a local edit, identify the target section or lyric and state the requested change plainly; v6 supports section edits and single-lyric updates without rebuilding the whole song.",
+      "source": "v6-faq",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When combining references, say what to take from each source, such as vocals from one song and drums from another, and what to add or change.",
+      "source": "v6-faq",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Variety edits the Style prompt: above 0, Suno updates the prompt before generation. Check the resulting style text or set Variety to 0 when exact wording matters.",
+      "source": "v6-faq",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Parenthetical words in the Lyrics field may be sung as lyrics; put delivery directions in bracketed section headers instead.",
+      "source": "session-sheet",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "Community reports are mixed: some longer generations lose clarity after roughly 1–2 minutes, sometimes despite Max Mode, while others stay clean for 3–4 minutes. Listen through the ending; Max Mode is not a guarantee.",
+      "source": "reddit-discussion",
+      "date": "2026-10-28",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Suno Create",
+      "values": {
+        "model": "v6"
+      },
+      "note": "Use for most songs when you want your intended direction followed.",
+      "source": "v6-model-picker",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Suno Create",
+      "values": {
+        "model": "v6-wild"
+      },
+      "note": "Choose for less predictable exploration; Suno suggests bringing promising directions back to v6 for refinement.",
+      "source": "v6-release",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Suno Create",
+      "values": {
+        "model": "v6-mini"
+      },
+      "note": "Faster, lighter choice for quick iterations; available to all users.",
+      "source": "v6-model-picker",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Suno Create",
+      "values": {
+        "Variety": 0
+      },
+      "note": "Use 0 when you want to retain control of the exact style tags; Variety updates the Style prompt when raised.",
+      "source": "v6-faq",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Suno Create",
+      "values": {
+        "Max Mode": true
+      },
+      "note": "Use for songs over two minutes, close covers, style transfer or more consistent vocals and style; it costs more credits.",
+      "source": "v6-faq",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "v6-model-picker",
+      "label": "Suno Help Center: How do I change models?",
+      "url": "https://help.suno.com/en/articles/13924993",
+      "date": "2026-11-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "v6-current-models",
+      "label": "Suno Help Center: Current Models: v6",
+      "url": "https://help.suno.com/en/articles/13924737",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "v6-faq",
+      "label": "Suno Help Center: v6 FAQ",
+      "url": "https://help.suno.com/en/articles/13924481",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "v6-release",
+      "label": "Suno release note: Introducing v6",
+      "url": "https://suno.com/release-notes/introducing-v6",
+      "date": "2026-09-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "wildsongbench",
+      "label": "WildSongBench benchmark results on Hugging Face",
+      "url": "https://huggingface.co/datasets/m-a-p/WildSongBench",
+      "date": "2026-09-12",
+      "kind": "independent"
+    },
+    {
+      "id": "session-sheet",
+      "label": "Session Sheet: Suno v6 prompt guide",
+      "url": "https://sessionsheet.com/blog/suno-v6-prompt-guide",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "id": "community-sweep",
+      "label": "GitHub issue summarizing a launch-week sweep of v6 community feedback",
+      "url": "https://github.com/bitwize-music-studio/claude-ai-music-skills/issues/562",
+      "date": "2026-09-10",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-discussion",
+      "label": "r/SunoAI discussion of long-song quality reports",
+      "url": "https://www.reddit.com/r/SunoAI/comments/1xhsyih/suno_v6_paying_customers_deserve_answers_a/",
+      "date": "2026-10-28",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "models": [
+    "rodin-texture-generation"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "This is a texture-only route for an uploaded mesh, guided by a required reference image and optional surface prompt. [texture-api; vendor; 2026-11-09]",
+  "describes": {
+    "rodin-texture-generation": {
+      "name": "Rodin Texture Generation"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In MeshyBench’s shared-mesh test, Rodin 2.5 edged Meshy 6 on mesh-texture agreement (84.4% vs 84.1%); this metric is separate from reference alignment, and the report does not name the exact endpoint.",
+      "source": "meshybench",
+      "date": "2026-10-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In MeshyBench’s shared-mesh test, Rodin 2.5 scored 61.4% overall reference-texture alignment, below Meshy 7 (66.2%), Hi3D 3.0 (64.4%), Tripo 3.5 (64.3%), and Meshy 6 (63.9%); the report does not name the exact endpoint.",
+      "source": "meshybench",
+      "date": "2026-10-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "The prompt is optional and guides texture generation together with the required reference image.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the desired colors, materials, and surface details; those are the documented subjects for the prompt.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep `reference_scale` high when matching the image matters; lower it toward 0.5 to give the prompt and model prior more freedom.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A vendor example combines material, finish, and accent color: `Weathered bronze with subtle green patina`.",
+      "source": "api-overview",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Upload exactly one 3D model and exactly one reference image; both are required, even when a prompt is supplied.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The prompt field is limited to 1,024 characters.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Submit the request as `multipart/form-data`; the documented endpoint does not take a plain JSON request body.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "HTTP 201 alone does not confirm acceptance: the response is accepted only when `error` is absent or empty and the top-level `uuid` is non-empty.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use `jobs.subscription_key` for status checks and the top-level `uuid` for downloads; they are different identifiers.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "At the default `reference_scale=1`, the setting favors retaining the reference image’s colors, style, and details; lower it when you want more freedom for the prompt and model prior.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Hyper3D API (/api/v2/rodin_texture_only)",
+      "values": {
+        "escore": 3.5
+      },
+      "note": "Default; range 0–10. Lower values produce cleaner, simpler, flatter textures; higher values encourage richer detail, variation, and stronger material and color complexity.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hyper3D API (/api/v2/rodin_texture_only)",
+      "values": {
+        "reference_scale": 1
+      },
+      "note": "Default; range 0.5–1. Higher values preserve the reference image’s colors, style, and visual details more closely; lower values allow more prompt and model-prior freedom.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hyper3D API (/api/v2/rodin_texture_only)",
+      "values": {
+        "texture_mode": "high"
+      },
+      "note": "Default. Higher modes generally yield richer, higher-resolution detail but take longer and may affect billing; output size also depends on `resolution`.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hyper3D API (/api/v2/rodin_texture_only)",
+      "values": {
+        "resolution": "Basic"
+      },
+      "note": "Default Basic is 2K; High is 4K for texture modes through high. With `texture_mode=extreme-high`, Basic gives 6K and High gives 12K.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hyper3D API (/api/v2/rodin_texture_only)",
+      "values": {
+        "material": "PBR"
+      },
+      "note": "Default. PBR includes physically based texture maps; Shaded is a base-color texture with baked lighting; All returns both; Hybrid adds a baked-lighting base color alongside PBR maps.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hyper3D API (/api/v2/rodin_texture_only)",
+      "values": {
+        "hd_texture": false
+      },
+      "note": "When enabled, adds texture super-resolution to enhance fine details; this is independent of the final pack resolution.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hyper3D API (/api/v2/rodin_texture_only)",
+      "values": {
+        "texture_delight": false
+      },
+      "note": "When enabled, removes highlights and baked lighting from the reference image before texture generation.",
+      "source": "texture-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "texture-api",
+      "label": "Hyper3D Generate Texture API specification for /api/v2/rodin_texture_only",
+      "url": "https://docs.hyper3d.ai/en/api-specification/generate-texture",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-overview",
+      "label": "Hyper3D API overview and texture-only example",
+      "url": "https://hyper3d.ai/features/api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "meshybench",
+      "label": "Meshy AI Team’s MeshyBench shared-mesh texture alignment benchmark (Hugging Face Community Article)",
+      "url": "https://huggingface.co/blog/meshy-ai-team/measuring-texture-alignment-in-image-to-3d-with-me",
+      "date": "2026-10-10",
+      "kind": "independent"
+    }
+  ]
+}

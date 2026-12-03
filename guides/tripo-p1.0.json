@@ -1,0 +1,273 @@
+{
+  "models": [
+    "tripo-p1.0"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "P1.0 is Tripo's low-poly image and multiview path; clean, matching references reduce what it must guess. [api-image-p, studio-multiview; 2026-11-09; vendor]",
+  "describes": {
+    "tripo-p1.0": {
+      "name": "Tripo P1.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For game and real-time assets where a controlled low-poly budget matters, P1 is Tripo's P-series option optimized for low-poly generation, with a 20,000-face maximum.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tripo positions Clean Topology/P Series as the controllable-polycount path against H Series high-detail output (about 2M polygons); choose P1 when a lighter mesh matters more than maximum detail.",
+      "source": "studio-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "P1 supports multiview as well as single-image input; add side and back references when those surfaces matter, since a front-only image leaves the back to be guessed.",
+      "source": "studio-multiview",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In a September 14 hands-on comparison across four images, P1 captured overall forms, but close views of faces and hands looked angular and its triangle edge flow did not follow finger joints as P2's did.",
+      "source": "p1-p2-review",
+      "date": "2026-09-14",
+      "kind": "independent"
+    },
+    {
+      "text": "P1 cannot output native quads; P2 adds quad topology and a higher face budget, so P1 is a weaker fit when a workflow specifically needs quad edge flow.",
+      "source": "api-changelog",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat image-to-3D and multiview as image-driven: Tripo Studio does not take a text prompt for these modes, so put the intended design in the reference image; use Image Generation first if you need to create a 3D-optimized reference.",
+      "source": "studio-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a single view, make the subject fill most of the frame against a simple, clean background; crop tighter when distractions make the subject unclear.",
+      "source": "studio-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use even, diffuse lighting and avoid harsh shadows or reflections; keep the subject clearly visible with minimal occlusion.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep one subject in each image; Tripo recommends splitting multi-part results afterward with Segmentation.",
+      "source": "studio-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a character, use a T-pose reference; Tripo recommends its Image Generation T Pose template before 3D generation.",
+      "source": "studio-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose multiview when hidden sides or complex shapes matter; provide 2–4 views with a front view included, and use front, left, back, and right when all sides need coverage.",
+      "source": "api-multiview-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep pose, scale, lighting, background, style, and design consistent across views; Tripo warns that conflicting details can be merged and mixed sources can create seams.",
+      "source": "studio-multiview",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The front three-quarter is Tripo's preferred single view; if supplying only two views, its guide recommends front and back three-quarter views.",
+      "source": "studio-multiview",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For symmetrical subjects, use a centered front view and avoid extreme angles; add a missing side or back reference if that side is invented or distorted.",
+      "source": "studio-multiview",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The v3 API requires an explicit P-series model version; send P1-20260311 for P1 rather than relying on an unspecified or changing default.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "quad=true is P2-only and returns HTTP 400 with P1; P1 also does not support smart_low_poly, generate_parts, or geometry_quality.",
+      "source": "api-changelog",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you need geometry without textures, set both texture=false and pbr=false; pbr=true forces texture=true.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not explicitly set export_orientation before post-processing: Tripo warns that a later task can produce a wrongly oriented model while still reporting success.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "texture_quality=fast requires texture_version=v3.5-20260815; another texture version returns error 1004 instead of falling back to standard.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, the official extension's 1.x releases and tripo3d 0.x stop working after the v2 API shutdown on 2026-10-31; use extension 2.0.0 and tripo3d 1.x.",
+      "source": "comfyui-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tripo API v3 — image-to-model and multiview-to-model",
+      "values": {
+        "model": "P1-20260311",
+        "face_limit": "omit for adaptive; 50–20,000 if set"
+      },
+      "note": "Pin the P1 version explicitly. If setting a manual limit, the API guide suggests starting at 150 faces for simple models and 250 for complex models.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3 — image-to-model",
+      "values": {
+        "formats": "PNG, JPEG, WebP",
+        "recommended_resolution": "at least 256×256 px",
+        "maximum_file_size": "20 MB"
+      },
+      "note": "The subject should be clear, on a clean background, and minimally occluded.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3 — multiview-to-model",
+      "values": {
+        "view_count": "2–4",
+        "required_view": "front",
+        "formats": "PNG, JPEG, WebP",
+        "recommended_resolution": "at least 256×256 px"
+      },
+      "note": "Use labeled front/left/back/right views; the API requires at least two images and will not accept a missing front view.",
+      "source": "api-multiview-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo Studio — Image to 3D and Multi-view",
+      "values": {
+        "formats": "PNG, JPG, WebP",
+        "recommended_resolution": "at least 512×512 px"
+      },
+      "note": "Studio's product guide gives a higher recommended minimum than the API reference.",
+      "source": "studio-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3",
+      "values": {
+        "texture": true,
+        "pbr": true,
+        "texture_quality": "standard"
+      },
+      "note": "These are documented defaults; standard balances quality and speed. Detailed is higher fidelity and slower; extreme is 8K and costs more.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3 — image-to-model",
+      "values": {
+        "enable_image_autofix": false
+      },
+      "note": "Default is off; enable it to enhance a low-resolution or low-quality input image.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3",
+      "values": {
+        "model_seed": "fixed integer for repeatable geometry",
+        "texture_seed": "vary to change texture while keeping geometry"
+      },
+      "note": "The same input and model_seed reproduce the same mesh; changing texture_seed alone produces a different texture.",
+      "source": "api-image-p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api-image-p",
+      "label": "Tripo Developers P Series image-to-model API reference",
+      "url": "https://developers.tripo3d.ai/en/docs/generation-image-to-model/p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-multiview-p",
+      "label": "Tripo Developers P Series multiview-to-model API reference",
+      "url": "https://developers.tripo3d.ai/en/docs/generation-multiview-to-model/p",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "studio-image",
+      "label": "Tripo Studio image-to-3D guide",
+      "url": "https://www.tripo3d.ai/product-doc/model-generation/image-to-3d",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "studio-multiview",
+      "label": "Tripo Studio multi-view-to-3D guide",
+      "url": "https://www.tripo3d.ai/product-doc/model-generation/multi-view-to-3d",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-changelog",
+      "label": "Tripo Developers API changelog",
+      "url": "https://developers.tripo3d.ai/en/docs/changelog",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-repo",
+      "label": "Official Tripo custom nodes for ComfyUI",
+      "url": "https://github.com/Tripo-Developer/ComfyUI-Tripo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "p1-p2-review",
+      "label": "Sponsored hands-on comparison of Tripo P1.0 and P2.0 by MODELING HAPPY",
+      "url": "https://modelinghappy.com/archives/70191",
+      "date": "2026-09-14",
+      "kind": "independent"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "models": [
+    "meshy-7.1"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use Meshy 7.1 when image alignment and fine relief geometry matter; give it clear, consistent views, use multi-view for unseen sides, and choose Smart Topology when face count is constrained.",
+  "describes": {
+    "meshy-7.1": {
+      "name": "Meshy 7.1"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Meshy's internal Detail Richness benchmark ranked 7.1 above Tripo 3.1, Hunyuan3D 3.1, Rodin 2.5 and Hi3D 3.0 at 1K, 2K and 4K render resolutions; this measures visible surface variation, not overall shape quality.",
+      "source": "launch",
+      "date": "2026-09-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Fine detail such as engravings, stitches, weaves and scales is built into the mesh geometry, so it can affect relief, silhouette and shadow even without a texture.",
+      "source": "launch",
+      "date": "2026-09-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meshy's agent guide routes detailed hero/product assets and real objects from 2–4 views to Meshy 7.1 geometry; it pairs those with Meshy 7 for detailed PBR texturing.",
+      "source": "agent-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In All3DP's high-resolution daisy test, Ultra 4K preserved the photographed petal count, shape and configuration more faithfully than Ultra 2K.",
+      "source": "all3dp",
+      "date": "2026-09-30",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Standard 7.1 is not the controlled low-poly route: Meshy's same-image example had 890,226 faces, while its T2.5 model accepts a target count from 100 to 30,000 and is recommended for game characters to rig.",
+      "source": "api-models",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A single image cannot reveal the object's back or exact depth. All3DP cautions that 7.1 guesses unseen geometry and is not a replacement for 3D scanning when dimensional accuracy matters.",
+      "source": "all3dp",
+      "date": "2026-09-30",
+      "kind": "independent"
+    },
+    {
+      "text": "Ultra 4K's extra detail does not guarantee a better physical print: All3DP found the value depended on object size and what the printer could reproduce, with some detail disappearing at typical print sizes.",
+      "source": "all3dp",
+      "date": "2026-09-30",
+      "kind": "independent"
+    },
+    {
+      "text": "Ultra 4K can produce a heavy asset: Meshy says a 4K mesh may reach about 10 million faces and 490 MB, beyond what many modeling and printing tools handle well.",
+      "source": "api-models",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For image-to-3D, make the image the shape specification: Meshy says an image matches a design more closely than a text-to-3D prompt. Use one clear subject on a simple background, at least 512 × 512 pixels.",
+      "source": "web-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the sides, back or asymmetric details matter, send 2–4 views of the same object. Put the front view first; use distinct side, back or three-quarter views for the remaining images.",
+      "source": "api-multi",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep multi-view references consistent in object, color and lighting. Meshy says views that disagree make the result unpredictable.",
+      "source": "api-models",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use even lighting and a near-orthographic or telephoto view; Meshy warns that strong perspective can distort proportions and shadows or dark areas can leave black patches.",
+      "source": "web-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a clean, high-quality reference, turn Image Enhancement off to preserve its appearance. Turn it on for uneven lighting or a busy background, knowing Meshy redraws the input and details can change.",
+      "source": "web-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In image-based API tasks, `texture_prompt` guides the surface texture only, not the mesh shape; describe material, color or wear there, and use the reference views to specify geometry. The limit is 800 characters.",
+      "source": "api-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Make texture prompts specific: Meshy's guide recommends naming material, era, wear and colors; it says a short prompt can miss the intended style.",
+      "source": "texture-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The API's `latest` currently resolves to 7.1 but can move when Meshy releases another standard model; set `ai_model: \"meshy-7.1\"` when an agent needs repeatable model selection.",
+      "source": "api-deprecations",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Multi-Image to 3D rejects `geometry_resolution: \"4k\"`; use `2k` or `standard` for multiple views.",
+      "source": "api-multi",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not use API `symmetry_mode` to repair asymmetry: Meshy marks it deprecated and says it no longer affects output.",
+      "source": "api-multi",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API rejects `texture_prompt` with `texture_model: \"meshy-n1\"`; use Meshy 7 when text should guide the texture, or supply reference images for N1.",
+      "source": "api-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "As of 2026-11-09, Meshy's Hugging Face team listing contains only the SeamFlow model; it does not list Meshy 7.1.",
+      "source": "hf-team",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A green Printability check is not proof that the object is correct: a 3DPrinting.com test found floating wing geometry passed the check. Rotate the result and inspect it from every side.",
+      "source": "3dprinting",
+      "date": "2026-09-22",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meshy Web App — Image to 3D",
+      "values": {
+        "model_type": "High Detail",
+        "model": "Meshy 7.1 - Flagship"
+      },
+      "note": "Choose this path for maximum detail and precision. Choose Smart Topology when a controlled, game-ready low-poly mesh matters.",
+      "source": "web-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy Web App — Image to 3D",
+      "values": {
+        "resolution": "Standard | Ultra 2K | Ultra 4K"
+      },
+      "note": "Standard is the speed/quality balance at 20 credits. Ultra 2K is 25 credits and supports multi-view; Ultra 4K is 25 credits and single-image only. Paid plans except Enterprise default to Ultra 2K, so check before generating.",
+      "source": "web-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API — Image to 3D",
+      "values": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "4k",
+        "image_enhancement": false,
+        "texture_model": "meshy-7",
+        "enable_pbr": true
+      },
+      "note": "This is the high-detail single-image setup. 4K raises geometry detail, not texture resolution; `image_enhancement: false` preserves the input look. `enable_pbr: true` requests Meshy 7's separate PBR maps.",
+      "source": "api-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API — Multi-Image to 3D",
+      "values": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "texture_model": "meshy-7",
+        "enable_pbr": true
+      },
+      "note": "2K is the highest geometry-resolution option for multiple views; this endpoint does not support 4K. `enable_pbr: true` requests PBR maps from Meshy 7.",
+      "source": "api-multi",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "launch",
+      "label": "Meshy 7.1 launch and Detail Richness benchmark",
+      "url": "https://www.meshy.ai/blog/meshy-7-1-launch",
+      "date": "2026-09-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "web-image",
+      "label": "Meshy Docs: Image to 3D and Meshy 7.1 settings",
+      "url": "https://docs.meshy.ai/en/webapp/image-to-3d",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-models",
+      "label": "Meshy API models: comparison, project guidance and Multi-view",
+      "url": "https://docs.meshy.ai/en/api/models",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-image",
+      "label": "Meshy API: Image to 3D parameters",
+      "url": "https://docs.meshy.ai/en/api/image-to-3d",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-multi",
+      "label": "Meshy API: Multi-Image to 3D parameters",
+      "url": "https://docs.meshy.ai/en/api/multi-image-to-3d",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-deprecations",
+      "label": "Meshy API: model deprecations and latest alias",
+      "url": "https://docs.meshy.ai/en/api/deprecations",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "texture-guide",
+      "label": "Meshy Docs: AI Texturing",
+      "url": "https://docs.meshy.ai/en/webapp/guides/3d-model/ai-texturing",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "agent-repo",
+      "label": "Meshy official agent repository: generation pipeline guidance",
+      "url": "https://github.com/meshy-dev/meshy-3d-agent/blob/main/skills/meshy-3d-generation/references/pipelines.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-team",
+      "label": "Meshy AI team on Hugging Face: model listing",
+      "url": "https://huggingface.co/meshy-ai-team/models",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "all3dp",
+      "label": "All3DP hands-on test of Meshy 7.1 Ultra 4K",
+      "url": "https://all3dp.com/1/we-tested-meshy-7-1-does-the-new-ultra-4k-really-improve-3d-prints/",
+      "date": "2026-09-30",
+      "kind": "independent"
+    },
+    {
+      "id": "3dprinting",
+      "label": "3DPrinting.com hands-on Meshy 7.1 test turning drawings into printed models",
+      "url": "https://3dprinting.com/reviews/meshy-7-1-review/",
+      "date": "2026-09-22",
+      "kind": "independent"
+    }
+  ]
+}

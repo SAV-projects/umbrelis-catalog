@@ -1,0 +1,206 @@
+{
+  "models": [
+    "supra-tex-2.1b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "SUPRA-Tex 2.1B is the material-completion stage in an image/geometry pipeline; there is no text prompt to tune.",
+  "describes": {
+    "supra-tex-2.1b": {
+      "name": "SUPRA-Tex 2.1B"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On matched given-mesh tests, the authors report lower 16-view LPIPS than Pixal3D*: DTC-Tex100 0.042 vs 0.050 and Complex-Tex110 0.039 vs 0.046; geometry is held fixed.",
+      "source": "project",
+      "date": "2026-10-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the authors' 512 paired visual-quality votes over 45 real/synthetic inputs, SUPRA-Tex beat five commercial systems by non-tied vote share (51.1-84.8%); it received a synthesized back view while they received only the reference.",
+      "source": "project",
+      "date": "2026-10-16",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against Hi3D 3.0, SUPRA-Tex got 44.9% of non-tied PBR-plausibility votes; the authors' VLM ratings tie both at 8.67/10, so the human preference edge is not consistent across criteria.",
+      "source": "project",
+      "date": "2026-10-16",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not add a text prompt for the 2.1B completion model: the documented end-to-end call takes an RGB/RGBA image and pipeline/geometry options; it exposes no text-prompt input.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start from a sharp, fully framed single object that fills the image; preprocessing resizes the long side to 1024 before object cropping, so a small object in a large frame loses detail.",
+      "source": "repo",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prefer clean foreground alpha in RGBA: only pixels with alpha >=254 become texture observations; soft or noisy boundaries leave more surface for completion.",
+      "source": "repo",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "For existing-mesh multi-view texturing, keep each view's camera aligned with the mesh; the developer says this alignment is required for high-quality textures from multiple views.",
+      "source": "multi",
+      "date": "2026-11-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "A single input observes only its visible surface. If the back design matters, use the dual-view path with a separately generated and visually reviewed back image.",
+      "source": "repo",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The official Hugging Face card warns that its current deployment has issues and results may be inconsistent; it lists no deployed Inference Provider (read 2026-11-09).",
+      "source": "hf",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Opaque RGB input needs a prepared RMBG-2 or BiRefNet background remover; DINOv3 and RMBG-2 require upstream Hugging Face access approval. RGBA input with foreground alpha avoids background removal.",
+      "source": "repo",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "A silhouette IoU below 0.9 triggers a warning; mismatched surface regions are completed instead of copied from the image. Check the Observation report.",
+      "source": "repo",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Floater removal drops disconnected geometry that projects mostly outside the foreground; hidden or attached extra pieces remain and may need mesh cleanup.",
+      "source": "repo",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "If requested refinement fails, the run warns and exports the unrefined result. Check the warning or refine receipt before treating small text as refined.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The default Qwen material adapter uses the Qwen Research License for non-commercial research and evaluation; the code and completion weights are MIT, while external models keep their own licenses.",
+      "source": "repo",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "SUPRA-Tex CLI",
+      "values": {
+        "seed": 42
+      },
+      "note": "Default seed for geometry and completion; material prediction also uses its fixed seed 42.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SUPRA-Tex CLI",
+      "values": {
+        "depth_prefilter": true
+      },
+      "note": "Default for single-view runs; rejects unreliable observations near depth edges to reduce texture leakage. Disable with --no-filter; dual-view runs omit it automatically.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SUPRA-Tex CLI",
+      "values": {
+        "refine": false
+      },
+      "note": "Off by default. Use --refine for very small text or intricate details; it adds about two minutes on an RTX 3090. Dual-view implies refinement.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SUPRA-Tex CLI",
+      "values": {
+        "low_vram": "auto; CPU offload on GPUs with <=24 GiB"
+      },
+      "note": "Automatic selection enables CPU offload at 24 GiB or less; larger GPUs keep models resident.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SUPRA-Tex CLI",
+      "values": {
+        "texture_size": 4096,
+        "decimation_target": 500000,
+        "texture_format": "png"
+      },
+      "note": "GLB export defaults. Raise decimation_target for intricate geometry; WebP is also supported.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SUPRA-Tex CLI",
+      "values": {
+        "geometry_scale_search": false,
+        "geometry_initial_mesh_scale": 1
+      },
+      "note": "Default keeps Pixal3D's fixed mesh scale. Enable bounded scale search when scale fit is suspect; it does not guarantee better shape or texture quality.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo",
+      "label": "SUPRA-Tex official GitHub README, release notes, and quick guidance",
+      "url": "https://github.com/Supra-3D/SUPRA-Tex",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "infer",
+      "label": "SUPRA-Tex official end-to-end inference guide",
+      "url": "https://github.com/Supra-3D/SUPRA-Tex/blob/main/docs/end_to_end.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "project",
+      "label": "SUPRA-Tex authors' project page and benchmark comparisons",
+      "url": "https://supra-3d.github.io/supratex/",
+      "date": "2026-10-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf",
+      "label": "Official SUPRA-Tex Hugging Face model card",
+      "url": "https://huggingface.co/supra3d/supra-tex",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "multi",
+      "label": "SUPRA-Tex maintainer reply on multi-view texturing",
+      "url": "https://github.com/Supra-3D/SUPRA-Tex/issues/6",
+      "date": "2026-11-05",
+      "kind": "vendor"
+    }
+  ]
+}

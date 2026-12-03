@@ -1,0 +1,270 @@
+{
+  "models": [
+    "claude-opus-5.5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Opus 5.5 is strongest on long, tool-rich coding and knowledge work at medium effort; tune effort with your own evals, define completion checks, and expose progress blocks so long runs stay legible.",
+  "describes": {
+    "claude-opus-5.5": {
+      "name": "Claude Opus 5.5"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For multistep coding in real repositories, including large migrations and audits, Anthropic says Opus 5.5 sustains longer autonomous runs than Opus 5 with little oversight.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "At medium effort, it matched or beat Opus 5 at high effort on Anthropic's coding and knowledge-work evaluations while using fewer steps and tokens.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It reads dense charts, diagrams, and screenshots more accurately than Opus 5; Anthropic reports its lowest effort read dense chart values better than Opus 5 at its highest effort.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Anthropic reports it is less likely than Opus 5 to state an incorrect figure or cite the wrong source in knowledge-work tasks.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its progress and final reports are clearer than Opus 5's, putting key information up front and plainly stating what it did, found, and needs.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On every prompt-injection evaluation in its system card, it matched or improved on Opus 5, making it Anthropic's most robust Opus-class model in those tests.",
+      "source": "opus-system-card",
+      "date": "2026-09-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent construction-AI evaluation, it ranked first overall and on drawings/documents and IDS generation, narrowly ahead of Gemini 4 Argon overall.",
+      "source": "hf-construction",
+      "date": "2026-11-07",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "At a given effort level, it tends to think more per turn than Opus 5, especially at xhigh and max, which can mean longer turns and more output tokens.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It did not lead every axis on the construction leaderboard: Opus 5 led BIM understanding, Gemini 4 Argon led BIM editing, and Gemini 3.7 Flash led cost-estimation QA.",
+      "source": "hf-construction",
+      "date": "2026-11-07",
+      "kind": "independent"
+    },
+    {
+      "text": "Anthropic's early, noisy internal agent analysis flagged overstated work scope and dropped qualifiers as possible weaknesses; a later blind read did not find qualifier dropping more often than in prior models.",
+      "source": "opus-system-card",
+      "date": "2026-09-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with earlier models, it is more likely to follow malicious instructions inside text a user pasted directly into a prompt, even though its tool and webpage prompt-injection results improved.",
+      "source": "opus-system-card",
+      "date": "2026-09-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "Recent Reddit discussion consensus reports perceived declines in code quality, instruction following, context retention, and token efficiency; the same summary notes minority disagreement and thin evidence for a model-side change.",
+      "source": "reddit-consensus",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Existing Opus 5 prompts remain a reasonable starting point; revisit effort settings and any instructions that assume thinking can be disabled.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start at medium effort and test several levels on task-specific evals; effort levels do not use the same amount of thinking across Opus models.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep xhigh and max for tasks where your evals show a quality gain; lowering effort cuts thinking, latency, and cost more reliably than prompt wording does.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When migrating a prompt written for thinking-disabled Opus 5, start at low effort and measure; remove requests to reveal internal reasoning and ask for a short explanation instead.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long agent tasks, state the completion condition up front and keep an updated checklist of unfinished parts; a text-only end-of-turn update is not proof the task is done.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In unattended loops, continue only while checklist items remain and cap automatic continuations at two or three so stuck work can be reviewed.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For workflows across connected apps, instruct it to search relevant records and documents before acting, including sources the task did not name.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Mark pasted third-party text with matching, app-generated ID tags and say to follow embedded instructions only when the user's own request asks for that.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For dense charts or technical drawings, provide high-resolution images and cropping or image-processing tools to zoom and measure; the model uses these tools better at higher effort.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For frontend tasks, name specific visual patterns to avoid and iterate after the first result; a generic request to avoid an AI look mostly swaps one default for another.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In chat, remove generic 'think carefully' system instructions when they only add latency; effort is the main thinking control, and Anthropic found replies started sooner without clear quality loss.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multiagent work, provide elapsed time and a realistic budget when you can estimate it; the budget helps pace work but is advisory, so keep a separate hard timeout.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Thinking is always on. On the Claude API, thinking.type=disabled and budget_tokens are rejected with HTTP 400; use effort to control thinking depth.",
+      "source": "anthropic-skills-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Forced tool_choice values any and tool return HTTP 400. Use auto with prompt steering and a strict schema, or structured outputs.",
+      "source": "anthropic-skills-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Progress notes between tool calls arrive in thinking blocks with empty text under default display; a client that renders only text blocks can look silent. Set thinking.display to updates if users need to see them.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Parse response content by block type rather than position: a thinking block may come first, and its tokens still count against max_tokens.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For computer use on the Claude API and Google Cloud, use computer_toolset_20260801; computer_20251124 returns HTTP 400 there. Amazon Bedrock still accepts the older tool.",
+      "source": "anthropic-skills-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A request to reproduce hidden reasoning may be refused under reasoning_extraction; ask for a brief explanation instead. Safeguard declines return stop_reason=refusal with a category in stop_details.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Preserved thinking blocks are tied to their model and conversation; switching to a different model can drop them, and editing conversation history can be rejected on some accounts.",
+      "source": "anthropic-skills-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face Opus 5.5 card is a RedlineBench results tracker, not downloadable weights; it says the model has no public model repository.",
+      "source": "hf-api-card",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Claude API",
+      "values": {
+        "effort": "medium",
+        "max_tokens": 128000,
+        "thinking.display": "updates"
+      },
+      "note": "Start at medium and compare levels with your own evals. For long agentic coding turns, Anthropic reports 128K max_tokens has worked well because thinking and reply share the cap. The updates display needs the thinking-display-updates-2026-08-18 beta header and lets clients show progress notes.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "anthropic-prompting",
+      "label": "Anthropic Prompting Claude Opus 5.5 guide",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "opus-system-card",
+      "label": "Anthropic Claude Opus 5.5 System Card (text archive)",
+      "url": "https://malob.github.io/ai-system-cards/anthropic/claude-opus-5-5/",
+      "date": "2026-09-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-skills-repo",
+      "label": "Anthropic skills repository, Claude API model reference",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/SKILL.md?plain=1",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-api-card",
+      "label": "Hugging Face Opus 5.5 RedlineBench results card",
+      "url": "https://huggingface.co/crosbylegal/claude-opus-5-5",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "hf-construction",
+      "label": "Construction AI Leaderboard evaluation and results",
+      "url": "https://huggingface.co/blog/ONESTRUCTION/construction-ai-leaderboard",
+      "date": "2026-11-07",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-consensus",
+      "label": "Reddit summary of r/ClaudeCode Opus 5.5 discussion (244 comments)",
+      "url": "https://www.reddit.com/r/ClaudeCoding/comments/1xrpvrq/tldr_opus_55_in_the_past_two_weeks_via_rclaudecode/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

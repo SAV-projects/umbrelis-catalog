@@ -1,0 +1,233 @@
+{
+  "models": [
+    "kimodo-soma-seed-v1.1"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "A text-and-constraint model for drafting short 3D skeletal motion; write one or two clear actions per prompt, then inspect transitions, foot contact and constraint hits.",
+  "describes": {
+    "kimodo-soma-seed-v1.1": {
+      "name": "Kimodo-SOMA-SEED-v1.1",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Version 1.1 improves training stability over SEED-v1, chiefly lowering constraint-following error.",
+      "source": "hf-card",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use this variant for comparisons against public BONES-SEED models: it was trained on 288 hours of that dataset, and NVIDIA says its benchmark results are comparable under the recommended split.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It combines action text with sparse full-body poses, hand or foot targets, and root waypoints or paths when a prompt alone leaves the motion too loose.",
+      "source": "constraints",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The output is skeletal motion data: root translation and joint rotations at 30 fps, for reviewing a pose sequence rather than rendered frames.",
+      "source": "hf-card",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On NVIDIA's content split, corrected RP-v1.2 has lower foot-skate and lower full-body and end-effector position errors than SEED-v1.1; text results vary by test type, so SEED is not an across-the-board winner.",
+      "source": "benchmark",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start each prompt with “A person…”; NVIDIA says this makes the subject and motion intent clearer and matches the training prompt style.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give a medium amount of motion detail: avoid both a vague prompt such as “A person walks” and long, body-part-by-body-part descriptions.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep each prompt focused on one or at most two behaviors.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Favor locomotion, gestures, everyday actions, common object interactions, videogame combat, dancing, and the documented motion styles; actions outside these training categories are likely to work poorly.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a longer action, split it into prompt segments and make every segment self-contained by restating the subject and ongoing action.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use kinematic constraints for specific poses, hand or foot targets, and root paths or waypoints that should be spatially controlled.",
+      "source": "constraints",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep constraints sparse: use fewer than 20 keyframes per constraint type, except for dense 2D root paths.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep text and constraints consistent; if their guidance tradeoff is wrong, adjust text and constraint guidance weights.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Each prompt is limited to 10 seconds. In a multi-prompt sequence, the transition happens at the start of each later segment and uses some of its duration.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Contradictory constraints can cause artifacts or be ignored; without post-processing, the model can skate and miss constraint targets.",
+      "source": "best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Constraint coordinates are Y-up meters relative to a canonical root origin at XZ=(0,0); first_heading_angle defaults to 0 radians, facing +Z.",
+      "source": "constraints",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Foot-contact patterns are supported by training but are not currently exposed in the demo UI or Python API.",
+      "source": "constraints",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not use RP-v1.1 benchmark rows as a fair reference: NVIDIA found some BONES-SEED test sequences in its training set and points to corrected RP-v1.2 results instead.",
+      "source": "benchmark",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "PyTorch (NVIDIA CLI/API)",
+      "values": {
+        "num_denoising_steps": 100
+      },
+      "note": "One NVIDIA example uses 100 DDIM steps. The guide describes 50–100 as faster with slightly lower quality and 100–200 as slower with higher quality.",
+      "source": "generation-parameters",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "PyTorch (NVIDIA CLI/API)",
+      "values": {
+        "cfg_type": "separated",
+        "cfg_weight": "[2.0, 2.0]"
+      },
+      "note": "The model uses separated classifier-free guidance; the API defaults to weights [2.0, 2.0] for text and constraints. Adjust them when balancing prompt accuracy against constraint following.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "PyTorch (NVIDIA CLI/API)",
+      "values": {
+        "text_encoder_fp32": true
+      },
+      "note": "Use when VRAM allows: NVIDIA says the SOMA-v1.1 checkpoints were trained with fp32 text embeddings and this can give the best performance; benchmark-table scores use bfloat16 and will differ.",
+      "source": "benchmark",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "PyTorch (NVIDIA CLI/API)",
+      "values": {
+        "post_processing": true
+      },
+      "note": "Enable when accurate foot contact or constraint hits matter; the post-processor cleans foot skating and enforces constraints.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "PyTorch (NVIDIA API)",
+      "values": {
+        "num_transition_frames": 5
+      },
+      "note": "API default for overlapping frames that blend consecutive segments in multi-prompt generation.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "NVIDIA model card for Kimodo-SOMA-SEED-v1.1",
+      "url": "https://huggingface.co/nvidia/Kimodo-SOMA-SEED-v1.1/blob/main/README.md",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "Official Kimodo repository and model comparison guidance",
+      "url": "https://github.com/nv-tlabs/kimodo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "best-practices",
+      "label": "NVIDIA Kimodo best practices and limitations",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/key_concepts/limitations.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "generation-parameters",
+      "label": "NVIDIA Kimodo generation parameters",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/user_guide/configuration.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api",
+      "label": "NVIDIA Kimodo model API reference",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/api_reference/model.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "constraints",
+      "label": "NVIDIA Kimodo constraints guide",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/key_concepts/constraints.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "benchmark",
+      "label": "NVIDIA Kimodo benchmark results, updated with corrected RP-v1.2 reference",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/benchmark/results.html",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ]
+}

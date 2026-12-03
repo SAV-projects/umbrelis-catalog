@@ -1,0 +1,233 @@
+{
+  "models": [
+    "cohere-embed-5-pro"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Embed 5 Pro for quality-focused text, image, and fused-content retrieval; assign query and document roles explicitly, and use Fast for latency-sensitive query traffic.",
+  "describes": {
+    "cohere-embed-5-pro": {
+      "name": "Cohere Embed 5 Pro"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On AIMultiple's 200-query test, where BM25 missed the top 10, Pro scored 0.850 nDCG@10, significantly above Embed 4 (0.772); its difference from Voyage 4 Large (0.851) was not significant.",
+      "source": "aimultiple-retrieval",
+      "date": "2026-10-01",
+      "kind": "independent"
+    },
+    {
+      "text": "In MTEB's RTEB results, Pro scored 0.760 on LegalQuAD versus 0.655 for Gemini Embedding 001 and 0.432 for multilingual-e5-large, a task-specific legal retrieval win.",
+      "source": "mteb-rteb",
+      "date": "2026-11-04",
+      "kind": "independent"
+    },
+    {
+      "text": "Cohere reports gains over Embed 4 on visually rich documents, financial filings, parsed PDFs, code, and multilingual retrieval; Pro is its quality tier for offline indexing.",
+      "source": "cohere-embed5-launch",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "Cohere says Embed 5 handles text, images, and fused text-image inputs and supports 100+ languages.",
+      "source": "cohere-embed-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Cohere demonstrates multilingual and cross-lingual search by embedding documents and queries in different languages with their respective input types.",
+      "source": "cohere-semantic-search",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Cohere says Embed 5 is trained to represent both topic similarity and content quality, helping richer passages rank above thin, keyword-similar passages.",
+      "source": "cohere-semantic-search",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pro and Fast share an embedding space, so Pro can build an index that Fast queries without re-embedding the corpus.",
+      "source": "cohere-embed5-launch",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with Embed 5 Fast, Pro has higher latency, making it less suitable when interactive query latency or throughput is the priority.",
+      "source": "cohere-embed-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On AIMultiple's text retrieval test, Pro's 0.850 versus Fast's 0.839 was not a statistically significant difference; Pro's quality premium was not established on that benchmark.",
+      "source": "aimultiple-retrieval",
+      "date": "2026-10-01",
+      "kind": "independent"
+    },
+    {
+      "text": "In MTEB's RTEB results, Pro averaged 0.659 versus 0.722 for Gemini Embedding 001 across the listed task set; its retrieval advantage depends on the task.",
+      "source": "mteb-rteb",
+      "date": "2026-11-04",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Send content to the Embed endpoint for vectors; it returns embeddings rather than generated answer text.",
+      "source": "cohere-semantic-search",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For semantic search, encode indexed passages with `input_type=search_document` and search queries with `input_type=search_query`.",
+      "source": "cohere-embeddings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For classification or clustering embeddings, set `input_type` to `classification` or `clustering` respectively.",
+      "source": "cohere-embeddings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For cross-lingual retrieval, embed source-language documents and queries with Pro using their respective document and query input types.",
+      "source": "cohere-semantic-search",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a searchable page with both text and imagery, set `input_type=search_document` and place the components in one `inputs[n].content` list to produce a fused vector.",
+      "source": "cohere-embeddings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Index with Pro and query those vectors with Fast when query latency matters; Cohere documents that both tiers share an embedding space.",
+      "source": "cohere-embed5-launch",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Embed API requires `input_type` for v3 and later models; omitting it makes the request invalid.",
+      "source": "cohere-embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "`truncate` defaults to `END`, which discards the end of overlength inputs; set `NONE` to fail visibly or split content deliberately.",
+      "source": "cohere-embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API accepts at most 96 input records per call; mixed image inputs also have a 20 MB total payload limit.",
+      "source": "cohere-embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image-only requests through the `images` parameter, use `input_type=image` and leave `texts` empty; use `inputs` for fused text-image content.",
+      "source": "cohere-embeddings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Binary embeddings are packed into bytes: a 1024-dimension binary vector occupies 128 bytes; unpack it if your vector store expects one bit per dimension.",
+      "source": "cohere-embeddings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "AIMultiple configured an 8,192-token input cap for Pro in its benchmark; that score reflects this test setup, not a full-context evaluation.",
+      "source": "aimultiple-retrieval",
+      "date": "2026-10-01",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Cohere Embed API v2",
+      "values": {
+        "model": "embed-v5.0-pro",
+        "input_type": "search_document",
+        "output_dimension": 2048,
+        "embedding_types": "float",
+        "truncate": "NONE"
+      },
+      "note": "Indexing profile. 2048 is the documented default dimension; NONE returns an error instead of discarding overlength input.",
+      "source": "cohere-embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cohere Embed API v2",
+      "values": {
+        "model": "embed-v5.0-pro",
+        "input_type": "search_query",
+        "output_dimension": 2048,
+        "embedding_types": "float",
+        "truncate": "NONE"
+      },
+      "note": "Query profile for the same index; keep the output dimension and embedding type aligned with stored document vectors.",
+      "source": "cohere-embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "cohere-embed-models",
+      "label": "Cohere Embed model guide",
+      "url": "https://docs.cohere.com/v2/docs/cohere-embed",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cohere-embeddings",
+      "label": "Cohere embeddings guide",
+      "url": "https://docs.cohere.com/docs/embeddings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cohere-embed-api",
+      "label": "Cohere Embed API v2 reference",
+      "url": "https://docs.cohere.com/reference/embed",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cohere-semantic-search",
+      "label": "Cohere semantic search guide",
+      "url": "https://docs.cohere.com/docs/semantic-search-embed",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cohere-embed5-launch",
+      "label": "Cohere Embed 5 launch announcement",
+      "url": "https://cohere.com/blog/embed-5",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    },
+    {
+      "id": "aimultiple-retrieval",
+      "label": "AIMultiple 25-model retrieval benchmark",
+      "url": "https://aimultiple.com/embedding-models",
+      "date": "2026-10-01",
+      "kind": "independent"
+    },
+    {
+      "id": "mteb-rteb",
+      "label": "MTEB RTEB results for Cohere Embed 5 Pro",
+      "url": "https://github.com/embeddings-benchmark/results/pull/833",
+      "date": "2026-11-04",
+      "kind": "independent"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "models": [
+    "z-image-turbo"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Eight-step Turbo favors fast image generation and detailed positive prompts; its exact controls depend on the engine.",
+  "describes": {
+    "z-image-turbo": {
+      "name": "Z-Image Turbo",
+      "released": "2025-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Fast photographic drafts on 11.5 GB, seconds a frame.",
+      "source": "gen",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Against standard Z-Image, Turbo is the short-run option: the family table lists 8 steps and very high visual quality, versus 50 steps and high quality for Z-Image.",
+      "source": "model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Developers highlight Turbo for photorealism, English and Chinese text rendering, and instruction adherence.",
+      "source": "repo-readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Artificial Analysis's current blind-vote text-to-image board, Turbo scores 936 Elo from 8,433 samples, above Z-Image Base at 893 Elo.",
+      "source": "aa-board",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Within its family, Turbo gives up diversity and guidance controls: the model zoo rates its diversity low and CFG off, while standard Z-Image is medium-diversity and CFG-enabled.",
+      "source": "model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is not a current leaderboard leader: Turbo ranks 74 at 936 Elo, behind Qwen-Image-2.1-Turbo at rank 33 and 1,027 Elo.",
+      "source": "aa-board",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "text": "Recent r/StableDiffusion discussion is divided: users still value Turbo's low-VRAM photorealism and daily use, while others prefer Krea 2 or MOSS for flexibility.",
+      "source": "reddit-status",
+      "date": "2026-11-05",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "When expanding a request, preserve its fixed elements: subject, count, action or state, named IP, specified colors, and exact visible wording.",
+      "source": "pe-template",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a design or visual-solution request that does not name a scene, first decide a complete concrete scene to show, then describe it.",
+      "source": "pe-template",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "After the core scene, specify composition, light and shadow, materials, palette, and spatial depth.",
+      "source": "pe-template",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For required image text, copy it exactly inside double quotes; for posters or UI specify all wording, font, and layout, and for signs or screens specify wording, position, size, and material.",
+      "source": "pe-template",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use objective, concrete wording; the official enhancer template excludes metaphors, emotional prose, and quality tags such as '8K' or 'masterpiece'.",
+      "source": "pe-template",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write a detailed draft yourself, then optionally use an LLM to expand it with Tongyi-MAI's Prompt Enhancer template.",
+      "source": "hf-prompt",
+      "date": "2025-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long local Diffusers prompts, set max_sequence_length to 1024; Tongyi-MAI says the online demo uses a 512-token limit for speed.",
+      "source": "hf-prompt",
+      "date": "2025-11-27",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Turbo does not use negative prompts during inference, according to its developers; do not rely on a panel's negative field to remove objects or features.",
+      "source": "hf-prompt",
+      "date": "2025-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "The held CFG 3-5/black-output warning cited ComfyUI #13123, which concerns Z-Image Base; its reporter says Turbo worked in the same workflow, so do not apply that warning to Turbo.",
+      "source": "gh-base-issue",
+      "date": "2026-03-23",
+      "kind": "community"
+    },
+    {
+      "text": "A Turbo-specific repository issue reports pure-FP16 inference producing NaN latents and black images; check the actual dtype and precision path before changing prompts or steps.",
+      "source": "gh-fp16-issue",
+      "date": "2025-11-27",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI (Comfy Hub API sample)",
+      "values": {
+        "steps": 8,
+        "cfg": 1,
+        "sampler": "res_multistep",
+        "scheduler": "simple",
+        "shift": 3,
+        "resolution": "1280x720"
+      },
+      "note": "The published API graph uses 1280x720; the Playground input defaults are 1024x1024.",
+      "source": "comfy-workflow",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "PyTorch native (Tongyi-MAI repository)",
+      "values": {
+        "steps": 8,
+        "guidance_scale": 0,
+        "dtype": "bfloat16",
+        "resolution": "1024x1024"
+      },
+      "note": "Values from the official inference script.",
+      "source": "repo-inference",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Kuleshov local run)",
+      "values": {
+        "steps": 9,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple"
+      },
+      "note": "Recorded local graph configuration.",
+      "source": "gen",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    },
+    {
+      "engine": "Diffusers (long prompts)",
+      "values": {
+        "max_sequence_length": 1024
+      },
+      "note": "For prompts beyond the online demo's 512-token limit.",
+      "source": "hf-prompt",
+      "date": "2025-11-27",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "gen",
+      "label": "ComfyUI graphs that ran here (Kuleshov)",
+      "held": "Kuleshov fabricate/comfy_gen.py",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "id": "model-card",
+      "label": "Tongyi-MAI Z-Image-Turbo Hugging Face model card and model zoo",
+      "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-readme",
+      "label": "Tongyi-MAI official Z-Image repository README",
+      "url": "https://github.com/Tongyi-MAI/Z-Image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-inference",
+      "label": "Tongyi-MAI PyTorch native inference script",
+      "url": "https://github.com/Tongyi-MAI/Z-Image/blob/main/inference.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-prompt",
+      "label": "Tongyi-MAI answer about Turbo prompting, negative prompts, and prompt length",
+      "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions/8",
+      "date": "2025-11-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "pe-template",
+      "label": "Tongyi-MAI Prompt Enhancer template",
+      "url": "https://huggingface.co/spaces/Tongyi-MAI/Z-Image-Turbo/blob/main/pe.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-workflow",
+      "label": "Comfy Z-Image-Turbo workflow and engine settings",
+      "url": "https://comfy.org/hub/workflows/z-image-turbo-text-to-image-eb986f4b9142/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "aa-board",
+      "label": "Artificial Analysis AA-Image-T2I v2.1 leaderboard",
+      "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "id": "gh-fp16-issue",
+      "label": "Tongyi-MAI GitHub issue #14 on FP16 NaN and black outputs",
+      "url": "https://github.com/Tongyi-MAI/Z-Image/issues/14",
+      "date": "2025-11-27",
+      "kind": "community"
+    },
+    {
+      "id": "gh-base-issue",
+      "label": "ComfyUI issue #13123 on Z-Image Base black output",
+      "url": "https://github.com/Comfy-Org/ComfyUI/issues/13123",
+      "date": "2026-03-23",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-status",
+      "label": "r/StableDiffusion discussion on Z-Image Turbo and newer peers",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1xotu63/what_happened_to_zimage/",
+      "date": "2026-11-05",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "models": [
+    "ltx-2.3-pro"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A practical guide to LTX-2.3 Pro's strengths, API options, and prompt structure for text, image, and audio-driven video.",
+  "describes": {
+    "ltx-2.3-pro": {
+      "name": "LTX-2.3 Pro"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with LTX-2.3 Fast, Pro is the higher-fidelity tier: Lightricks describes sharper detail, steadier motion, and closer prompt adherence for final renders.",
+      "source": "fast_pro",
+      "date": "2026-07-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Within the LTX-2.3 pair, Pro is the option for audio-to-video, retake, and extend; Fast does not support those endpoints.",
+      "source": "api_matrix",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Fast is the lower-cost, speed-focused choice for drafts and high-volume iteration; Pro costs more and text/image-to-video at 1080p/24 fps tops out at 10 seconds versus Fast's 20 seconds.",
+      "source": "fast_pro",
+      "date": "2026-07-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Exact readable text and logos remain unreliable, so use post-production for critical typography.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For text-to-video, describe the complete scene because the model generates the subject, action, setting, lighting, camera behavior, and any desired sound from scratch.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image-to-video, focus on what happens after the supplied frame: describe subject motion, camera follow, and emerging sounds instead of restating static details already visible.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For audio-to-video, treat the supplied audio as the timing anchor and describe the visual interpretation, scene, subjects, and camera work you want.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Lead with the main action, then describe events in chronological order in one flowing, literal paragraph.",
+      "source": "ltx_repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use present-tense verbs for action and movement.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give subjects concrete identifiers such as age, hairstyle, clothing, or distinctive features.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set the scene with lighting, color palette, surface texture, and atmosphere.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the shot scale and camera move, including when it happens and how it relates to the subject.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match detail to framing: close-ups need more detail than wide shots.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match prompt detail to clip length; 8–10 second clips need enough described action or the model may rush through it.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For dialogue, quote the words, specify language or accent when needed, and split long lines into short phrases with pauses and acting directions.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe voice qualities, ambience, music, or sound effects when they matter to the shot.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Show emotion through visible behavior such as pauses, glances, and gestures rather than relying only on abstract labels.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the scene coherent: start simple, avoid too many characters or simultaneous actions, use consistent lighting, and avoid overly precise numeric motion instructions.",
+      "source": "ltx23_prompt",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In LTX Desktop, LTX-2.3 Pro is API-only; the local model menu offers LTX-2.3 Fast.",
+      "source": "desktop_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Lightricks Hugging Face card lists dev and distilled LTX-2.3 checkpoints, not a checkpoint named Pro.",
+      "source": "hf_card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not use null for Pro text/image-to-video duration: automatic prompt-based duration is documented for LTX-2.5, while Pro requires one of its supported 6, 8, or 10 second durations.",
+      "source": "api_text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For audio-to-video, output duration follows the input audio; the 6/8/10 second text/image-to-video duration choices do not set its length.",
+      "source": "api_audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "LTX API text-to-video and image-to-video",
+      "values": {
+        "resolution": "720p, 1080p, 1440p, or 4K; landscape 16:9 or portrait 9:16",
+        "duration_seconds": "6, 8, or 10",
+        "fps": "24, 25, 48, or 50"
+      },
+      "note": "These are the Pro-supported choices across the API support matrix; select the duration and framing for the shot.",
+      "source": "api_matrix",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "LTX API text-to-video",
+      "values": {
+        "fps": 24,
+        "generate_audio": true
+      },
+      "note": "API defaults; set generate_audio to false when a silent clip is wanted.",
+      "source": "api_text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "LTX API audio-to-video",
+      "values": {
+        "max_input_audio_seconds": "20 at 720p/1080p; 10 at 1440p/4K",
+        "fps": 24
+      },
+      "note": "The input soundtrack sets output duration; stay within the cap for the selected resolution.",
+      "source": "api_audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ltx23_prompt",
+      "label": "Lightricks LTX-2.3 Prompt Guide",
+      "url": "https://ltx.io/blog/ltx-2-3-prompt-guide",
+      "date": "2026-03-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx_repo",
+      "label": "Lightricks LTX-2 repository prompting section",
+      "url": "https://github.com/Lightricks/LTX-2",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf_card",
+      "label": "Lightricks LTX-2.3 Hugging Face model card",
+      "url": "https://huggingface.co/Lightricks/LTX-2.3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "fast_pro",
+      "label": "LTX Help Center Fast vs Pro comparison",
+      "url": "https://help.ltx.io/hc/en-us/articles/37060855160210-What-is-the-difference-between-LTX-2-3-Fast-and-LTX-2-3-Pro",
+      "date": "2026-07-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "api_matrix",
+      "label": "LTX API LTX-2.3 support matrix",
+      "url": "https://docs.ltx.io/models/ltx-2-3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "api_text",
+      "label": "LTX API text-to-video endpoint",
+      "url": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-text-to-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "api_audio",
+      "label": "LTX API audio-to-video endpoint",
+      "url": "https://docs.ltx.io/api-documentation/api-reference/async-video-generation/submit-audio-to-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "desktop_models",
+      "label": "Lightricks LTX Desktop models and LoRAs documentation",
+      "url": "https://github.com/Lightricks/LTX-Desktop/blob/main/docs/models-and-loras.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "models": [
+    "moonshine-medium-streaming-245m"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "English-only 245M streaming ASR for low-latency captions and voice commands; Moonshine Voice can bias jargon and names, while short or noisy clips remain prone to hallucination.",
+  "describes": {
+    "moonshine-medium-streaming-245m": {
+      "name": "Moonshine Medium Streaming 245M",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Among Moonshine's English streaming sizes, Medium has the lowest published Open ASR average WER (6.65%), versus Small at 7.84% and Tiny at 12.00%; it uses 245M parameters.",
+      "source": "available-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Moonshine's v2 paper reports 129.8 ms time-to-first-token at one second of audio and 6.7% average WER for Medium, compared with 1,136.3 ms and 8.1% for Whisper Medium.",
+      "source": "moonshine-paper",
+      "date": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is intended for low-latency, on-device English captioning, voice commands, and real-time transcription on roughly 0.1-1 TOPS and under 1 GB of memory.",
+      "source": "model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The latest English streaming quantized model release cuts Medium decoder time by about 20%, with LibriSpeech test-clean WER shifting from 2.59% to 2.58%.",
+      "source": "release-notes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "This checkpoint is trained and evaluated for English; its card says it has not been robustly evaluated outside English ASR.",
+      "source": "model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Like other sequence-to-sequence ASR models, it can hallucinate words absent from the audio or repeat phrases, especially on short or noisy segments.",
+      "source": "model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its autoregressive decoder means total output latency grows with transcript length, even though the streaming encoder supports low time-to-first-token latency.",
+      "source": "model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The independent Open ASR index lists Moonshine at 6.66% WER, behind Parakeet TDT 0.6B (5.66%) and Voxtral (6.62%), but ahead of Whisper Large v3 (7.44%).",
+      "source": "stt-index",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For Hugging Face Transformers, pass the audio waveform through AutoProcessor and set sampling_rate to the feature extractor's rate.",
+      "source": "model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Moonshine Voice, put domain-critical names and jargon in keyterms as a comma-separated list; words and phrases are accepted, and the list can be changed while streaming.",
+      "source": "voice-domain",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When there is no curated term list, provide a relevant passage through context; Moonshine Voice extracts key terms from that passage for streaming architectures.",
+      "source": "voice-classes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep key-term bias selective: stronger keyterm_boost improves listed words at the cost of surrounding words; the docs advise staying at or below 4.0.",
+      "source": "voice-domain",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For spoken alphanumeric codes or passwords in Moonshine Voice, enable MOONSHINE_FLAG_SPELLING_MODE.",
+      "source": "voice-classes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Treat live text as provisional: Moonshine Voice can revise an in-progress line, and the completed line carries its final text.",
+      "source": "voice-classes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face Transformers path is not fully efficient streaming; its sliding-window attention depends on the FlashAttention backend when available.",
+      "source": "model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep benchmark panels separate: 6.65% is an eight-dataset Open ASR average, while 2.17% is the shipped quantized model's LibriSpeech test-clean WER with VAD off.",
+      "source": "voice-accuracy",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "keyterms": "comma-separated words or phrases"
+      },
+      "note": "Use for domain terms, product names, or proper nouns; streaming architectures only.",
+      "source": "voice-options",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "context": "relevant passage"
+      },
+      "note": "Use when useful terms are in a document, agenda, or conversation passage; streaming architectures only.",
+      "source": "voice-options",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "keyterm_boost": 2
+      },
+      "note": "Default bias strength; raise toward 4.0 only when listed terms matter more than surrounding words.",
+      "source": "voice-options",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "max_tokens_per_second": 6.5
+      },
+      "note": "Default decoder-loop guard; keep this setting for the English checkpoint.",
+      "source": "voice-options",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "transcription_interval": 0.5
+      },
+      "note": "Default interval in seconds between automatic transcription passes.",
+      "source": "voice-options",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Moonshine Voice",
+      "values": {
+        "decode_incomplete_lines": true
+      },
+      "note": "Default lets the in-progress line update while speech continues; set false to wait for line completion.",
+      "source": "voice-options",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Transformers",
+      "values": {
+        "max_length": "int(audio_samples * 6.5 / sampling_rate)"
+      },
+      "note": "The model-card example caps output this way to reduce hallucination loops.",
+      "source": "model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "model-card",
+      "label": "Hugging Face Moonshine Streaming Medium model card",
+      "url": "https://huggingface.co/moonshine-ai/moonshine-streaming-medium",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "available-models",
+      "label": "Moonshine Voice Available Models documentation",
+      "url": "https://moonshine-voice.readthedocs.io/en/stable/models/available-models/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "moonshine-paper",
+      "label": "Moonshine v2 streaming ASR paper",
+      "url": "https://arxiv.org/abs/2602.12241",
+      "date": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "release-notes",
+      "label": "Moonshine Voice repository changelog",
+      "url": "https://github.com/moonshine-ai/moonshine/blob/main/CHANGELOGS.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "stt-index",
+      "label": "Independent Speech-to-Text leaderboard index",
+      "url": "https://speechtotext.dev/leaderboard/",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "voice-domain",
+      "label": "Moonshine Voice Domain Customization documentation",
+      "url": "https://moonshine-voice.readthedocs.io/en/stable/models/domain-customization/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "voice-options",
+      "label": "Moonshine Voice speech-to-text options reference",
+      "url": "https://moonshine-voice.readthedocs.io/en/stable/api/options/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "voice-classes",
+      "label": "Moonshine Voice Transcriber and MicTranscriber API reference",
+      "url": "https://moonshine-voice.readthedocs.io/en/stable/api/classes/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "voice-accuracy",
+      "label": "Moonshine Voice Accuracy documentation",
+      "url": "https://moonshine-voice.readthedocs.io/en/stable/models/accuracy/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "models": [
+    "kandinsky-6-pro-distill-29b-ti2av"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A 29B, 10-step video-and-audio generator for five-second image-conditioned shots; describe what follows the reference and specify motion, camera, and sound.",
+  "describes": {
+    "kandinsky-6-pro-distill-29b-ti2av": {
+      "name": "Kandinsky 6 Pro Distill 29B TI2AV",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use it for short shots that need image-guided motion and generated synchronized audio together: the checkpoint supports 5-second TI2AV with 44 kHz audio, including lip-sync.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the I2AV comparison with full Pro, Distill was preferred or tied on most criteria (mean preference 51% vs 49%); no criterion difference reached statistical significance.",
+      "source": "paper",
+      "date": "2026-10-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Against full Pro in I2AV, the paper reports Distill's largest gains on reference-image alignment and artifacts.",
+      "source": "paper",
+      "date": "2026-10-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the same I2AV comparison, full Pro retained a small edge in visual prompt following and user task solving.",
+      "source": "paper",
+      "date": "2026-10-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the repository's 5-second, 480×864 text-to-video-with-audio benchmark, Pro Distill takes longer than Lite Distill on every listed GPU; it trades throughput for the larger Pro model.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Base generation is limited to 5-second, SD-resolution clips; Full HD uses the separate super-resolution pipeline.",
+      "source": "paper",
+      "date": "2026-10-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "r/StableDiffusion comments split on the 5-second cap: several users call it too restrictive for longer work, while another argues short clips can be assembled in post.",
+      "source": "reddit-sd",
+      "date": "2026-10-28",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For TI2AV, pass the reference image and describe what happens next in that scene; the model card says the prompt should continue the image.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose a clear start or pause frame with the main subject visible and uncropped; the I2AV training set filtered out mid-action peaks, cropped subjects, and transitional frames.",
+      "source": "paper",
+      "date": "2026-10-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe a short sequence of actions in temporal order; the published I2AV example moves from waking to unfolding wings to lowering the head.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the camera move explicitly, such as a slow push-in; the official I2AV example calls out its camera movement.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add visual style, lighting, and atmosphere when they matter; the model-card example specifies its look, warm light, and drifting dust.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prefix sound instructions with `Audio:` and name concrete sound sources and events rather than generic ambience; the example lists breaths, wing flaps, coins, and water.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, put exact spoken words in the video caption inside `<S>...<E>` markers.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, describe the voice and other sounds in the audio caption.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not reuse the full Pro checkpoint's 50-step, guidance 5.0 recipe; Pro Distill's published settings are 10 steps and guidance 1.0.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Diffusers TI2AV pipeline resizes and center-crops the reference image to the requested height and width, which can cut off subjects near the edges.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI Beautify Prompt node rewrites video and audio captions and sees the I2VA reference image; inspect its text Preview or disable it to send captions verbatim.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For distilled Pro, ComfyUI selects PiFlow automatically and bypasses MagCache; changing sampler or scheduler selectors or connecting MagCache will not alter this checkpoint's sampling.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the native pipeline, the `spd` preset switches the checkpoint to full Pro; check the resolved config if you need to keep Pro Distill selected.",
+      "source": "quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Diffusers (TI2AV)",
+      "values": {
+        "height": 480,
+        "width": 864,
+        "num_frames": 121,
+        "num_inference_steps": 10,
+        "guidance_scale": 1,
+        "fps": 24
+      },
+      "note": "The model-card TI2AV example uses this clip shape, step count, and guidance; its reference image is center-cropped to the requested dimensions.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (official Kandinsky 6 nodes)",
+      "values": {
+        "sampler": "PiFlow",
+        "steps": 10,
+        "cfg": 1,
+        "denoise": 1,
+        "audio_vae_scaling": 0.417
+      },
+      "note": "The official workflows select PiFlow for distilled Pro; these are the documented sampling and audio-scaling values.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Diffusers",
+      "values": {
+        "expand_prompts": true
+      },
+      "note": "Qwen2.5-VL rewrites a short prompt into a detailed one before encoding; this adds latency but no extra model weights.",
+      "source": "hf-card",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (official Kandinsky 6 nodes)",
+      "values": {
+        "beautify_prompt_enabled": true
+      },
+      "note": "The template expands video and audio captions and displays the result as text in Preview; disable it to use the captions directly.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "Kandinsky Lab's Pro Distill model card and TI2AV example",
+      "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "Kandinsky Lab technical report, version 1",
+      "url": "https://arxiv.org/html/2610.05608",
+      "date": "2026-10-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-readme",
+      "label": "Kandinsky Lab repository README and benchmark table",
+      "url": "https://github.com/kandinskylab/kandinsky-6/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "quickstart",
+      "label": "Kandinsky Lab native pipeline quickstart and preset notes",
+      "url": "https://github.com/kandinskylab/kandinsky-6/blob/main/docs/quickstart/quick_start.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-guide",
+      "label": "Kandinsky Lab ComfyUI integration and workflow guide",
+      "url": "https://github.com/kandinskylab/kandinsky-6/blob/main/comfyui/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-sd",
+      "label": "r/StableDiffusion release-thread comments on the clip-duration limit",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1x0c5d8/github_kandinskylabkandinsky6_kandinsky_60_video/",
+      "date": "2026-10-28",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "models": [
+    "hunyuan3d-2mv-turbo"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "A practical guide to preparing named multi-view inputs and matching Hunyuan3D-2mv-Turbo settings to the engine.",
+  "describes": {
+    "hunyuan3d-2mv-turbo": {
+      "name": "Hunyuan3D-2mv-turbo",
+      "released": "2025-03"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use it when hidden-side geometry matters: in one independent test, three orthogonal views produced a more accurate backpack rear than the single-view Hunyuan3D-2 output.",
+      "source": "klala-review",
+      "date": "2026-04-19",
+      "kind": "independent"
+    },
+    {
+      "text": "Tencent's Gradio panel recommends Turbo for most cases, Fast for very complex cases, and says Standard is seldom used; this is the developers' mode-selection guidance.",
+      "source": "tencent-ui",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the same single-view comparison, the reviewer judged multi-view texture quality slightly lower than single-view; choose 2mv when controlling hidden geometry matters more than that reported texture trade-off.",
+      "source": "klala-review",
+      "date": "2026-04-19",
+      "kind": "independent"
+    },
+    {
+      "text": "One reviewed character output had about 40,000 all-triangle faces and poor edge flow; the reviewer says it needs retopology before game use.",
+      "source": "arashiyama-review",
+      "date": "2026-04-02",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Tencent's MultiView panel hides Text Prompt and errors when no view image is supplied, so use named view images as the shape condition.",
+      "source": "tencent-ui",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Python inference, pass each view as a named entry in the image map, such as front, left, and back; that is the model card's documented call shape.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prepare a consistent view set and connect each image to its matching front, back, left, or right input; Comfy-Org's workflow provides separate named slots for those views.",
+      "source": "comfy-guide",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "When the rear or side silhouette matters, include those views instead of relying on the front alone; a three-view test reported better rear geometry than its single-view comparison.",
+      "source": "klala-review",
+      "date": "2026-04-19",
+      "kind": "independent"
+    },
+    {
+      "text": "Remove excess background before loading views; Comfy-Org says its example images were preprocessed this way and recommends background removal for custom inputs.",
+      "source": "comfy-guide",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The bare Gradio app defaults to Hunyuan3D-2mini Turbo; launching without model arguments selects a sibling model, not the multiview Turbo variant.",
+      "source": "tencent-ui",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The seed slider may display 1234 while Randomize Seed is checked by default; turn randomization off before expecting repeatable runs from the displayed seed.",
+      "source": "tencent-ui",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's native 2mv workflow outputs geometry without texture or materials; Comfy-Org says its native nodes do not yet generate those, so an untextured GLB is expected.",
+      "source": "comfy-guide",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "In the linked ComfyUI graph, ModelSamplingAuraFlow is 1.0, KSampler CFG is 4, and FluxGuidance is 3.5; do not read the model-sampling value as the sampler CFG.",
+      "source": "comfy-workflow",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tencent Gradio local app (Hunyuan3D-2mv Turbo launch)",
+      "values": {
+        "model_path": "tencent/Hunyuan3D-2mv",
+        "subfolder": "hunyuan3d-dit-v2-mv-turbo",
+        "enable_flashvdm": true
+      },
+      "note": "Tencent's README uses these arguments for the local MV Turbo version.",
+      "source": "tencent-readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent Gradio panel (MV Turbo mode)",
+      "values": {
+        "mode": "Turbo",
+        "steps": 5,
+        "guidance_scale": 5,
+        "octree_resolution": 256,
+        "num_chunks": 8000,
+        "remove_background": true,
+        "randomize_seed": true
+      },
+      "note": "Current panel defaults for a Turbo subfolder; Tencent recommends Turbo for most cases.",
+      "source": "tencent-ui",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Comfy-Org HY 3D 2.0 MV Turbo workflow)",
+      "values": {
+        "steps": 20,
+        "cfg": 4,
+        "sampler": "euler",
+        "scheduler": "normal",
+        "flux_guidance": 3.5,
+        "model_sampling_shift": 1,
+        "num_chunks": 8000,
+        "octree_resolution": 256
+      },
+      "note": "Values from the linked workflow graph; its CFG note says to try 4–8.",
+      "source": "comfy-workflow",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "tencent-readme",
+      "label": "Tencent Hunyuan3D-2 repository README (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tencent-ui",
+      "label": "Tencent Hunyuan3D-2 Gradio app source (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/gradio_app.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Tencent Hunyuan3D-2mv Hugging Face model card (read 2026-11-09)",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2mv",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-guide",
+      "label": "Comfy-Org Hunyuan3D 2.0 and 2.1 ComfyUI tutorial (read 2026-11-09)",
+      "url": "https://github.com/Comfy-Org/docs/blob/main/tutorials/3d/hunyuan3D-2.mdx",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-workflow",
+      "label": "Comfy-Org Hunyuan3D-2mv Turbo workflow graph (read 2026-11-09)",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/3d_hunyuan3d_multiview_to_model_turbo.json",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "klala-review",
+      "label": "Klala's hands-on Hunyuan3D-2-WinPortable test (published 2026-04-19; updated 2026-07-27)",
+      "url": "https://klala-lab.net/en/localai-hunyuan-3d/",
+      "date": "2026-04-19",
+      "kind": "independent"
+    },
+    {
+      "id": "arashiyama-review",
+      "label": "TEAM ARASHIYAMA Hunyuan3D-2mv-Turbo local test (published 2026-04-02)",
+      "url": "https://t-arashiyama.com/2026/04/02/hunyuan3d-2mv-turbo-local-2026/",
+      "date": "2026-04-02",
+      "kind": "independent"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "models": [
+    "pocket-tts-100m"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical advice for text-to-speech input, voice conditioning, and checking quality against the intended use.",
+  "describes": {
+    "pocket-tts-100m": {
+      "name": "Pocket-TTS 100M",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "A practical fit for low-latency CPU speech and voice cloning: the developer reports about 200 ms to first audio and roughly 6× real-time on a MacBook Air M4.",
+      "source": "vendor-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On an i9-13900K comparison, Pocket TTS 4.0.1 returned first audio in 71–82 ms and 80 ms chunks; Kokoro returned first audio in 1.5–9.6 s. Pocket's one-thread run used two cores; the test did not score quality.",
+      "source": "cpu-benchmark-current",
+      "date": "2026-11-05",
+      "kind": "independent"
+    },
+    {
+      "text": "Against fixed-voice CPU options such as Kokoro, its advantage is reference-voice conditioning; the benchmark's quality table used Pocket's preset alba voice, so it did not score cloning.",
+      "source": "cpu-benchmark-quality",
+      "date": "2026-07-06",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In one four-core CPU test using the alba preset, Pocket scored 4.10 UTMOS versus Kokoro's 4.44; UTMOS is a predicted score, so audition the voices for fixed-voice narration instead of treating this as a universal ranking.",
+      "source": "cpu-benchmark-quality",
+      "date": "2026-07-06",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For non-English text, select the corresponding pretrained language model before generation; the CLI's `--language` option chooses that model.",
+      "source": "vendor-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put the passage you want spoken in `--text`; the CLI defines it as the text to generate.",
+      "source": "vendor-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use capitalization and punctuation as intended: the API automatically formats capitalization and punctuation for generation.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a custom voice, provide a clean reference audio file; the developer warns that the sample's audio quality is also reproduced.",
+      "source": "vendor-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For repeated use of the same cloned voice, export its state to a safetensors file and reload it; processing an audio prompt is slower than loading the saved state.",
+      "source": "vendor-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Long passages can be submitted directly; the API splits text into sentence-oriented chunks, and the developer says the model handles indefinitely long inputs.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The text input does not support inserting silence; do not expect an in-text pause marker to create a timed gap.",
+      "source": "vendor-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A custom `--config` and `--language` cannot be used together; choose one model-selection path.",
+      "source": "vendor-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "GPU use is hardware-dependent: upstream reports no speedup on some strong single-thread CPUs and a speedup on a Tesla T4, so do not assume a GPU will be faster.",
+      "source": "vendor-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Hugging Face requires accepting Kyutai's access conditions before downloading the model files.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Issue discussions identify names, technical terms, and loanwords as pronunciation trouble spots and request word-level overrides; listen-check these words because the requested lexicon is not available as a documented control.",
+      "source": "gh-pronunciation",
+      "date": "2026-10-17",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Pocket TTS CLI",
+      "values": {
+        "language": "english_2026-10",
+        "voice": "alba",
+        "device": "cpu"
+      },
+      "note": "Current English defaults made explicit: `english` resolves to `english_2026-10`, with alba as the default voice and CPU as the default device.",
+      "source": "vendor-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Pocket TTS CLI",
+      "values": {
+        "sampler-decode-steps": 1,
+        "temperature": 0.3
+      },
+      "note": "Documented CLI defaults; use as the baseline before tuning.",
+      "source": "vendor-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Pocket TTS CLI",
+      "values": {
+        "sampler-decode-steps": 5,
+        "temperature": 0.5
+      },
+      "note": "The documented higher-quality example; compare by listening because it is an example, not a universal optimum.",
+      "source": "vendor-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Pocket TTS CLI",
+      "values": {
+        "temperature": 1
+      },
+      "note": "The CLI guide presents this as a more expressive example; audition it against the default.",
+      "source": "vendor-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-guide",
+      "label": "Kyutai Pocket TTS developer guide",
+      "url": "https://kyutai-labs.github.io/pocket-tts/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-cli",
+      "label": "Kyutai Pocket TTS CLI generate reference",
+      "url": "https://kyutai-labs.github.io/pocket-tts/CLI%20Commands/generate/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-api",
+      "label": "Kyutai Pocket TTS Python API reference",
+      "url": "https://kyutai-labs.github.io/pocket-tts/API%20Reference/Reference/tts_model/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-repo",
+      "label": "Kyutai Pocket TTS GitHub repository README",
+      "url": "https://github.com/kyutai-labs/pocket-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Kyutai Pocket TTS Hugging Face model card",
+      "url": "https://huggingface.co/kyutai/pocket-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cpu-benchmark-current",
+      "label": "Reproducible CPU comparison; author discloses making Linnet",
+      "url": "https://huggingface.co/blog/VoxRT/small-cpu-text-to-speech-models-compared-piper-kok",
+      "date": "2026-11-05",
+      "kind": "independent"
+    },
+    {
+      "id": "cpu-benchmark-quality",
+      "label": "CPU speed and predicted-quality comparison against Kokoro and other models",
+      "url": "https://www.heyneo.com/blog/kokoro-supertonic-inflect-nano-pocket-tts-cpu-benchmark",
+      "date": "2026-07-06",
+      "kind": "independent"
+    },
+    {
+      "id": "gh-pronunciation",
+      "label": "Kyutai GitHub issue discussing recurring pronunciation reports and lexicon requests",
+      "url": "https://github.com/kyutai-labs/pocket-tts/issues/374",
+      "date": "2026-10-17",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "models": [
+    "gemma-4-e2b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Gemma 4’s turn format, choose thinking deliberately, and match the quantized runtime to the device; compare E2B with E4B when capability matters more than footprint.",
+  "describes": {
+    "gemma-4-e2b": {
+      "name": "Gemma 4 E2B"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "At the small-model tier, E2B is the mobile-first pick: it is targeted at phones while E4B also targets laptops; both have 128K context and text/image/audio input. The Q4_0 load estimate is 2.9 GB for E2B vs 4.5 GB for E4B.",
+      "source": "g4-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "E2B keeps audio input alongside text and images; Gemma 4's 26B A4B and 31B siblings list text/image only. The E2B audio path includes speech recognition and speech-to-translated-text.",
+      "source": "g4-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On AIME 2026 no-tools, E2B scores 37.5% vs Gemma 3 27B (no-think) 20.8%; on LiveCodeBench v6 it scores 44% vs 29.1%. It beats that larger previous-generation model on these specific math and coding tests.",
+      "source": "hf-e2b-it",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Relative to E4B, E2B scores lower on Tau2 average (24.5 vs 42.2), LiveCodeBench v6 (44 vs 52), and MMLU Pro (60 vs 69.4); take E4B when performance on these tests outweighs the extra memory.",
+      "source": "hf-e2b-it",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its max context is 128K, but on the 128K MRCR v2 eight-needle average E2B scores 19.1% vs E4B 25.4%; do not treat context length as a promise of equal long-document recall.",
+      "source": "hf-e2b-it",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On visual tests, E2B scores 44.2 vs E4B 52.6 on MMMU Pro and 0.290 vs 0.181 on OmniDocBench (lower edit distance is better); choose E4B for harder visual/document tasks when it fits.",
+      "source": "hf-e2b-it",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In phone use, simple prompts were easy, while layered creative writing and nuanced project planning felt more limited than with large cloud assistants; turning thinking on also slowed replies.",
+      "source": "tomsguide-e2b",
+      "date": "2026-04-21",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use Gemma 4's native turn format: put role and durable instructions in `system`, the request in `user`, and let the engine's Gemma 4 template add `<|turn>` and `<turn|>` around messages.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Hugging Face Transformers, enable thinking with `enable_thinking=True` for tasks that need a reasoning channel; the processor inserts the matching control token and applies it at the conversation level.",
+      "source": "g4-thinking",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If assembling raw prompt text, put `<|think|>` once in the system turn alongside the other system instructions.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "To lower reasoning depth, ask in system text for efficient, lower-depth thinking rather than relying on a numeric framework level; this proof of concept reduced thought tokens in testing, but wording is not standardized.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ASR, name the language and request transcription only, with no newlines; specify digits for numbers.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For speech translation, request the source transcript, then a newline, then `<TARGET_LANGUAGE>: ` and the translation.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image tasks, include image content with the text question in the same prompt; text and images can be interleaved in either order, and E2B supports variable image aspect ratios and resolutions.",
+      "source": "g4-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For tool use, define functions with the system instructions, parse the returned call, execute it, append the tool response, and continue; raw structured string values are enclosed by `<|\"|>`.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long-running agents, compress useful earlier reasoning into ordinary plain text instead of feeding raw thought blocks back; the model has no required summary format.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The current Hugging Face template defaults `enable_thinking` to false; leaving it unset there means no thinking token is inserted. Set it deliberately.",
+      "source": "hf-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Strip prior thought-channel content before an ordinary next user turn, but keep it during the tool-call loop within that same turn.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a raw transcript, `<|channel>thought` is internal reasoning and standard user-facing apps usually hide it; show the final-channel reply after `<channel|>` as the answer.",
+      "source": "g4-format",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face template requires `tool_calls[].function.arguments` to be an object/mapping; passing a JSON-encoded string raises a template error, so deserialize before formatting.",
+      "source": "hf-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 128K context limit is not a memory budget: prompt and generated tokens grow KV-cache memory, while the published load estimates exclude context and supporting software.",
+      "source": "g4-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Hugging Face Transformers",
+      "values": {
+        "do_sample": true,
+        "temperature": 1,
+        "top_k": 64,
+        "top_p": 0.95
+      },
+      "note": "These are the E2B-it repository generation_config defaults; use them as the Transformers baseline, not as cross-engine settings.",
+      "source": "hf-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Transformers",
+      "values": {
+        "enable_thinking": true
+      },
+      "note": "Use this when a task needs a separate reasoning channel; AutoProcessor inserts Gemma 4's thinking tokens.",
+      "source": "g4-thinking",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "llama.cpp",
+      "values": {
+        "model_variant": "Gemma 4 E2B-it QAT Q4_0 GGUF",
+        "quantization": "Q4_0"
+      },
+      "note": "The official local route is the QAT Q4_0 GGUF. The approximate GPU/TPU load estimate is 2.9 GB with 20% overhead, excluding runtime software and context cache; leave headroom.",
+      "source": "g4-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "LiteRT-LM",
+      "values": {
+        "model_variant": "mobile",
+        "memory_estimate": "1.1 GB multimodal; 0.84 GB text-only"
+      },
+      "note": "These are mobile model load estimates; context/KV cache and supporting software need additional memory.",
+      "source": "g4-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "g4-format",
+      "label": "Gemma 4 prompt formatting guide",
+      "url": "https://ai.google.dev/gemma/docs/core/prompt-formatting-gemma4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "g4-thinking",
+      "label": "Thinking mode in Gemma",
+      "url": "https://ai.google.dev/gemma/docs/capabilities/thinking",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "g4-card",
+      "label": "Gemma 4 model card",
+      "url": "https://ai.google.dev/gemma/docs/core/model_card_4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "g4-overview",
+      "label": "Gemma 4 model overview and deployment memory estimates",
+      "url": "https://ai.google.dev/gemma/docs/core",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-e2b-it",
+      "label": "Official Gemma 4 E2B instruction-tuned model page",
+      "url": "https://huggingface.co/google/gemma-4-E2B-it",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-generation",
+      "label": "E2B-it generation_config.json",
+      "url": "https://huggingface.co/google/gemma-4-E2B-it/blob/main/generation_config.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-template",
+      "label": "E2B-it canonical chat template",
+      "url": "https://huggingface.co/google/gemma-4-E2B-it/blob/main/chat_template.jinja",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "tomsguide-e2b",
+      "label": "Tom's Guide hands-on Google AI Edge Gallery test",
+      "url": "https://www.tomsguide.com/ai/i-replaced-chatgpt-with-offline-ai-on-my-phone-heres-what-actually-happened",
+      "date": "2026-04-21",
+      "kind": "independent"
+    }
+  ]
+}

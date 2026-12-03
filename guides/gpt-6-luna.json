@@ -1,0 +1,213 @@
+{
+  "models": [
+    "gpt-6-luna"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Luna for clear, repeated tasks where cost matters; state the result and completion bar, then increase reasoning only when the work warrants it.",
+  "describes": {
+    "gpt-6-luna": {
+      "name": "GPT-6 Luna"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "OpenAI positions Luna for focused, repeated work with a clear goal; it positions Sol for complex coding, research, and computer use and Astra for the hardest reasoning.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "At listed API rates, Luna costs $0.10 input and $0.50 output per million tokens, versus $2/$10 for GPT-6.1 Sol and $10/$50 for Astra; this favors cost-sensitive volume.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI describes the newer ChatGPT Luna version as more concise and less overly agreeable than the earlier version.",
+      "source": "oai-oct29",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Artificial Analysis's Intelligence Index, Luna Max scores 28 versus 55 for GPT-6.1 Sol and 57 for GPT-6 Astra; choose a stronger model when broad benchmark capability matters more than token cost.",
+      "source": "aa-luna",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Recent Reddit opinion is mixed: cost is praised most often, while reports about speed and follow-through are split.",
+      "source": "reddit-summary",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Lead with the deliverable, intended reader, relevant context, constraints, and what counts as done.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the prompt, skills, and repository instructions aligned about the output, what the agent may do independently, and the completion bar.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For machine-readable responses, use Structured Outputs; Luna supports them.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match reasoning effort to the task: use low for routine extraction or small edits, medium for judgment, and high for difficult debugging or careful review; try xhigh or max only if high falls short and keep them only if the improvement justifies the added time and cost.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For screenshot questions, attach the image and ask in text; Luna accepts image input but not audio or video input.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "When reasoning effort is not none, GPT-6 requests reject temperature, top_p, and top_logprobs; Chat Completions also rejects logprobs.",
+      "source": "oai-using",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Chat Completions supports function calling only at none; use Responses for built-in tools or tool use that needs reasoning.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model has a documented knowledge cutoff; use supplied evidence or the supported web-search tool for current facts.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI's GPT-6 prompting examples are based on behavior observed with Astra; treat them as starting points and evaluate them with Luna on your workload.",
+      "source": "oai-using",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A Hugging Face entry called Luna-Distill is a Qwen3.5-0.8B derivative; do not transfer its local runtime or settings to the hosted GPT-6 Luna.",
+      "source": "hf-distill",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "A Codex issue thread contains repeated reports of Luna missing from desktop recommendations or being unavailable on some surfaces; confirm the selected model and current app/account availability before diagnosing its output.",
+      "source": "gh-codex",
+      "date": "2026-11-08",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenAI API",
+      "values": {
+        "reasoning.effort": "none|low|medium|high|xhigh|max"
+      },
+      "note": "These are the supported levels; medium is the documented default.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI API (GPT-4.x migration)",
+      "values": {
+        "reasoning.effort": "none"
+      },
+      "note": "OpenAI recommends starting at none for most GPT-4.x migrations, then comparing representative requests and tuning for quality, latency, and cost.",
+      "source": "oai-migrate",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Chat Completions (function calling)",
+      "values": {
+        "reasoning_effort": "none"
+      },
+      "note": "Function calling works only at none; use Responses API for tool calls that need reasoning.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "oai-guide",
+      "label": "OpenAI practical guide to the GPT-6 family",
+      "url": "https://openai.com/index/practical-guide-building-gpt-6/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-model",
+      "label": "OpenAI API model page for GPT-6 Luna",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-using",
+      "label": "OpenAI developer guide to using GPT-6",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.2",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-migrate",
+      "label": "OpenAI help page on migrating GPT-4.x use cases to GPT-6 Luna",
+      "url": "https://help.openai.com/en/articles/20001600-migrating-from-gpt-4x-to-gpt-6-luna",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-oct29",
+      "label": "OpenAI system card addendum for the ChatGPT Luna update",
+      "url": "https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/respecting-auto-review",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "aa-luna",
+      "label": "Artificial Analysis GPT-6 Luna benchmark profile",
+      "url": "https://artificialanalysis.ai/models/releases/gpt-6-luna",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "hf-distill",
+      "label": "Hugging Face card for a third-party Luna distillation",
+      "url": "https://huggingface.co/NasledieLab/Qwen3.5-0.8B-GPT6-Luna-Distill-Karpy",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-summary",
+      "label": "Aggregated recent Reddit opinions about GPT-6 Luna",
+      "url": "https://modelsentiment.com/m/gpt-6-luna",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "gh-codex",
+      "label": "OpenAI Codex issue thread on GPT-6 model availability",
+      "url": "https://github.com/openai/codex/issues/51308",
+      "date": "2026-11-08",
+      "kind": "community"
+    }
+  ]
+}

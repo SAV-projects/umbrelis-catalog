@@ -1,0 +1,193 @@
+{
+  "models": [
+    "blender-5.2.2-lts"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Guide covers renderer choice, Cycles sampling, versioned Python and command-line workflows, and confirmed Blender 5.2.2 caveats [engines] [sampling] [release52] [issue-165497] [issue-166156].",
+  "describes": {
+    "blender-5.2.2-lts": {
+      "name": "Blender 5.2.2 LTS",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose Cycles for physically accurate lighting, realistic materials, and shadows; Blender's 5.2 manual positions it for final renders and photorealism.",
+      "source": "engines",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose EEVEE for fast interactive previews, animation, and stylized rendering; the manual describes it as real-time rasterization with PBR materials.",
+      "source": "engines",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Blender 5.2 release notes report a 2× speed-up in EEVEE scenes with many instances, making this release especially useful for instance-heavy work.",
+      "source": "release52",
+      "date": "2026-07-14",
+      "kind": "vendor"
+    },
+    {
+      "text": "Workbench is the quickest fit for modeling, layout, and technical previews when simple shading is enough.",
+      "source": "engines",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 5.2 LTS line is aimed at long-running production projects and is supported through July 2028.",
+      "source": "release52",
+      "date": "2026-07-14",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "EEVEE is a rasterizer, not a path tracer; Blender says Cycles provides more physically accurate renders, so use Cycles when physical accuracy matters more than real-time speed.",
+      "source": "engines",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Switching render engines can change available settings, material appearance, and feature support; some shader nodes work only in one engine.",
+      "source": "engines",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Cycles is not the speed-first choice when tightening adaptive sampling: a lower Noise Threshold improves quality but takes longer to render.",
+      "source": "sampling",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "State the target render engine and whether the goal is an interactive preview or a final image before specifying materials or nodes; Blender recommends choosing an engine early because their behavior and features differ.",
+      "source": "engines",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Cycles, state the quality-versus-time preference; if adaptive sampling is enabled, the manual gives 0.1–0.001 as a typical Noise Threshold range, with lower values taking longer.",
+      "source": "sampling",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Blender 5.2 Python tasks, use the Geometry Nodes modifier's RNA input/output properties; scripts that use the former modifier[\"...\"] custom-property access need updating.",
+      "source": "release52",
+      "date": "2026-07-14",
+      "kind": "vendor"
+    },
+    {
+      "text": "For background renders, set the output path and format before the final -f or -a render action; Blender processes command-line arguments in order.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If a 5.2.2 Python script assigns a Geometry Nodes material input while Cycles is in the rendered viewport, require a final F12 render check because the viewport can remain stale.",
+      "source": "issue-165497",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "When add-ons or scripts are project-critical, ask for compatibility checks and keep a known-good Blender install available; commenters in an r/blender upgrade thread repeatedly recommend side-by-side installs and gradual migration.",
+      "source": "reddit-upgrades",
+      "date": "2026-07-21",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "At review, the official release list shows 5.2.3 LTS (released October 22, 2026) after 5.2.2 (September 15); check whether a later patch fixes a reported issue before applying a 5.2.2 workaround to newer builds.",
+      "source": "release-list",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A confirmed 5.2.2 issue reports that Python assignment to a Geometry Nodes material input can update the F12 Cycles render while leaving the interactive rendered viewport stale; the tracker notes a fix in 5.3, so verify the render or use the native property control.",
+      "source": "issue-165497",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "On Cycles GPU rendering with Apple Metal, a confirmed Texture Cache stall affected 5.2.2 through 5.2.3 and could leave Blender unresponsive; disable Texture Cache for this 5.2.2 workflow or verify a later LTS fix.",
+      "source": "issue-166156",
+      "date": "2026-11-07",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Cycles",
+      "values": {
+        "adaptive_sampling_noise_threshold": "0.1–0.001"
+      },
+      "note": "The manual's typical range when adaptive sampling is enabled; lower thresholds improve quality at the cost of render time.",
+      "source": "sampling",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "engines",
+      "label": "Blender 5.2 LTS Manual: Render Engines",
+      "url": "https://docs.blender.org/manual/en/5.2/render/render_engines.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "release52",
+      "label": "Blender Foundation: Blender 5.2 LTS release notes",
+      "url": "https://www.blender.org/download/releases/5-2/",
+      "date": "2026-07-14",
+      "kind": "vendor"
+    },
+    {
+      "id": "sampling",
+      "label": "Blender 5.2 LTS Manual: Cycles Sampling",
+      "url": "https://docs.blender.org/manual/id/5.2/render/cycles/render_settings/sampling.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "cli",
+      "label": "Blender 5.2 LTS Manual: Command Line Arguments",
+      "url": "https://docs.blender.org/manual/id/5.2/advanced/command_line/arguments.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "release-list",
+      "label": "Blender 5.2 LTS release history and patch dates",
+      "url": "https://www.blender.org/releases/5-2/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-165497",
+      "label": "Blender issue #165497: Python Geometry Nodes material assignment and Cycles viewport update",
+      "url": "https://projects.blender.org/blender/blender/issues/165497",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "id": "issue-166156",
+      "label": "Blender issue #166156: Texture Cache causes rendering to stall",
+      "url": "https://projects.blender.org/blender/blender/issues/166156",
+      "date": "2026-11-07",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-upgrades",
+      "label": "r/blender upgrade thread on testing scripts/add-ons and keeping parallel installs",
+      "url": "https://www.reddit.com/r/blender/comments/1v2c2ac/do_you_update_blender_right_away_or_test_all_your/",
+      "date": "2026-07-21",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "models": [
+    "grok-imagine-image-2.0"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Subject-first scene briefs and narrow edits are the reliable path; set quality, resolution, and framing in the selected engine.",
+  "describes": {
+    "grok-imagine-image-2.0": {
+      "name": "Grok Imagine Image 2.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On LMArena's latest image-edit leaderboard, it ranked 7th of 63 entries, ahead of the older Grok Imagine model and Grok Imagine Quality.",
+      "source": "lmarena",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "In Rapidata's human-rated text-to-image set, the Medium variant ranked 9th for prompt alignment and 10th for text coherence among 56 models.",
+      "source": "rapidata",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "text": "Fuser's hands-on poster runs kept the headline and date line legible at both 1K and 2K when prompts quoted the exact text and named its placement.",
+      "source": "fuser",
+      "date": "2026-10-23",
+      "kind": "independent"
+    },
+    {
+      "text": "The API accepts text or image input for image output, including multi-reference edits with up to five images.",
+      "source": "xai-sdk",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Rapidata's same ratings put the Medium variant lower for visual preference (#20) and coherence (#16) than for prompt alignment (#9) and text coherence (#10).",
+      "source": "rapidata",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "text": "A high-response r/grok 1.0-versus-2.0 discussion repeatedly flags waxy skin, fake hair, and artificial lighting in portraits; inspect naturalistic human outputs before accepting them.",
+      "source": "reddit-wax",
+      "date": "2026-11-01",
+      "kind": "community"
+    },
+    {
+      "text": "A separate r/grok discussion praises stronger prompt adherence but reports weaker identity retention than older Imagine; check face match across recurring-character edits.",
+      "source": "reddit-identity",
+      "date": "2026-11-05",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Open with one sentence naming the subject, its state or form, what supports or holds it, and the setting.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name each key item precisely and specify its visible form, material, count, and placement.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the camera angle in the subject paragraph, then repeat the same wording in the composition paragraph.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the same order across a series: subject; details and focal point; art direction and props; light; color; composition and crop.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Lead with the subject; a prompt that opens with mood, film grain, or an avoid list can turn the subject into a stand-in.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe each material with one concrete physical texture; replace vague negatives and long avoid lists with the object and count you want.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify the light source, direction, and hardness, and ask for exposure bright enough to read the subject.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a single still outside a series, use four to six prose sentences covering the subject, setting, light, and crop.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "For in-image lettering, quote the exact copy and specify the type treatment and where it sits.",
+      "source": "fuser",
+      "date": "2026-10-23",
+      "kind": "independent"
+    },
+    {
+      "text": "Generate again if the subject, a key element, or the count is wrong; edit only after the subject and layout are right.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an edit, name one to three changes first, then say which subject, angle, crop, and prop placements must stay.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "When editing multiple references, address each by input-order tag: the first image is <IMAGE_0>, then <IMAGE_1>, and so on.",
+      "source": "xai-sdk",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If a correction misses, name the exact physical part or feature instead of asking generally for it to look more realistic.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Judge each version against the original prompt, change only the failed detail, and keep the prompt beside the image.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Omitting quality on the xAI API defaults to auto: generations currently use low while edits use medium. Pin medium when a final generation needs fine detail.",
+      "source": "xai-release",
+      "date": "2026-08-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "The old grok-imagine-image-quality slug was retired on November 2 and now routes to Image 2.0 at low quality; do not select it expecting the former behavior.",
+      "source": "xai-release",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API returns temporary hosted URLs by default; download them promptly or request b64_json before the link expires.",
+      "source": "xai-sdk",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "An edit without an explicit aspect_ratio follows the first input image's shape; set a ratio when you want a different frame.",
+      "source": "xai-sdk",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's built-in Grok image-edit path currently caps Image 2.0 at three reference images; do not exceed that node's limit.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "In ComfyUI, the seed controls when the node reruns; identical seed and settings do not reproduce an identical image.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "The open oh-my-pi xai-oauth issue reports Image 2.0 missing from its image-model selector even though direct API calls work; check an adapter's catalog if the ID is unavailable.",
+      "source": "github-omp",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "The xAI Hugging Face organization page lists Grok-1 and Grok-2 model entries; it does not list a card for Grok Imagine Image 2.0.",
+      "source": "hf-xai",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "xAI Images API (/v1/images/generations)",
+      "values": {
+        "aspect_ratio": "3:2",
+        "quality": "medium",
+        "resolution": "2k",
+        "response_format": "b64_json"
+      },
+      "note": "3:2 suits most photos; lock it across a series. Pin medium and 2k when fine detail must be recognizable. Use b64_json if you need to keep the output.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "engine": "xAI Images API (/v1/images/generations), draft",
+      "values": {
+        "quality": "low",
+        "resolution": "1k"
+      },
+      "note": "Use this lower-cost combination for composition checks; the current listed output price is $0.04 per image.",
+      "source": "xai-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "xAI Images API (/v1/images/edits)",
+      "values": {
+        "quality": "medium",
+        "resolution": "2k",
+        "response_format": "b64_json"
+      },
+      "note": "Pin medium and 2k when fine details must remain recognizable; save the response as b64_json if you need to keep it.",
+      "source": "xai-prompt",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI Grok Image node",
+      "values": {
+        "aspect_ratio": "3:2",
+        "quality": "medium",
+        "resolution": "2K",
+        "number_of_images": 1
+      },
+      "note": "The built-in generation path defaults to medium, 1K, and one image; set 2K explicitly when the 1K output is not detailed enough.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "xai-prompt",
+      "label": "xAI Image Prompting Guide for Grok Imagine Image 2.0",
+      "url": "https://docs.x.ai/developers/model-capabilities/images/prompting-guide",
+      "date": "2026-10-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "xai-model",
+      "label": "xAI model details page for Grok Imagine Image 2.0",
+      "url": "https://docs.x.ai/developers/models/grok-imagine-image-2.0",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "xai-release",
+      "label": "xAI release notes for quality defaults and Imagine Quality retirement",
+      "url": "https://docs.x.ai/developers/release-notes?section=grok-imagine-image-quality-retired",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "xai-sdk",
+      "label": "xAI official TypeScript SDK repository README",
+      "url": "https://github.com/xai-org/xai-sdk-ts/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-xai",
+      "label": "xAI organization page on Hugging Face",
+      "url": "https://huggingface.co/xai-org",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "github-omp",
+      "label": "oh-my-pi issue on Image 2.0 missing from the xai-oauth image-model selector",
+      "url": "https://github.com/can1357/oh-my-pi/issues/13593",
+      "date": "2026-09-28",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-node",
+      "label": "ComfyUI Grok image node source",
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_api_nodes/nodes_grok.py",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "fuser",
+      "label": "Fuser hands-on Grok Imagine Image 2.0 prompting and editing guide",
+      "url": "https://fuser.studio/articles/grok-imagine-image-guide",
+      "date": "2026-10-23",
+      "kind": "independent"
+    },
+    {
+      "id": "rapidata",
+      "label": "Rapidata human-feedback text-to-image benchmark on Hugging Face",
+      "url": "https://huggingface.co/datasets/Rapidata/text-to-image-human-feedback-benchmark/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "id": "lmarena",
+      "label": "LMArena image-edit leaderboard snapshot on Hugging Face",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/image_edit/latest",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-wax",
+      "label": "r/grok discussion comparing Imagine 1.0 and 2.0 portrait rendering",
+      "url": "https://www.reddit.com/r/grok/comments/1xkqkk4/imagine_10_vs_20_i_hate_how_fake_imagine_has/",
+      "date": "2026-11-01",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-identity",
+      "label": "r/grok discussion of Image 2.0 identity retention and prompt adherence",
+      "url": "https://www.reddit.com/r/grok/comments/1xogwbo/xai_please_release_the_weights_for/",
+      "date": "2026-11-05",
+      "kind": "community"
+    }
+  ]
+}

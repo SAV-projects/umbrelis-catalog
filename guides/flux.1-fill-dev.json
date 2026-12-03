@@ -1,0 +1,188 @@
+{
+  "models": [
+    "flux.1-fill-dev"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A mask-guided inpainting and outpainting specialist: state the desired fill and how it should match nearby content.",
+  "describes": {
+    "flux.1-fill-dev": {
+      "name": "FLUX.1 Fill [dev]",
+      "released": "2024-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Unlike base FLUX.1 [dev] (text-to-image), Fill [dev] is listed for in/outpainting.",
+      "source": "bfl-lineup",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In BFL's release comparison, Fill [dev] ranked behind Fill [pro] but ahead of the proprietary inpainting alternatives tested, with more efficient inference.",
+      "source": "bfl-tools",
+      "date": "2024-11-01",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against its sibling Fill [pro], Fill [dev] was second in BFL's reported inpainting quality comparison; it was not the top-ranked option in that pair.",
+      "source": "bfl-tools",
+      "date": "2024-11-01",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "State directly what should appear inside the masked area.",
+      "source": "bfl-fill-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add relevant surrounding-image context when the fill must continue or match the scene.",
+      "source": "bfl-fill-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the texture or pattern to continue when filling a textured surface.",
+      "source": "bfl-fill-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the lighting the new region should match.",
+      "source": "bfl-fill-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the desired result positively; BFL's shared FLUX prompt guide says negative prompts are not supported.",
+      "source": "bfl-prompt-core",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use descriptive natural-language prose rather than a keyword list.",
+      "source": "bfl-prompt-core",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The BFL reference workflow requires a mask with the same dimensions as the source image and only black and white pixels.",
+      "source": "bfl-fill-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In BFL's Streamlit demo, white mask regions are generated; confirm mask polarity before running.",
+      "source": "bfl-fill-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not assume untouched regions stay pixel-identical; the model card warns of slight color shifts outside the fill.",
+      "source": "hf-fill-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Inspect complex-texture boundaries for lines; the model card lists them as a possible fill artifact.",
+      "source": "hf-fill-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "FluxGuidance.guidance": 30,
+        "KSampler.steps": 20,
+        "KSampler.cfg": 1,
+        "KSampler.sampler_name": "euler",
+        "KSampler.scheduler": "normal",
+        "KSampler.denoise": 1
+      },
+      "note": "Values in the Comfy-Org reference workflow; Flux guidance 30 and KSampler CFG 1 are separate controls.",
+      "source": "comfy-fill-workflow",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Diffusers",
+      "values": {
+        "height": 1632,
+        "width": 1232,
+        "guidance_scale": 30,
+        "num_inference_steps": 50,
+        "max_sequence_length": 512
+      },
+      "note": "These are the model-card example values, not a stated optimum or range.",
+      "source": "hf-fill-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bfl-lineup",
+      "label": "BFL FLUX repository model lineup",
+      "url": "https://github.com/black-forest-labs/flux#open-weight-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-tools",
+      "label": "BFL FLUX.1 Tools release and benchmark summary",
+      "url": "https://bfl.ai/blog/24-11-21-tools",
+      "date": "2024-11-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-fill-guide",
+      "label": "BFL prompting guidance for the FLUX.1 model family, including Fill",
+      "url": "https://github.com/black-forest-labs/skills/blob/master/skills/flux-image-best-practices/rules/flux1-models.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-prompt-core",
+      "label": "BFL shared FLUX prompting principles",
+      "url": "https://github.com/black-forest-labs/skills/blob/master/skills/flux-image-best-practices/rules/core-principles.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-fill-card",
+      "label": "FLUX.1 Fill [dev] model card on Hugging Face",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-fill-cli",
+      "label": "BFL reference repository Fill guide",
+      "url": "https://github.com/black-forest-labs/flux/blob/main/docs/fill.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-fill-demo",
+      "label": "BFL Streamlit Fill demo",
+      "url": "https://github.com/black-forest-labs/flux/blob/main/demo_st_fill.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-fill-workflow",
+      "label": "Comfy-Org FLUX.1 Fill inpainting example workflow",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/flux_fill_inpaint_example.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

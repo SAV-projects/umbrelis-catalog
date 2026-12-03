@@ -1,0 +1,256 @@
+{
+  "models": [
+    "lyria-3.5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A practical guide to prompting Lyria 3.5 and interpreting its controls and generated output.",
+  "describes": {
+    "lyria-3.5": {
+      "name": "Lyria 3.5"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For multi-section full songs with verses, choruses, and bridges, use lyria-3.5; its Clip sibling is the fixed 30-second option for short previews.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with Lyria 2, audio fidelity improved significantly, and lyric-bearing prompts were followed more accurately across simple and complex instructions.",
+      "source": "model-card",
+      "date": "2026-07-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with MiniMax Music 3 in a paired test, Lyria 3.5 accepted image inspiration and returned lyrics with section labels alongside audio.",
+      "source": "fuser-compare",
+      "date": "2026-10-02",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For a strict sub-minute slot, its prompt-based duration was less reliable than MiniMax Music 3's Duration ceiling in a paired test: two 30-second requests returned 60.7 and 61.1 seconds, while MiniMax returned 30.0 and 19.4 seconds.",
+      "source": "fuser-compare",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "text": "In the tested Fuser interface, Lyria 3.5 had no seed control while MiniMax Music 3 did; the same Lyria prompt yielded different-length takes, making repeatable variations harder there.",
+      "source": "fuser-compare",
+      "date": "2026-10-02",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Lead with the primary genre; add an era or blend genres when that distinction matters.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A short concept can work; add detail when you need more control over the result.",
+      "source": "dm-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the instruments you care about and describe their sound or interaction when the genre's usual instrumentation is not enough.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "State a BPM, key or scale, and mood when those musical parameters matter.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the intended duration in the prompt, such as “a 2-minute song”; treat short targets as approximate because repeated 30-second requests returned about 61 seconds.",
+      "source": "fuser-guide",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "text": "Set the song's progression with section labels such as [Intro], [Verse], [Chorus], and [Bridge], or describe the changes in plain language.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use timestamped sections or event times when you want to direct when an instrument, lyric, or energy change arrives.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put your own words after a Lyrics: marker and separate them from the musical direction; use section labels to show their placement.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For model-written lyrics, state the subject and ask directly for a repeating chorus if you want one.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the singer's gender, vocal range, timbre, and delivery style when you want a particular vocal character.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write in the language you want the lyrics sung in, or explicitly request another language.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an instrumental, say “Instrumental only, no vocals.”",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With an image, describe which visual mood, colors, or scene should inspire the music; the API accepts up to 10 images with text.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Try a prompt on the faster 30-second Clip model before using it for a full-length lyria-3.5 generation.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Vocals and lyrics are generated by default; explicitly request an instrumental when no sung content is wanted.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Requests for a specific artist's voice or copyrighted lyrics can be blocked by the safety filter.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For the Interactions API, a prohibited_content error means a safety-filter block, not malformed JSON; the response gives no finer category or flagged word.",
+      "source": "filter-thread",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Generation is single-turn in the API; a follow-up prompt cannot edit an existing take, so a revision requires a new generation.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The same prompt can produce different results on separate calls.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini app",
+      "values": {
+        "vocal_mode": "vocal or instrumental",
+        "track_length": "short or longer"
+      },
+      "note": "The app also offers templates as starting points.",
+      "source": "gemini-app",
+      "date": "2026-09-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Google Flow Music",
+      "values": {
+        "tempo_control": true,
+        "duration_control": true
+      },
+      "note": "The launch guide describes tempo and duration controls but gives no numeric ranges or defaults.",
+      "source": "flow-launch",
+      "date": "2026-07-29",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API",
+      "values": {
+        "response_format": "MP3 by default; WAV with type=audio"
+      },
+      "note": "This selects the returned audio format.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api-guide",
+      "label": "Google AI for Developers: Generate music with Lyria 3.5",
+      "url": "https://ai.google.dev/gemini-api/docs/music-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-card",
+      "label": "Google DeepMind Lyria 3.5 model card",
+      "url": "https://deepmind.google/models/model-cards/lyria-3-5/",
+      "date": "2026-07-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "dm-prompt",
+      "label": "Google DeepMind: How to create effective prompts with Lyria",
+      "url": "https://deepmind.google/models/lyria/prompt-guide/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemini-app",
+      "label": "Google Blog: Lyria 3.5 controls in the Gemini app",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/better-tracks-lyria-gemini/",
+      "date": "2026-09-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "flow-launch",
+      "label": "Google Blog: Lyria 3.5 in Google Flow Music",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/lyria-3-5/",
+      "date": "2026-07-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "fuser-guide",
+      "label": "Fuser measured prompt guide for Lyria 3.5",
+      "url": "https://fuser.studio/articles/lyria-3-5-prompt-guide",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "id": "fuser-compare",
+      "label": "Fuser paired Lyria 3.5 and MiniMax Music 3 comparison",
+      "url": "https://fuser.studio/articles/lyria-3-5-vs-minimax-music-3",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "id": "filter-thread",
+      "label": "Google AI Developers Forum: moderator response on prohibited_content blocks",
+      "url": "https://discuss.ai.google.dev/t/lyria-3-5-interactions-api-19-22-controlled-requests-rejected-with-prohibited-content-urgent-engineering-review/196393",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

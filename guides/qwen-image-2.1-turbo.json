@@ -1,0 +1,124 @@
+{
+  "models": [
+    "qwen-image-2.1-turbo"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Qwen Image 2.1 Turbo is the shorter-sampling path for faster iteration; use detailed layout and lettering instructions, and preserve its engine-specific sampling and prompt-enhancer settings.",
+  "describes": {
+    "qwen-image-2.1-turbo": {
+      "name": "Qwen Image 2.1 Turbo",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose Turbo when a shorter sampling path matters: it shares the base model's 7B visual-generation architecture but uses 8 denoising steps, while the base pipeline defaults to 40.",
+      "source": "qwen-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Build a natural-language brief from the image concept into visible detail; the Turbo example describes a full poster from its overall aesthetic through each visual element.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the layout in reading order and state where each region sits; the example specifies the header, title, central sections, table and footer as separate parts of one poster.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For lettering, quote the exact copy and specify its placement, size, type style and color; also say whether any other readable words should appear.",
+      "source": "comfy-t2i",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a fuller rewrite of a short idea, enable refine_prompt and thinking_mode together; the Turbo template says the enhancer usually improves results and needs its trained reasoning block.",
+      "source": "comfy-t2i",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For transparent output, use the template's RGBA wording around the subject description and save as PNG to preserve the alpha channel.",
+      "source": "comfy-t2i",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In Diffusers, changing num_inference_steps alone does not replace Turbo's saved sigma schedule; only an explicit sigmas argument overrides it, and other schedules have not been evaluated.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "At CFG 1, ComfyUI's negative prompt is unused; do not rely on it to exclude objects. The template says to raise CFG only when using a negative prompt.",
+      "source": "comfy-t2i",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI template starts refine_prompt off. If you turn it on, also enable thinking_mode; its enhancer checkpoint loses quality without the reasoning block it was trained with.",
+      "source": "comfy-t2i",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Diffusers (QwenImage21Pipeline)",
+      "values": {
+        "steps": 8,
+        "cfg": 1,
+        "resolution": "2048x2048 default; use the supported aspect-ratio presets"
+      },
+      "note": "Turbo loads its saved 8-step schedule automatically. Passing num_inference_steps alone does not replace that schedule.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Comfy-Org Turbo T2I template)",
+      "values": {
+        "steps": 8,
+        "cfg": 1,
+        "sampler": "euler",
+        "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0",
+        "resolution": "1024x1024 default; 2048x2048 at 1:1 and 4 MP"
+      },
+      "note": "Use the Turbo template's ManualSigmas and SamplerCustomAdvanced path. It defaults to 1 MP; keep dimensions to multiples of 32.",
+      "source": "comfy-t2i",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-repo",
+      "label": "QwenLM Qwen-Image-2.1 repository and inference guide",
+      "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-card",
+      "label": "Qwen-Image-2.1-Turbo Hugging Face model card",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-t2i",
+      "label": "Comfy-Org Qwen-Image-2.1-Turbo text-to-image workflow template",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_qwen_image_2_1_turbo_t2i.json",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

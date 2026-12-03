@@ -1,0 +1,333 @@
+{
+  "models": [
+    "cartesia-sonic-3.6"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical prompting and panel notes for voice choice, locale, expression, and reliable read-outs.",
+  "describes": {
+    "cartesia-sonic-3.6": {
+      "name": "Cartesia Sonic 3.6"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Cartesia's native-speaker blind tests, listeners preferred Sonic 3.6 to Eleven v3 for US English (92% of valid votes) and to Gemini 3.1 for Hindi (55%).",
+      "source": "launch",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Cekura's test of 28 voices, Sonic 3.6 tied for first on medical terms at 100%.",
+      "source": "cekura",
+      "date": "2026-10-28",
+      "kind": "independent"
+    },
+    {
+      "text": "In Cekura's pair test with MAI-Voice-2.1-Flash, Sonic 3.6 scored 4.41 versus 4.32 for naturalness.",
+      "source": "cekura",
+      "date": "2026-10-28",
+      "kind": "independent"
+    },
+    {
+      "text": "Cartesia says Sonic 3.6 infers emotional subtext and adapts pacing and intonation; transcript cues such as ‘uhm’ and ‘hmm’ can create a natural thinking pace.",
+      "source": "model-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Cekura ranked read-from-context 27th of 28; its 58.3% accuracy for that subset is an ASR estimate, not a listening rating.",
+      "source": "cekura",
+      "date": "2026-10-28",
+      "kind": "independent"
+    },
+    {
+      "text": "Cekura ranked numbers and shorthand 24th of 28; its overall hard-parts score was an ASR-estimated 74.9%.",
+      "source": "cekura",
+      "date": "2026-10-28",
+      "kind": "independent"
+    },
+    {
+      "text": "In Cekura's stop test, Sonic 3.6 ranked sixth of seven and continued sending a median 764 ms of audio after a stop.",
+      "source": "cekura",
+      "date": "2026-10-28",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Write the transcript as it should be spoken; the model usually reads emotional subtext without explicit direction.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use punctuation for natural pauses first; reserve a <break time=\"...\"/> tag for a specific silence you need.",
+      "source": "ssml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use <spell>ABC123</spell> for strict character-by-character readout; avoid punctuation inside the tag, and leave phone or card numbers as plain text for normalization.",
+      "source": "ssml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add pronunciation-dictionary entries for names or technical terms, using IPA or sounds-like spelling.",
+      "source": "pronunciation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a regional accent, set a supported locale such as en-GB and confirm the chosen voice supports it; use either locale or language, never both.",
+      "source": "advanced",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set normalization separately when dates, times, or numbers should follow conventions different from the transcript's language or locale.",
+      "source": "advanced",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Hinglish, write Hindi in its natural script, keep English words in standard spelling, and set language to hi even for romanized Hindi.",
+      "source": "advanced",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not mix Devanagari Hindi with romanized Hindi in one transcript; Cartesia marks that script combination unsupported.",
+      "source": "advanced",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If emotion needs explicit direction, choose one that fits the transcript; the model infers emotion when no control is set.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For production voice agents, audition stable, realistic Featured voices; Cartesia suggests more emotive voices for characters and companion apps.",
+      "source": "voice-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat speed as guidance: test representative, well-punctuated text, and make a larger change than 0.9 when you need a clearly slower read.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Insert [laughter] in the transcript when the voice should laugh.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The API requires a voice ID; selecting sonic-3.6 alone does not choose a voice.",
+      "source": "api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The sonic-3.6 alias follows new stable snapshots; use a dated snapshot for fixed behavior. sonic-preview is beta and can change without notice.",
+      "source": "model-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Sending both language and locale returns HTTP 400.",
+      "source": "api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Speed, volume, and emotion settings apply to one request only; include them again on each request that needs them.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In token-by-token streaming, buffer the full speed or volume tag value; split pieces such as 1, ., 0 can be read aloud as text.",
+      "source": "ssml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Break tags split generation and reduce surrounding context; several close together can cause hallucinations.",
+      "source": "ssml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Emotion controls are beta, supported only for English, and may fail when they conflict with the transcript; separate generation contexts for emotion shifts.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Sonic 3.6 pronunciation dictionaries match case-insensitively by default; use case sensitivity where capitalization changes meaning to avoid collisions or wrong matches.",
+      "source": "pronunciation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Cartesia API",
+      "values": {
+        "model_id": "sonic-3.6"
+      },
+      "note": "Rolling stable model ID. Use sonic-3.6-2026-08-27 to freeze behavior at that snapshot.",
+      "source": "model-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cartesia API",
+      "values": {
+        "voice": "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4"
+      },
+      "note": "Skylar, a stable, realistic voice Cartesia recommends trying for English voice agents. The API requires a voice ID; audition voices for your use case.",
+      "source": "voice-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cartesia API",
+      "values": {
+        "locale": "en-US"
+      },
+      "note": "Use a supported locale to guide regional voice behavior; set either locale or language, not both.",
+      "source": "advanced",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cartesia API",
+      "values": {
+        "normalization": "auto"
+      },
+      "note": "Default locale-aware normalization for dates, times, and numbers; use off for pre-normalized transcripts or a language/locale code to select other reading conventions.",
+      "source": "advanced",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cartesia API",
+      "values": {
+        "generation_config.speed": 1
+      },
+      "note": "Request-level guidance; valid range is 0.6–1.5 and effects vary with voice, text length, and punctuation.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cartesia API",
+      "values": {
+        "generation_config.volume": 1
+      },
+      "note": "Request-level guidance; valid range is 0.5–2.0.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cartesia API",
+      "values": {
+        "generation_config.emotion": "calm"
+      },
+      "note": "Optional English-only direction; emotion tags are beta and work best when consistent with the transcript. The model infers emotion when this is omitted.",
+      "source": "controls",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "model-guide",
+      "label": "Cartesia Sonic 3.6 model guide",
+      "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "api",
+      "label": "Cartesia Text-to-Speech API reference",
+      "url": "https://docs.cartesia.ai/api-reference/tts/bytes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "controls",
+      "label": "Cartesia speed, volume, and emotion guide",
+      "url": "https://docs.cartesia.ai/build-with-cartesia/capability-guides/volume-speed-emotion",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ssml",
+      "label": "Cartesia SSML tags guide",
+      "url": "https://docs.cartesia.ai/build-with-cartesia/capability-guides/ssml-tags",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "pronunciation",
+      "label": "Cartesia custom pronunciation guide",
+      "url": "https://docs.cartesia.ai/build-with-cartesia/capability-guides/custom-pronunciations",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "advanced",
+      "label": "Cartesia advanced capabilities guide",
+      "url": "https://docs.cartesia.ai/build-with-cartesia/capability-guides/advanced-capabilities",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "voice-guide",
+      "label": "Cartesia choosing a voice guide",
+      "url": "https://docs.cartesia.ai/build-with-cartesia/capability-guides/choosing-a-voice",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "launch",
+      "label": "Cartesia Sonic 3.6 launch post",
+      "url": "https://www.cartesia.ai/blog/sonic-3.6",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "cekura",
+      "label": "Cekura independent Sonic 3.6 TTS benchmark",
+      "url": "https://benchmarks.cekura.ai/text-to-speech/cartesia-sonic-3-6",
+      "date": "2026-10-28",
+      "kind": "independent"
+    },
+    {
+      "id": "hf-cartesia",
+      "label": "Cartesia's model listing on Hugging Face",
+      "url": "https://huggingface.co/models?author=cartesia&sort=modified",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "github-cartesia",
+      "label": "Cartesia GitHub organization, checked for a Sonic 3.6 model repository",
+      "url": "https://github.com/cartesia-ai",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

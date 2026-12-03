@@ -1,0 +1,256 @@
+{
+  "models": [
+    "kimodo-soma-rp-v1.1"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Kimodo-SOMA-RP-v1.1 is a controllable SOMA motion model for common human actions; keep prompts focused, use sparse constraints for precision, and inspect results for prompt misses and foot skating.",
+  "describes": {
+    "kimodo-soma-rp-v1.1": {
+      "name": "Kimodo-SOMA-RP-v1.1",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For general SOMA motion generation, NVIDIA recommends the RP line: v1.1 uses the 700-hour Bones Rigplay set, while SOMA-SEED-v1.1 uses 288 hours of public mocap and is described as less capable.",
+      "source": "nvidia-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A strong fit when text needs spatial control: it combines motion prompts with full-body pose, hand or foot end-effector, and root-path or waypoint constraints.",
+      "source": "nvidia-model-card",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The training mix covers locomotion, gestures, everyday activities, common object interactions, videogame combat, dancing, and several recognizable motion styles.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with the corrected v1.2 reference, v1.1 is not a fair benchmark comparator: some BONES-SEED test sequences leaked into its training set, so its benchmark rows are not fully comparable.",
+      "source": "nvidia-results",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prompt following is imperfect and the model has no scene awareness; naming a prop or contact event does not make it reason about the surrounding object.",
+      "source": "nvidia-model-card",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Foot skating can remain, and unprocessed output may miss exact constraint targets; post-processing helps when contact or constraint accuracy matters.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It outputs skeletal motion for the SOMA skeleton, not a finished rendered character, and is designed for realistic rather than cartoon or physically implausible motion.",
+      "source": "nvidia-model-card",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an r/TopologyAI tryout discussion, commenters found basic actions more reliable than complex contact or two-person prompts, which could fall back to a walk or produce no motion; the thread's advice was to simplify and vary guidance or seed.",
+      "source": "reddit-topology",
+      "date": "2026-03-29",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start each prompt with “A person…”; NVIDIA says this makes the subject and motion intent clearer and matches the training prompt style.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep each prompt to one or at most two behaviors; split a longer action sequence into separate prompt segments.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use medium detail: avoid both a vague one-word action and a long list of body-part instructions.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prefer actions represented in the training mix; prompts for unfamiliar action categories are more likely to give poor results.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Make each segment in a prompt sequence understandable on its own: repeat the subject and current action instead of relying on shorthand such as “Then the person stops.”",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a required path, pose, or hand/foot contact, add the matching kinematic constraint instead of relying on extra prose alone.",
+      "source": "nvidia-model-card",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the text and constraints consistent; when they compete, adjust text and constraint guidance weights to shift which one the model follows more closely.",
+      "source": "nvidia-generation-parameters",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe physical motion in neutral terms, such as slow shuffled steps, rather than relying on demographic adjectives that may trigger stereotyped movement.",
+      "source": "nvidia-model-card",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Each prompt is limited to 10 seconds; longer actions need multiple segments.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a multi-prompt sequence, the next segment starts by transitioning from the previous motion, so its new action has less than the full segment duration to develop.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use sparse constraints: keep fewer than 20 keyframes per constraint type, except for dense 2D root paths.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Contradictory text and constraints can produce artifacts or cause the model to ignore constraints.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Benchmark reproductions can report different foot-skate values when TF32 is enabled; NVIDIA recomputed the v1.1 results with TF32 disabled and updated its scripts to force that setting.",
+      "source": "github-issue-52",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Kimodo CLI / Interactive Demo",
+      "values": {
+        "model": "Kimodo-SOMA-RP-v1.1"
+      },
+      "note": "Select this exact version explicitly; the CLI and demo now default to the latest SOMA-RP release, v1.2.",
+      "source": "nvidia-changelog",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Kimodo CLI",
+      "values": {
+        "diffusion_steps": 100,
+        "duration_seconds": 5
+      },
+      "note": "The CLI documents 100 denoising steps and a 5-second duration as defaults.",
+      "source": "nvidia-cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Kimodo CLI / Python API / Interactive Demo",
+      "values": {
+        "cfg_type": "separated",
+        "cfg_weight": "[2.0, 2.0]"
+      },
+      "note": "The documented example separates text and constraint guidance at 2.0 each; tune the pair when those goals compete.",
+      "source": "nvidia-generation-parameters",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Kimodo CLI / Python API / Interactive Demo",
+      "values": {
+        "post_processing": true
+      },
+      "note": "Enable when foot-contact accuracy or hitting constraints is a priority.",
+      "source": "nvidia-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nvidia-repo",
+      "label": "Official Kimodo repository and model comparison",
+      "url": "https://github.com/nv-tlabs/kimodo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-model-card",
+      "label": "NVIDIA Hugging Face model card for Kimodo-SOMA-RP-v1.1",
+      "url": "https://huggingface.co/nvidia/Kimodo-SOMA-RP-v1.1",
+      "date": "2026-04-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-best-practices",
+      "label": "NVIDIA Kimodo prompting, constraints, and limitations guide",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/key_concepts/limitations.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-generation-parameters",
+      "label": "NVIDIA Kimodo generation parameters guide",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/user_guide/configuration.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-cli",
+      "label": "NVIDIA Kimodo command-line interface guide",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/user_guide/cli.html",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-changelog",
+      "label": "Official Kimodo changelog, including the v1.2 default and split correction",
+      "url": "https://github.com/nv-tlabs/kimodo/blob/main/CHANGELOG.md",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-results",
+      "label": "NVIDIA Kimodo benchmark results and the v1.1 split caveat",
+      "url": "https://research.nvidia.com/labs/sil/projects/kimodo/docs/benchmark/results.html",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "github-issue-52",
+      "label": "Kimodo GitHub issue confirming the TF32 benchmark correction",
+      "url": "https://github.com/nv-tlabs/kimodo/issues/52",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-topology",
+      "label": "r/TopologyAI community tryout discussion of Kimodo text-to-motion results",
+      "url": "https://www.reddit.com/r/TopologyAI/comments/1s6jshw/texttomotion_is_wild_stylized_animations_with/",
+      "date": "2026-03-29",
+      "kind": "community"
+    }
+  ]
+}

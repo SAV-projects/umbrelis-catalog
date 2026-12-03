@@ -1,0 +1,169 @@
+{
+  "models": [
+    "livekit-multilingual-turn-detector"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "This transcript-only 14-language turn detector is especially useful for structured spoken fields; LiveKit now deprecates the text path in favor of its audio detector.",
+  "describes": {
+    "livekit-multilingual-turn-detector": {
+      "name": "LiveKit Multilingual Turn Detector",
+      "released": "2026-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Within LiveKit's text-detector family, the multilingual variant is recommended even for English-only use; its model card says distillation and expanded training make it more accurate across supported languages than the deprecated English-only model.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is particularly useful for dictating addresses, phone numbers, email addresses, and credit-card numbers, where pauses between segments need not mean the user is done; v0.4.1 reports a 39.23% relative gain on structured inputs over its prior version.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Text-only input cannot use pauses, intonation, or emphasis; LiveKit contrasts this with its audio detector's acoustic cues and shows it holding through a mid-turn pause that makes the text detector commit early.",
+      "source": "lk-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a six-recording offline Turkish study, TurnTurk-GPT outperformed LiveKit's multilingual detector on recording- and speaker-disjoint splits; at pause moments LiveKit was near chance (AP 0.530 versus 0.477 random). This is Turkish-specific evidence.",
+      "source": "turnturk",
+      "date": "2026-11-03",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use it as an end-of-turn classifier, not a reply writer: it estimates the probability that <|im_end|> is the next token.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Feed it recent, role-labeled STT conversation history in the Qwen chat-template format; the model uses up to 6 turns and truncates the input to 128 tokens.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Leave the newest user message open by omitting its closing <|im_end|>; the model scores whether that token should come next.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pass live STT transcript text, not raw audio; the model card warns that differences between deployment and training STT output formats can reduce prediction quality.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set STT to a supported language when known: English, Spanish, French, German, Italian, Portuguese, Dutch, Chinese, Japanese, Korean, Indonesian, Turkish, Russian, or Hindi. The STT-reported language selects the detector's per-language threshold.",
+      "source": "lk-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The multilingual integration normalizes text before inference: NFKC Unicode normalization, lowercasing, punctuation removal except apostrophes and hyphens, and whitespace collapsing.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a panel score, higher <|im_end|> probability means the user likely finished and lower probability means they likely continue; per-language thresholds turn the score into a binary decision.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The plugin repository marks this text detector deprecated and directs new LiveKit Agents code to the built-in audio TurnDetector, which replaces both English and multilingual text models.",
+      "source": "lk-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The text detector needs live STT. With audio-native realtime models that only return transcripts after a turn, add a separate STT service and disable the realtime model's own turn detection; the extra STT adds cost.",
+      "source": "lk-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card lists 14 supported languages and says performance outside them is undefined; confirm the STT reports the intended supported language instead of assuming 'multilingual' means any language.",
+      "source": "lk-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The text detector has no model parameters in LiveKit's current docs; use AgentSession endpointing options to adjust waiting time rather than looking for a text-model threshold setting.",
+      "source": "lk-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "LiveKit Agents (Python)",
+      "values": {
+        "endpointing.mode": "dynamic",
+        "endpointing.min_delay": 0.5,
+        "endpointing.max_delay": 3,
+        "endpointing.alpha": 0.9
+      },
+      "note": "These are AgentSession endpointing controls, not detector parameters. Dynamic mode adapts within the min/max bounds using session pause statistics and suits most conversations; Python delay values are seconds.",
+      "source": "lk-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "LiveKit Agents (Node.js)",
+      "values": {
+        "endpointing.mode": "dynamic",
+        "endpointing.min_delay": 500,
+        "endpointing.max_delay": 3000,
+        "endpointing.alpha": 0.9
+      },
+      "note": "These are AgentSession endpointing controls, not detector parameters. Dynamic mode adapts within the min/max bounds using session pause statistics and suits most conversations; Node.js delay values are milliseconds.",
+      "source": "lk-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lk-docs",
+      "label": "LiveKit turn detector integration guide",
+      "url": "https://docs.livekit.io/agents/logic/turns/turn-detector/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "lk-card",
+      "label": "LiveKit multilingual turn detector model card, pinned revision",
+      "url": "https://huggingface.co/livekit/turn-detector/blob/ec32f95cb9d48777d8b44c8d57a58904b67cfe61/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "lk-repo",
+      "label": "LiveKit Agents text turn-detector plugin repository README",
+      "url": "https://github.com/livekit/agents/blob/main/livekit-plugins/livekit-plugins-turn-detector/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "turnturk",
+      "label": "TurnTurk-GPT: Text-Based Turn-Taking Prediction for Turkish, v2 evaluation",
+      "url": "https://arxiv.org/html/2610.42010v2",
+      "date": "2026-11-03",
+      "kind": "independent"
+    }
+  ]
+}

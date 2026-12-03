@@ -1,0 +1,200 @@
+{
+  "models": [
+    "porcupine"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical notes for Porcupine wake-word design, sensitivity tuning, and SDK integration.",
+  "describes": {
+    "porcupine": {
+      "name": "Porcupine",
+      "released": "2020-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Picovoice's benchmark, at one false alarm per 10 hours and 10 dB SNR, Porcupine accepted 97.3% of activations versus 68.1% for Snowboy and 48.0% for PocketSphinx; it used 0.6% CPU on Raspberry Pi 5 32-bit.",
+      "source": "vendor-benchmark",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A custom wake phrase can be trained by typing it; Picovoice says this needs no training recordings or machine-learning pipeline and produces a model in seconds.",
+      "source": "vendor-product",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Wake-word inference runs on-device; Picovoice says microphone audio is not transmitted and detection adds no network latency.",
+      "source": "vendor-product",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Porcupine's role is wake-word detection; Picovoice positions Rhino for understanding natural-language commands after activation.",
+      "source": "vendor-product",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Similar-sounding phrases are hard to distinguish. Lowering sensitivity can reduce false accepts, but raises misses and can increase rejection of accented speech in noisy conditions.",
+      "source": "vendor-faq",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat the input string as the spoken wake phrase itself: training learns that target phrase, while inference processes incoming audio frames.",
+      "source": "vendor-python-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose a distinctive phrase with at least six phonemes; Picovoice says short phrases are harder to detect and more prone to false positives.",
+      "source": "vendor-product",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use varied sounds and a mix of vowel sounds to give the wake phrase a more distinct acoustic signature.",
+      "source": "vendor-tips",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Avoid names, common commands, and phrases that resemble everyday conversation; Picovoice says these can cause unintended activations.",
+      "source": "vendor-product",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Avoid long multi-word phrases; Picovoice says they are cumbersome and can give users a poor experience.",
+      "source": "vendor-tips",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the desired wake word is a short single word, prefix it with a brief cue such as “Hey” or “OK” to add phonemes and make activation intent clearer.",
+      "source": "vendor-tips",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Select the language that matches the spoken phrase before training the model.",
+      "source": "vendor-sdk-intro",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the Console's phrase validation and microphone test on a candidate before training and downloading its model.",
+      "source": "vendor-sdk-intro",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "A valid AccessKey is required to initialize the SDK and usage is plan-limited. Picovoice's current general FAQ says the Free Trial is one-time and no personal or non-commercial plan is available.",
+      "source": "vendor-general-faq",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A custom .ppn keyword model is platform-specific; a model trained for Raspberry Pi cannot run on Android. Train and download it for the deployment platform.",
+      "source": "vendor-sdk-intro",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python API expects single-channel, 16-bit linear PCM at its reported sample rate and exact frame length; use the values exposed by the initialized engine.",
+      "source": "vendor-python-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a non-English phrase, pass the corresponding .pv language model through model_path; the built-in default does not select that language for you.",
+      "source": "vendor-python-quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Picovoice Porcupine SDK (Python)",
+      "values": {
+        "sensitivities": "[0.5]"
+      },
+      "note": "The API defaults to 0.5 per keyword. Higher sensitivity reduces misses at the cost of more false alarms.",
+      "source": "vendor-python-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-benchmark",
+      "label": "Picovoice benchmark comparison and methodology",
+      "url": "https://picovoice.ai/improve-wake-word-accuracy/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-product",
+      "label": "Porcupine Wake Word product guide",
+      "url": "https://picovoice.ai/products/voice/wake-word/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-sdk-intro",
+      "label": "Porcupine SDK introduction and custom phrase workflow",
+      "url": "https://picovoice.ai/docs/porcupine/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-tips",
+      "label": "Picovoice guide to choosing a wake word",
+      "url": "https://picovoice.ai/docs/choose-voice-commands/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-faq",
+      "label": "Porcupine FAQ on sensitivity, accuracy, and similar pronunciations",
+      "url": "https://picovoice.ai/docs/faq/porcupine/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-python-api",
+      "label": "Porcupine Python API reference",
+      "url": "https://picovoice.ai/docs/api/porcupine-python/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-python-quickstart",
+      "label": "Porcupine Python quick start, including non-English models",
+      "url": "https://picovoice.ai/docs/quick-start/porcupine-python/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-general-faq",
+      "label": "Current Picovoice FAQ on AccessKeys, trial limits, and personal use",
+      "url": "https://picovoice.ai/docs/faq/general/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-repo",
+      "label": "Picovoice Porcupine SDK repository",
+      "url": "https://github.com/Picovoice/porcupine",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

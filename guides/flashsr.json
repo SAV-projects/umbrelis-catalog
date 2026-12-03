@@ -1,0 +1,112 @@
+{
+  "models": [
+    "flashsr"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical notes for YatharthS’s 16→48 kHz FlashSR audio upsampler.",
+  "describes": {
+    "flashsr": {
+      "name": "FlashSR",
+      "released": "2025-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For fast, compact 16→48 kHz upsampling, the vendor reports 200–400× real-time at 2 MB for PyTorch or 500 KB for ONNX, versus under 20× and roughly 200–700+ MB for ClearerVoice and Resemble-Enhance.",
+      "source": "hf-card",
+      "date": "2025-12-26",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On a same-information 16 kHz comparison over 527 held-out VCTK speech utterances, FlashSR scored worse 12–24 kHz LSD than VyvoUp (11.72 dB vs 9.81; lower is better), while their measured real-time factors were nearly equal. This is a speech benchmark, not a general-audio test.",
+      "source": "vyvoup-bench",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "The documented API is waveform-in/waveform-out; do not invent a semantic text prompt. Pass audio to the upsampler.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Resample the source to 16 kHz before inference; the repository example loads it with librosa at sr=16000.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The independent evaluator reports that the official wrapper peak-normalizes each clip and separately reports RMS-aligned diagnostics.",
+      "source": "vyvoup-bench",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "PyTorch",
+      "values": {
+        "input_sample_rate_hz": 16000,
+        "output_sample_rate_hz": 48000,
+        "dtype": "float16"
+      },
+      "note": "The repository example casts both the model and input waveform to half precision, then plays the output at 48 kHz.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ONNX Runtime",
+      "values": {
+        "input_sample_rate_hz": 16000,
+        "output_sample_rate_hz": 48000
+      },
+      "note": "The repository example feeds input audio_values, reads output reconstruction, and loads model.onnx from the onnx subfolder.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ONNX Runtime streaming",
+      "values": {
+        "input_sample_rate_hz": 16000,
+        "chunk_size_samples": 4000,
+        "output_chunk_samples": 12000,
+        "output_sample_rate_hz": 48000
+      },
+      "note": "The repository example maps 4,000 input samples to 250 ms and requests 12,000 output samples for the same 250 ms.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "YatharthS FlashSR model card",
+      "url": "https://huggingface.co/YatharthS/FlashSR",
+      "date": "2025-12-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-readme",
+      "label": "YatharthS official FlashSR repository and inference README",
+      "url": "https://github.com/ysharma3501/FlashSR",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vyvoup-bench",
+      "label": "VyvoUp model card with pinned FlashSR comparison on held-out VCTK speech",
+      "url": "https://huggingface.co/kadirnar/VyvoUp",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

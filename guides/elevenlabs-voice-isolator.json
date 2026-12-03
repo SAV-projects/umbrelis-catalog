@@ -1,0 +1,172 @@
+{
+  "models": [
+    "elevenlabs-voice-isolator"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Send a recording through Voice Isolator to reduce background sound around speech, then compare the result with the original; text prompts and creative generation controls are not part of the documented interface.",
+  "describes": {
+    "elevenlabs-voice-isolator": {
+      "name": "ElevenLabs Voice Isolator"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use it for dialogue extraction from noisy audio or video: its documented job is to pull speech from background noise, music, and ambient sounds.",
+      "source": "voice-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On one 15-second speech-and-music fixture, RealTest recorded 99.9% duration retention and 8.36 seconds of server wait, faster than Cleanvoice (71.59 seconds) and Auphonic (38.67 seconds); it did not repeat the test.",
+      "source": "realtest",
+      "date": "2026-11-04",
+      "kind": "independent"
+    },
+    {
+      "text": "Choose this when the target is cleaned speech: the vendor describes Speech to Text as transcription and Voice Changer as voice conversion, separate tasks from isolation.",
+      "source": "quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Do not treat it as a dedicated music stem separator: ElevenLabs says it is not specifically optimized to isolate vocals from music and results depend on the content.",
+      "source": "voice-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For crosstalk-heavy speaker isolation, evidence is limited: a VoxLock model-card benchmark reported 43.79% WER and 144.6 background words per minute for Voice Isolator on only the seven Krisp clips with most background speech, so do not generalize those scores to ordinary cleanup.",
+      "source": "hf-voxlock",
+      "date": "2026-10-12",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a text prompt: the API requires an audio file and documents no prompt field; its optional request parameters are file_format and preview_b64.",
+      "source": "api-ref",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Provide a supported file: the overview lists AAC, AIFF, OGG, MP3, OPUS, WAV, FLAC, and M4A audio, plus MP4, AVI, MKV, MOV, WMV, FLV, WEBM, MPEG, and 3GPP video.",
+      "source": "voice-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the app, upload or drag in a file or record with the microphone, click “Isolate voice,” then play the result in-app or download it.",
+      "source": "product-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For noisy audio destined for transcription, isolate it first and pass the output to Speech to Text; the developer skill documents that sequence.",
+      "source": "official-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The documented limit is 500 MB or one hour per file; shorten or split inputs above either limit.",
+      "source": "voice-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not label encoded audio as pcm_s16le_16: that option requires raw 16-bit, 16 kHz mono, little-endian PCM, and invalid formats can return 422; keep the default for encoded files.",
+      "source": "api-ref",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the untouched original and compare it with the isolated file: speech can be clipped or changed, and meaningful sounds can be removed along with noise.",
+      "source": "stanford-guide",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ElevenLabs API",
+      "values": {
+        "file_format": "other"
+      },
+      "note": "Documented default for encoded audio waveforms.",
+      "source": "api-ref",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs API",
+      "values": {
+        "file_format": "pcm_s16le_16"
+      },
+      "note": "Use only for raw 16-bit PCM at 16 kHz, mono, little-endian input; the API docs say this has lower latency than encoded audio.",
+      "source": "api-ref",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "voice-docs",
+      "label": "ElevenLabs Voice Isolator capability guide",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/voice-isolator",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "product-guide",
+      "label": "ElevenLabs Voice Isolator app guide",
+      "url": "https://elevenlabs.io/docs/eleven-creative/audio-tools/voice-isolator",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "quickstart",
+      "label": "ElevenLabs Voice Isolator API quickstart",
+      "url": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/voice-isolator",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-ref",
+      "label": "ElevenLabs Audio Isolation API reference",
+      "url": "https://elevenlabs.io/docs/api-reference/audio-isolation/convert?explorer=true",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-skill",
+      "label": "ElevenLabs Voice Isolator agent skill in the official plugin repository",
+      "url": "https://github.com/elevenlabs/plugin/blob/main/skills/general/voice-isolator/SKILL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-voxlock",
+      "label": "VoxLock model card reporting its limited Krisp benchmark comparison with ElevenLabs Voice Isolator",
+      "url": "https://huggingface.co/arbazsiddiqui/voxlock",
+      "date": "2026-10-12",
+      "kind": "independent"
+    },
+    {
+      "id": "realtest",
+      "label": "RealTest voice isolation comparison report and single-run fixture results",
+      "url": "https://realtest.org/tasks/voice-isolator/",
+      "date": "2026-11-04",
+      "kind": "independent"
+    },
+    {
+      "id": "stanford-guide",
+      "label": "Stanford Law AI Learning Hub guide to reviewing cleaned recordings",
+      "url": "https://ailearninghub.law.stanford.edu/elevenlabs-voice-and-audio/working-with-recordings/",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

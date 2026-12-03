@@ -1,0 +1,192 @@
+{
+  "models": [
+    "heygen-pdf-to-video"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "HeyGen’s PDF workflow builds reviewable narrated scenes from a document, with separate paths for uploading an existing presentation or generating a new one.",
+  "describes": {
+    "heygen-pdf-to-video": {
+      "name": "HeyGen PDF to Video"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with basic converters that hold each PDF page on screen for a timer, HeyGen says it extracts key points and builds a scene-by-scene script with narration and visuals.",
+      "source": "heygen-pdf-tool",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The PDF workflow lets you review the generated script before rendering.",
+      "source": "heygen-pdf-tool",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Studio, each narration segment maps to a slide and can be rewritten, shortened, expanded, or adjusted for clarity and tone.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "PDF uploads lack two options available with PPT/PPTX: using speaker notes as the script and importing slide content as editable elements.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Name the presentation subject and what it should cover.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the intended audience.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "State what outcome viewers should leave with.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify the tone you want.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Say how much detail the presentation should include.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Avoid a topic-only prompt; add context about the audience, goal, and style.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Uploads are limited to 50 slides; if a deck is longer, only its first 50 slides are uploaded to Studio.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upload limit is 50 MB; an oversized file may trigger the error “Input PDF Too Long.”",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The source types differ by path: uploading an existing presentation accepts PPT, PPTX, or PDF; generating a new presentation accepts PDF or DOCX documents, or a text prompt.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "HeyGen PPT/PDF to Video",
+      "values": {
+        "ai_text_handling": "Generate, Condense, or Preserve"
+      },
+      "note": "Choose how text from the uploaded file is used.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "HeyGen PPT/PDF to Video",
+      "values": {
+        "ai_image_handling": "Keep existing images or generate new ones"
+      },
+      "note": "Choose whether to retain images from the source file or create replacements.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "HeyGen PPT/PDF to Video",
+      "values": {
+        "generate_script_with_ai": true
+      },
+      "note": "When enabled, configure script goal, length per slide, audience, tone, language, and additional instructions.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "HeyGen PPT/PDF to Video",
+      "values": {
+        "number_of_slides": "Select in the UI",
+        "text_density": "Select in the UI"
+      },
+      "note": "Set how many slides to generate and how much text each slide should contain.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "HeyGen PPT/PDF to Video",
+      "values": {
+        "audience": "Select in the UI",
+        "tone": "Select in the UI",
+        "language": "Select in the UI"
+      },
+      "note": "Tailor the presentation and delivery for the selected audience, tone, and language.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "HeyGen PPT/PDF to Video",
+      "values": {
+        "avatar_selection": "Choose before generation"
+      },
+      "note": "The avatar appears as a circular overlay in scenes and can be replaced later.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "HeyGen PPT/PDF to Video",
+      "values": {
+        "resolution": "720p, 1080p, or 4K, depending on plan",
+        "frame_rate_fps": "25, 30, or 60",
+        "format": "MP4",
+        "watermark": "Enable or disable"
+      },
+      "note": "These are export controls.",
+      "source": "heygen-help-pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "heygen-help-pdf",
+      "label": "HeyGen Help Center: PPT/PDF to Video",
+      "url": "https://help.heygen.com/en/articles/13007313-ppt-pdf-to-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "heygen-pdf-tool",
+      "label": "HeyGen PDF to Video product page",
+      "url": "https://www.heygen.com/tool/pdf-to-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

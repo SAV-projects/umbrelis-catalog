@@ -1,0 +1,286 @@
+{
+  "models": [
+    "flux-3-image-klein"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Recent HF/Reddit posts did not establish a consensus for this guide; BFL recommends prompt upsampling.",
+  "describes": {
+    "flux-3-image-klein": {
+      "name": "FLUX 3 Image Klein",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "BFL's README reports Klein on the open-weight quality/speed Pareto frontier for text-to-image and editing, based on internal Elo and median latency at 1 MP.",
+      "source": "bfl-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In SpicyAPI's same-prompt examples, Klein drew the requested 3+2 raised fingers and five-balloon count/colors; the FLUX.2 Klein variants each missed one count detail across the two examples. It was one output per prompt, not a ranking.",
+      "source": "spicy-review",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "In SpicyAPI's snowy-cabin edit, Klein kept the cabin red and made the lake visibly frozen; 9B changed the cabin color, while 4B made the lake look snow-covered instead of clearly frozen. One run per model.",
+      "source": "spicy-review",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In SpicyAPI's watercolor restyle prompt, Klein stayed closest to the photo while FLUX.2 Klein 4B/9B made stronger watercolor; the review says Klein is a weaker choice when a strong style jump matters.",
+      "source": "spicy-review",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "On Fuser, Klein's default prompt expansion added a stray quotation mark to each of three dense-poster runs, while full FLUX 3 Image printed the supplied text exactly; with expansion off, Klein rendered those test strings exactly.",
+      "source": "fuser-review",
+      "date": "2026-10-23",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Keep the prompt upsampler enabled for ordinary requests; Klein is trained on full-scene captions, and short prompts sent directly to the image model produce generic output.",
+      "source": "bfl-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give the expanded caption framing, subject, background, lighting, and any important colors, materials, and positions.",
+      "source": "hf-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use this starting order for a scene caption: image type and medium, subject and action, setting, light, then framing and details; move the most important part earlier when needed.",
+      "source": "bfl-prompt-building",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an edit, provide the reference and describe the desired finished image with the change folded into the caption; references anchor content but do not lock the composition.",
+      "source": "hf-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multiple references, identify each in order as <ref_image_0>, <ref_image_1>, and state what each one contributes.",
+      "source": "hf-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If another LLM or upsampler already produced the full caption, remove Klein's built-in upsampler so the caption is not expanded twice.",
+      "source": "hf-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For exact counts, write the quantities and colors explicitly, then check several outputs; SpicyAPI's one-run examples got the counts right but missed how balloon strings were tied.",
+      "source": "spicy-review",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "For a layout, tag each element in the caption with <id> and append a JSON element list using [top, left, bottom, right] coordinates on a 0-1000 grid.",
+      "source": "bfl-bbox",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set the intended aspect ratio before laying out boxes, because the normalized grid stretches with the frame.",
+      "source": "bfl-bbox",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a panel sheet, give each panel an outer box and use inner boxes for figures, backgrounds, and text; describe how the elements relate in the caption too.",
+      "source": "bfl-layout",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For panel lettering, quote the exact words with intended case and punctuation, then give each text block its own box with placement and type style.",
+      "source": "bfl-layout",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe style attributes such as palette, stroke, and texture instead of naming a specific artwork.",
+      "source": "hf-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a Diffusers result surprises you, request the returned prompt to inspect the full caption that the upsampler sent to the image model.",
+      "source": "hf-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Prompt-expansion defaults vary by host: SpicyAPI's reviewed interface had expansion off, and its tests found enabling it improved strong text-to-image prompt compliance.",
+      "source": "spicy-review",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "Do not raise CFG on ComfyUI's distilled workflow; it stays at 1 and higher values do not help. The Base checkpoint uses different settings, including 50 steps and CFG 3.5 for text-to-image.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's Klein templates require version 0.41.0 or later (also available in the 0.41.1 backport); older installs may lack the templates or required nodes.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Bounding boxes guide placement and scale, not clipping; elements can extend outside their boxes and edits can change content outside the requested region.",
+      "source": "bfl-bbox",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "BFL reports that new elements in boxes around 40 x 25 pixels often did not appear; give small objects and text more space.",
+      "source": "bfl-bbox",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Rendered text may be inaccurate or distorted; verify every title, caption, and label in a finished panel.",
+      "source": "hf-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "BFL API",
+      "values": {
+        "checkpoint": "distilled",
+        "steps": 16,
+        "prompt_upsampler": "automatic"
+      },
+      "note": "The endpoint serves distilled Klein; 16 steps is its default and the API runs prompt upsampling automatically.",
+      "source": "bfl-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "checkpoint": "distilled",
+        "steps": 16,
+        "cfg": 1,
+        "prompt_upsampler": true,
+        "precision": "INT8 ConvRot"
+      },
+      "note": "The distilled template allows 4-16 steps and defaults to 16; CFG stays at 1. The shipped INT8 build saves memory. ComfyUI says BF16 with more than 24 GB VRAM follows long prompts more closely.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Base)",
+      "values": {
+        "checkpoint": "base",
+        "steps": 50,
+        "cfg": 3.5,
+        "prompt_upsampler": true,
+        "precision": "INT8 ConvRot"
+      },
+      "note": "The Base text-to-image template defaults to 50 steps and CFG 3.5 with the prompt upsampler on. Its default INT8 build uses less memory; with more than 24 GB VRAM, ComfyUI says BF16 follows long prompts more closely.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bfl-klein",
+      "label": "Black Forest Labs developer guide for FLUX 3 Image Klein; read 2026-11-09",
+      "url": "https://docs.bfl.ai/flux_3/flux3_image_klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-repo",
+      "label": "Black Forest Labs reference inference repository README; read 2026-11-09",
+      "url": "https://github.com/black-forest-labs/flux-3-image-klein/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-klein",
+      "label": "Black Forest Labs FLUX 3 Image Klein model card on Hugging Face; read 2026-11-09",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-prompt-building",
+      "label": "Black Forest Labs FLUX 3 Image Building a Good Prompt guide; read 2026-11-09",
+      "url": "https://docs.bfl.ai/guides/prompting_unified_building",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-layout",
+      "label": "Black Forest Labs FLUX 3 Image Layout prompts guide; read 2026-11-09",
+      "url": "https://docs.bfl.ai/guides/prompting_layout",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-bbox",
+      "label": "Black Forest Labs Bounding boxes guide; read 2026-11-09",
+      "url": "https://docs.bfl.ai/flux_3/flux3_image_bounding_boxes",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-docs",
+      "label": "ComfyUI FLUX 3 Image Klein workflow documentation; read 2026-11-09",
+      "url": "https://docs.comfy.org/tutorials/flux/flux-3-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "spicy-review",
+      "label": "SpicyAPI Engineering same-prompt FLUX 3 Klein vs FLUX.2 Klein 4B/9B review; published 2026-10-26, one output per prompt",
+      "url": "https://spicyapi.ai/blog/flux-3-klein-vs-flux-2-klein",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "id": "fuser-review",
+      "label": "Fuser FLUX.3 Klein vs full FLUX.3 comparison; tests and last verified 2026-10-23",
+      "url": "https://fuser.studio/articles/flux-3-klein-vs-flux-3-image",
+      "date": "2026-10-23",
+      "kind": "independent"
+    },
+    {
+      "id": "hf-anatomy",
+      "label": "Hugging Face discussion #36, user reports difficulty getting petite female body types; opened 2026-11-06",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein/discussions/36",
+      "date": "2026-11-06",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-edit",
+      "label": "r/StableDiffusion discussion of a recent image-edit test; mixed user responses, posted 2026-11-07",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1xpwnro/why_are_all_the_newly_released_image_edit_models/",
+      "date": "2026-11-07",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "models": [
+    "claude-sonnet-5.5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Fast, cost-efficient Sonnet for well-scoped coding and knowledge work; match effort to the task, state scope and completion criteria, and reserve Opus for the hardest open-ended judgment.",
+  "describes": {
+    "claude-sonnet-5.5": {
+      "name": "Claude Sonnet 5.5"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Anthropic describes Sonnet 5.5 as strongest at well-scoped everyday tasks, bug fixes, and polished documents, slides, and spreadsheets, positioning it as a faster, lower-cost complement to Opus 5.5.",
+      "source": "anthropic-system-card",
+      "date": "2026-10-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "At Medium effort, Anthropic reports 70.6% on Terminal-Bench 4.0 versus Sonnet 5's 10.3%, for less than one-tenth of Sonnet 5's task cost.",
+      "source": "anthropic-release",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "On FrontierCode at High effort, Anthropic reports a 10-point gain over Sonnet 5 at the same effort for about one-fifteenth of its task cost.",
+      "source": "anthropic-release",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "On GDPval-AA, Anthropic reports Sonnet 5.5 nearly level with Opus 5.5 and about 400 points above Sonnet 5.",
+      "source": "anthropic-release",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "A recent r/ClaudeAI thread summary describes community consensus for Sonnet 5.5 on well-defined implementation and usage savings, with Opus preferred for bigger pushes and edge-case judgment; this is informal user experience, not a controlled comparison.",
+      "source": "reddit-consensus",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Anthropic says Opus 5.5 remains stronger at complex, open-ended work that requires sustained, careful judgment.",
+      "source": "anthropic-release",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose effort for the workload: start at Medium for well-specified agentic coding or multistep tool use, High for harder or longer work, and Low or Medium for latency-sensitive chat; recalibrate rather than carrying over Sonnet 5 settings.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "State scope, what counts as done, and when to stop; at Low or Medium it may check in before finishing, while higher effort or open-ended requests can prompt unrequested additions.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For larger coding work, give explicit acceptance criteria and split implementation into smaller steps; recent r/ClaudeAI discussion says this helps with details and edge cases Sonnet may miss on bigger pushes.",
+      "source": "reddit-consensus",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "If an open-ended request is meant to produce ideas or a plan, say so and tell it to stop there until asked to build or change something.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For facts that may have changed, provide a search tool and explicitly ask it to check current sources; remove instructions such as 'minimize tool calls' that discourage search.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For code changes, require a real test, build, or type-check before it reports completion, especially at Low effort.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-step tasks that need JSON, use structured outputs with adaptive thinking and ask it to think the problem through before answering; use Xhigh when highest accuracy is worth the extra tokens.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long tool-using turns shown in a user panel, request brief updates at predictable points and render progress-update thinking blocks; text-only panels can otherwise appear silent between calls.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Ask for a concise explanation or action summary, not the model's private reasoning; the latter can trigger a reasoning-extraction refusal.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For dense charts, provide crop, zoom, or code-analysis tools; Anthropic reports these improve chart reading more than raising effort alone.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The API rejects thinking.type='disabled'; use 'between_tools' only at High effort or below. It returns 400 at Xhigh or Max, and without tools it answers without thinking first.",
+      "source": "anthropic-changes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API returns 400 if temperature, top_p, or top_k is set; omit these sampling parameters.",
+      "source": "anthropic-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Forced tool_choice values 'any' and 'tool' return 400; use 'auto' with strict tool use when you need constrained tool inputs.",
+      "source": "anthropic-changes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Thinking blocks are bound to the model and conversation history. Pass them back unchanged; editing earlier turns before replaying them can cause a 400 error.",
+      "source": "anthropic-changes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With the default display setting, progress-update thinking blocks can have empty text; a panel that renders only text blocks can look silent without an API error.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With structured outputs at Low or Medium effort, thinking can consume max_tokens; treat stop_reason='max_tokens' as failure and retry even if the returned text looks like valid JSON.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Anthropic's FrontierCode evaluation, Sonnet 5.5 scored lower at Max than Xhigh; the report linked this to extra review subagents and out-of-scope edits, so maximum effort is not automatically best.",
+      "source": "anthropic-release",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "A Hugging Face entry titled Claude-Sonnet-5.5 lists an 8B-parameter Qwen3 GGUF while its prose claims unchanged Claude weights; the page metadata alone does not verify that claim, so do not infer Anthropic provenance from the name.",
+      "source": "hf-listing",
+      "date": "2026-10-28",
+      "kind": "community"
+    },
+    {
+      "text": "GitHub reports describe Claude Code's code-review plugin returning a clean no-issues result while skipping reviewer agents; later investigation in the same thread points to earlier CLI/action changes predating Sonnet 5.5. Check actual reviewer calls and transcripts rather than attributing this to the model alone.",
+      "source": "github-review-issue",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Claude API",
+      "values": {
+        "model": "claude-sonnet-5-5"
+      },
+      "note": "Anthropic's model ID for the API.",
+      "source": "anthropic-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "output_config.effort": "high"
+      },
+      "note": "API default and general starting point; effort controls the balance of quality, latency, and token use.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "output_config.effort": "medium"
+      },
+      "note": "Start here for well-specified agentic coding and multistep tool use; raise to High for harder or longer tasks.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude apps / Claude Code",
+      "values": {
+        "effort": "medium"
+      },
+      "note": "These surfaces default to Medium; the Claude Platform API defaults to High.",
+      "source": "anthropic-release",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking.type": "between_tools",
+        "output_config.effort": "high"
+      },
+      "note": "Use when you need no up-front thinking; this setting is accepted at High effort or below. Use adaptive thinking for multistep reasoning without tools.",
+      "source": "anthropic-changes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking.type": "adaptive",
+        "output_config.effort": "xhigh"
+      },
+      "note": "Anthropic says Xhigh gives the highest accuracy on multistep JSON reasoning, at higher token use than High.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking.display": "updates"
+      },
+      "note": "Requires the thinking-display-updates-2026-08-18 beta header; exposes progress notes to a user-facing panel.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "max_tokens": 128000
+      },
+      "note": "For agentic coding, Anthropic recommends the model maximum; hidden thinking also counts toward this limit.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "anthropic-prompting",
+      "label": "Anthropic's Claude Sonnet 5.5 prompting guide",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-model",
+      "label": "Anthropic Claude Sonnet 5.5 model overview and API constraints",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-release",
+      "label": "Anthropic's Claude Sonnet 5.5 launch and benchmark report",
+      "url": "https://www.anthropic.com/claude-sonnet-5-5",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-changes",
+      "label": "Anthropic Claude Platform notes on Sonnet 5.5 behavior and migration changes",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-repo",
+      "label": "Anthropic skills repository model catalog for Claude API integrations",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/models.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-system-card",
+      "label": "Anthropic Transparency Hub summary of the Sonnet 5.5 system card",
+      "url": "https://www.anthropic.com/transparency?component=claude-fable-5-and-claude-mythos-5-system-card",
+      "date": "2026-10-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-listing",
+      "label": "Hugging Face community listing titled Claude-Sonnet-5.5",
+      "url": "https://huggingface.co/diablomike20/Claude-Sonnet-5.5",
+      "date": "2026-10-28",
+      "kind": "community"
+    },
+    {
+      "id": "github-review-issue",
+      "label": "Claude Code GitHub issue discussion on silently skipped code-review plugin agents",
+      "url": "https://github.com/anthropics/claude-code/issues/100401",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-consensus",
+      "label": "Recent r/ClaudeAI discussion with a community summary on Sonnet 5.5 usage",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1xqa0j7/sonnet_55_surprisingly_capable_and_cheap/",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ]
+}

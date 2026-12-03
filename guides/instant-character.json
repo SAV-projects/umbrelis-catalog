@@ -1,0 +1,185 @@
+{
+  "models": [
+    "instant-character"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "This guide covers prompts for action and scene changes around a character reference, plus checks for reading the result.",
+  "describes": {
+    "instant-character": {
+      "name": "Instant Character"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose InstantCharacter when one reference image must guide a new action, pose, scene, or style while text still controls the edit. In the authors’ qualitative comparison with OminiControl, EasyControl, ACE++, and UNO, they report a stronger balance of identity detail and editability; UNO tended to over-preserve identity at the cost of action and background changes.",
+      "source": "official-paper",
+      "date": "2025-04-16",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The official README warns that animal characters are relatively unstable; avoid relying on it for animal identity that must remain consistent.",
+      "source": "official-readme",
+      "date": "2025-05-14",
+      "kind": "vendor"
+    },
+    {
+      "text": "The r/comfyui testing discussion’s shared caveat was weaker face likeness than hair and clothing transfer; inspect facial resemblance against the reference in each output.",
+      "source": "reddit-comfy",
+      "date": "2025-05-05",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the requested action and scene directly in text; official examples pair a character action with a setting, such as playing guitar in a street or riding a bike in snow.",
+      "source": "official-readme",
+      "date": "2025-05-14",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an official style-LoRA run, pass its matching trigger phrase, such as ghibli style or Makoto Shinkai style, alongside the prompt.",
+      "source": "official-readme",
+      "date": "2025-05-14",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official style-LoRA helper prepends the trigger phrase to the text prompt; avoid duplicating that phrase in the main prompt.",
+      "source": "official-pipeline",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Gradio demo recommends a background-removed reference and runs subject matting, cropping, and square padding before generation.",
+      "source": "official-app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "If subject_image is omitted, the official pipeline skips subject-image encoding and injects no character features; check that the reference reaches this argument when identity drops.",
+      "source": "official-pipeline",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The direct Diffusers call signature defaults subject_scale to 0.8; set it explicitly when you want a known character-conditioning strength.",
+      "source": "official-pipeline",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Gradio UI starts with Makoto Shinkai style selected and seed randomization enabled; select None and disable randomization before judging a neutral prompt or comparing runs.",
+      "source": "official-app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI wrapper node defaults to width 1024 and height 768; set height explicitly when you expect a square image.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Diffusers (official README example)",
+      "values": {
+        "num_inference_steps": 28,
+        "guidance_scale": 3.5,
+        "subject_scale": 0.9,
+        "seed": 123456
+      },
+      "note": "The official plain-pipeline example uses these values with a reference image and no style LoRA.",
+      "source": "official-readme",
+      "date": "2025-05-14",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Hugging Face Gradio demo",
+      "values": {
+        "width": 1024,
+        "height": 1024,
+        "num_inference_steps": 28,
+        "guidance_scale": 3.5,
+        "subject_scale": 1,
+        "style": "Makoto Shinkai style",
+        "seed": 123456,
+        "randomize_seed": true
+      },
+      "note": "These are the demo UI defaults; seed randomization is enabled.",
+      "source": "official-app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (jax-explorer community wrapper sample)",
+      "values": {
+        "width": 1024,
+        "height": 1024,
+        "guidance_scale": 3.5,
+        "num_inference_steps": 28,
+        "seed": 0,
+        "seed_behavior": "randomize",
+        "subject_scale": 0.9
+      },
+      "note": "Values from the saved sample graph; its seed control is set to randomize.",
+      "source": "comfyui-workflow",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-readme",
+      "label": "Tencent-Hunyuan InstantCharacter repository README",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/InstantCharacter/main/README.md",
+      "date": "2025-05-14",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-paper",
+      "label": "InstantCharacter technical report",
+      "url": "https://arxiv.org/abs/2504.12395",
+      "date": "2025-04-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-app",
+      "label": "Tencent official Gradio demo implementation",
+      "url": "https://github.com/Tencent-Hunyuan/InstantCharacter/blob/main/app.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-pipeline",
+      "label": "Tencent official Diffusers pipeline implementation",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/InstantCharacter/main/pipeline.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-comfy",
+      "label": "r/comfyui InstantCharacter testing discussion",
+      "url": "https://www.reddit.com/r/comfyui/comments/1kfdx9h",
+      "date": "2025-05-05",
+      "kind": "community"
+    },
+    {
+      "id": "comfyui-workflow",
+      "label": "jax-explorer ComfyUI wrapper saved workflow",
+      "url": "https://raw.githubusercontent.com/jax-explorer/ComfyUI-InstantCharacter/main/workflow/InstantCharacter.json",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "comfyui-node",
+      "label": "jax-explorer ComfyUI wrapper node implementation",
+      "url": "https://raw.githubusercontent.com/jax-explorer/ComfyUI-InstantCharacter/main/nodes/comfy_nodes.py",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

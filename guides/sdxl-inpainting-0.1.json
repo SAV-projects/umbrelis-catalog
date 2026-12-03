@@ -1,0 +1,125 @@
+{
+  "models": [
+    "sdxl-inpainting-0.1"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use it for mask based edits with direct descriptions of the target; start from the Diffusers configuration and check detail, text, and the unmasked region before accepting a result.",
+  "describes": {
+    "sdxl-inpainting-0.1": {
+      "name": "SDXL Inpainting 0.1",
+      "released": "2023-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with its SDXL Base 1.0 initialization, this checkpoint adds five UNet inputs for inpainting (four masked image latent channels plus one mask channel), enabling mask based edits alongside text-to-image generation.",
+      "source": "hf-model",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On DilationBench and HumanBench at 50 steps, PowerPaint V2 scored higher than SDXL Inpainting on all seven reported mask region, full image, and prompt alignment metrics.",
+      "source": "turbofill-paper",
+      "date": "2025-04-01",
+      "kind": "independent"
+    },
+    {
+      "text": "It cannot render legible text, so do not rely on it for readable labels or lettering in an edited area.",
+      "source": "hf-model",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    },
+    {
+      "text": "It struggles with complex spatial relationships, such as placing a red cube on top of a blue sphere.",
+      "source": "hf-model",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    },
+    {
+      "text": "Faces and people may not be generated properly.",
+      "source": "hf-model",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    },
+    {
+      "text": "The autoencoding stage is lossy, so the output is not guaranteed to round-trip the input pixel-for-pixel.",
+      "source": "hf-model",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Name the content intended inside the mask; the SDXL-Inpainting comparison uses descriptions of the masked region.",
+      "source": "turbofill-paper",
+      "date": "2025-04-01",
+      "kind": "independent"
+    },
+    {
+      "text": "Use a direct subject, action, and setting phrase for that content, such as \"a tiger sitting on a park bench\".",
+      "source": "hf-model",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Diffusers defaults the SDXL inpainting pipeline strength to 0.9999; set it explicitly when you want a different value.",
+      "source": "diffusers-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Diffusers, white mask pixels are repainted and black pixels are preserved; invert masks created with the opposite convention.",
+      "source": "diffusers-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not set strength to exactly 1.0: image quality degrades and retained, unmasked content looks less sharp.",
+      "source": "hf-model",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Diffusers",
+      "values": {
+        "guidance_scale": 8,
+        "num_inference_steps": 20,
+        "strength": 0.99,
+        "resolution": "1024x1024"
+      },
+      "note": "The inpainting example uses guidance 8, 20 steps (15-30 worked), strength 0.99, and 1024x1024 image and mask inputs; keep strength below 1.0.",
+      "source": "hf-model",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-model",
+      "label": "Diffusers SD-XL Inpainting 0.1 model card and repository",
+      "url": "https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+      "date": "2023-09-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "diffusers-api",
+      "label": "Diffusers StableDiffusionXLInpaintPipeline API reference",
+      "url": "https://huggingface.co/docs/diffusers/api/pipelines/stable_diffusion/stable_diffusion_xl",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "turbofill-paper",
+      "label": "TurboFill inpainting benchmark paper",
+      "url": "https://arxiv.org/html/2504.00996v1",
+      "date": "2025-04-01",
+      "kind": "independent"
+    }
+  ]
+}

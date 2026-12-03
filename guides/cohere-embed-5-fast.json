@@ -1,0 +1,281 @@
+{
+  "models": [
+    "cohere-embed-5-fast"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Fast for low-latency query embeddings; when retrieval quality matters, index with Pro and query with Fast in their shared embedding space.",
+  "describes": {
+    "cohere-embed-5-fast": {
+      "name": "Cohere Embed 5 Fast"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Cohere positions Fast for low-latency, high-throughput work such as interactive search, agent loops, and high-volume query traffic.",
+      "source": "embed-model-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Embed 5 Pro and Fast share an embedding space; Cohere recommends indexing offline with Pro and embedding queries with Fast.",
+      "source": "embed-v5-release",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "On AIMultiple's 200-question, four-domain text retrieval benchmark, Fast scored 0.839 nDCG@10 versus Pro at 0.850; that gap was not significant, and both significantly exceeded Embed v4.0 at 0.772.",
+      "source": "aimultiple-benchmark",
+      "date": "2026-10-01",
+      "kind": "independent"
+    },
+    {
+      "text": "Embed 5 accepts text, images, and mixed text-image inputs such as PDF pages, combining mixed content into one vector.",
+      "source": "embed-v5-release",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Embed 5 family supports more than 100 languages.",
+      "source": "embed-model-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Fast has a 128k-token context length.",
+      "source": "embed-model-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Supported output dimensions are 256, 512, 768, 1024, 1536, and 2048 (default); the family supports float, int8, and binary outputs.",
+      "source": "embed-model-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For the highest retrieval quality, Cohere positions Pro above Fast; choose Pro when retrieval quality matters more than latency.",
+      "source": "embed-model-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat each request as content to embed: the Embed API returns vectors, not generated prose.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set input_type to search_query for the user's search query.",
+      "source": "embedding-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set input_type to search_document for passages stored for semantic search.",
+      "source": "embedding-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For classification or clustering, use the matching input_type: classification or clustering.",
+      "source": "embedding-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image-only embedding, use input_type=image and pass a supported image as a base64 data URI.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For mixed text and image content, put the components in one inputs object's content list; Embed 5 returns a combined vector.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Cohere Python SDK uses model=embed-v5.0-fast with embed(); its example sets input_type=search_document for corpus text.",
+      "source": "python-sdk-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Cohere Embed API requires input_type for v3 and newer embedding models; select the task type on every request.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API defaults to truncate=END, so overlength inputs lose their trailing content; set truncate=NONE when you need an error instead.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Each Embed API request accepts at most 96 texts or input objects; larger batches must be split.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For batched embeddings with multiple output types, use cohere-python 7.3.0 or newer; that release includes a fix to preserve embedding types across batches.",
+      "source": "python-sdk-release",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "Model IDs vary by endpoint: Cohere's API uses embed-v5.0-fast, while OpenRouter uses cohere/embed-5-fast.",
+      "source": "cohere-openrouter-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Cohere Embed API v2",
+      "values": {
+        "model": "embed-v5.0-fast",
+        "input_type": "search_document",
+        "output_dimension": 2048,
+        "embedding_types": "float"
+      },
+      "note": "Use for corpus passages. 2048 is the documented default dimension; float is the API default output type.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cohere Embed API v2",
+      "values": {
+        "model": "embed-v5.0-fast",
+        "input_type": "search_query",
+        "output_dimension": 2048,
+        "embedding_types": "float"
+      },
+      "note": "Use for query vectors against search_document corpus embeddings.",
+      "source": "embedding-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cohere Embed API v2",
+      "values": {
+        "model": "embed-v5.0-fast",
+        "input_type": "classification"
+      },
+      "note": "Use when embeddings are passed through a text classifier.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cohere Embed API v2",
+      "values": {
+        "model": "embed-v5.0-fast",
+        "input_type": "clustering"
+      },
+      "note": "Use for embeddings passed to a clustering algorithm.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cohere Embed API v2",
+      "values": {
+        "model": "embed-v5.0-fast",
+        "input_type": "image",
+        "embedding_types": "float"
+      },
+      "note": "For image-only inputs; send an image data URI.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cohere Embed API v2",
+      "values": {
+        "model": "embed-v5.0-fast",
+        "truncate": "NONE"
+      },
+      "note": "Use when inputs longer than the token limit should return an error instead of being truncated.",
+      "source": "embed-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenRouter Embeddings API",
+      "values": {
+        "model": "cohere/embed-5-fast"
+      },
+      "note": "OpenRouter's model ID; Cohere's Embed API uses embed-v5.0-fast.",
+      "source": "cohere-openrouter-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "embed-model-guide",
+      "label": "Cohere Embed model details and family guide",
+      "url": "https://docs.cohere.com/v2/docs/cohere-embed",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "embed-v5-release",
+      "label": "Cohere Embed 5 announcement",
+      "url": "https://docs.cohere.com/v2/changelog/embed-v5",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    },
+    {
+      "id": "embed-api",
+      "label": "Cohere Embed API v2 reference",
+      "url": "https://docs.cohere.com/reference/embed",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "embedding-guide",
+      "label": "Cohere introduction to embeddings and input types",
+      "url": "https://docs.cohere.com/docs/embeddings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "python-sdk-reference",
+      "label": "Cohere Python SDK Embed reference",
+      "url": "https://github.com/cohere-ai/cohere-python/blob/main/reference.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "python-sdk-release",
+      "label": "Cohere Python SDK releases, including 7.3.0",
+      "url": "https://github.com/cohere-ai/cohere-python/releases",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "cohere-openrouter-guide",
+      "label": "Cohere model IDs on OpenRouter",
+      "url": "https://docs.cohere.com/v2/docs/cohere-on-openrouter",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "aimultiple-benchmark",
+      "label": "AIMultiple benchmark of 25 embedding models across four retrieval domains",
+      "url": "https://aimultiple.com/embedding-models",
+      "date": "2026-10-01",
+      "kind": "independent"
+    }
+  ]
+}

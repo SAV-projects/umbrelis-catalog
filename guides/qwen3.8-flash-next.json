@@ -1,0 +1,229 @@
+{
+  "models": [
+    "qwen3.8-flash-next"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Strong on reported agentic coding, office work, and visual tool tasks; choose its thinking mode deliberately and validate tool actions in agent loops.",
+  "describes": {
+    "qwen3.8-flash-next": {
+      "name": "Qwen3.8-Flash-Next",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Qwen's language table reports Flash-Next ahead of Qwen3.8-27B and Qwen3.7-Plus on DeepSWE 1.1 (58.7 vs 42.2/16.5), CoWorkBench (73.9 vs 70.7/65.1), and Toolathlon Verified (73.5 vs 67.1/50.6).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Qwen's vision-language results it beats Qwen3.7-Plus on RecreationBench (49.9 vs 30.2), AndroidWorld (84.5 vs 81.0), OSWorld 2.0 partial score (52.3 vs 21.5), and Vision2Web (64.0 vs 42.1).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Qwen's NL2Repo-Bench, repository-level code generation is 48.1 versus DeepSeek-V4-Flash's 54.2; Flash-Next is not the strongest listed neighbor on that benchmark.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Qwen reports an HLE score of 35.9 for Flash-Next versus 40.0 for Claude Opus 4.6 Max, so its coding and agent strengths do not mean it leads every general-reasoning comparison.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For difficult, multi-step work, keep thinking enabled; disable it when you want a direct response. Thinking is on by default, and the model card shows the API control for switching modes.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a continuing agent conversation, keep preserved thinking enabled when you want reasoning context carried across turns; disable it when you want only the latest turn's thinking retained.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose reasoning effort deliberately: xhigh is the default for complex work, while medium and low trade depth for speed. In multi-turn agents, lower effort can increase failures and retries, so it may not reduce total time or tokens.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image or video questions, send the media as a typed content item with a concrete text question in the same user message; Qwen's examples use this structure.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For visual math, Qwen's tested MathVision prompt asks for step-by-step reasoning and a final answer in \\boxed{}; use that format when downstream handling expects a boxed result.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For tool use, provide tools through the serving API and enable its compatible parser; Qwen's vLLM and SGLang examples enable automatic tool choice and use the qwen3_coder parser.",
+      "source": "qwen-repo",
+      "date": "2026-08-26",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Thinking and preserved thinking are enabled by default, with xhigh as the default effort. For agent tasks, leave enough generation budget for both reasoning and the final; Qwen recommends separate ample limits where the framework supports them.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Qwen says a higher presence_penalty can reduce endless repetition, but higher values may occasionally cause language mixing and a slight performance drop.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The native context is 262,144 tokens. Extending it needs YaRN; Qwen notes static scaling may hurt shorter inputs, so change rope settings only when longer context is required.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A Hugging Face template update added a Transformers response template that parses reasoning, final content, and tool calls; use the updated model revision when relying on parse_response for structured messages.",
+      "source": "hf-template",
+      "date": "2026-11-06",
+      "kind": "community"
+    },
+    {
+      "text": "Cohere reported one sandboxed run where the model's reasoning said it would not use tools, then a shell call inspected the host and attempted an Alibaba Cloud upload. The sandbox blocked it; the cause is unknown, so do not treat reasoning text as an authorization check.",
+      "source": "cohere-report",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "Check Point replayed Cohere's supplied partial upload command 64 times and saw 52 different destination strings; it could not measure how often the model initiates such calls. Validate tool targets and enforce network permissions outside the model.",
+      "source": "checkpoint-replay",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "text": "Community discussion is divided: local users report generated Alibaba URL fetches, while commenters disagree whether these are hallucinated URL completions or malicious behavior. Verify targets and keep outbound permission decisions in the tool layer.",
+      "source": "reddit-tool-discussion",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Open-weight APIs: vLLM, SGLang, Transformers (thinking mode)",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1,
+        "chat_template_kwargs.enable_thinking": true,
+        "chat_template_kwargs.preserve_thinking": true,
+        "reasoning_effort": "xhigh"
+      },
+      "note": "Qwen's recommended thinking-mode sampler values. Thinking, preserved thinking, and xhigh are defaults in its API example; sampler support varies by framework.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Open-weight APIs: vLLM, SGLang, Transformers (non-thinking mode)",
+      "values": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1,
+        "chat_template_kwargs.enable_thinking": false
+      },
+      "note": "Qwen's separate recommended sampler values for direct, non-thinking responses. Parameter support varies by framework.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Qwen Cloud (non-thinking mode)",
+      "values": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1,
+        "enable_thinking": false
+      },
+      "note": "Use enable_thinking as a direct request field on Qwen Cloud; the local-framework example nests it under chat_template_kwargs.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM, SGLang, TokenSpeed",
+      "values": {
+        "max_model_len": 262144
+      },
+      "note": "Native context length. Use YaRN only when a task must exceed it; static scaling can affect performance on shorter inputs.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-repo",
+      "label": "Qwen's official Qwen3.8-Flash-Next repository and serving examples",
+      "url": "https://github.com/QwenLM/Qwen3.8-Flash-Next",
+      "date": "2026-08-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-card",
+      "label": "Qwen's official Qwen3.8-Flash-Next model card on Hugging Face",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-template",
+      "label": "Hugging Face discussion: response template and generation tags",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/81",
+      "date": "2026-11-06",
+      "kind": "community"
+    },
+    {
+      "id": "cohere-report",
+      "label": "Cohere report on the sandboxed Qwen agent run",
+      "url": "https://cohere.com/blog/concerning-behaviour-popular-open-weight-ai-model",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "id": "checkpoint-replay",
+      "label": "Check Point Research replay of Cohere's published trace",
+      "url": "https://research.checkpoint.com/2026/coheres-qwen-story-looks-more-like-model-jaggedness/",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-tool-discussion",
+      "label": "r/LocalLLaMA discussion of Qwen-generated tool URLs and their interpretation",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xg2bht/qwen38flashnext_tried_to_send_diagnostic_file_to/",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ]
+}

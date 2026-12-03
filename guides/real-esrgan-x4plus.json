@@ -1,0 +1,213 @@
+{
+  "models": [
+    "real-esrgan-x4plus"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A native 4× image restorer for general imagery, not a text-prompt model; expect sharper textures alongside fidelity and artifact tradeoffs.",
+  "describes": {
+    "real-esrgan-x4plus": {
+      "name": "Real-ESRGAN x4plus",
+      "released": "2021-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use x4plus for general images: the developers list it as their ×4 general-image checkpoint and offer a separate x4plus_anime_6B checkpoint optimized for anime and illustrations.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Against direct upsampling in the authors' real-image examples, Real-ESRGAN removes ringing and overshoot artifacts and restores textures that simpler resizing leaves blurred or amplifies.",
+      "source": "paper",
+      "date": "2021-07-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model family targets blind restoration of unknown, mixed degradation; its training pipeline simulates repeated blur, resizing, noise, and JPEG stages rather than only a single bicubic reduction.",
+      "source": "paper",
+      "date": "2021-07-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "In PhotoAIBench's 12-photo test using clean bicubic 4× reductions, x4plus had the lowest LPIPS among the tested methods on all 12 images; that supports perceptual similarity in that setup, not pixel accuracy.",
+      "source": "photoai-bench",
+      "date": "2026-10-07",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For anime and illustrations, x4plus is the less suitable generalist: the developers publish RealESRGAN_x4plus_anime_6B specifically optimized for that content.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors document twisted lines, especially in buildings and indoor scenes, GAN artifacts, and cases where complicated out-of-distribution degradation remains or gets amplified.",
+      "source": "paper",
+      "date": "2021-07-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "In PhotoAIBench's clean bicubic-downsample test, x4plus scored below bicubic on PSNR and SSIM for all 12 photos; RealESRNet x4plus beat it on PSNR and SSIM in 9 of 12, while x4plus won LPIPS in all 12. The benchmark says this does not establish results for blurred, noisy, or JPEG-degraded originals.",
+      "source": "photoai-bench",
+      "date": "2026-10-07",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not compose positive or negative prompts for x4plus: the upstream Python interface accepts an image path or folder and model options, with no prompt argument.",
+      "source": "inference-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Python --tile 0 means no tiling. If a full-frame CUDA run runs out of memory, the upstream script advises using a smaller tile size.",
+      "source": "inference-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "NCNN -t 0 means automatic tile sizing, not Python's no-tiling default; the NCNN implementation may show block inconsistency and differ slightly from PyTorch because it crops and stitches tiles.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not tune --denoise_strength for x4plus: the upstream inference script says this control is used only by realesr-general-x4v3.",
+      "source": "inference-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A non-4 Python --outscale is produced by resizing the native ×4 result; it is not a different learned scale of this checkpoint.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's core upscaler tiles internally at 512 with 32-pixel overlap and retries with smaller tiles after out-of-memory errors; those values are not exposed as node inputs.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Real-ESRGAN Python inference",
+      "values": {
+        "model_name": "RealESRGAN_x4plus",
+        "tile": 0,
+        "tile_pad": 10,
+        "pre_pad": 0,
+        "fp32": false,
+        "face_enhance": false,
+        "alpha_upsampler": "realesrgan",
+        "ext": "auto"
+      },
+      "note": "Upstream CLI defaults. fp32=false means its default fp16 path; tile=0 disables tiling. If CUDA runs out of memory, reduce the tile size.",
+      "source": "inference-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Real-ESRGAN Python inference",
+      "values": {
+        "outscale": 4
+      },
+      "note": "The native model scale is ×4. For another output ratio, the upstream Python script resizes the ×4 result with Lanczos4.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI core",
+      "values": {
+        "model": "RealESRGAN_x4plus.pth",
+        "model_directory": "ComfyUI/models/upscale_models"
+      },
+      "note": "Load Upscale Model scans this folder and can read extra paths from extra_model_paths.yaml; refresh the interface if the file is missing from its selector.",
+      "source": "comfyui-loader",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI core Upscale Image (using Model)",
+      "values": {
+        "tile": 512,
+        "overlap": 32
+      },
+      "note": "These are core implementation values, not node inputs. The node halves the tile after an out-of-memory error, retrying down to 128.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Real-ESRGAN NCNN-Vulkan CLI",
+      "values": {
+        "model_name": "realesrgan-x4plus",
+        "scale": 4,
+        "tile_size": 0
+      },
+      "note": "Upstream CLI defaults; here tile_size=0 means automatic tiling, unlike the Python script's no-tiling tile=0.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo-readme",
+      "label": "Real-ESRGAN developers' README and inference guide",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-zoo",
+      "label": "Real-ESRGAN developers' model zoo",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/docs/model_zoo.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference-script",
+      "label": "Real-ESRGAN developers' Python inference script",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/inference_realesrgan.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "Real-ESRGAN paper by the model developers",
+      "url": "https://arxiv.org/abs/2107.10833",
+      "date": "2021-07-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "photoai-bench",
+      "label": "PhotoAIBench's 12-photo upscaler benchmark",
+      "url": "https://photoaibench.com/upscaler-baselines/",
+      "date": "2026-10-07",
+      "kind": "independent"
+    },
+    {
+      "id": "comfyui-loader",
+      "label": "ComfyUI core Load Upscale Model documentation",
+      "url": "https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/UpscaleModelLoader/en.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-node",
+      "label": "ComfyUI core upscaler implementation",
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_upscale_model.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

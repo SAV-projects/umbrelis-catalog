@@ -1,0 +1,176 @@
+{
+  "models": [
+    "shap-e"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Quick 3D concept output from simple prompts, with rough geometry and weak composition.",
+  "describes": {
+    "shap-e": {
+      "name": "Shap-E",
+      "released": "2023-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On the authors' COCO prompt comparison, text-only Shap-E scored higher CLIP R-Precision than comparable 300M Point-E: 37.8% vs. 33.6% on ViT-B/32 and 40.9% vs. 35.5% on ViT-L/14; listed inference was 13 vs. 25 V100-seconds.",
+      "source": "paper",
+      "date": "2023-05-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Unlike Point-E's point-cloud output, Shap-E produces implicit functions that can be rendered as textured meshes or NeRFs.",
+      "source": "paper",
+      "date": "2023-05-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI says Shap-E often produces recognizable objects from text and coherent objects from a single rendered viewpoint.",
+      "source": "card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The text model often follows requested colors and textures.",
+      "source": "card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the authors' COCO CLIP R-Precision comparison, text-only Shap-E scored below DreamFields, CLIP-Mesh, and DreamFusion (40.9 vs. 82.9, 74.5, and 79.7 on ViT-L/14), while sampling much faster: 13 V100-seconds versus 17 V100-minutes to 200 V100-hours.",
+      "source": "paper",
+      "date": "2023-05-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI says Shap-E samples are typically lower-fidelity than professional 3D assets, with rough edges, holes, or blurry surface textures.",
+      "source": "card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent single-image benchmark on GSO and ABO objects, Shap-E and Point-E were described as lower-quality than DMV3D, often with incomplete shapes and blurry textures.",
+      "source": "dmv3d",
+      "date": "2023-11-15",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start with one concrete object and simple attributes; the paper says Shap-E understands many such prompts.",
+      "source": "paper",
+      "date": "2023-05-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add color or texture words when they matter; the model card says requested colors and textures often appear.",
+      "source": "card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Avoid scene prompts that require placing multiple objects or binding different attributes to different objects; OpenAI reports these often fail.",
+      "source": "card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not rely on exact counts, especially above two; the paper says Shap-E fails to reliably produce the requested number of objects in those prompts.",
+      "source": "paper",
+      "date": "2023-05-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image conditioning, use a synthetic single-view image and remove its background; the repository recommends background removal for the best result.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "A single-view input does not guarantee correct hidden geometry: the vendor card says the image-conditioned model sometimes misinfers occluded parts or generates geometry inconsistent with the rendering, so treat unseen sides as uncertain.",
+      "source": "card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not treat a clean preview as proof of production-ready geometry; OpenAI advises caution where high accuracy matters because samples can have rough edges, holes, or blurry textures.",
+      "source": "card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The lower Diffusers snippet on the current Hugging Face README assigns `ckpt_id` but calls `from_pretrained(repo)` with no `repo` defined, and its install command names the `shap-ee` branch; it cannot run as shown.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenAI Python repository, text300M notebook",
+      "values": {
+        "batch_size": 4,
+        "guidance_scale": 15,
+        "use_fp16": true,
+        "use_karras": true,
+        "karras_steps": 64,
+        "sigma_min": 0.001,
+        "sigma_max": 160,
+        "s_churn": 0,
+        "render_mode": "nerf",
+        "render_size": 64
+      },
+      "note": "The notebook uses these sampling values; 64 is the preview render size, and it says higher render sizes take longer.",
+      "source": "text-notebook",
+      "date": "2023-05-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "paper",
+      "label": "OpenAI Shap-E paper on arXiv",
+      "url": "https://arxiv.org/abs/2305.02463",
+      "date": "2023-05-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "card",
+      "label": "OpenAI Shap-E model card (model date April 2023; read 2026-11-09)",
+      "url": "https://github.com/openai/shap-e/blob/main/model-card.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "OpenAI Shap-E repository README (read 2026-11-09)",
+      "url": "https://github.com/openai/shap-e/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "text-notebook",
+      "label": "OpenAI text-to-3D notebook (last commit 2023-05-09)",
+      "url": "https://github.com/openai/shap-e/blob/main/shap_e/examples/sample_text_to_3d.ipynb",
+      "date": "2023-05-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "dmv3d",
+      "label": "DMV3D independent benchmark paper on arXiv",
+      "url": "https://arxiv.org/abs/2311.09217",
+      "date": "2023-11-15",
+      "kind": "independent"
+    },
+    {
+      "id": "hf-model",
+      "label": "Hugging Face openai/shap-e model README (read 2026-11-09)",
+      "url": "https://huggingface.co/openai/shap-e",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ]
+}

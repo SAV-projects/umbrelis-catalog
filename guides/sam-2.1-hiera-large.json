@@ -1,0 +1,242 @@
+{
+  "models": [
+    "sam-2.1-hiera-large"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Spatial prompts, candidate-mask review and video correction for the SAM 2.1 Hiera-L segmenter.",
+  "describes": {
+    "sam-2.1-hiera-large": {
+      "name": "SAM 2.1 Hiera Large",
+      "released": "2024-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Among Meta's four SAM 2.1 Hiera checkpoints, Large has the top reported J&F on all three listed video benchmarks: SA-V test 79.5, MOSE val 74.6 and LVOS v2 80.6.",
+      "source": "meta-benchmark",
+      "date": "2024-09-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meta describes SAM 2.1 as a stronger checkpoint than SAM 2, with boosted performance on visually similar objects and occlusions.",
+      "source": "meta-overview",
+      "date": "2025-02-12",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Meta reports 39.5 FPS for Hiera-L on an A100, the slowest of the four SAM 2.1 Hiera variants (Base+ 64.1, Small 84.8, Tiny 91.2).",
+      "source": "meta-benchmark",
+      "date": "2024-09-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meta lists drastic camera-view changes, long occlusions, crowded scenes and extended clips as cases where SAM 2 may lose objects; its SAM 2.1 update reports improvement on similar objects and occlusions.",
+      "source": "meta-overview",
+      "date": "2025-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meta says SAM 2 can miss fine detail on fast-moving objects and does not guarantee frame-to-frame smoothness.",
+      "source": "meta-overview",
+      "date": "2025-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a 308-image spinal-endoscopy test, SAM 2.1 Hiera-L reached mean Dice 0.844 with one centroid click (67.9% reached Dice 0.85), below domain-adapted MedSAM 2.1 at 0.937 (90.6%); this comparison is specific to that surgical dataset.",
+      "source": "spinal-study",
+      "date": "2026-07-31",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use spatial prompts: positive or negative clicks, a bounding box, or a mask. The documented SAM 2 prompt interface takes geometry rather than prose instructions.",
+      "source": "meta-overview",
+      "date": "2025-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "For point inputs, use label 1 for a target click and 0 for a negative click; the model card formats boxes as [x_min, y_min, x_max, y_max].",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A click can return three candidate masks ranked by predicted quality; compare the overlays with the intended object before accepting one.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When you have a rough mask, pass it back with additional corrective points to refine the segmentation.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For video, prompt a frame where the target is visible, propagate through the clip, then add a spatial correction on a missed frame and propagate again.",
+      "source": "meta-overview",
+      "date": "2025-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "If a click could mean either an object part or the whole object, add a later-frame prompt that makes the intended extent clear; otherwise SAM 2 continues with its highest-confidence candidate.",
+      "source": "meta-overview",
+      "date": "2025-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multiple video targets, keep prompts assigned to distinct object IDs; the current predictor supports adding new objects after tracking starts.",
+      "source": "meta-release-notes",
+      "date": "2024-12-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the spinal-endoscopy study, Hiera-L SAM 2.1 mean Dice rose from 0.844 with one centroid click to 0.943 with ten; iterative point correction helped on that dataset.",
+      "source": "spinal-study",
+      "date": "2026-07-31",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Check the model ID: the loader maps facebook/sam2-hiera-large to SAM 2 files and facebook/sam2.1-hiera-large to SAM 2.1 files.",
+      "source": "meta-builder",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If SAM 2.1 loading fails with a state-dict mismatch, Meta says the installed package may predate the checkpoint's required modules; use current repository code.",
+      "source": "meta-install",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the CUDA extension fails or is skipped, inference still runs but small-hole and sprinkle postprocessing is skipped.",
+      "source": "meta-install",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Full-model compilation can introduce small prediction variance from numerical differences.",
+      "source": "meta-release-notes",
+      "date": "2024-12-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "Older video-predictor builds treated objects not prompted on a frame as absent; the updated predictor handles objects independently and permits new objects mid-track.",
+      "source": "meta-release-notes",
+      "date": "2024-12-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "Across GitHub issue reports, later-frame corrections have sometimes affected only the corrected frame or been overwritten or ignored by the next propagation; inspect downstream masks after corrections.",
+      "source": "github-corrections",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meta SAM 2 Python API (CUDA)",
+      "values": {
+        "model_cfg": "configs/sam2.1/sam2.1_hiera_l.yaml",
+        "checkpoint": "sam2.1_hiera_large.pt",
+        "autocast": "cuda/bfloat16"
+      },
+      "note": "Meta's image and video examples use this exact config/checkpoint pairing with CUDA bfloat16 autocast.",
+      "source": "meta-repo-guide",
+      "date": "2024-12-11",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Transformers mask-generation pipeline",
+      "values": {
+        "model_id": "facebook/sam2.1-hiera-large",
+        "points_per_batch": 64
+      },
+      "note": "The model card uses 64 for automatic mask generation; it is an example value for that pipeline.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meta SAM 2 Python video predictor",
+      "values": {
+        "vos_optimized": true,
+        "torch_version": "2.5.1 or newer"
+      },
+      "note": "Meta's optional full-model compilation path speeds up video inference and requires PyTorch 2.5.1 or newer.",
+      "source": "meta-release-notes",
+      "date": "2024-12-11",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "meta-overview",
+      "label": "Meta SAM 2 overview and SAM 2.1 update",
+      "url": "https://ai.meta.com/blog/segment-anything-2/",
+      "date": "2025-02-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "meta-benchmark",
+      "label": "Meta repository SAM 2.1 checkpoint benchmark table",
+      "url": "https://github.com/facebookresearch/sam2/blob/main/README.md",
+      "date": "2024-09-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "meta-repo-guide",
+      "label": "Meta repository image and video inference examples",
+      "url": "https://github.com/facebookresearch/sam2/blob/main/README.md",
+      "date": "2024-12-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Meta SAM 2.1 Hiera Large model card on Hugging Face",
+      "url": "https://huggingface.co/facebook/sam2.1-hiera-large",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "meta-release-notes",
+      "label": "Meta SAM 2 release notes on full compilation and video predictor behavior",
+      "url": "https://github.com/facebookresearch/sam2/blob/main/RELEASE_NOTES.md",
+      "date": "2024-12-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "meta-builder",
+      "label": "Meta loader mapping for SAM 2 and SAM 2.1 model IDs",
+      "url": "https://github.com/facebookresearch/sam2/blob/main/sam2/build_sam.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "meta-install",
+      "label": "Meta SAM 2 installation and checkpoint-loading troubleshooting",
+      "url": "https://github.com/facebookresearch/sam2/blob/main/INSTALL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "spinal-study",
+      "label": "Independent SAM 2.1 Hiera-L spinal-endoscopy segmentation study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42563308/",
+      "date": "2026-07-31",
+      "kind": "independent"
+    },
+    {
+      "id": "github-corrections",
+      "label": "GitHub issue tracker reports on correction prompts and video propagation",
+      "url": "https://github.com/facebookresearch/sam2/issues",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

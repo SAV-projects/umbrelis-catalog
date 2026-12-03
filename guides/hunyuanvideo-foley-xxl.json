@@ -1,0 +1,209 @@
+{
+  "models": [
+    "hunyuanvideo-foley-xxl"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practitioner guide for prompting and running HunyuanVideo-Foley-XXL.",
+  "describes": {
+    "hunyuanvideo-foley-xxl": {
+      "name": "HunyuanVideo-Foley XXL",
+      "released": "2025-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In the independent EchoFoley comparison, XXL outscored the listed MMAudio, ThinkSound, and AudioGenie variants on temporal, timbre, and volume controllability (0.43, 0.48, and 0.69).",
+      "source": "echofoley",
+      "date": "2026-06-23",
+      "kind": "independent"
+    },
+    {
+      "text": "Tencent's MovieGen-Audio-Bench table reports the HunyuanVideo-Foley row highest on MOS-Q/S/T (4.14/4.12/4.15) and lowest on DeSync (0.74; lower is better); the table does not separate XL and XXL.",
+      "source": "hunyuan-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Tencent's Kling-Audio-Eval table shows the unsplit HunyuanVideo-Foley row below MMAudio on CLAP (0.24 vs 0.27) and below Frieren on PC (2.76 vs 2.55), so its benchmark lead has metric-specific exceptions.",
+      "source": "hunyuan-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On EchoFoley's complex-control study, XXL receives 2.53/5 for instruction adherence; the authors describe fine-grained textual control as far from reliable and note event-boundary drift across the tested models.",
+      "source": "echofoley",
+      "date": "2026-06-23",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use a single-scene clip; Tencent's collaborator says frequent scene transitions can reduce the semantic quality of generated audio.",
+      "source": "scene-guidance",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Aim for an 8–10-second input; a Tencent collaborator calls this the optimal duration.",
+      "source": "prompt-guidance",
+      "date": "2025-09-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the desired sound in a few words, such as “gunshot,” “footsteps,” or “wind blowing”; the collaborator says this works better than leaving the text prompt empty.",
+      "source": "scene-guidance",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the sound and its details clearly; avoid spending the prompt on excessive description of the video itself.",
+      "source": "prompt-guidance",
+      "date": "2025-09-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the negative-prompt field for unwanted music: Tencent's example is “background music,” which it says can effectively suppress music generation.",
+      "source": "hf-music-guidance",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat the text as a coarse sound cue rather than a timecode script; the independent evaluation found fine-grained instruction following unreliable for XXL.",
+      "source": "echofoley",
+      "date": "2026-06-23",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The reference feature extractor reads frames only through 15 seconds, so longer videos are truncated before audio generation.",
+      "source": "hunyuan-features",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat visible lip movement as a dialogue risk: Tencent said the release-era version generated unintelligible speech when a character's lips moved and only described a later fix as planned.",
+      "source": "dialogue-limitation",
+      "date": "2025-09-15",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tencent PyTorch reference CLI (XXL)",
+      "values": {
+        "model_size": "xxl",
+        "guidance_scale": 4.5,
+        "num_inference_steps": 50
+      },
+      "note": "These are the official CLI defaults; the CLI describes higher guidance as more text adherence.",
+      "source": "hunyuan-infer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent PyTorch reference CLI (XXL)",
+      "values": {
+        "enable_offload": true
+      },
+      "note": "The official README lists 20 GB VRAM without offload and 12 GB with offload for XXL.",
+      "source": "hunyuan-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent PyTorch reference CLI (XXL)",
+      "values": {
+        "neg_prompt": "noisy, harsh"
+      },
+      "note": "This is the default negative-prompt constant in the reference code.",
+      "source": "hunyuan-constants",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent PyTorch reference CLI (XXL)",
+      "values": {
+        "neg_prompt": "background music"
+      },
+      "note": "Set this when music is unwanted; Tencent identifies it as an effective negative prompt for suppressing music.",
+      "source": "hf-music-guidance",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hunyuan-model-card",
+      "label": "Tencent HunyuanVideo-Foley Hugging Face model card and benchmark tables",
+      "url": "https://huggingface.co/tencent/HunyuanVideo-Foley",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hunyuan-readme",
+      "label": "Tencent HunyuanVideo-Foley repository README",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hunyuan-infer",
+      "label": "Tencent reference inference CLI",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/blob/main/infer.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hunyuan-constants",
+      "label": "Tencent reference inference constants",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/blob/main/hunyuanvideo_foley/constants.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hunyuan-features",
+      "label": "Tencent reference video and text feature processing code",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/blob/main/hunyuanvideo_foley/utils/feature_utils.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "prompt-guidance",
+      "label": "Tencent collaborator guidance on clear prompts and clip duration",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/20",
+      "date": "2025-09-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "scene-guidance",
+      "label": "Tencent collaborator guidance on scene transitions and short prompts",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/23",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-music-guidance",
+      "label": "Tencent reply on negative prompts for music suppression",
+      "url": "https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/5",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "dialogue-limitation",
+      "label": "Tencent collaborator response on unintelligible speech from lip movement",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/25",
+      "date": "2025-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "echofoley",
+      "label": "Independent EchoFoley CVPR 2026 comparison including HunyuanVideo-Foley-XXL",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_EchoFoley_Event-Centric_Hierarchical_Control_for_Video_Grounded_Creative_Sound_Generation_CVPR_2026_paper.pdf",
+      "date": "2026-06-23",
+      "kind": "independent"
+    }
+  ]
+}

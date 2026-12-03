@@ -1,0 +1,218 @@
+{
+  "models": [
+    "longcat-video-avatar-1.5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Best suited to audio-driven avatars: a reference portrait favors identity, descriptive prompts steer action and setting, and long chained output needs drift checks.",
+  "describes": {
+    "longcat-video-avatar-1.5": {
+      "name": "LongCat-Video-Avatar 1.5",
+      "released": "2026-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Meituan's benchmark, Avatar 1.5 ranked best for identity preservation among evaluated peers; single-person human-likeness was in the leading group, and both LongCat avatar versions scored above InfiniteTalk on multi-person human-likeness.",
+      "source": "avatar-report",
+      "date": "2026-05-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent A800 run with official inputs kept face, hair, and wardrobe consistent through an 82-second photo-driven singing clip; its two-person sample kept each mouth tied to its corresponding audio.",
+      "source": "visionstory-review",
+      "date": "2026-07-15",
+      "kind": "independent"
+    },
+    {
+      "text": "In one ComfyUI template comparison, LongCat carried motion and lip-sync across its 3.7-second continuation windows; the reviewer says their LTX-2.5 and MiniMax H3 workflows returned to the portrait at each 7–10-second join.",
+      "source": "tenitsky-guide",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against the 50-step base, the distilled 8-step variant gives up some single-person human-likeness, lip-sync precision, and motion diversity; Meituan reports better stability and less distortion from the fast variant instead.",
+      "source": "avatar-report",
+      "date": "2026-05-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent test, the text-plus-audio path without a reference photo invented the person and showed facial warp and drift; the reviewer judged it weaker than photo-plus-audio.",
+      "source": "visionstory-review",
+      "date": "2026-07-15",
+      "kind": "independent"
+    },
+    {
+      "text": "A ComfyUI reviewer observed face changes and growing noise after roughly 40–70 seconds of chained continuation without a portrait restart, so unbroken very long renders are a weak spot.",
+      "source": "tenitsky-guide",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose photo-plus-audio (AI2V) when identity continuity matters; an independent test saw identity hold in that path while its reference-free text-plus-audio clip drifted.",
+      "source": "visionstory-review",
+      "date": "2026-07-15",
+      "kind": "independent"
+    },
+    {
+      "text": "For Meituan's input-JSON prompt path, write descriptive prose naming the character's appearance, action, and scene context; the model card recommends richer, longer prompts for consistency and naturalness.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Tenitsky's ComfyUI template, leave the prompt blank for an ordinary talking avatar; add a specific action only when needed, such as natural hand movement.",
+      "source": "tenitsky-guide",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "If asking for hand movement, start with a portrait that shows the hands; the reviewer observed inconsistent invented hand details when they were cropped out.",
+      "source": "tenitsky-guide",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The reference script defaults model_type to avatar-v1.0. Pass avatar-v1.5 explicitly to select the v1.5 model and Whisper-Large-v3 audio path; changing only the checkpoint directory does not select that branch.",
+      "source": "official-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With DMD distillation enabled, the reference script overwrites requested steps and text/audio guidance with 8/1.0/1.0; changing those CLI values will not affect that run.",
+      "source": "official-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upstream issue thread contains repeated reports of progressively pink or red lips with --use_distill; inspect the mouth over time when using that path.",
+      "source": "issue-distill-lips",
+      "date": "2026-06-10",
+      "kind": "community"
+    },
+    {
+      "text": "Hugging Face's visible Diffusers snippet is a generic prompt-to-image example returning pipe(prompt).images[0]; it does not demonstrate the audio-driven avatar video flow.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-speaker lip-sync, use the image-conditioned multi-person path with a reference image and separate audio per speaker; the official multi-person example is AI2V, not single-speaker AT2V.",
+      "source": "official-multi-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meituan PyTorch reference script — non-distilled v1.5",
+      "values": {
+        "model_type": "avatar-v1.5",
+        "use_distill": false,
+        "num_inference_steps": 50,
+        "text_guidance_scale": 4,
+        "audio_guidance_scale": 4,
+        "resolution": "480p",
+        "num_frames": 93,
+        "fps": 25
+      },
+      "note": "Reference script's non-distilled v1.5 path: 50 steps, text and audio guidance 4, 480p, 93 frames at 25 fps. Set model_type explicitly because the script defaults to v1.0.",
+      "source": "official-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meituan PyTorch reference script — DMD distillation",
+      "values": {
+        "model_type": "avatar-v1.5",
+        "use_distill": true,
+        "num_inference_steps": 8,
+        "text_guidance_scale": 1,
+        "audio_guidance_scale": 1
+      },
+      "note": "With use_distill enabled, the script hard-sets 8 steps and both guidance scales to 1.0.",
+      "source": "official-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meituan PyTorch reference script — continuation",
+      "values": {
+        "ref_img_index": 10,
+        "mask_frame_range": 3,
+        "num_segments": 5
+      },
+      "note": "These are the documented starter values. The model card recommends reference indices 0–24 for consistency, 30 to reduce repeated actions, and caution when increasing mask_frame_range because excessive values may create artifacts.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI — Tenitsky LongCat template",
+      "values": {
+        "restart_min_seconds": 60,
+        "restart_max_seconds": 80
+      },
+      "note": "The template starts at 40–60 seconds; its author recommends 60–80 to reduce cuts back to the portrait, placing restarts in a pause.",
+      "source": "tenitsky-guide",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "Meituan Hugging Face model card and quick start",
+      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-script",
+      "label": "Meituan single-person inference script",
+      "url": "https://github.com/meituan-longcat/LongCat-Video/blob/main/run_demo_avatar_single_audio_to_video.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-multi-script",
+      "label": "Meituan multi-person inference script",
+      "url": "https://github.com/meituan-longcat/LongCat-Video/blob/main/run_demo_avatar_multi_audio_to_video.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "avatar-report",
+      "label": "LongCat-Video-Avatar 1.5 technical report",
+      "url": "https://arxiv.org/abs/2605.26486",
+      "date": "2026-05-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "visionstory-review",
+      "label": "VisionStory hands-on A800 review",
+      "url": "https://www.darlite.me/en-in/open-source/longcat-video-avatar",
+      "date": "2026-07-15",
+      "kind": "independent"
+    },
+    {
+      "id": "tenitsky-guide",
+      "label": "Anton Tenitsky ComfyUI and RunPod hands-on guide",
+      "url": "https://tenitsky.com/guides/longcat-talking-avatar-runpod/",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "id": "issue-distill-lips",
+      "label": "Meituan GitHub issue on DMD lip-color accumulation",
+      "url": "https://github.com/meituan-longcat/LongCat-Video/issues/113",
+      "date": "2026-06-10",
+      "kind": "community"
+    }
+  ]
+}

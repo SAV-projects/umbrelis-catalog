@@ -1,0 +1,70 @@
+{
+  "models": [
+    "kokoro-82m"
+  ],
+  "reviewed": "2026-11-08",
+  "summary": "A small, deterministic local voice: the timing pass and the fallback, with no way to direct a read.",
+  "describes": {
+    "kokoro-82m": {
+      "name": "Kokoro 82M"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "A draft read that has never hallucinated a word, for timing a cut before the real voice exists.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Acting: no cloning, no emotion tags, no SSML. Punctuation is the only pause control, and tuning buys the cleanest possible flat read.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "Do not rank a voice by a machine score: on one line read three ways every metric we had (DistillMOS, AudioBox PQ) put the flat read first. Veto broken takes by number and choose by ear.",
+      "source": "dir",
+      "date": "2026-08-31",
+      "kind": "umbrelis"
+    }
+  ],
+  "traps": [
+    {
+      "text": "On Windows, non-English voices can return empty audio; phonemizer beside phonemizer-fork silently skips out-of-dictionary words; misaki must stay below 0.9.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "sample_rate": 24000
+      },
+      "note": "Some third-party wrappers state 22050. Check what the node actually outputs.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "id": "dir",
+      "label": "Direction doctrine and its measurements (Kuleshov)",
+      "held": "Kuleshov DIRECTION.md",
+      "date": "2026-08-31",
+      "kind": "umbrelis"
+    }
+  ]
+}

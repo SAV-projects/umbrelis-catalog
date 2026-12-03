@@ -1,0 +1,197 @@
+{
+  "models": [
+    "audiosep-base"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "AudioSep Base extracts a text-described target sound from a mixture; the official Python pipeline processes audio as 32 kHz mono.",
+  "describes": {
+    "audiosep-base": {
+      "name": "AudioSep Base",
+      "released": "2023-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In the authors’ benchmark, AudioSep reports stronger zero-shot separation than earlier audio-query and language-query systems, with evaluation spanning audio events, musical instruments and speech enhancement.",
+      "source": "audiosep-paper",
+      "date": "2023-08-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It accepts open-domain text targets instead of requiring a fixed stem list; the developer demos cover audio events and instruments with both labels and caption-style queries.",
+      "source": "project-demo",
+      "date": "2023-08-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In a matched-training and prompt comparison, CodecSep scored higher than AudioSep on SI-SDR across DNR-v2 and five open-domain benchmarks, while using about 54× less compute; AudioSep was the heavier option in that evaluation.",
+      "source": "codecsep-study",
+      "date": "2025-09-15",
+      "kind": "independent"
+    },
+    {
+      "text": "A later study identifies the standard AudioSep ResUNet as limited in capturing dynamic audio information; its AudioSep-DP variant adds a dual-path recurrent block and ranked first in DCASE 2024 Task 9’s objective single-model track.",
+      "source": "audiosep-dp-study",
+      "date": "2024-09-20",
+      "kind": "independent"
+    },
+    {
+      "text": "Multiple commenters in a long-running GitHub issue report little or partial separation on full songs and mixed-source examples, including vocal and music cases.",
+      "source": "github-quality-reports",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Give one text query for the target sound; the official Python function accepts a single text argument and uses it as the conditioning query.",
+      "source": "repo-pipeline",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use either a compact sound label or a caption-like description; the developers publish examples of both query styles.",
+      "source": "project-demo",
+      "date": "2023-08-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "A recent study using an AudioSep baseline notes that CLAP embeddings may not preserve parent-to-subclass sound relationships, which can limit fine-grained text control.",
+      "source": "clap-control-study",
+      "date": "2026-10-07",
+      "kind": "independent"
+    },
+    {
+      "text": "The official Python pipeline downmixes input to mono and returns 32 kHz audio, so stereo placement cues are not retained.",
+      "source": "repo-pipeline",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official inference function exposes one text query and no separate negative-prompt input.",
+      "source": "repo-pipeline",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Hugging Face Space currently displays a scheduling failure; if the panel is unavailable, the repository documents local Python inference.",
+      "source": "official-space",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Audio-AGI Base config",
+      "values": {
+        "sampling_rate": 32000,
+        "segment_seconds": 5,
+        "query_net": "CLAP",
+        "model_type": "ResUNet30",
+        "input_channels": 1,
+        "output_channels": 1
+      },
+      "note": "These are the base YAML defaults; segment_seconds is a training configuration value, not an inference prompt control.",
+      "source": "base-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Audio-AGI Python inference",
+      "values": {
+        "sampling_rate": 32000,
+        "mono": true
+      },
+      "note": "The official pipeline loads audio as 32 kHz mono and writes 32 kHz output.",
+      "source": "repo-pipeline",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Audio-AGI Python inference",
+      "values": {
+        "use_chunk": true
+      },
+      "note": "Enable chunk-based inference to save memory.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "audiosep-paper",
+      "label": "AudioSep authors’ research paper",
+      "url": "https://arxiv.org/abs/2308.05037",
+      "date": "2023-08-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "project-demo",
+      "label": "Developer project page and query examples",
+      "url": "https://audio-agi.github.io/Separate-Anything-You-Describe/",
+      "date": "2023-08-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-readme",
+      "label": "Official AudioSep repository README",
+      "url": "https://github.com/Audio-AGI/AudioSep/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-pipeline",
+      "label": "Official AudioSep Python inference pipeline",
+      "url": "https://github.com/Audio-AGI/AudioSep/blob/main/pipeline.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "base-config",
+      "label": "Official AudioSep Base configuration",
+      "url": "https://github.com/Audio-AGI/AudioSep/blob/main/config/audiosep_base.yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-space",
+      "label": "Official AudioSep Hugging Face Space status",
+      "url": "https://huggingface.co/spaces/Audio-AGI/AudioSep",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "audiosep-dp-study",
+      "label": "Independent study of AudioSep-DP and the standard ResUNet model",
+      "url": "https://arxiv.org/abs/2409.13292",
+      "date": "2024-09-20",
+      "kind": "independent"
+    },
+    {
+      "id": "codecsep-study",
+      "label": "Independent CodecSep comparison against AudioSep",
+      "url": "https://arxiv.org/abs/2509.11717",
+      "date": "2025-09-15",
+      "kind": "independent"
+    },
+    {
+      "id": "clap-control-study",
+      "label": "Independent 2026 study of CLAP controls using an AudioSep baseline",
+      "url": "https://arxiv.org/abs/2610.10025",
+      "date": "2026-10-07",
+      "kind": "independent"
+    },
+    {
+      "id": "github-quality-reports",
+      "label": "GitHub issue with repeated community reports on separation quality",
+      "url": "https://github.com/Audio-AGI/AudioSep/issues/36",
+      "date": "2023-11-15",
+      "kind": "community"
+    }
+  ]
+}

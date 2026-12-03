@@ -1,0 +1,184 @@
+{
+  "models": [
+    "seedvr2-3b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical guidance for using SeedVR2-3B as a one-step image and video restoration model.",
+  "describes": {
+    "seedvr2-3b": {
+      "name": "SeedVR2 3B",
+      "released": "2025-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The 3B variant is the lower-VRAM choice beside 7B while keeping one-step image and video upscaling; choose it when local memory is the constraint.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with 3B, 7B is documented as higher quality but needs more VRAM and processing time, so 3B is not the quality-maximizing option when memory is available.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developers warn that it is not robust to heavy degradation or very large motion; it may leave damage in place or generate unpleasant details.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On lightly degraded inputs, including 720p AIGC video and especially small 480p inputs, it can generate too much detail and look oversharpened.",
+      "source": "bd-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For ComfyUI's native workflow, do not write a scene prompt: SeedVR2Conditioning takes the model and VAE latent and supplies positive and negative conditioning to the sampler; it has no text input.",
+      "source": "comfy-conditioning",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Python CLI has no prompt argument and loads shared pos_emb.pt and neg_emb.pt embeddings for each input; control the run through the input files and output settings, not per-file prompt text.",
+      "source": "bd-infer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "If a ComfyUI INT8 run is black, first retry with the default attention backend and FlashAttention disabled; then compare an FP16 or FP8 checkpoint, verify the diffusion and VAE files downloaded completely, and check the saved output with live preview disabled.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Python inference script rejects image inputs when sequence-parallel size is greater than 1; keep sp_size at 1 for still images.",
+      "source": "bd-infer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI native template (image)",
+      "values": {
+        "scale_multiplier": 4,
+        "resize_method": "lanczos",
+        "KSampler.steps": 1,
+        "KSampler.cfg": 1,
+        "KSampler.sampler_name": "euler",
+        "KSampler.scheduler": "simple",
+        "KSampler.denoise": 1,
+        "VAEEncodeTiled.tile_size": 512,
+        "VAEEncodeTiled.overlap": 128,
+        "VAEDecodeTiled.tile_size": 512,
+        "VAEDecodeTiled.overlap": 128,
+        "SeedVR2PostProcessing.color_correction_method": "none"
+      },
+      "note": "Baseline values from the official 3B INT8 image workflow: resize 4x with Lanczos, sample in one step, and use tiled VAE encode/decode.",
+      "source": "comfy-image",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI native template (video)",
+      "values": {
+        "scale_multiplier": 2,
+        "resize_method": "lanczos",
+        "KSampler.steps": 1,
+        "KSampler.cfg": 1,
+        "KSampler.sampler_name": "euler",
+        "KSampler.scheduler": "simple",
+        "KSampler.denoise": 1,
+        "VAEEncodeTiled.tile_size": 512,
+        "VAEEncodeTiled.overlap": 128,
+        "VAEEncodeTiled.temporal_size": 64,
+        "VAEEncodeTiled.temporal_overlap": 8,
+        "VAEDecodeTiled.tile_size": 512,
+        "VAEDecodeTiled.overlap": 128,
+        "VAEDecodeTiled.temporal_size": 64,
+        "VAEDecodeTiled.temporal_overlap": 8,
+        "SeedVR2PostProcessing.color_correction_method": "none"
+      },
+      "note": "Baseline values from the official 3B INT8 video workflow. For a long clip that runs out of memory or is too slow, the template recommends trimming it into shorter segments and merging them.",
+      "source": "comfy-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ByteDance official Python inference",
+      "values": {
+        "sample_steps": 1,
+        "cfg_scale": 1,
+        "cfg_rescale": 0,
+        "seed": 666,
+        "res_h": 720,
+        "res_w": 1280,
+        "sp_size": 1
+      },
+      "note": "Official 3B script defaults. The height and width set the target area used by preprocessing, which preserves the input aspect ratio.",
+      "source": "bd-infer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bd-repo",
+      "label": "ByteDance SeedVR repository README",
+      "url": "https://github.com/ByteDance-Seed/SeedVR",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "bd-infer",
+      "label": "ByteDance SeedVR2 3B inference script",
+      "url": "https://github.com/ByteDance-Seed/SeedVR/blob/main/projects/inference_seedvr2_3b.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Official ByteDance-Seed/SeedVR2-3B model card",
+      "url": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-guide",
+      "label": "ComfyUI SeedVR2 tutorial and troubleshooting guide",
+      "url": "https://github.com/Comfy-Org/docs/blob/main/tutorials/utility/seedvr2.mdx",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-conditioning",
+      "label": "ComfyUI SeedVR2Conditioning node documentation",
+      "url": "https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/SeedVR2Conditioning/en.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-image",
+      "label": "ComfyUI native SeedVR2 3B INT8 image workflow",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/utility_seedvr2_3b_int8_upscale_image.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-video",
+      "label": "ComfyUI native SeedVR2 3B INT8 video workflow",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/utility_seedvr2_3b_int8_upscale_video.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

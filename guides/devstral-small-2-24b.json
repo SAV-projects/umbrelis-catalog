@@ -1,0 +1,200 @@
+{
+  "models": [
+    "devstral-small-2-24b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical prompting and serving guidance for coding-agent work, image input, and local inference.",
+  "describes": {
+    "devstral-small-2-24b": {
+      "name": "Devstral Small 2 24B",
+      "released": "2025-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Mistral describes it as an agentic software-engineering model built to use tools to explore codebases and edit multiple files.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Mistral's published table reports 68.0% on SWE-bench Verified for this 24B model, matching its 355B GLM 4.6 entry at 68.0%; the table notes competitor results are publicly reported.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model accepts image input as well as text, so it can inspect screenshots or diagrams when the serving stack supports multimodal requests.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its highest category score in the independent index is agents and tools (42), ahead of coding (37) and multimodal (27).",
+      "source": "benchleader",
+      "date": "2026-10-30",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Mistral's table puts it below larger Devstral 2 on SWE-bench Verified (68.0% vs 72.2%) and Terminal Bench 2 (22.5% vs 32.6%); it also trails Qwen 3 Coder Plus on both listed scores (69.6% and 25.4%). Competitor scores are publicly reported.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its weakest category in the independent index is multimodal (27), well below its agents-and-tools score (42); image input is supported, but multimodal work is not its strongest measured area.",
+      "source": "benchleader",
+      "date": "2026-10-30",
+      "kind": "independent"
+    },
+    {
+      "text": "The independent index ranks it #521 of 582 configurations at 39.5 ±6.4, but says 173 configurations fall within that margin; treat the exact rank as a broad band, not a precise ordering against nearby models.",
+      "source": "benchleader",
+      "date": "2026-10-30",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Load the model's supplied CHAT_SYSTEM_PROMPT.txt as the system message before sending the user's command; Mistral's serving examples do this directly.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When using Mistral Vibe, start it from the project root so it can supply project location, branch, and recent commit context to the agent.",
+      "source": "mistral-vibe-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the target file or function and the change you want; Mistral Vibe's example points to cli/main.py and asks for a specific refactor.",
+      "source": "mistral-vibe-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long tasks, ask for staged work: the system prompt shown in the model card tells Vibe to break long tasks down and proceed step by step.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For screenshots or diagrams, include both the image and a text instruction in the same user message; the model card demonstrates this multimodal message format.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Mistral marks the hosted labs-devstral-small-2512 model as deprecated and directs new integrations to Mistral Medium 3.5.",
+      "source": "mistral-model-page",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For local serving, the model card calls for the latest vLLM and mistral_common 1.8.6 or higher; don't assume an older serving stack supports the checkpoint correctly.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Mistral Vibe does not include a built-in local model: point it at an OpenAI-compatible local server and add a provider and model preset in config.toml.",
+      "source": "mistral-local-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "temperature": 0.2
+      },
+      "note": "Mistral recommends 0.2 for optimal performance.",
+      "source": "mistral-release",
+      "date": "2025-12-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "tool_call_parser": "mistral",
+        "enable_auto_tool_choice": true
+      },
+      "note": "Use these serving flags when exposing the model's tool calls through vLLM.",
+      "source": "mistral-local-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "precision": "FP8",
+        "context_length": "around 128k"
+      },
+      "note": "Mistral recommends this for decent long-context performance and cites H100 or A100 GPUs for this deployment.",
+      "source": "mistral-local-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any local inference engine",
+      "values": {
+        "precision": "4-bit",
+        "context_length": "32k"
+      },
+      "note": "Mistral cites an RTX 4090 or any 24 GB VRAM GPU for this local configuration; CPU offload works with enough RAM but is significantly slower.",
+      "source": "mistral-local-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mistral-release",
+      "label": "Mistral's Devstral 2 and Vibe release guide",
+      "url": "https://mistral.ai/news/devstral-2-vibe-cli/",
+      "date": "2025-12-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Official Hugging Face model card and repository files",
+      "url": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mistral-local-guide",
+      "label": "Mistral's guide to using offline models with Vibe",
+      "url": "https://docs.mistral.ai/vibe/code/cli/offline-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mistral-vibe-readme",
+      "label": "Mistral Vibe GitHub repository and usage guide",
+      "url": "https://github.com/mistralai/mistral-vibe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mistral-model-page",
+      "label": "Mistral model lifecycle and API model page",
+      "url": "https://docs.mistral.ai/models/devstral-small-2-25-12",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "benchleader",
+      "label": "BenchLeader independent benchmark index",
+      "url": "https://www.benchleader.com/models/devstral-small-2",
+      "date": "2026-10-30",
+      "kind": "independent"
+    }
+  ]
+}

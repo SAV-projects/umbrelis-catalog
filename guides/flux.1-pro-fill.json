@@ -1,0 +1,170 @@
+{
+  "models": [
+    "flux.1-pro-fill"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "A practical guide to prompting FLUX.1 Pro Fill and reading its engine-specific controls.",
+  "describes": {
+    "flux.1-pro-fill": {
+      "name": "FLUX.1 Pro Fill"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "BFL positions Fill [pro] for mask-directed local edits that preserve surrounding context, including object changes, detail edits, and removing unwanted elements.",
+      "source": "bfl-fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It also handles outpainting by adding pixels at image borders, including extensions for new aspect ratios.",
+      "source": "bfl-fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In AIForge-Doc's document-editing study, the authors found plausible but incorrect numeric values and inconsistent font weight across Fill Pro prompt variants, so it failed their quality bar for exact document edits.",
+      "source": "aiforge-doc",
+      "date": "2026-10-25",
+      "kind": "independent"
+    },
+    {
+      "text": "For new editing workflows, BFL recommends FLUX.2; it identifies FLUX.2 [flex] as its typography-specialized option.",
+      "source": "bfl-flux2-edit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "This is not a text-only image generator: BFL's Fill endpoint edits an input image using a separate mask or image alpha channel.",
+      "source": "bfl-fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Name the object or content that should appear in the masked region and the requested change; BFL's examples replace a jacket style and neon-sign lettering.",
+      "source": "bfl-fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For text on signs or artwork, write the exact replacement words in the prompt; BFL's example replaces the masked title with 'FLUX PILL'.",
+      "source": "bfl-fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For exact document numerals, do not rely on more elaborate wording to ensure correctness; AIForge-Doc found no tested prompt variant met its quality bar for Fill Pro.",
+      "source": "aiforge-doc",
+      "date": "2026-10-25",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "With a separate black-and-white mask, black pixels are preserved and white pixels are regenerated. With a PNG or WebP alpha mask, transparent pixels are regenerated and opaque pixels are preserved.",
+      "source": "bfl-fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "BFL's API guide shows guidance 30 in an example request but does not label it as a default.",
+      "source": "bfl-fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official BFL ComfyUI API node defaults guidance to 60; treat that as a node-specific value.",
+      "source": "bfl-comfy-nodes",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "BFL's reference repository lists FLUX.1 Fill [dev] as its open-weight Fill model and says Pro tiers are API offerings; it does not provide a local Pro checkpoint recipe.",
+      "source": "bfl-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face model card is for FLUX.1 Fill [dev], and its local Diffusers example is not a Pro setup recipe.",
+      "source": "hf-fill-dev",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "BFL API",
+      "values": {
+        "steps": 50,
+        "guidance": 30,
+        "output_format": "jpeg",
+        "safety_tolerance": 2
+      },
+      "note": "These are the values in BFL's example request; the guide does not label them as defaults.",
+      "source": "bfl-fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (BFL API Nodes)",
+      "values": {
+        "steps": 50,
+        "guidance": 60,
+        "prompt_upsampling": false,
+        "safety_tolerance": 2
+      },
+      "note": "Defaults in BFL's ComfyUI API node. That node allows 15–50 steps and guidance from 1.5–100.",
+      "source": "bfl-comfy-nodes",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bfl-fill",
+      "label": "Black Forest Labs developer guide for FLUX.1 Fill [pro]; read 2026-11-09",
+      "url": "https://docs.bfl.ai/flux_1_fill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-comfy-nodes",
+      "label": "Black Forest Labs ComfyUI API nodes source; read 2026-11-09",
+      "url": "https://github.com/black-forest-labs/bfl-comfy-nodes/blob/main/bfl_api.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-fill-dev",
+      "label": "Black Forest Labs FLUX.1 Fill [dev] model card on Hugging Face; read 2026-11-09",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-repo",
+      "label": "Black Forest Labs FLUX.1 inference repository README; read 2026-11-09",
+      "url": "https://github.com/black-forest-labs/flux",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "aiforge-doc",
+      "label": "AIForge-Doc research paper, version 2 revised 2026-10-25",
+      "url": "https://arxiv.org/html/2602.20569v2",
+      "date": "2026-10-25",
+      "kind": "independent"
+    },
+    {
+      "id": "bfl-flux2-edit",
+      "label": "Black Forest Labs FLUX.2 image editing guide; read 2026-11-09",
+      "url": "https://docs.bfl.ai/flux_2/flux2_image_editing",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

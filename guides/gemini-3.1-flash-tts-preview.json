@@ -1,0 +1,299 @@
+{
+  "models": [
+    "gemini-3.1-flash-tts-preview"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A steerable TTS preview for expressive single- and two-speaker speech, using a clear style prompt plus local audio tags; split long narrations, validate output, and plan around its legacy status.",
+  "describes": {
+    "gemini-3.1-flash-tts-preview": {
+      "name": "Gemini 3.1 Flash TTS Preview"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Google positions it for low-latency, cost-efficient everyday narration with controllable single-speaker or dialogue output.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "It adds expressive audio tags and improves naturalness, controllability, and multilinguality; use it when a prompt needs to steer how a fixed transcript is performed.",
+      "source": "model-page",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Gemini API clients that need TTS streaming, Google documents 3.1 as the streaming exception among earlier TTS models.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Dialogue supports up to two speakers, each assigned a preset voice and a matching speaker label in the transcript.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model detects the transcript language automatically and supports multilingual speech generation; check Google's supported-language list for the target language.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For narration longer than a few minutes, Google warns that speech quality and consistency may drift; split the transcript into shorter sections.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On DOSE v1's 274-item clinical drug-name test, it passed 74.5%, below five listed systems; verify medication pronunciations rather than generalizing this narrow automated benchmark.",
+      "source": "dose-benchmark",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "If voice design or replication is required, use the 3.8 family: Google documents those controls for 3.8, while this preview's documented voice path uses prebuilt voices.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "For new or production workloads, Google's model page classifies 3.1 as legacy and directs users to Gemini 3.8 Flash TTS or Flash-Lite TTS.",
+      "source": "model-page",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Begin with an explicit instruction to synthesize or say the following, then clearly mark the spoken transcript; vague prompts can miss the speech classifier or make it read director's notes aloud.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set the overall performance with a concrete style prompt naming role, tone, and delivery; Google describes this as the main driver of the speech segment's emotional tone.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Where possible, keep direction separate from spoken words: Cloud TTS accepts separate prompt and text fields, while Vertex uses one contents string in instruction-then-transcript form.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose a supported preset voice that fits the role, and keep the requested delivery compatible with that voice's profile.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Make the transcript's emotional meaning fit the requested tone; emotionally consistent text gives more reliable results than neutral wording for a strong emotion.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use bracketed tags for localized actions or changes, such as [sigh], [laughing], [whispering], or [short pause]; use the style prompt for the overall tone.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pair [whispering], [shouting], or [robotic] with a matching style instruction; the scope of a tag can vary.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prefer precise direction over broad labels: 'react with an amused laugh' gives [laughing] a clearer intent, and a specific narrator description beats 'old-fashioned'.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write audio tags in English even when the spoken transcript is in another language.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For dialogue, label speakers consistently and map those exact labels to separate preset voices; the documented setup supports two speakers.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Test an unfamiliar tag or tag combination with a short sample before batching; some tags may be spoken instead of acting as controls.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use punctuation for ordinary pauses and explicit pause tags only where timing needs stronger control; [long pause] is about a second or longer and can sound unnatural if overused.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-minute narration, split at paragraph or section boundaries and keep the same voice plus one short, constant style string across segments.",
+      "source": "google-support",
+      "date": "2026-10-30",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Google's lifecycle table lists November 17, 2026 as the earliest shutdown date for this preview; migrate to Gemini 3.8 Flash TTS or Flash-Lite TTS before retirement.",
+      "source": "lifecycle",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "Multiple implementers in a Google AI Developers Forum thread reported longer streamed requests ending with finishReason OTHER and partial audio despite HTTP 200; check completion status and audio duration before accepting output.",
+      "source": "community-stream",
+      "date": "2026-10-29",
+      "kind": "community"
+    },
+    {
+      "text": "Google documents rare responses that return text tokens instead of audio and fail with HTTP 500; add retry handling for this failure.",
+      "source": "api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The emotional adjective tags [scared], [curious], and [bored] can be spoken aloud as words; set these emotions in the style prompt instead.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "input_token_limit": 8192,
+        "output_token_limit": 16384
+      },
+      "note": "Published model token limits; Cloud Text-to-Speech also applies the byte and duration caps below.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Developer API",
+      "values": {
+        "responseModalities": "AUDIO",
+        "speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName": "choose a supported preset voice"
+      },
+      "note": "Request audio output and set an explicit prebuilt voice in the speech configuration.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cloud Text-to-Speech API",
+      "values": {
+        "region": "global",
+        "prompt_max_bytes": 4000,
+        "text_max_bytes": 4000,
+        "prompt_plus_text_max_bytes": 8000,
+        "output_duration_max_seconds_approx": 655,
+        "audioConfig.audioEncoding": "LINEAR16"
+      },
+      "note": "The model is listed in the global region; requests above the approximate output-duration cap are truncated. LINEAR16 is the documented default.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Vertex AI API",
+      "values": {
+        "location": "global",
+        "contents_format": "{style instruction}: {spoken transcript}",
+        "voice": "choose a supported prebuilt voice",
+        "output_audio": "PCM 16-bit, 24 kHz, raw without WAV header"
+      },
+      "note": "Vertex uses one contents field and returns raw PCM by default; add a WAV container or convert formats on the client.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Google Cloud Media Studio",
+      "values": {
+        "speed": 1,
+        "volume_gain_db": 0,
+        "audio_encoding": "LINEAR16",
+        "language_and_region": "match the transcript and desired accent"
+      },
+      "note": "The documented defaults are normal speed and 0 dB gain; choose the model, style instructions, language, and voice in the panel.",
+      "source": "cloud-guide",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "model-page",
+      "label": "Google AI Developers model page for Gemini 3.1 Flash TTS Preview",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-tts-preview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cloud-guide",
+      "label": "Google Cloud Gemini-TTS guide and prompt/tag instructions",
+      "url": "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts?hl=en",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-guide",
+      "label": "Gemini API text-to-speech guide",
+      "url": "https://ai.google.dev/gemini-api/docs/speech-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-repo",
+      "label": "Google Cloud Platform Gemini 3.1 Flash TTS notebook",
+      "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/generative-ai/main/audio/speech/getting-started/gemini_3_1_flash_tts.ipynb",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "lifecycle",
+      "label": "Gemini API deprecations schedule",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "community-stream",
+      "label": "Google AI Developers Forum reports on streamed audio truncation",
+      "url": "https://discuss.ai.google.dev/t/gemini-3-1-flash-tts-preview-streamgeneratecontent-truncates-audio-finishreason-other-past-60s-while-generatecontent-non-streaming-works/169063",
+      "date": "2026-10-29",
+      "kind": "community"
+    },
+    {
+      "id": "google-support",
+      "label": "Google staff guidance on chunking longer Gemini TTS narration",
+      "url": "https://discuss.ai.google.dev/t/gemini-3-1-flash-tts-safety-incomplete-audio-on-neutral-spanish-narration/196496",
+      "date": "2026-10-30",
+      "kind": "vendor"
+    },
+    {
+      "id": "dose-benchmark",
+      "label": "DOSE v1 drug-name pronunciation benchmark",
+      "url": "https://huggingface.co/datasets/SynthioLabs/dose-benchmark",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

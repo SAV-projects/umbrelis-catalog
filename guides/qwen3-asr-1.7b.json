@@ -1,0 +1,232 @@
+{
+  "models": [
+    "qwen3-asr-1.7b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use 1.7B when recognition quality matters across languages and dialects; pass audio with an optional language and focused context, give long clips enough output budget, and check chunk seams and timestamp coverage.",
+  "describes": {
+    "qwen3-asr-1.7b": {
+      "name": "Qwen3-ASR-1.7B",
+      "released": "2026-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against its 0.6B sibling, the 1.7B has lower WER on most listed public and internal sets, including every Chinese-dialect set.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Omi Health's British-English medical-dialogue benchmark, it beat 0.6B (3.14% vs 4.95% medical-term WER; ranks #8 vs #27) and transcribed a roughly 7.5-minute file in 6.8 seconds on A10.",
+      "source": "omi-med",
+      "date": "2026-04-29",
+      "kind": "independent"
+    },
+    {
+      "text": "For singing and songs with background music, Qwen includes it among supported tasks; its singing table shows lower WER than Fun-ASR-MLT-Nano on M4Singer, MIR-1k and Popcs.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It is not the family's throughput choice: Qwen positions 0.6B as the efficiency option and reports that sibling reaching 2,000x throughput at concurrency 128.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It does not lead every benchmark: 0.6B has lower TEDLIUM WER (3.85% vs 4.50%), and Fun-ASR-MLT-Nano is slightly ahead on Opencpop (2.98% vs 3.08%).",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On PriMock57, seven of 42 systems had lower medical-term WER; its 7.1% drug-term WER also trails the seven entries above it, so it is not the clinical-terms leader on this corpus.",
+      "source": "omi-med",
+      "date": "2026-04-29",
+      "kind": "independent"
+    },
+    {
+      "text": "Recent local-ASR recommendations split by workload: commenters favor Parakeet for speed and Whisper Turbo for noisy or multi-speaker clips, while Qwen-positive reports discuss a step up over 0.6B or a mixed-language test. No universal winner emerged.",
+      "source": "reddit-localasr",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Send the recording in `audio`; put recognition hints in the qwen-asr `context` field, which the wrapper inserts as system content.",
+      "source": "qwen-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Leave `language=None` for automatic language identification; pass a supported language name such as `English` when you want to force the recognition language.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the wrapper's `context` string for terminology; its `transcribe` interface has no dedicated weighted `hotwords` argument.",
+      "source": "qwen-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For batches with different languages or context, send per-audio lists in the same order; a single language or context value is broadcast to every audio item.",
+      "source": "qwen-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Several Qwen issue commenters report context or hotword terms appearing in the transcript or overpowering quiet, similar-sounding speech; compare hinted output with an empty-context run and review inserted terms.",
+      "source": "qwen-hotwords",
+      "date": "2026-07-24",
+      "kind": "community"
+    },
+    {
+      "text": "Noise and echo have been reported as false-text triggers: non-speech spans can produce filler words or repetitions, so do not assume noisy or silent audio will yield an empty transcript.",
+      "source": "qwen-noise",
+      "date": "2026-07-20",
+      "kind": "community"
+    },
+    {
+      "text": "The quickstart's 256-token example is not a long-audio limit to keep blindly: Qwen says to raise `max_new_tokens` for long inputs or the transcript may end early.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The qwen-asr wrapper splits long audio into chunks and concatenates chunk text with an empty separator; inspect seams in long transcripts, especially in languages that use spaces.",
+      "source": "qwen-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Timestamps require the separate ForcedAligner and `return_time_stamps=true`; the companion aligner lists 11 languages, fewer than ASR's 30 languages and 22 Chinese dialects.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Transformers (qwen-asr)",
+      "values": {
+        "dtype": "bfloat16",
+        "device_map": "cuda:0",
+        "max_inference_batch_size": 32,
+        "max_new_tokens": 256
+      },
+      "note": "Official quickstart example; reduce batch size to avoid OOM and raise the token limit for long audio.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers (qwen-asr)",
+      "values": {
+        "dtype": "bfloat16",
+        "attn_implementation": "flash_attention_2"
+      },
+      "note": "Qwen recommends FlashAttention 2 for lower memory use and faster long-input or large-batch inference on compatible hardware; it supports float16 or bfloat16 model loading.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM (qwen-asr)",
+      "values": {
+        "gpu_memory_utilization": 0.7,
+        "max_inference_batch_size": 128,
+        "max_new_tokens": 4096
+      },
+      "note": "Documented vLLM wrapper example; lower the batch limit when memory is tight and increase the token limit for long audio.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM (qwen-asr wrapper)",
+      "values": {
+        "temperature": 0
+      },
+      "note": "The current wrapper constructs its vLLM sampling parameters with greedy temperature zero; this is wrapper behavior, not a transcribe argument.",
+      "source": "qwen-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "qwen-asr (Transformers or vLLM)",
+      "values": {
+        "forced_aligner": "Qwen/Qwen3-ForcedAligner-0.6B",
+        "return_time_stamps": true
+      },
+      "note": "Load the companion aligner and request timestamps; the 1.7B ASR model alone does not return them.",
+      "source": "qwen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM (qwen-asr streaming)",
+      "values": {
+        "chunk_size_sec": 2,
+        "unfixed_chunk_num": 2,
+        "unfixed_token_num": 5
+      },
+      "note": "Current streaming-state defaults; streaming is vLLM-only in this wrapper and does not use the forced aligner for timestamps.",
+      "source": "qwen-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-card",
+      "label": "Official Qwen3-ASR-1.7B Hugging Face model card",
+      "url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-code",
+      "label": "Official qwen-asr inference implementation",
+      "url": "https://github.com/QwenLM/Qwen3-ASR/blob/main/qwen_asr/inference/qwen3_asr.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "omi-med",
+      "label": "Omi Health PriMock57 medical speech-to-text benchmark leaderboard",
+      "url": "https://github.com/Omi-Health/medical-STT-eval",
+      "date": "2026-04-29",
+      "kind": "independent"
+    },
+    {
+      "id": "qwen-hotwords",
+      "label": "Qwen repository issue thread on context and hotword leakage",
+      "url": "https://github.com/QwenLM/Qwen3-ASR/issues/186",
+      "date": "2026-07-24",
+      "kind": "community"
+    },
+    {
+      "id": "qwen-noise",
+      "label": "Qwen repository issue thread on noise and echo transcriptions",
+      "url": "https://github.com/QwenLM/Qwen3-ASR/issues/165",
+      "date": "2026-07-20",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-localasr",
+      "label": "r/LocalLLaMA discussion comparing local speech-to-text models",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xl4f4h/what_is_the_best_speech_to_text_local_model/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "models": [
+    "sync-lipsync-v3"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Choose this v3 model for difficult angles, occlusions, high-detail close-ups, or still portraits; supply clean speech, select the intended face, and set duration behavior deliberately.",
+  "describes": {
+    "sync-lipsync-v3": {
+      "name": "Sync Lipsync V3"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with lipsync-2 and lipsync-2-pro, sync-3 processes all frames across the shot together instead of independent 2-second chunks, avoiding chunk-boundary artifacts and flicker.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose it over lipsync-2 or -2-pro for profile, over-the-shoulder, close-up, and partial-face shots; Sync lists these as native support while the earlier models are limited.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "It detects mouth obstructions such as hands and microphones automatically; lipsync-2 and -2-pro require enabling occlusion detection for comparable handling.",
+      "source": "models",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is the only Sync model that accepts a still image; provide one face image plus audio or TTS text to generate a talking video.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "For high facial detail, sync-3 is native 4K while lipsync-2 and -2-pro process faces at 512×512.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "It can open silent lips to match audio, which lipsync-2 and -2-pro cannot; Sync says silent starts may look generic rather than match the speaker's style.",
+      "source": "models",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It costs more than the simpler tiers: $0.107–$0.133/sec at 25 fps versus $0.04–$0.05 for lipsync-2 and $0.067–$0.083 for lipsync-2-pro; Sync recommends the cheaper models when cost matters on simpler videos.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Although it supports profiles and over-the-shoulder shots, Sync says frontal or near-frontal angles still give the best results across its lip-sync models.",
+      "source": "quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Very small faces and cluttered frames reduce quality, and Sync recommends at least 480p for reliable face detection.",
+      "source": "quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For the Sync Labs API, provide one visual input (video or image) and one speech input (audio or text for TTS); the model guide lists video/image paired with audio or TTS text.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "When using typed text, write the dialogue to be spoken: Sync labels the text input as TTS, not as a scene-description field.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use clean speech with minimal background music, noise, or overlapping speakers; isolate vocals for song lip-sync.",
+      "source": "quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep video and audio durations close; when they differ, choose sync_mode for the desired trim, loop, bounce, silence, or time-remap behavior.",
+      "source": "sync-mode",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use at least 480p and keep the speaker's face large, clearly visible, and evenly lit; small or cluttered faces hurt detection and output quality.",
+      "source": "quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Stabilize shaky footage before submission; camera jitter makes face tracking less reliable.",
+      "source": "quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a profile, over-the-shoulder, or partial-face shot, use this model; frontal footage is still the most reliable angle across models.",
+      "source": "quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For video with multiple faces, select the intended speaker or enable active-speaker detection; without selection, the default may choose the most prominent face instead.",
+      "source": "quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an image with multiple faces, select the speaker manually using frame_number 0 and coordinates in the image's native pixel space; auto-detection is video-only.",
+      "source": "speaker-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When speaker-style matching matters, prefer footage where the person already shows natural speaking motion; the model can open silent lips, but that result may be generic.",
+      "source": "models",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In Sync Labs Studio, the default sync mode depends on duration mismatch: bounce when audio is longer than video, and cut_off when video is longer than audio.",
+      "source": "sync-mode",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "sync_mode is ignored for image inputs because still images have no intrinsic duration.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "Sync-3 handles temperature, reasoning, and occlusion natively; setting temperature, reasoning_enabled, or occlusion_detection_enabled does not change its behavior.",
+      "source": "sync3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image input, active-speaker auto-detection is unsupported and the API rejects it; use manual coordinates with frame_number 0 instead.",
+      "source": "speaker-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Without speaker selection in a multi-face video, the default targets the most prominent face, which may be the wrong person.",
+      "source": "quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Sync Labs API",
+      "values": {
+        "options.sync_mode": "cut_off"
+      },
+      "note": "Use when ending at the shorter input is intended; other documented modes are loop, bounce, silence, and remap.",
+      "source": "sync-mode",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sync Labs API",
+      "values": {
+        "options.active_speaker_detection.auto_detect": true
+      },
+      "note": "Use for multi-person video when the active speaker is clear; still images require manual speaker selection.",
+      "source": "speaker-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sync3",
+      "label": "Sync Labs sync-3 model guide",
+      "url": "https://sync.so/docs/models/sync-3",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "models",
+      "label": "Sync Labs lipsync model comparison and caveats",
+      "url": "https://sync.so/docs/models/lipsync",
+      "date": "2026-11-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "quality",
+      "label": "Sync Labs improving lip-sync quality guide",
+      "url": "https://sync.so/docs/compatibility-and-tips/improving-lip-sync-quality",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "sync-mode",
+      "label": "Sync Labs sync-mode guide",
+      "url": "https://sync.so/docs/developer-guides/sync-mode",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "speaker-api",
+      "label": "Sync Labs speaker selection API guide",
+      "url": "https://sync.so/docs/developer-guides/speaker-selection",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "models": [
+    "seedvr2-7b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "One-step image and video restoration that can recover more fine texture than 3B, but may oversharpen lightly degraded inputs.",
+  "describes": {
+    "seedvr2-7b": {
+      "name": "SeedVR2 7B",
+      "released": "2025-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The authors report comparable or better video-restoration quality than existing approaches in one step, with adaptive attention for high-resolution restoration.",
+      "source": "vendor-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a five-image, 2x fashion-portrait comparison, the 7B model added more visible fabric and hair texture than 3B; the reviewer found the wool and tweed gains convincing.",
+      "source": "zview-compare",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "Generated footage: a 540 to 1080 vertical went from high-frequency energy 0.10 to 0.42, real reconstruction rather than sharpening.",
+      "source": "machine",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The authors say the prototype is not robust to heavy degradation or very large motion; it can leave degradation behind or generate unpleasing details.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors report occasional oversharpening on lightly degraded inputs such as 720p AIGC, especially at small resolutions such as 480p.",
+      "source": "vendor-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the five-image comparison, the reviewer judged some added denim crackle to look invented; more visible texture was not always more faithful detail.",
+      "source": "zview-compare",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "ComfyUI documents the 7B as higher quality but slower and more VRAM-intensive than 3B, so it costs more to run.",
+      "source": "comfy-doc",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Reddit replies did not settle on one best variant: users favored 7B sharp for photo texture and 3B for cleaner cartoon or anime lines, making the source content decisive.",
+      "source": "reddit-variants",
+      "date": "2026-03-24",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat the input image or video as the condition, not a prompt-writing task: the official 7B script loads fixed positive and negative embeddings from pos_emb.pt and neg_emb.pt for inference.",
+      "source": "vendor-script",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "On the Kuleshov custom-node path in the held bug notes, an fp16 VAE produced dark patches attributed to silent overflow; use bf16 in that setup.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "In the same Kuleshov setup, the held report ties tile-boundary lines to a VAE memory default tuned for 8 GB cards; on larger cards raise VAE_CONV_MAX_MEM there.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "In the Kuleshov pipeline, stacking wavelet reconstruction with LAB histogram matching produced waxy output; disable the LAB pass in that pipeline.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "Add grain last, at delivery size: grain before the upscale reads as detail and grows into blobs.",
+      "source": "card",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "For ByteDance's official inference script, use its one-step and CFG 1.0 runtime defaults; the helper overwrites loaded sampling-step and CFG values before generation.",
+      "source": "vendor-script",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI's native INT8 workflow, black or corrupted output can come from an attention or quantization path. Comfy-Org recommends retrying with default attention, then FP16 or FP8, checking both model files, and disabling live preview to distinguish a preview issue.",
+      "source": "comfy-doc",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ByteDance official PyTorch 7B inference",
+      "values": {
+        "steps": 1,
+        "cfg": 1,
+        "seed": 666,
+        "resolution": "Set with res_h and res_w"
+      },
+      "note": "These are the 7B inference helper's runtime defaults; it writes the step and CFG arguments into the runner before sampling.",
+      "source": "vendor-script",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ByteDance official PyTorch 7B config",
+      "values": {
+        "sampler": "euler",
+        "vae_dtype": "bfloat16"
+      },
+      "note": "These values belong to ByteDance's original inference stack; ComfyUI's packaged VAE workflow uses a different file and engine path.",
+      "source": "vendor-config",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI native nodes",
+      "values": {
+        "diffusion_model": "seedvr2_7b_fp16.safetensors",
+        "vae": "seedvr2_ema_vae_fp16.safetensors"
+      },
+      "note": "Comfy-Org lists the 7B FP16 file as the higher-quality base; its FP8 file reduces VRAM use, and the VAE file is shared across variants.",
+      "source": "comfy-doc",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI SeedVR2 custom node v2.5.24, video",
+      "values": {
+        "resolution": 1080,
+        "batch_size": 5
+      },
+      "note": "Resolution is the target short edge in pixels. Video batches must follow 4n+1; 5 is the default, and larger batches should fit the GPU and match a shot when practical.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI SeedVR2 custom node v2.5.24, high-resolution recovery",
+      "values": {
+        "input_noise_scale": "0.1-0.3 if high-resolution artifacts appear",
+        "latent_noise_scale": "0.05-0.15 if input noise does not help",
+        "vae_tile_size": 1024,
+        "vae_tile_overlap": 128
+      },
+      "note": "The node README suggests the noise ranges for high-resolution artifacts or excess detail. Enable VAE tiling for encode/decode OOMs; increase overlap if tile seams appear.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI SeedVR2 custom node v2.5.24, ZView still-image workflow",
+      "values": {
+        "resolution": "2x shortest edge",
+        "batch_size": 1,
+        "blocks_to_swap": 12,
+        "offload_device": "CPU",
+        "vae_encode_tiled": true,
+        "vae_decode_tiled": true,
+        "vae_tile_size": 1024,
+        "vae_tile_overlap": 128,
+        "color_correction": "lab",
+        "latent_noise_scale": 0.01,
+        "seed": 1
+      },
+      "note": "This is the exact still-image profile in ZView's production workflow article: it preserves aspect ratio through shortest-edge resolution, but is not a controlled quality benchmark.",
+      "source": "zview-settings",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "engine": "ComfyUI custom-node workflow recorded by Kuleshov",
+      "values": {
+        "vae_precision": "bf16",
+        "temporal_batch": 5
+      },
+      "note": "The node's own batch default thrashed a 120-frame job for an hour on a busy card. Benchmark on an idle card.",
+      "source": "machine",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    }
+  ],
+  "sources": [
+    {
+      "id": "machine",
+      "label": "Installed and verified models (Kuleshov)",
+      "held": "Kuleshov docs/MACHINE.md",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "card",
+      "label": "Operating card (Kuleshov)",
+      "held": "Kuleshov CLAUDE.md",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "id": "vendor-repo",
+      "label": "ByteDance SeedVR2 repository and developers' guide",
+      "url": "https://github.com/ByteDance-Seed/SeedVR",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-script",
+      "label": "ByteDance SeedVR2 7B inference script",
+      "url": "https://github.com/ByteDance-Seed/SeedVR/blob/main/projects/inference_seedvr2_7b.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-config",
+      "label": "ByteDance SeedVR2 7B inference config",
+      "url": "https://github.com/ByteDance-Seed/SeedVR/blob/main/configs_7b/main.yaml",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "ByteDance SeedVR2 7B Hugging Face model card",
+      "url": "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-doc",
+      "label": "ComfyUI SeedVR2 tutorial and troubleshooting",
+      "url": "https://github.com/Comfy-Org/docs/blob/main/tutorials/utility/seedvr2.mdx",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-node",
+      "label": "Numz ComfyUI SeedVR2 custom-node README",
+      "url": "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "zview-settings",
+      "label": "ZView ComfyUI SeedVR2 workflow settings",
+      "url": "https://zview.space/articles/seedvr2-comfyui-workflow-settings-3b-7b/en",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "zview-compare",
+      "label": "ZView side-by-side comparison of SeedVR2 3B and 7B",
+      "url": "https://zview.space/articles/seedvr2-3b-vs-7b-outfit-portrait-upscaling-en/en",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-variants",
+      "label": "r/ComfyUI community comparison of SeedVR2 3B and 7B sharp",
+      "url": "https://www.reddit.com/r/comfyui/comments/1s295yc/tested_two_seedvr2_upscale_models_and_comfyui/",
+      "date": "2026-03-24",
+      "kind": "community"
+    }
+  ]
+}

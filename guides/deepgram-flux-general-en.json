@@ -1,0 +1,256 @@
+{
+  "models": [
+    "deepgram-flux-general-en"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Deepgram Flux General EN is English streaming speech recognition for live turn-based agents; use keyterms for domain vocabulary and tune turn events for the response style.",
+  "describes": {
+    "deepgram-flux-general-en": {
+      "name": "Deepgram Flux General EN"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with Nova-3, Flux's distinguishing strength is native end-of-turn and turn-state detection for real-time, turn-based voice agents; Nova-3 has no built-in turn detection.",
+      "source": "dg-model-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "TurnInfo exposes the event, turn index, transcript, per-word timing and confidence, plus an EndOfTurn trigger identifying model, manual, or timeout endings.",
+      "source": "dg-turn-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a fixed-audio 30-day comparison, Flux ranked 9th of 28 for mean time to final segment at 103 ms and 23rd of 30 for WER at 5.7%.",
+      "source": "coval-flux-en",
+      "date": "2026-11-07",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For meetings, event captions, multi-speaker, multilingual, noisy, far-field, or batch transcription, Deepgram recommends Nova-3; Flux is positioned for interactive streaming agents.",
+      "source": "dg-model-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the same fixed-audio comparison, Nova-3 measured 86 ms versus Flux at 103 ms to final segment and 5.3% versus 5.7% WER; the benchmark does not score Flux turn-detection events.",
+      "source": "coval-flux-en",
+      "date": "2026-11-07",
+      "kind": "independent"
+    },
+    {
+      "text": "Flux General EN supports English only. For non-English or code-switched conversations, use Flux General Multi for its listed languages or choose a model with the needed language coverage.",
+      "source": "dg-model-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For vocabulary context, use the documented keyterm control: it boosts recognition of important terms and phrases in the incoming speech.",
+      "source": "dg-keyterm",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prioritize industry terms, product and company names, proper nouns, and multi-word phrases; skip generic or overly broad words. Deepgram recommends focusing on 20–50 terms and staying below 500 total keyterm tokens.",
+      "source": "dg-keyterm",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use plain terms without weights: repeat the keyterm parameter for separate terms, and URL-encode a multi-word phrase as one keyterm.",
+      "source": "dg-keyterm",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use intended capitalization for names and brands and lowercase common nouns; audio context still affects final casing and punctuation, so exact formatting is not guaranteed.",
+      "source": "dg-keyterm",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the topic changes during a stream, send Configure with the complete keyterm list to retain; each update replaces the previous list and an empty list clears it.",
+      "source": "dg-keyterm",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Using /v1/listen or model=flux fails for Flux STT; connect to /v2/listen with model=flux-general-en.",
+      "source": "dg-flux-quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Weights and comma- or semicolon-separated keyterms are accepted as literal text rather than rejected, so they silently fail to boost the intended separate terms.",
+      "source": "dg-keyterm",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "language_hint is supported only by flux-general-multi; do not send it with flux-general-en.",
+      "source": "dg-flux-quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For containerized audio, omit encoding and sample_rate; for raw audio, both are required.",
+      "source": "dg-flux-quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When eager mode is enabled, EagerEndOfTurn may be followed by TurnResumed; cancel speculative agent work on TurnResumed. If both thresholds are set, eager_eot_threshold must not exceed eot_threshold.",
+      "source": "dg-turn-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keyterms appear in usage records. Set redact_usage=true for sensitive keyterms; this redacts usage records, not transcripts or responses.",
+      "source": "dg-turn-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "After the new self-hosted Flux runtime, an old .dg model file alone causes Engine startup to fail with Can't find Flux model; obtain the .dgv2 file before upgrading.",
+      "source": "dg-engine-changelog",
+      "date": "2026-10-20",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Deepgram hosted Flux STT (Listen v2 WebSocket)",
+      "values": {
+        "endpoint": "/v2/listen",
+        "model": "flux-general-en",
+        "audio_chunk_ms": 80
+      },
+      "note": "Flux requires the v2 endpoint and exact model name; the quickstart strongly recommends 80 ms audio chunks.",
+      "source": "dg-flux-quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Deepgram hosted Flux STT (raw audio)",
+      "values": {
+        "encoding": "linear16",
+        "sample_rate": 16000
+      },
+      "note": "For raw audio, encoding and sample_rate are required; 16000 Hz is recommended. Omit both parameters for supported containerized audio.",
+      "source": "dg-flux-quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Deepgram hosted Flux STT (turn detection)",
+      "values": {
+        "eot_threshold": 0.7,
+        "eot_timeout_ms": 5000
+      },
+      "note": "These are the documented defaults. Raise the threshold for fewer false turn endings; raise the timeout for speakers who pause often.",
+      "source": "dg-turn-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Deepgram hosted Flux STT (low-latency voice agent)",
+      "values": {
+        "eager_eot_threshold": 0.4,
+        "eot_threshold": 0.7,
+        "eot_timeout_ms": 6000
+      },
+      "note": "Documented for fast-paced Q&A and responsiveness. Handle EagerEndOfTurn speculatively and cancel draft work on TurnResumed; eager mode increases LLM calls.",
+      "source": "dg-turn-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Deepgram hosted Flux STT (high-reliability turn detection)",
+      "values": {
+        "eot_threshold": 0.85,
+        "eot_timeout_ms": 8000
+      },
+      "note": "Deepgram documents this profile for critical documentation. Higher confidence requirements reduce false positives with some added latency.",
+      "source": "dg-turn-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Deepgram Self-Hosted Engine (Helm chart)",
+      "values": {
+        "engine.flux.enabled": true,
+        "engine.flux.model_name": "flux-general-en"
+      },
+      "note": "The chart defaults Flux to disabled and this model name; enable it for use and set engine.flux.max_streams for the target GPU in production.",
+      "source": "dg-selfhosted-values",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dg-flux-quickstart",
+      "label": "Deepgram Flux getting-started guide",
+      "url": "https://developers.deepgram.com/docs/flux/quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "dg-model-overview",
+      "label": "Deepgram models and languages overview",
+      "url": "https://developers.deepgram.com/docs/models-languages-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "dg-turn-config",
+      "label": "Deepgram Flux end-of-turn configuration guide",
+      "url": "https://developers.deepgram.com/docs/flux/configuration",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "dg-keyterm",
+      "label": "Deepgram keyterm prompting guide",
+      "url": "https://developers.deepgram.com/docs/keyterm",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "dg-turn-api",
+      "label": "Deepgram Flux turn-based audio API reference",
+      "url": "https://developers.deepgram.com/reference/speech-to-text/listen-flux?explorer=true",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "coval-flux-en",
+      "label": "Independent rolling 30-day STT benchmark for Flux General English",
+      "url": "https://benchmarks.coval.ai/models/flux-general-en",
+      "date": "2026-11-07",
+      "kind": "independent"
+    },
+    {
+      "id": "dg-selfhosted-values",
+      "label": "Deepgram self-hosted-resources Helm chart values",
+      "url": "https://github.com/deepgram/self-hosted-resources/blob/main/charts/deepgram-self-hosted/values.yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "dg-engine-changelog",
+      "label": "Deepgram self-hosted Engine changelog",
+      "url": "https://developers.deepgram.com/changelog/2026/10/20",
+      "date": "2026-10-20",
+      "kind": "vendor"
+    }
+  ]
+}

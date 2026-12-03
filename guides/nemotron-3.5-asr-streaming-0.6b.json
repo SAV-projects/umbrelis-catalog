@@ -1,0 +1,291 @@
+{
+  "models": [
+    "nemotron-3.5-asr-streaming-0.6b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A compact multilingual streaming recognizer: choose a language ID and attention context, then judge quality by locale and runtime.",
+  "describes": {
+    "nemotron-3.5-asr-streaming-0.6b": {
+      "name": "Nemotron 3.5 ASR Streaming 0.6B",
+      "released": "2026-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "One 600M checkpoint transcribes 32 locales out of the box (19 transcription-ready and 13 broad-coverage), with automatic language detection and native punctuation and capitalization.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "In NVIDIA's single-H100 comparison with buffered multilingual Parakeet RNNT 1.1B, it sustained 17× as many streams at 80ms (240 vs. 14) and 6× at 1.12s (2,400 vs. 400).",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its cache-aware encoder reuses prior context without overlapping frame computation, and the same checkpoint can trade latency for accuracy by changing streaming chunk size at inference time.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Only 32 of the 40 listed locales produce transcription out of the box; the other 8 are adaptation-ready and need in-domain fine-tuning for full transcription.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "For English-only transcription, NVIDIA recommends the English-only Nemotron Speech Streaming sibling instead of this multilingual checkpoint.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "NVIDIA assigns offline instruction-controlled transcripts, speaker attribution, and word timestamps to Nemotron 3.5 Transcribe; it recommends Multitalker Parakeet for overlapping live speech.",
+      "source": "nemo-model-picker",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Coval measured 13.0% WER, last among 31 systems, for the Together-hosted endpoint on its public audio set; this is a cloud endpoint result, not a local-runtime score.",
+      "source": "coval-benchmark",
+      "date": "2026-11-03",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat the documented prompt as a language-ID condition: pass a supported locale such as en-US or es-ES, or use auto; the model card describes a language ID fused with the audio features.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the speech language is known, pass its locale explicitly through NeMo target_lang or Transformers language; NVIDIA says this is typically best for accuracy.",
+      "source": "nvidia-tuning-guide",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the language is unknown, use auto; the model detects it and appends a locale tag such as <en-US> after the utterance's terminal punctuation.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the Transformers streaming example, pass the same language value when processing the first audio chunk and every later chunk.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose tag handling deliberately: NeMo strip_lang_tags=false and Transformers skip_special_tokens=false keep detected locale labels; their true settings remove special tags for clean transcript text.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "For custom terms in NeMo cache-aware RNN-T, use its decoder phrase-biasing controls, such as key_phrases_file or key_phrases_list; keep this separate from the language-ID prompt.",
+      "source": "nemo-cache-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model natively outputs punctuation and capitalization, so a separate prompt asking for those formatting changes is unnecessary.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "NeMo's shared cache-aware RNN-T config defaults to the English checkpoint and [70,*] context values; for this multilingual checkpoint use its [56,*] options instead.",
+      "source": "nemo-cache-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The shared NVIDIA NIM defaults to its English profile; set NIM_TAGS_SELECTOR=type=multi or the multilingual checkpoint will not be selected.",
+      "source": "nim-card",
+      "date": "2026-06-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "In auto mode the locale tag is a special token. Transformers skip_special_tokens=true silently removes it, so use false when the panel needs the detected language label.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card requires mono-channel input and says maximum audio length depends on GPU memory.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "NeMo's cache-aware streaming configuration sets the audio sample rate to 16kHz; match incoming audio to the configured rate.",
+      "source": "nemo-cache-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "NVIDIA's TensorRT-Edge-LLM server uses batch-1 greedy decoding and exposes file transcription, not live streaming or batching; it rejects prompt and nonzero temperature.",
+      "source": "edge-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "NVIDIA NIM",
+      "values": {
+        "NIM_TAGS_SELECTOR": "type=multi"
+      },
+      "note": "Select the 40-locale multilingual profile in the shared Nemotron ASR NIM.",
+      "source": "nim-card",
+      "date": "2026-06-11",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NeMo cache-aware streaming",
+      "values": {
+        "target_lang": "es-ES",
+        "att_context_size": "[56,3]",
+        "strip_lang_tags": true
+      },
+      "note": "A known locale with the documented balanced 320ms chunk and clean transcript output; replace es-ES with the supported locale you expect.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NeMo cache-aware streaming",
+      "values": {
+        "target_lang": "auto",
+        "att_context_size": "[56,3]",
+        "strip_lang_tags": false
+      },
+      "note": "Use automatic language detection at the same balanced chunk size and retain each detected locale tag for display or routing.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NeMo cache-aware streaming",
+      "values": {
+        "att_context_size": "[56,0]"
+      },
+      "note": "80ms chunk for the lowest-latency setting; choose when immediate partial text matters most.",
+      "source": "nvidia-tuning-guide",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NeMo cache-aware streaming",
+      "values": {
+        "att_context_size": "[56,13]"
+      },
+      "note": "1.12s chunk; the guide presents this as the highest-accuracy, highest-latency operating point.",
+      "source": "nvidia-tuning-guide",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NeMo cache-aware streaming",
+      "values": {
+        "sample_rate": 16000
+      },
+      "note": "The NeMo streaming configuration uses 16kHz audio input.",
+      "source": "nemo-cache-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NeMo cache-aware streaming",
+      "values": {
+        "enable_per_stream_biasing": true,
+        "key_phrases_list": "['word1','word2']"
+      },
+      "note": "The cache-aware RNN-T configuration enables per-stream biasing and accepts a phrase list; the list is represented as one string here.",
+      "source": "nemo-cache-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Transformers",
+      "values": {
+        "language": "auto",
+        "skip_special_tokens": false
+      },
+      "note": "Detect the language and preserve the emitted locale tag when decoding.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Transformers",
+      "values": {
+        "language": "auto",
+        "skip_special_tokens": true
+      },
+      "note": "Detect the language but remove special tags from the decoded transcript.",
+      "source": "hf-card",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "NVIDIA Nemotron 3.5 ASR model card",
+      "url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-tuning-guide",
+      "label": "NVIDIA guide to fine-tuning and using Nemotron 3.5 ASR",
+      "url": "https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "nemo-model-picker",
+      "label": "NeMo Speech model selection guide",
+      "url": "https://docs.nvidia.com/nemo/speech/nightly/starthere/choosing_a_model.html",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "nemo-cache-config",
+      "label": "NeMo cache-aware RNN-T streaming configuration",
+      "url": "https://github.com/NVIDIA-NeMo/Speech/blob/main/examples/asr/conf/asr_streaming_inference/cache_aware_rnnt.yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "nim-card",
+      "label": "NVIDIA Nemotron ASR NIM model card and deployment selectors",
+      "url": "https://build.nvidia.com/nvidia/nemotron-asr-streaming/modelcard",
+      "date": "2026-06-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "edge-guide",
+      "label": "NVIDIA TensorRT-Edge-LLM Nemotron ASR developer guide",
+      "url": "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/main/docs/source/developer_guide/models/nemotron3_5_asr.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "coval-benchmark",
+      "label": "Coval speech-to-text benchmark for the Together-hosted Nemotron endpoint",
+      "url": "https://benchmarks.coval.ai/models/nemotron-3.5-asr-streaming-0.6b",
+      "date": "2026-11-03",
+      "kind": "independent"
+    }
+  ]
+}

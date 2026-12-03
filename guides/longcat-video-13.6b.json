@@ -1,0 +1,225 @@
+{
+  "models": [
+    "longcat-video-13.6b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Choose T2V, I2V, or continuation explicitly; write a concrete scene with one main action and camera intent, and expect action control to be less reliable than visual continuity.",
+  "describes": {
+    "longcat-video-13.6b": {
+      "name": "LongCat-Video 13.6B",
+      "released": "2025-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The 13.6B checkpoint supports text-to-video, image-to-video, and multi-frame continuation; continuation is a pretraining focus and supports chaining segments into minute-scale video.",
+      "source": "report",
+      "date": "2025-10-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Meituan's T2V MOS table, LongCat scores 3.38 overall, slightly above Wan 2.2 (3.35) and PixVerse-V5 (3.36), and below Veo 3 (3.48).",
+      "source": "hf-model",
+      "date": "2025-10-25",
+      "kind": "vendor"
+    },
+    {
+      "text": "On WBench Full, LongCat's 86.6 consistency score exceeds nearby text-conditioned entries such as Cosmos 2.5 (86.3) and LTX 2.3 (78.0).",
+      "source": "wbench",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the vendor I2V comparison, its visual score of 3.27 is above the three listed peers (3.22, 3.18, and 3.23), even though its overall score is lowest.",
+      "source": "hf-model",
+      "date": "2025-10-25",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On WBench Full, interaction scores 45.1 versus 86.6 for consistency and trails text-conditioned peers including LTX 2.3 (49.4), YUME 1.5 (48.4), and HY-Video 1.5 (54.7).",
+      "source": "wbench",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the vendor I2V table, overall quality is 3.17 versus 3.35 for Seedance, 3.27 for Hailuo, and 3.26 for Wan 2.2; motion (3.59) also trails all three.",
+      "source": "hf-model",
+      "date": "2025-10-25",
+      "kind": "vendor"
+    },
+    {
+      "text": "Several commenters in the r/StableDiffusion launch thread praised detail or consistency but reported weaker action following than Wan 2.2, including characters leaving frame or unexpected zooms.",
+      "source": "reddit-sd",
+      "date": "2025-11-06",
+      "kind": "community"
+    },
+    {
+      "text": "An independent local test of 45- and 61-frame 480p runs at 8 steps peaked near 41.6 GB VRAM; its reviewer found 24 GB uncomfortable for that specific profile.",
+      "source": "local-review",
+      "date": "2026-07-02",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Select the task by conditioning frames: none for T2V, one for I2V, and multiple prior frames for video continuation.",
+      "source": "report",
+      "date": "2025-10-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "For I2V, the model card says detailed, concise, or empty text prompts are supported.",
+      "source": "hf-model",
+      "date": "2025-10-25",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write a natural scene description with the subject and appearance, one visible action, setting, and lighting; the official demo's example uses those elements.",
+      "source": "t2v-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When relevant, specify camera movement, shot size or lens, visual style, and color tone; these are explicit attributes in the report's caption annotations.",
+      "source": "report",
+      "date": "2025-10-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an interactive continuation, provide the new instruction for each segment instead of packing the entire sequence into one prompt.",
+      "source": "report",
+      "date": "2025-10-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the prompt to one main action, one location, one camera style, and one lighting cue; an independent 8-step test found overloaded goals and exact counts or placements less dependable.",
+      "source": "local-review",
+      "date": "2026-07-02",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The official 16-step fast path also loads and enables cfg_step_lora, sets use_distill=true, and uses CFG 1.0; copying only the step count omits part of the documented configuration.",
+      "source": "t2v-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 720p/30fps workflow is a two-stage draft-and-refine pipeline with a refinement LoRA and block-sparse attention, not a single-pass resolution toggle.",
+      "source": "report",
+      "date": "2025-10-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "The repository's audio CFG, ref_img_index, and mask_frame_range tips are under Avatar 1.0/1.5; they are not base LongCat-Video settings.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "PyTorch (official Meituan demo)",
+      "values": {
+        "base.width": 832,
+        "base.height": 480,
+        "base.frames": 93,
+        "base.fps": 15,
+        "base.steps": 50,
+        "base.cfg": 4,
+        "base.scheduler": "FlowMatchEulerDiscreteScheduler"
+      },
+      "note": "Official non-distilled T2V demo reference settings.",
+      "source": "t2v-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "PyTorch (official Meituan demo)",
+      "values": {
+        "distilled.width": 832,
+        "distilled.height": 480,
+        "distilled.frames": 93,
+        "distilled.fps": 15,
+        "distilled.steps": 16,
+        "distilled.cfg": 1,
+        "distilled.use_distill": true,
+        "distilled.lora": "cfg_step_lora"
+      },
+      "note": "Official fast path; the CFG-step LoRA is loaded and enabled with distillation.",
+      "source": "t2v-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "PyTorch (official Meituan demo)",
+      "values": {
+        "draft.width": 832,
+        "draft.height": 480,
+        "draft.fps": 15,
+        "refine.resolution": "720p",
+        "refine.fps": 30,
+        "refine.lora": "refinement_lora",
+        "refine.block_sparse_attention": true
+      },
+      "note": "The documented high-resolution workflow drafts at 480p/15fps, then refines to 720p/30fps.",
+      "source": "report",
+      "date": "2025-10-28",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo",
+      "label": "Meituan LongCat-Video repository README",
+      "url": "https://github.com/meituan-longcat/LongCat-Video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "t2v-demo",
+      "label": "Official text-to-video demo script",
+      "url": "https://github.com/meituan-longcat/LongCat-Video/blob/main/run_demo_text_to_video.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model",
+      "label": "Meituan LongCat-Video Hugging Face model card",
+      "url": "https://huggingface.co/meituan-longcat/LongCat-Video",
+      "date": "2025-10-25",
+      "kind": "vendor"
+    },
+    {
+      "id": "report",
+      "label": "LongCat-Video technical report, version 2",
+      "url": "https://arxiv.org/abs/2510.22200",
+      "date": "2025-10-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "wbench",
+      "label": "WBench interactive video world model leaderboard",
+      "url": "https://meituan-longcat.github.io/WBench/index.html",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-sd",
+      "label": "r/StableDiffusion LongCat-Video launch discussion",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1oq7egc/has_anyone_tried_the_newer_video_model_longcat_yet/",
+      "date": "2025-11-06",
+      "kind": "community"
+    },
+    {
+      "id": "local-review",
+      "label": "Independent LongCat-Video local test and prompt review",
+      "url": "https://www.longcatai.net/blog/longcat-video-review-local-test",
+      "date": "2026-07-02",
+      "kind": "independent"
+    }
+  ]
+}

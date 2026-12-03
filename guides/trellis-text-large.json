@@ -1,0 +1,131 @@
+{
+  "models": [
+    "trellis-text-large"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "TRELLIS-text-large accepts text prompts, while Microsoft recommends image-conditioned TRELLIS for better performance because text models are less creative and detailed.",
+  "describes": {
+    "trellis-text-large": {
+      "name": "TRELLIS Text Large",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The native text pipeline accepts a prompt string and can decode mesh, Gaussian, or radiance-field output, making this the direct text-only route compared with TRELLIS's image-conditioned models.",
+      "source": "trellis-pipeline",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with image-conditioned TRELLIS, Microsoft says text-conditioned models are less creative and detailed because of data limitations, and recommends image-first generation for better performance.",
+      "source": "trellis-readme",
+      "date": "2025-03-25",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Pass one text description as the `prompt` string; the native pipeline encodes it with its CLIP text encoder.",
+      "source": "trellis-pipeline",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the description within 77 CLIP tokens; the encoder pads to 77 positions and truncates longer text.",
+      "source": "trellis-pipeline",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Text beyond the encoder's 77-token limit is truncated by the tokenizer; `encode_text()` sets `truncation=True`.",
+      "source": "trellis-pipeline",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The native pipeline has no negative-prompt argument: `run()` accepts one `prompt`, and its negative condition is encoded from an empty string.",
+      "source": "trellis-pipeline",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Gradio text app loads `microsoft/TRELLIS-text-xlarge`, not `microsoft/TRELLIS-text-large`.",
+      "source": "trellis-text-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official TRELLIS Python pipeline (TrellisTextTo3DPipeline)",
+      "values": {
+        "sparse_structure.sampler": "FlowEulerGuidanceIntervalSampler",
+        "sparse_structure.steps": 25,
+        "sparse_structure.cfg_strength": 7.5,
+        "sparse_structure.cfg_interval": "0.5, 0.95",
+        "sparse_structure.rescale_t": 3,
+        "slat.sampler": "FlowEulerGuidanceIntervalSampler",
+        "slat.steps": 25,
+        "slat.cfg_strength": 7.5,
+        "slat.cfg_interval": "0.5, 0.95",
+        "slat.rescale_t": 3
+      },
+      "note": "The TRELLIS-text-large checkpoint config sets these defaults for both sampling stages.",
+      "source": "hf-large-config",
+      "date": "2025-03-24",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official TRELLIS Python pipeline (TrellisTextTo3DPipeline)",
+      "values": {
+        "seed": 42
+      },
+      "note": "The native `run()` method uses seed 42 when no seed is passed.",
+      "source": "trellis-pipeline",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "trellis-readme",
+      "label": "Microsoft TRELLIS repository README and text-model guidance",
+      "url": "https://github.com/microsoft/TRELLIS#readme",
+      "date": "2025-03-25",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-large-card",
+      "label": "Hugging Face model card for microsoft/TRELLIS-text-large",
+      "url": "https://huggingface.co/microsoft/TRELLIS-text-large",
+      "date": "2025-03-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-large-config",
+      "label": "TRELLIS-text-large Hugging Face pipeline configuration",
+      "url": "https://huggingface.co/microsoft/TRELLIS-text-large/blob/main/pipeline.json",
+      "date": "2025-03-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "trellis-pipeline",
+      "label": "Microsoft TRELLIS native text pipeline implementation",
+      "url": "https://github.com/microsoft/TRELLIS/blob/main/trellis/pipelines/trellis_text_to_3d.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "trellis-text-app",
+      "label": "Microsoft TRELLIS Gradio text app",
+      "url": "https://github.com/microsoft/TRELLIS/blob/main/app_text.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

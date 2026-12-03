@@ -1,0 +1,126 @@
+{
+  "models": [
+    "openwakeword-hey-mycroft"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practitioner notes for the spoken wake phrase “hey mycroft,” its openWakeWord threshold, and audio handling.",
+  "describes": {
+    "openwakeword-hey-mycroft": {
+      "name": "openWakeWord hey_mycroft",
+      "released": "2023-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On its documented realistic home-recording evaluation, the developers report the Hey Mycroft model’s false-accept/false-reject curve was at least as good as a custom Picovoice Porcupine model and Mycroft Precise; they caution that samples were small and the other systems’ evaluations had issues.",
+      "source": "openwakeword-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The shorter phrase “mycroft” may also trigger, but the developers expect more false rejects than with the full phrase “hey mycroft.”",
+      "source": "hey-mycroft-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It performs best with relatively clean audio; loud background noise and same-device music or speech playback into the microphone can raise false rejects unless hardware or software AEC is used.",
+      "source": "hey-mycroft-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use the spoken phrase “hey mycroft” as the activation cue; this model is documented as detecting that phrase in speech audio.",
+      "source": "hey-mycroft-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Leave a short pause after the wake phrase before continuing; the developers recommend it.",
+      "source": "hey-mycroft-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not rely on the wake phrase being detected inside uninterrupted speech; the developers say this can happen in some cases.",
+      "source": "hey-mycroft-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not lower the threshold without checking false activations: for this model, lowering it reduces false rejects while increasing false accepts.",
+      "source": "hey-mycroft-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official pre-trained model repository is labeled CC BY-NC-SA 4.0; check that license before commercial redistribution.",
+      "source": "huggingface-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "openWakeWord",
+      "values": {
+        "threshold": 0.5
+      },
+      "note": "Documented starting point for the included models. Choose the threshold for the real room and microphone through testing.",
+      "source": "openwakeword-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "openWakeWord",
+      "values": {
+        "sample_rate_hz": 16000,
+        "sample_format": "16-bit PCM",
+        "frame_ms": "multiples of 80"
+      },
+      "note": "The Python usage example expects 16 kHz 16-bit PCM. Frames in multiples of 80 ms are recommended for efficiency and latency; longer frames improve efficiency at the cost of detection latency.",
+      "source": "openwakeword-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "openWakeWord",
+      "values": {
+        "enable_speex_noise_suppression": true
+      },
+      "note": "Consider enabling for relatively constant background noise. The repository documents support on x86 and Arm64 Linux and recommends testing in the intended environment.",
+      "source": "openwakeword-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hey-mycroft-guide",
+      "label": "Official Hey Mycroft model documentation",
+      "url": "https://github.com/dscripka/openWakeWord/blob/main/docs/models/hey_mycroft.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "openwakeword-repo",
+      "label": "Official openWakeWord repository and usage guide",
+      "url": "https://github.com/dscripka/openWakeWord",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "huggingface-model-card",
+      "label": "Official openWakeWord pre-trained model repository on Hugging Face",
+      "url": "https://huggingface.co/davidscripka/openwakeword",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

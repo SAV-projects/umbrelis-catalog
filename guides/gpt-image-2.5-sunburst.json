@@ -1,0 +1,211 @@
+{
+  "models": [
+    "gpt-image-2.5-sunburst"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use Sunburst for detailed, precision-sensitive image work; state the visual constraints clearly and inspect each result before continuing.",
+  "describes": {
+    "gpt-image-2.5-sunburst": {
+      "name": "GPT Image 2.5 Sunburst"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "OpenAI positions Sunburst as its most capable GPT Image 2.5 model for image generation and editing, especially when edit precision matters.",
+      "source": "oai-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI describes Sunburst as the quality-optimized 2.5 option, with higher image quality than GPT Image 2; Flare is speed-optimized with quality comparable to GPT Image 2.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Arena's image-edit overall leaderboard, Sunburst scores above Flare (1,520.3 vs 1,484.5; 121,193 vs 118,252 battles).",
+      "source": "hf-arena",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "OpenAI's Images 2.5 system card reports more consistent edits and improved infographic accuracy and layout versus Images 2.0 for the 2.5 system; it does not separate Sunburst from Flare.",
+      "source": "oai-card",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Sunburst takes longer to generate than Flare, so it is a poorer fit for latency-sensitive everyday or high-volume work that Flare targets.",
+      "source": "oai-announcement",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Lead with the image you need, then name its subject, composition, style, and constraints.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe visible details such as materials, lighting, colors, texture, and framing; explicitly say “photorealistic” or “real photograph” when that is the goal.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For atmospheric scenes, specify scale, atmosphere, and color instead of relying on mood words alone.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For people, specify body framing, relative scale, gaze, and how they interact with objects to clarify pose and action.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For panel copy, quote the exact wording and state its position and typography; ask for no extra text, then inspect spelling and legibility.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For edits, say what to change and list what must stay fixed, such as identity, geometry, layout, lighting, and labels; name unwanted text, logos, or watermarks to exclude.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Number reference images and assign each a role, such as subject, style, clothing, or background; explain how to combine them and where elements should go.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pass the previous output into the next edit, request one narrow change, and inspect the result before continuing; repeat critical keep constraints if details drift.",
+      "source": "oai-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For local edits, use an Image API markup overlay or a Responses API mask to indicate the target area, and describe the change in the prompt.",
+      "source": "oai-image-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In the Responses API, put Sunburst in the image-generation tool's model field; the top-level model selects a supported mainline model.",
+      "source": "oai-image-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Responses API image tool defaults action to auto, so it can choose to generate or edit when an image is in context; set the action explicitly when that choice matters.",
+      "source": "oai-image-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prompt wording alone does not configure transparent output: set background to transparent and use PNG or WebP.",
+      "source": "oai-image-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenAI Image API",
+      "values": {
+        "model": "gpt-image-2.5-sunburst",
+        "quality": "low"
+      },
+      "note": "Use low for quick drafts. Quality also accepts medium, high, xhigh, max, or auto; auto is the default. Compare higher settings for final detail, latency, and cost.",
+      "source": "oai-image-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Image API",
+      "values": {
+        "size": "1536x1024"
+      },
+      "note": "This is a documented landscape size. Choose a square or portrait size when that matches the layout better. Custom dimensions must be multiples of 16, use an aspect ratio from 1:3 to 3:1, stay within 3840 pixels per edge and 655360–8294400 total pixels; sizes above 2560x1440 are experimental.",
+      "source": "oai-image-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Image API",
+      "values": {
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "note": "Use this pair when the output needs a transparent background; WebP is also supported for transparency.",
+      "source": "oai-image-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Responses API image-generation tool",
+      "values": {
+        "model": "gpt-image-2.5-sunburst",
+        "action": "auto"
+      },
+      "note": "Set action to generate or edit when the operation must be fixed; auto lets the tool decide.",
+      "source": "oai-image-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "oai-prompt",
+      "label": "OpenAI API image prompting guide, GPT Image 2.5 section",
+      "url": "https://developers.openai.com/api/docs/guides/image-prompting",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-image-api",
+      "label": "OpenAI API image generation guide",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-model",
+      "label": "GPT Image 2.5 Sunburst model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-announcement",
+      "label": "OpenAI announcement for Images 2.5, Flare, and Sunburst",
+      "url": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-card",
+      "label": "OpenAI ChatGPT Images 2.5 System Card",
+      "url": "https://deploymentsafety.openai.com/chatgpt-images-2-5/new-safety-challenges",
+      "date": "2026-09-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-arena",
+      "label": "Hugging Face Arena image-edit leaderboard dataset",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/image_edit/latest",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ]
+}

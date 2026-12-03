@@ -1,0 +1,187 @@
+{
+  "models": [
+    "skintokens"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Mesh-to-rig model: feed a 3D asset and choose flags, not natural-language prompt text (demo; read 2026-11-09; vendor).",
+  "describes": {
+    "skintokens": {
+      "name": "SkinTokens",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The authors report a 98%–133% relative improvement in skinning-weight L1 error from the SkinTokens representation and a 17%–22% improvement in skeletal Chamfer distance for GRPO-refined TokenRig, compared with state-of-the-art methods in their benchmark.",
+      "source": "paper",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent 12-quadruped test, SkinTokens had 0.37% mean skeleton mirror error, lower than Anything World's 1.08% and Tripo's 1.13% (RigNet scored 0.08%); 11 of 12 SkinTokens rigs had mirrored left/right chain lengths, and none had legs with two or fewer joints.",
+      "source": "cinevva",
+      "date": "2026-08-19",
+      "kind": "independent"
+    },
+    {
+      "text": "An independent four-character follow-up found SkinTokens matched an artist's rig on Mixamo's stock X Bot, supporting it as a first pass for a plain humanoid close to its training examples.",
+      "source": "orelup",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "text": "The model card marks `articulation_xl_quantization_256_token_4/grpo_1400.ckpt` as the recommended TokenRig checkpoint and says end-to-end inference also requires `skin_vae_2_10_32768/last.ckpt` to decode skin tokens.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Jefrie, an accessory-heavy character, the independent reviewer found auto-rigging produced a standard humanoid without tail or cape chains; 703 tail vertices were assigned to the left thigh. Treat this as a demonstrated failure on that asset, not a prevalence estimate.",
+      "source": "orelup",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "text": "In the same four-character review, the X Bot body rig matched the artist's, but 21 of its 30 finger bones had incorrect names and needed correction.",
+      "source": "orelup",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "text": "In the 12-animal benchmark, mean leg-fold ratio was 1.078 for SkinTokens versus 1.299 for artist rigs; RigNet passed the benchmark's drivability check on 12/12 animals, while SkinTokens passed 11/12. The fold metric applies to neutral standing bind poses in that test.",
+      "source": "cinevva",
+      "date": "2026-08-19",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write an image prompt: the upstream panel takes OBJ, FBX, or GLB assets, and its documented controls are mesh and generation options rather than a natural-language prompt field.",
+      "source": "demo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For skin-only work, upload a mesh with its existing skeleton and enable `Use skeleton`; the panel describes this as generating skin only when a skeleton exists.",
+      "source": "demo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Enable `Use transfer` when you want to maintain the original texture; the documented CLI example also says this preserves scale.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For quadrupeds where the bind stance matters, provide a one-root artist skeleton with `Use skeleton`; in an animal benchmark, supplied skeletons preserved the intended horse-leg fold better than auto-generated joints, and multi-root rigs needed reparenting first.",
+      "source": "cinevva",
+      "date": "2026-08-19",
+      "kind": "independent"
+    },
+    {
+      "text": "In the reviewed ComfyUI add-on, disable `use_postprocess` for Jefrie-like assets: with it enabled, the reviewer saw the pelvis, chest, and forearms follow lower joints on that character.",
+      "source": "orelup",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "An independent October review reported that the local demo's Blender helper accepted connections from other network hosts and loaded submitted payloads; the reviewer warned this could allow code execution while the demo runs.",
+      "source": "orelup",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "text": "The upstream Python inference README requires an NVIDIA GPU with at least 14 GB of memory and CUDA Toolkit 12.1 or newer.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the independent animal test, a 926-vertex fox crashed the Blender-side server mid-request without a traceback; after subdivision to roughly 40,000 vertices, the tested low-poly assets produced 12/12 rigs. This is a test-specific result, not a universal minimum.",
+      "source": "cinevva",
+      "date": "2026-08-19",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Upstream Gradio panel (demo.py)",
+      "values": {
+        "model_ckpt": "experiments/articulation_xl_quantization_256_token_4/grpo_1400.ckpt",
+        "hf_path": "None",
+        "top_k": 5,
+        "top_p": 0.95,
+        "temperature": 1,
+        "repetition_penalty": 2,
+        "num_beams": 10,
+        "use_skeleton": false,
+        "use_transfer": false,
+        "use_postprocess": false
+      },
+      "note": "These are the panel defaults. Slider ranges are top_k 1–200, top_p 0.1–1.0, temperature 0.1–2.0, repetition_penalty 0.5–3.0, and num_beams 1–20.",
+      "source": "demo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Upstream Gradio panel (existing-skeleton workflow)",
+      "values": {
+        "use_skeleton": true,
+        "use_transfer": true
+      },
+      "note": "The upstream skin-only example enables Use skeleton; Use transfer preserves the original texture and scale.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo",
+      "label": "Official SkinTokens README and CLI usage",
+      "url": "https://github.com/VAST-AI-Research/SkinTokens/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Official Hugging Face model card",
+      "url": "https://huggingface.co/VAST-AI/SkinTokens",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "SkinTokens paper, ACM Transactions on Graphics",
+      "url": "https://doi.org/10.1145/3859874",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "demo",
+      "label": "Official Gradio panel and demo.py defaults",
+      "url": "https://github.com/VAST-AI-Research/SkinTokens/blob/main/demo.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "orelup",
+      "label": "Independent AI rigging comparison, updated follow-up tests",
+      "url": "https://aaronorelup.com/ledger/ai-rigging-vs-a-script/",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "id": "cinevva",
+      "label": "Independent benchmark of four auto-riggers on twelve animals",
+      "url": "https://app.cinevva.com/blog/2026-08-19-auto-rigged-animals-straight-legs",
+      "date": "2026-08-19",
+      "kind": "independent"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "models": [
+    "make-it-animatable-v2"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "MIA v2 takes 3D meshes; its developers describe the Hunyuan3D 2.1 upgrade as higher-capacity with better predictions than MIA v1.",
+  "describes": {
+    "make-it-animatable-v2": {
+      "name": "Make-It-Animatable v2",
+      "released": "2025-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with MIA v1, developers describe v2's Hunyuan3D 2.1 ShapeVAE backbone and retrained models as higher-capacity and better-predicting.",
+      "source": "mia-v2-readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The inference app exposes 3D views of predicted joints, blend weights, and the rest-pose/LBS mesh; inspect these outputs when judging the rig.",
+      "source": "mia-v2-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Prepare a 3D mesh for MIA v2: the developer README says only mesh inputs are supported and gives no text-prompt syntax.",
+      "source": "mia-v2-readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The base Hugging Face checkpoint page is tagged Image-to-Video but says no Inference Provider serves it; do not treat that tag as a hosted prompt endpoint.",
+      "source": "hf-base-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mia-v2-readme",
+      "label": "Official MIA v2 GitHub README, read 2026-11-09",
+      "url": "https://github.com/jasongzy/Make-It-Animatable/blob/v2/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "mia-v2-app",
+      "label": "Official MIA v2 inference app source, read 2026-11-09",
+      "url": "https://github.com/jasongzy/Make-It-Animatable/blob/v2/app_v2.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-base-card",
+      "label": "Official Hugging Face base checkpoint page, read 2026-11-09",
+      "url": "https://huggingface.co/jasongzy/Make-It-Animatable",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

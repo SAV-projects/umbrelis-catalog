@@ -1,0 +1,181 @@
+{
+  "models": [
+    "vibevoice-asr-streaming-1.5b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A streaming, speaker-attributed ASR model for ten languages; use context_info for names and domain terms, and read its chunked output with its latency and duration limits in mind.",
+  "describes": {
+    "vibevoice-asr-streaming-1.5b": {
+      "name": "VibeVoice-ASR-Streaming-1.5B",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Emits speaker-attributed text while audio arrives, so a reader can follow a live conversation instead of waiting for the full recording as with the non-streaming VibeVoice-ASR path.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Combines transcription and speaker attribution in one model, rather than adding speaker labels through a separate diarization stage.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keeps speaker labels consistent across chunks: labels are assigned by order of first appearance and reused when a speaker returns.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Supports optional context for names, technical terms, abbreviations and other hotwords throughout the streaming session.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Supports Chinese, English, French, German, Italian, Japanese, Korean, Portuguese, Russian and Spanish.",
+      "source": "hf-modelcard",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On the report's five-set mean at 22-frame chunks, the 1.5B model has 29.35 WER/CER and 44.31 cpWER/cpCER error, versus 24.66 and 31.55 for its 7B sibling; the larger model improves both, especially speaker attribution.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Accuracy degrades during long periods of overlapping speech: overlapping turns must be serialized into one output stream, although short conversational overlaps are supported.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "The released streaming checkpoints support recordings up to eight minutes, compared with up to 60 minutes for non-streaming VibeVoice-ASR.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Language coverage is limited to ten trained and evaluated languages; the project documents 50+ for non-streaming VibeVoice-ASR.",
+      "source": "vendor-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Before decoding, pass relevant names, technical terms, abbreviations or other hotwords through context_info; the model keeps this context available through the streaming session and uses it to bias recognition.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "With Microsoft's file-inference script, supply hotwords as a comma-separated string using --context_info, for example: --context_info \"Microsoft,VibeVoice\".",
+      "source": "repo-streaming-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "At the 22-frame configuration, expected speaker-attribution latency is 2.0 seconds in steady state, but the first output needs a full chunk plus lookahead (about 3.5 seconds).",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "The stream emits no timestamps. Speaker 0, Speaker 1 and later labels are ordinal IDs assigned by first appearance; a returning speaker reuses the earlier label.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "A chunk with no speech can produce an empty string; an empty chunk is part of the documented output format.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Simultaneous speech is emitted as consecutive speaker-labeled segments, not parallel speaker tracks.",
+      "source": "vendor-report",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Microsoft VibeVoice-ASR-Streaming-1.5B checkpoint",
+      "values": {
+        "target_sample_rate": 24000,
+        "normalize_audio": false,
+        "chunk_frames": 22,
+        "lookahead_frames": 4
+      },
+      "note": "These are the values recorded in this checkpoint's preprocessor_config.json.",
+      "source": "hf-checkpoint-config",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Microsoft direct-file inference script",
+      "values": {
+        "temperature": 0,
+        "max_new_tokens_per_chunk": 256
+      },
+      "note": "These are the script defaults; temperature 0 selects greedy decoding and 256 is the per-chunk token ceiling.",
+      "source": "inference-script",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo-streaming-guide",
+      "label": "Microsoft VibeVoice-ASR-Streaming guide",
+      "url": "https://github.com/microsoft/VibeVoice/blob/main/docs/vibevoice-asr-streaming.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-modelcard",
+      "label": "Microsoft Hugging Face model card for VibeVoice-ASR-Streaming-1.5B",
+      "url": "https://huggingface.co/microsoft/VibeVoice-ASR-Streaming-1.5B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-report",
+      "label": "VibeVoice-ASR-Streaming Technical Report",
+      "url": "https://arxiv.org/abs/2609.02812",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-repo",
+      "label": "Microsoft VibeVoice repository and model overview",
+      "url": "https://github.com/microsoft/VibeVoice",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-checkpoint-config",
+      "label": "Exact 1.5B checkpoint preprocessor_config.json",
+      "url": "https://huggingface.co/microsoft/VibeVoice-ASR-Streaming-1.5B/blob/4262d23d8a539a6530cf64fbd0b1751ef9a30853/preprocessor_config.json",
+      "date": "2026-09-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference-script",
+      "label": "Microsoft streaming file-inference script",
+      "url": "https://github.com/microsoft/VibeVoice/blob/main/demo/vibevoice_asr_streaming_inference_from_file.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

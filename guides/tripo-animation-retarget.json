@@ -1,0 +1,226 @@
+{
+  "models": [
+    "tripo-animation-retarget"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Choose a rig-compatible preset, then set export format, mesh inclusion, and root-motion behavior for the target workflow.",
+  "describes": {
+    "tripo-animation-retarget": {
+      "name": "Tripo Animation Retarget"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "It applies a library of 100+ named motion presets to rigged models, with 90+ biped-only clips and batches of up to five animations.",
+      "source": "tripo-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For bipeds needing a specific named gesture or sport, v1.0 exposes 90+ `preset:biped:*` clips; v3.0 offers 11 generic biped actions.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The retarget algorithm was upgraded in place for faster, higher-quality humanoid motion without changing the API request or adding a version.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The retarget API selects named presets; its documented motion inputs do not include a freeform action prompt.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an action described in natural language, Tripo Studio documents Text to Motion as a separate feature.",
+      "source": "tripo-studio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Map the requested movement to a documented preset ID; the API takes one `animation` ID or an `animations` list.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Check the rig snapshot before choosing a biped ID: v1.0 clips use `preset:biped:*`, while v3.0 humanoid clips use unprefixed names such as `preset:walk`.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For quadruped, hexapod, or octopod presets, use v2.5; for humanoid presets, use v3.0. Both versions support serpentine and aquatic presets.",
+      "source": "tripo-sdk",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the requested biped action is outside v3.0's common set but appears in the legacy catalog, use the v1.0 rig and its matching `preset:biped:*` ID.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For several clips, send up to five IDs in `animations` and omit `animation`; the fields are mutually exclusive.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For game-engine locomotion driven by code, set `animate_in_place` to true to remove root displacement.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Retarget requires the task ID returned by a successful rig step; a model-generation task ID is not a valid retarget input.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "An existing v2.5 biped rig must be re-rigged as v3.0 before using the generic v3.0 humanoid presets.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The v3.0 rig rejects quadruped, hexapod, and octopod presets; v2.5 rejects generic humanoid presets.",
+      "source": "tripo-sdk",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "`bake_animation` is still accepted for compatibility but is ignored by API v3, so changing it has no effect.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "`animate_in_place` defaults to false; locomotion keeps root displacement unless this option is enabled.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI node requires `MODEL_INFO` from a successfully rigged model, and its visible `bake_animation` option is ignored by API v3.",
+      "source": "tripo-comfy",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tripo API v3",
+      "values": {
+        "animation": "preset:walk",
+        "out_format": "glb",
+        "export_with_geometry": true,
+        "animate_in_place": true
+      },
+      "note": "A practical in-engine locomotion setup; choose a preset compatible with the upstream rig. Turn in-place off when the clip should retain root displacement.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3",
+      "values": {
+        "animations": "preset:idle, preset:walk, preset:run"
+      },
+      "note": "Send this as the batch list instead of `animation`; the API accepts up to five preset IDs.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3 rig stage",
+      "values": {
+        "rig.model": "v3.0-20260909"
+      },
+      "note": "Use for humanoid, serpentine, and aquatic presets; it does not support quadruped, hexapod, or octopod presets. A biped already rigged as v2.5 must be re-rigged.",
+      "source": "tripo-sdk",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3 rig stage",
+      "values": {
+        "rig.model": "v2.5-20260210"
+      },
+      "note": "Use for quadruped, hexapod, and octopod presets; it also supports serpentine and aquatic presets but not generic humanoid presets.",
+      "source": "tripo-sdk",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3 rig stage",
+      "values": {
+        "rig.model": "v1.0-20240301"
+      },
+      "note": "Use for biped-only retargeting when the larger legacy `preset:biped:*` catalog contains the action you need.",
+      "source": "tripo-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo Animate Retarget ComfyUI node",
+      "values": {
+        "animation": "preset:idle",
+        "out_format": "glb",
+        "export_with_geometry": false
+      },
+      "note": "The node defaults to the first preset and to geometry off; enable geometry when the exported animated model should include its mesh.",
+      "source": "tripo-comfy",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "tripo-model",
+      "label": "Tripo Animation model page",
+      "url": "https://developers.tripo3d.com/en/models/animation",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tripo-retarget",
+      "label": "Tripo Animation Retarget API documentation",
+      "url": "https://developers.tripo3d.com/en/docs/animations-retarget",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tripo-sdk",
+      "label": "Official Tripo Python SDK API reference",
+      "url": "https://github.com/Tripo-Developer/tripo-python-sdk/blob/master/docs/API.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tripo-comfy",
+      "label": "Tripo developer ComfyUI node guide",
+      "url": "https://developers.tripo3d.com/en/docs/comfyui-nodes",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tripo-studio",
+      "label": "Tripo Studio Rigging & Animation product guide",
+      "url": "https://www.tripo3d.ai/product-doc/module-post-processing/rigging-animation",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

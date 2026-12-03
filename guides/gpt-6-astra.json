@@ -1,0 +1,254 @@
+{
+  "models": [
+    "gpt-6-astra"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "GPT-6 Astra is aimed at difficult coding, research, computer use, and document work; give it clear goals and boundaries, then tune reasoning effort to the task's quality, time, and cost.",
+  "describes": {
+    "gpt-6-astra": {
+      "name": "GPT-6 Astra"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Terminal-Bench 2.1, the top published GPT-6 Astra/Codex run scored 87.4%, ahead of Claude Fable 5 at 83.8%; this supports trying it on terminal-centered coding, though the score includes the agent harness.",
+      "source": "terminal-bench",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On Intelligence Index v5.0.1, Astra Max scores 57 against a 40 median and ranks 8th of 74 models; it is a strong option for quality-first mixed reasoning work.",
+      "source": "aa-index",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Astra is positioned for demanding reasoning, coding, computer use, research, and document creation, including multi-step work across code, browsers, and professional software.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Intelligence Index tasks, Astra Max averages 22.8 minutes per task versus a 12.7-minute median; choose a faster model or lower effort when response time matters.",
+      "source": "aa-index",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "At standard API rates, Astra costs $10 per million input tokens and $50 per million output tokens, versus peer medians of $2 and $10; reserve it for tasks that justify the price.",
+      "source": "aa-index",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Compared with GPT-5.6 Sol, Astra's chain-of-thought is less monitorable and often shorter or less informative; do not rely on a reasoning trace alone for oversight.",
+      "source": "astra-card",
+      "date": "2026-10-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "User reports on plan allowance are mixed: many describe Astra using quota faster than GPT-5.6 Sol, while others report moderate use; check the meter on a representative task before a long session.",
+      "source": "reddit-usage",
+      "date": "2026-09-10",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "State the result you want, who it is for, relevant context, constraints, and what counts as done.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify the response structure, tone, and level of detail; Astra tends toward detailed, formatted answers.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prefer clear outcomes over a rigid step-by-step recipe when the steps are not essential; overly specific guidance can hinder results.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set decision boundaries by naming which choices it can make independently and which ambiguities should trigger a question or approval request.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the request authorizes action, tell it to make reasonable assumptions and persist through completion; Astra is more likely than earlier models to ask for clarification.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For repository work, make instruction priority explicit and audit accessible AGENTS.md and skill files for unclear or conflicting guidance.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For coding tasks, define the verification scope and evidence to return; Astra can run broader tests than a small task needs.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If your harness has subagents, specify when and how much to delegate; Astra may delegate less often than the workflow needs.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long API workflows, use mid-turn steering when requirements change and asynchronous tools for independent work that can proceed while a tool runs.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not set reasoning.effort to none; Astra supports low, medium, high, xhigh, and max, with low as the minimum.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With reasoning enabled, omit temperature, top_p, and top_logprobs; Chat Completions also does not support logprobs for these requests.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tool calling requires the Responses API, even though Astra also supports the Chat Completions endpoint.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Astra accepts text and image input; audio and video input are not supported.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model page lists text as Astra's output modality and image generation as a Responses API tool; it does not document sampler, CFG, or step controls for Astra itself.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Astra's knowledge cutoff is April 30, 2026; use web search for facts that depend on later events.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Requests above 272K input tokens are charged at 2x input and cache rates and 1.5x output rates for the full request.",
+      "source": "oai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenAI API (Responses)",
+      "values": {
+        "reasoning.effort": "low"
+      },
+      "note": "Use for routine extraction and small edits.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI API (Responses)",
+      "values": {
+        "reasoning.effort": "medium"
+      },
+      "note": "Use for work requiring judgment, such as planning or comparing options.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI API (Responses)",
+      "values": {
+        "reasoning.effort": "high"
+      },
+      "note": "Use for difficult debugging, deeper analysis, or careful review.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI API (Responses)",
+      "values": {
+        "reasoning.effort": "xhigh"
+      },
+      "note": "Try when high effort falls short; keep it only if the quality gain justifies extra time and cost.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI API (Responses)",
+      "values": {
+        "reasoning.effort": "max"
+      },
+      "note": "Reserve for the hardest quality-first tasks and compare with xhigh on representative work.",
+      "source": "oai-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "oai-guide",
+      "label": "OpenAI GPT-6 model selection and prompting guide",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "oai-model",
+      "label": "OpenAI GPT-6 Astra API model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "astra-card",
+      "label": "OpenAI GPT-6 Astra System Card, latest update",
+      "url": "https://deploymentsafety.openai.com/gpt-6-astra",
+      "date": "2026-10-30",
+      "kind": "vendor"
+    },
+    {
+      "id": "aa-index",
+      "label": "Artificial Analysis GPT-6 Astra model and index results",
+      "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "terminal-bench",
+      "label": "Terminal-Bench 2.1 leaderboard for GPT-6 Astra and peers",
+      "url": "https://llmbenchmark.ai/benchmarks/terminal-bench-2-1",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-usage",
+      "label": "r/OpenAI discussion of Astra plan usage with mixed user reports",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1wcu5gt/is_it_just_me_or_is_gpt6_astra_absolutely/",
+      "date": "2026-09-10",
+      "kind": "community"
+    }
+  ]
+}

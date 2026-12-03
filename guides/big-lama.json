@@ -1,0 +1,38 @@
+{
+  "models": [
+    "big-lama"
+  ],
+  "reviewed": "2026-11-08",
+  "summary": "Erases a small object with no diffusion round trip, keeping the original pixels outside the mask.",
+  "describes": {
+    "big-lama": {
+      "name": "Big LaMa",
+      "released": "2022-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "A small object on a surface it can sample from.",
+      "source": "card",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Something filling most of the frame: it smears with nothing left to sample. Regenerate the plate instead.",
+      "source": "card",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    }
+  ],
+  "sources": [
+    {
+      "id": "card",
+      "label": "Operating card (Kuleshov)",
+      "held": "Kuleshov CLAUDE.md",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "models": [
+    "birefnet-swin-large"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "BiRefNet Swin-Large extracts a salient foreground mask from an image; it is not text-prompted, and the reference Transformers path resizes input to 1024x1024.",
+  "describes": {
+    "birefnet-swin-large": {
+      "name": "BiRefNet Swin-Large",
+      "released": "2024-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On DIS-TEs, the paper reports Swin-Large weighted F=0.858 versus Swin-Tiny=0.822, showing a measurable quality gain over the smaller sibling.",
+      "source": "birefnet-paper",
+      "date": "2024-01-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors' DIS visual comparisons show BiRefNet locating targets despite nearby distractors and recovering fine details, slim shapes, and curved edges relative to earlier DIS baselines.",
+      "source": "birefnet-paper",
+      "date": "2024-01-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's native workflow returns both a transparent RGBA cutout and a separate foreground mask, ready for compositing or direct mask inspection.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The paper's Swin-Large runtime is 83.3 ms versus 40.9 ms for Swin-Tiny; its table also reports a larger #Params (MB) figure, 215 versus 39.",
+      "source": "birefnet-paper",
+      "date": "2024-01-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "The standard checkpoint has no learned text-prompt input, so it cannot select one of several objects by a written class description as promptable segmenters can.",
+      "source": "hf-target-discussion",
+      "date": "2025-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's guide warns that very cluttered backgrounds or subjects that blend into the background can produce less accurate masks.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors distinguish the fixed-size reference path from BiRefNet_dynamic, trained from 256x256 to 2304x2304 for variable-resolution use.",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI community comparisons with SAM3 are mixed: participants disagree on which workflow gives the better mask, so inspect results on difficult inputs.",
+      "source": "reddit-comfy",
+      "date": "2026-07-26",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Provide the image to segment; do not write a text prompt because the standard BiRefNet checkpoint is not prompt-conditioned.",
+      "source": "hf-target-discussion",
+      "date": "2025-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "When several objects are present but one is wanted, crop around that target first so it becomes the sole salient subject; this is the developers' suggested workaround.",
+      "source": "hf-target-discussion",
+      "date": "2025-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a cluttered or low-contrast scene, inspect the separate foreground mask before compositing; ComfyUI notes these scenes can reduce accuracy.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "For ComfyUI's native workflow, place birefnet.safetensors under models/background_removal, not checkpoints, and use a recent ComfyUI version.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The reference Transformers sample directly resizes inputs to 1024x1024, changing aspect ratio, then stretches the predicted mask back to the original image size.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "With RGBA inputs, invisible pixels can still contain unexpected RGB values and affect inference; the maintainer traced a bad result to this case and added RGBA-to-RGB handling in the demo.",
+      "source": "hf-rgba-thread",
+      "date": "2025-12-31",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Hugging Face Transformers / PyTorch",
+      "values": {
+        "input_size": "1024x1024",
+        "resize": "transforms.Resize((1024, 1024))",
+        "normalization_mean": "0.485, 0.456, 0.406",
+        "normalization_std": "0.229, 0.224, 0.225",
+        "device": "cuda",
+        "precision": "float16",
+        "model_mode": "eval"
+      },
+      "note": "These are the model card's reference inference values; it applies sigmoid to the final output and resizes the mask back to the source image dimensions.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "workflow": "BiRefNet: Remove Background",
+        "model_directory": "models/background_removal",
+        "model_file": "birefnet.safetensors"
+      },
+      "note": "Use the native workflow; it outputs an RGBA cutout and a separate foreground mask.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-repo",
+      "label": "Official BiRefNet repository, model zoo, resolution variants, and inference guidance",
+      "url": "https://github.com/ZhengPeng7/BiRefNet",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Official Hugging Face BiRefNet model card and reference Transformers inference code",
+      "url": "https://huggingface.co/ZhengPeng7/BiRefNet",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-target-discussion",
+      "label": "Maintainer response on text prompts and selecting one object",
+      "url": "https://huggingface.co/ZhengPeng7/BiRefNet/discussions/16",
+      "date": "2025-08-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "birefnet-paper",
+      "label": "Original BiRefNet paper and Swin-Large/Swin-Tiny benchmark table",
+      "url": "https://arxiv.org/abs/2401.03407",
+      "date": "2024-01-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-comfy",
+      "label": "ComfyUI discussion comparing automatic BiRefNet background removal with text-prompted SAM3; quality reports differ",
+      "url": "https://www.reddit.com/r/comfyui/comments/1v6zmlu/tutorial_for_background_remover/",
+      "date": "2026-07-26",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-docs",
+      "label": "Official ComfyUI BiRefNet background-removal workflow guide",
+      "url": "https://github.com/Comfy-Org/docs/blob/main/tutorials/utility/remove-background-birefnet.mdx",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-rgba-thread",
+      "label": "Maintainer explanation of RGBA input issue and demo handling",
+      "url": "https://huggingface.co/ZhengPeng7/BiRefNet/discussions/19",
+      "date": "2025-12-31",
+      "kind": "vendor"
+    }
+  ]
+}

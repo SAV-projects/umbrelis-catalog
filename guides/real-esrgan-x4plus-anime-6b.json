@@ -1,0 +1,203 @@
+{
+  "models": [
+    "real-esrgan-x4plus-anime-6b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A prompt-free 4x upscaler intended for anime and illustration images; select its checkpoint explicitly and inspect linework against the original at full size.",
+  "describes": {
+    "real-esrgan-x4plus-anime-6b": {
+      "name": "Real-ESRGAN x4plus anime 6B",
+      "released": "2021-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The developers list it as an x4 model optimized for anime images and illustrations, with a smaller six-RRDB-block network.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its checkpoint is about 18 MB with 6 RRDB blocks, compared with 23 blocks in the general x4plus model, making it the compact Real-ESRGAN choice for anime and illustration work.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Community advice is mixed: Anime6B remains a usable anime option, while other commenters recommend alternative pixel upscalers or a separate 1x de-jag pass.",
+      "source": "reddit-recent",
+      "date": "2026-09-25",
+      "kind": "community"
+    },
+    {
+      "text": "An anime-upscaling discussion identifies it as a good fit for flat images with clean lines and says the best choice depends on image style.",
+      "source": "reddit-clean-line",
+      "date": "2024-03-20",
+      "kind": "community"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For natural photos and general scenes, the model card says the larger 23-block x4plus checkpoint typically gives better results.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Difficult inputs can still show aliasing or artifacts, so inspect the restored lines and small details against the source image.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "The model zoo lists Anime6B as x4, while the sibling AnimeVideo-v3 is the video model and also supports x1, x2, and x3; use the video model when those scale choices matter.",
+      "source": "model-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "When directing Anime6B itself, give the source image and desired output scale; scene/style prompts, CFG, sampler, and diffusion steps belong to a separate generation stage because upstream inference takes an image path and model/output-scale options.",
+      "source": "upstream-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Python inference defaults to RealESRGAN_x4plus, the general model; pass --model_name RealESRGAN_x4plus_anime_6B or it will run the wrong checkpoint.",
+      "source": "python-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "NCNN Vulkan defaults to realesr-animevideov3; pass -n realesrgan-x4plus-anime for Anime6B on a still image.",
+      "source": "ncnn-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Python's --denoise_strength setting is used only by realesr-general-x4v3; changing it does not tune Anime6B.",
+      "source": "python-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upstream predictor says GFPGAN face enhancement does not work for anime images or videos; leave face enhancement off for anime panels.",
+      "source": "cog-predict",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "NCNN's tiled processing may introduce block inconsistencies and can differ slightly from the PyTorch implementation; check boundaries when comparing outputs.",
+      "source": "upstream-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Python's --outscale changes the final size by resizing the model output with Lanczos4; it does not change Anime6B's native x4 network scale.",
+      "source": "upstream-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developers warn that their embedded large-image comparison can alias in the page view; open it full-screen before judging fine linework.",
+      "source": "anime-guide",
+      "date": "2021-08-31",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Real-ESRGAN Python inference_realesrgan.py",
+      "values": {
+        "model_name": "RealESRGAN_x4plus_anime_6B",
+        "outscale": 4,
+        "tile": 0,
+        "fp32": false
+      },
+      "note": "Select the anime checkpoint explicitly; these values use its native 4x scale, no tiling, and the script's default half precision.",
+      "source": "python-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Real-ESRGAN NCNN Vulkan",
+      "values": {
+        "model-name": "realesrgan-x4plus-anime",
+        "scale": 4,
+        "tile-size": 0
+      },
+      "note": "Use the anime model name and native 4x scale; tile size 0 lets the executable choose automatically.",
+      "source": "ncnn-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "anime-guide",
+      "label": "Real-ESRGAN anime-model guide",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/docs/anime_model.md",
+      "date": "2021-08-31",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-zoo",
+      "label": "Real-ESRGAN model zoo",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/docs/model_zoo.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "upstream-readme",
+      "label": "Real-ESRGAN repository README and inference notes",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "python-inference",
+      "label": "Real-ESRGAN Python inference script",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/inference_realesrgan.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ncnn-readme",
+      "label": "Real-ESRGAN NCNN Vulkan README",
+      "url": "https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/blob/master/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cog-predict",
+      "label": "Real-ESRGAN hosted predictor code",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/cog_predict.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Hugging Face Real-ESRGAN x4plus Anime 6B model card",
+      "url": "https://huggingface.co/amd/realesrgan-x4plus-anime-6b",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-recent",
+      "label": "r/StableDiffusion anime upscaling discussion",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1wqb41q/anima_upscaling/",
+      "date": "2026-09-25",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-clean-line",
+      "label": "r/StableDiffusion clean-line anime upscaler discussion",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1bjbr6l/best_upscaler_for_anime_images/",
+      "date": "2024-03-20",
+      "kind": "community"
+    }
+  ]
+}

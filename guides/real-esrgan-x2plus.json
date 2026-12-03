@@ -1,0 +1,167 @@
+{
+  "models": [
+    "real-esrgan-x2plus"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "RealESRGAN_x2plus is an image super-resolution model with a native 2× path; give it an image and select the x2plus weights, not a text prompt.",
+  "describes": {
+    "real-esrgan-x2plus": {
+      "name": "Real-ESRGAN x2plus",
+      "released": "2021-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For 2× general-image restoration, use this checkpoint: the model zoo labels RealESRGAN_x2plus as X2 for general images and RealESRGAN_x4plus as X4 for general images.",
+      "source": "official-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its model-specific training recipe synthesizes two degradation stages with resizing, blur, Gaussian or Poisson noise, and JPEG compression.",
+      "source": "official-x2-training",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenModelDB's community record tags it for general upscaling, compression removal, JPEG, realistic images, and restoration.",
+      "source": "community-openmodeldb",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For a native 4× pass, use the sibling RealESRGAN_x4plus; the x2plus network is configured at scale 2.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is not the project's anime-specific choice: the model zoo lists x2plus under general images and calls RealESRGAN_x4plus_anime_6B optimized for anime images.",
+      "source": "official-zoo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Write no positive or negative text prompt for the official Python path: it takes an input image or folder and model/output options; there is no prompt argument.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, connect the Load Image output and Load Upscale Model output to the image and upscale_model inputs of Upscale Image (using Model); the upscaler node takes image data, not prompt text.",
+      "source": "comfyui-core",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Python script defaults to model_name RealESRGAN_x4plus and outscale 4; set both explicitly for x2plus's native 2× output.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python denoise_strength option defaults to 0.5 but is only used for realesr-general-x4v3; it does not adjust x2plus.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI's core model-upscale node, output scale comes from the loaded model; there is no scale multiplier input to turn x2plus into a native x4 model.",
+      "source": "comfyui-core",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The hlky Hugging Face page is tagged Diffusers and shows a text-prompt example while also saying 'No model card'; verify that mirror's wrapper before treating its prompt snippet as official x2plus usage.",
+      "source": "hf-mirror",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Real-ESRGAN Python inference script",
+      "values": {
+        "model_name": "RealESRGAN_x2plus",
+        "outscale": 2
+      },
+      "note": "Select the x2plus checkpoint and set the final output multiplier to its native 2× scale; the script otherwise defaults to the x4plus model and 4× output.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Real-ESRGAN Python inference script",
+      "values": {
+        "tile": 0,
+        "tile_pad": 10,
+        "pre_pad": 0,
+        "fp32": false
+      },
+      "note": "These are the script defaults. If CUDA runs out of memory, reduce the tile size; the script defaults to half precision unless fp32 is requested.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "model_name": "RealESRGAN_x2plus.pth"
+      },
+      "note": "Put the checkpoint in models/upscale_models and choose it in Load Upscale Model; connect that model and the Load Image output to Upscale Image (using Model). The loaded model determines the scale.",
+      "source": "comfyui-core",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-zoo",
+      "label": "Real-ESRGAN developers' model zoo",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/docs/model_zoo.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-inference",
+      "label": "Real-ESRGAN developers' Python inference script",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/inference_realesrgan.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-x2-training",
+      "label": "Real-ESRGAN developers' x2plus training configuration",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/options/train_realesrgan_x2plus.yml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-core",
+      "label": "ComfyUI core upscale-model node implementation",
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_upscale_model.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-mirror",
+      "label": "Hugging Face hlky RealESRGAN_x2plus page",
+      "url": "https://huggingface.co/hlky/RealESRGAN_x2plus",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "community-openmodeldb",
+      "label": "OpenModelDB community model record for RealESRGAN_x2Plus",
+      "url": "https://openmodeldb.info/models/2x-realesrgan-x2plus",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

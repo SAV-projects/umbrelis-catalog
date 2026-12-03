@@ -1,0 +1,64 @@
+{
+  "models": [
+    "wan2.2-i2v-a14b"
+  ],
+  "reviewed": "2026-11-08",
+  "summary": "The two-expert Wan image-to-video; here it cost 24 minutes a shot and lost a bake-off, so it was removed.",
+  "describes": {
+    "wan2.2-i2v-a14b": {
+      "name": "Wan2.2 I2V-A14B",
+      "released": "2025-07"
+    }
+  },
+  "badAt": [
+    {
+      "text": "Time for what it gave on a 24 GB card: 28.6 GB, 24 minutes a shot, and it lost a bake-off to LTX.",
+      "source": "machine",
+      "date": "2026-08-08",
+      "kind": "umbrelis"
+    }
+  ],
+  "traps": [
+    {
+      "text": "It has two loaders, high_noise and low_noise. Swapping them does not error; it gives a degraded two-stage denoise. Check which is which in any graph.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "expected 36 channels, got 32 means a text-to-video checkpoint sits where an image-to-video one belongs (ComfyUI#9092).",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "It needs wan_2.1_vae (16 channels); the wrong VAE dies after sampling.",
+      "source": "gen",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    }
+  ],
+  "sources": [
+    {
+      "id": "machine",
+      "label": "Model cleanup record (Kuleshov)",
+      "held": "Kuleshov docs/MACHINE.md",
+      "date": "2026-08-08",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "gen",
+      "label": "ComfyUI graphs that ran here (Kuleshov)",
+      "held": "Kuleshov fabricate/comfy_gen.py",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ]
+}

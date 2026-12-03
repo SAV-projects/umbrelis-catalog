@@ -1,0 +1,76 @@
+{
+  "models": [
+    "qwen-image-edit-2511",
+    "qwen-image-edit-2509"
+  ],
+  "reviewed": "2026-11-08",
+  "summary": "Local reference-based image edit, a one-megapixel lane; resolution comes from upscaling after the edit.",
+  "describes": {
+    "qwen-image-edit-2511": {
+      "name": "Qwen-Image-Edit 2511",
+      "released": "2025-11"
+    },
+    "qwen-image-edit-2509": {
+      "name": "Qwen-Image-Edit-2509"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "A plain edit from a reference: 53 s against about 6 minutes for the heavier all-in-one it replaced here, whose load time dominated.",
+      "source": "lanes",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Skin reads airbrushed: a model bias, not a defect. Naming the capture and its flaws moves it a long way, and the verdict moves with the seed, so generate several and choose.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "TextEncodeQwenImageEdit and its Plus form silently rescale conditioning to about one megapixel whatever you give them (ComfyUI#9481, #10198), so a larger input re-derives structure from a smaller latent.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "If a generation comes back black, change the attention and precision flags before steps or cfg (ComfyUI#13123, #11865, #10668).",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "megapixels": 1,
+        "cfg": 1
+      },
+      "note": "Asking for more pixels changes structure rather than adding detail.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lanes",
+      "label": "Tool lanes (Kuleshov)",
+      "held": "Kuleshov docs/LANES.md",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ]
+}

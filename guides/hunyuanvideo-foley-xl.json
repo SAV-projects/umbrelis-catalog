@@ -1,0 +1,204 @@
+{
+  "models": [
+    "hunyuanvideo-foley-xl"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "XL is the lower-memory option for synchronized video sound; use short, sound-focused prompts and review exact timing or text-requested edits.",
+  "describes": {
+    "hunyuanvideo-foley-xl": {
+      "name": "HunyuanVideo-Foley XL",
+      "released": "2025-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For a defined sound on an already designed silent shot, generate against the video; for one known texture, retrieving a real recording beats it.",
+      "source": "foley",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "On EchoFoley-6k's 50-pair human evaluation, XL scored 4.20/5 for audio-visual coherence (highest tested) and 3.73/5 for perceptual quality, close to EchoVidia's 3.79/5.",
+      "source": "echofoley",
+      "date": "2025-12-31",
+      "kind": "independent"
+    },
+    {
+      "text": "XL reduces the VRAM requirement versus XXL: Tencent lists 16 GB normally or 8 GB with offload, versus XXL's 20 GB or 12 GB.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Fine-grained instruction following lagged an event-aware neighbor in EchoFoley-6k: XL scored 0.41 for temporal control and 2.60/5 for instruction adherence, versus EchoVidia's 0.72 and 3.80/5.",
+      "source": "echofoley",
+      "date": "2025-12-31",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Name the sound, not the scene: the metal bowl slides on concrete, not a dog drinks.",
+      "source": "foley",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Describe the desired sound and its details clearly; avoid spending the prompt on excessive video description.",
+      "source": "prompt-guidance",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not leave the prompt empty: the vendor recommends a few words naming the sound, such as “footsteps” or “wind blowing.”",
+      "source": "scene-guidance",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a clip with several scenes, select a single scene; the vendor says frequent transitions can reduce semantic quality.",
+      "source": "scene-guidance",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put unwanted audio in the negative prompt; Tencent says “background music” there can reduce unwanted music.",
+      "source": "prompt-guidance",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The frames input has moved names across node versions (images, image, frames, video_frames). Wire whichever this build exposes, or it samples with no picture.",
+      "source": "foley",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Official infer.py defaults --model_size to xxl; pass --model_size xl so it selects this guide's checkpoint and XL config.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Official infer.py's default negative prompt is only “noisy, harsh”; it does not include music suppression.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official feature extractor stops sampling after 15 seconds; split longer clips if you need audio for the full duration.",
+      "source": "input-limit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI (HunyuanFoleySampler)",
+      "values": {
+        "cfg": 4.5,
+        "steps": 50,
+        "sampler": "euler",
+        "negative": "noisy, harsh, crash, bang, music, speech"
+      },
+      "note": "The node's shipped example; at most about 15 s a clip. Take the duration and frame rate from the clip.",
+      "source": "foley",
+      "date": "2026-08-26",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official Python infer.py (--model_size xl)",
+      "values": {
+        "cfg": 4.5,
+        "steps": 50,
+        "negative": "noisy, harsh"
+      },
+      "note": "These are the script defaults; --model_size xl selects the XL checkpoint and configuration.",
+      "source": "infer",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official Python XL configuration",
+      "values": {
+        "flow_solver": "euler"
+      },
+      "note": "The XL YAML sets the flow solver to Euler.",
+      "source": "xl-config",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official Python infer.py (--model_size xl)",
+      "values": {
+        "video_duration_seconds": "5-10"
+      },
+      "note": "The vendor's issue response recommends this input duration for best results.",
+      "source": "scene-guidance",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "foley",
+      "label": "Foley lane (Kuleshov)",
+      "held": "Kuleshov fabricate/foley.py",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "repo",
+      "label": "Tencent-Hunyuan HunyuanVideo-Foley repository README",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "infer",
+      "label": "Tencent-Hunyuan official Python inference script",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo-Foley/main/infer.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "xl-config",
+      "label": "Tencent-Hunyuan HunyuanVideo-Foley XL configuration",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo-Foley/main/configs/hunyuanvideo-foley-xl.yaml",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "input-limit",
+      "label": "Tencent-Hunyuan official video feature extraction code",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo-Foley/main/hunyuanvideo_foley/utils/feature_utils.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "prompt-guidance",
+      "label": "Tencent collaborator prompt guidance in GitHub issue #20",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/20",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "scene-guidance",
+      "label": "Tencent collaborator guidance on scene cuts and clip length in GitHub issue #23",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/23",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "echofoley",
+      "label": "EchoFoley-6k independent evaluation paper",
+      "url": "https://arxiv.org/pdf/2512.24731",
+      "date": "2025-12-31",
+      "kind": "independent"
+    }
+  ]
+}

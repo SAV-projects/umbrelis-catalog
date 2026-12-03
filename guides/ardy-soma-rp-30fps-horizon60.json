@@ -1,0 +1,250 @@
+{
+  "models": [
+    "ardy-soma-rp-30fps-horizon60"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use this model for live 30-fps human motion, describe an action in plain text, and use path or pose constraints for geometry; expect prompt misses, foot skating, and no scene-object awareness.",
+  "describes": {
+    "ardy-soma-rp-30fps-horizon60": {
+      "name": "ARDY-SOMA-RP-30FPS-Horizon60",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For live use, ARDY supports streaming text updates, interactive waypoints and velocity steering, plus kinematic constraints; NVIDIA contrasts its real-time focus with Kimodo's offline motion-authoring focus.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the matching ARDY-representation benchmark, it has lower Skate than Kimodo-SOMA-RP-ArdyRep-v1.2 for overview, timeline-single and timeline-multi: 2.760/2.609/2.452 vs 3.625/3.404/3.172 cm/s.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "NVIDIA identifies locomotion, gestures, combat, dancing and everyday activities as this model's best-supported motion types.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On those same benchmark rows, R@3 is lower and FID higher than Kimodo-SOMA-RP-ArdyRep-v1.2 for overview (77.86 vs 82.12; 0.058 vs 0.033), timeline-single (63.90 vs 73.06; 0.045 vs 0.035), and timeline-multi (76.43 vs 83.78; 0.046 vs 0.034).",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "NVIDIA warns that generated motion can show foot skating and may not follow the text prompt.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It does not perceive objects in the scene and is designed for realistic human motion, not cartoon or physically implausible movement.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Each trained model outputs a single character skeleton; this checkpoint targets the 30-joint SOMA skeleton.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start with a plain-language human action; repository examples include “A person walks in a circle,” “A person jumps,” and “A person waves.”",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe movement in neutral physical terms, such as “A person walks slowly with shuffled steps”; NVIDIA recommends this over demographic adjectives to reduce unintended stereotypes.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For semantic prompts, use locomotion, gestures, combat, dancing or everyday activities, the categories NVIDIA says the model handles best.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify routes with root trajectories or waypoints; the model accepts these as kinematic constraints.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "For precise body, hand or foot targets, use full-body keyframes or sparse joint positions and rotations, including end-effectors, instead of relying on text alone.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Place far-future goals as timed constraints; ARDY accepts kinematic constraints beyond its current generation window.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Text entered in the demo does not become active until you click Update Text Prompt.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "The demo's dataset-based Sample Constraints control only supports the G1 skeleton, so it cannot sample constraint sequences for this SOMA checkpoint.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Turning Auto-Replan off prevents automatic generation and makes playback stop at the last generated frame.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "The text encoder uses gated Meta-Llama-3-8B-Instruct; Hugging Face access and an access token at runtime are required.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not compare 2D Root or Pelvis errors with the KimodoRep rows: those use a smooth-root test suite, while this checkpoint's rows use raw-hip targets, and the repository says these columns are not comparable.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "The benchmark's full-body keyframes condition on joint positions only; those rows do not evaluate orientation constraints.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ARDY demo",
+      "values": {
+        "text_encoder_device": "cuda",
+        "text_encoder_precision": "bfloat16"
+      },
+      "note": "The repository lists cuda/bfloat16 as the default and fastest option (~14 GB VRAM); CPU options are slower but use less VRAM, while cuda/float32 is VRAM-demanding.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ARDY demo",
+      "values": {
+        "history_crop_length_default": "minimum patch size",
+        "history_crop_length_max_frames": 240
+      },
+      "note": "Shorter history adapts faster to new prompts or constraints; longer history helps complex semantic motion and smoother transitions. At 30 fps with a 60-frame horizon, the documented maximum is 240 frames.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ARDY demo",
+      "values": {
+        "future_crop_length_default": "maximum",
+        "future_crop_length_max_frames": 240
+      },
+      "note": "This controls future frames beyond the generation horizon that can carry constraints. The UI defaults to the maximum; at 30 fps with a 60-frame horizon, that is 240 frames.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ARDY demo",
+      "values": {
+        "enable_post_processing": true
+      },
+      "note": "Optional correction can reduce foot skating and improve constraint following; it is slower and disabled by default.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ARDY demo",
+      "values": {
+        "enable_auto_replan": true
+      },
+      "note": "Enable for continued generation; when disabled, motion stops at the last generated frame.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ARDY demo",
+      "values": {
+        "available_acceleration_modes": "TensorRT, torch.compile, none"
+      },
+      "note": "The demo offers all three modes; the first model load may take a few minutes if TensorRT compilation is enabled.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ARDY CLI",
+      "values": {
+        "duration_default_seconds": 5,
+        "duration_example_seconds": 8
+      },
+      "note": "The CLI defaults to 5 seconds and documents --duration for changing the requested length, including an 8-second example.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ARDY CLI",
+      "values": {
+        "history_frames_default": "longest history fitting the trained 10-second window"
+      },
+      "note": "Keep the default unless faster adaptation to prompt changes is more important than the longest context.",
+      "source": "ardy-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "fps": 30,
+        "generation_horizon_frames": 60,
+        "max_history_seconds": 8,
+        "max_output_seconds": 8
+      },
+      "note": "Model profile: a 60-frame generation window is 2 seconds at 30 fps; the model card lists 8-second maximum history and output durations.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "NVIDIA Hugging Face model card for ARDY-SOMA-RP-30FPS-Horizon60",
+      "url": "https://huggingface.co/nvidia/ARDY-SOMA-RP-30FPS-Horizon60",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ardy-repo",
+      "label": "NVIDIA ARDY repository README",
+      "url": "https://github.com/nv-tlabs/ardy/blob/main/README.md",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ]
+}

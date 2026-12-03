@@ -1,0 +1,172 @@
+{
+  "models": [
+    "void-pass-1"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "VOID Pass 1 edits an input video toward a counterfactual after-state. Describe what remains, then review causal motion, mask scope, and processed duration.",
+  "describes": {
+    "void-pass-1": {
+      "name": "VOID Pass 1",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In the authors' real-world comparisons, VOID led the interaction-and-physics criterion; that is its edge over standard inpainting such as ProPainter or DiffuEraser, which can leave downstream motion unchanged or implausible.",
+      "source": "paper",
+      "date": "2026-04-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the authors' real-world preference study, VOID was selected in 64.8% of choices, ahead of Runway (18.4%), Generative Omnimatte (11.2%), DiffuEraser (4.0%), ROSE (1.6%), ProPainter (0%), and MiniMax-Remover (0%).",
+      "source": "paper",
+      "date": "2026-04-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pass 1 is the base inference the developers say is sufficient for most videos; Pass 2 is an optional warped-noise refinement for longer clips where temporal consistency needs help.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Pass 1 can capture a new trajectory but still bend, stretch, or structurally drift the moving object; the separate Pass 2 is designed to stabilize that shape.",
+      "source": "paper",
+      "date": "2026-04-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors report weaker results for unusually close or angled cameras, and say generated clips are still only a few seconds long with resolution left to improve.",
+      "source": "paper",
+      "date": "2026-04-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "For static hole filling and appearance effects such as shadows or reflections, the paper says established inpainting methods already excel; VOID's comparative advantage is downstream physical interaction.",
+      "source": "paper",
+      "date": "2026-04-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Similarity scores can favor a baseline despite a visible shadow artifact; inspect the actual clip for causal plausibility and preservation instead of treating LPIPS, PSNR, or similar scores as a verdict.",
+      "source": "paper",
+      "date": "2026-04-02",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "In the official mask pipeline, identify the object to remove with the target instruction and point selection; keep that separate from the `bg` prompt.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write `prompt.json`'s `bg` field as the scene after removal, describing what should remain.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not narrate the deletion in `bg`; the repository contrasts a clean-scene description with the incorrect wording “a person being removed from scene.”",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the expected physical outcome for affected objects in `bg`, such as “A ball rolls off the table” or “Two pillows are on the table.”",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Interaction-aware use depends on the four quadmask classes: 0 marks the target, 63 the target/affected overlap, 127 affected-only regions, and 255 areas to keep. Refine the mask if the affected region is wrong.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, use `VOIDSampler`; its code marks this DDIM sampler as required because the standard KSampler applies noise scaling incompatible with VOID's training.",
+      "source": "comfy-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI rounds incompatible frame lengths down (for example, 49 to 45) and logs a warning. Check the processed length before interpreting a shorter output as a prompt failure.",
+      "source": "comfy-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upstream README still lists Diffusers pipeline support as a TODO; do not assume the Hugging Face checkpoint alone plugs into a generic Diffusers pipeline.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Netflix/void-model CLI (Pass 1)",
+      "values": {
+        "pass1.sample_size": "384x672 (H×W)",
+        "pass1.max_video_length": 197,
+        "pass1.temporal_window_size": 85,
+        "pass1.num_inference_steps": 50,
+        "pass1.guidance_scale": 1,
+        "pass1.gpu_memory_mode": "model_cpu_offload_and_qfloat8"
+      },
+      "note": "These are the repository's Pass 1 defaults. The included notebook calls for a GPU with 40GB+ VRAM.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI core VOID nodes",
+      "values": {
+        "pass1.width": 672,
+        "pass1.height": 384,
+        "pass1.length": 45,
+        "pass1.batch_size": 1,
+        "pass1.dilate_width": 0
+      },
+      "note": "Conditioning and quadmask-preprocessor defaults in ComfyUI's built-in VOID nodes.",
+      "source": "comfy-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo",
+      "label": "Netflix VOID repository and inference README",
+      "url": "https://github.com/Netflix/void-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Netflix VOID Hugging Face model card",
+      "url": "https://huggingface.co/netflix/void-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "VOID: Video Object and Interaction Deletion, author preprint",
+      "url": "https://arxiv.org/abs/2604.02296",
+      "date": "2026-04-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-code",
+      "label": "ComfyUI built-in VOID node implementation",
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_extras/nodes_void.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}
