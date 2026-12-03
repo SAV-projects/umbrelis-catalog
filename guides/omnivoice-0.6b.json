@@ -1,0 +1,323 @@
+{
+  "models": [
+    "omnivoice-0.6b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A fast, highly multilingual cloning model: start with a 3–10 second reference and its transcript; use the supported attribute vocabulary for voice design, spell out tricky numbers, and audition expressive output.",
+  "describes": {
+    "omnivoice-0.6b": {
+      "name": "OmniVoice 0.6B",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Language breadth is its clearest differentiator: OmniVoice targets over 600 languages, while the developers describe other zero-shot TTS systems as typically covering only a few dozen.",
+      "source": "paper",
+      "date": "2026-04-01",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the developers' 24-language benchmark, OmniVoice had lower average WER and higher average speaker similarity than MiniMax-Speech and ElevenLabs Multilingual v2: 2.850/0.830 versus 3.774/0.766 and 10.950/0.655.",
+      "source": "paper",
+      "date": "2026-04-01",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the developers' H20 speed test, generating 10 seconds from a 3-second reference at 16 steps reached RTF 0.0319, versus ZipVoice's 0.0557 under the same setup.",
+      "source": "paper",
+      "date": "2026-04-01",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent Turkish evaluation found zero-shot OmniVoice led its measured SQUIM intelligibility and signal-quality metrics across short, medium, and long utterance groups.",
+      "source": "turkish-bench",
+      "date": "2026-10-05",
+      "kind": "independent"
+    },
+    {
+      "text": "Several commenters in a recent r/LocalLLaMA discussion praise its voice likeness for its size and speed, including accent matching; treat this as informal listening evidence.",
+      "source": "reddit-localllama",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In an independent Turkish test, raw OmniVoice scored 0.843 for speaker similarity, below VoxCPM2 at 0.881 and the natural reference at 0.894; it does not lead every cloning metric.",
+      "source": "turkish-bench",
+      "date": "2026-10-05",
+      "kind": "independent"
+    },
+    {
+      "text": "Voice design is less dependable than cloning: its instruction data is Chinese and English, and the developers warn that low-resource languages and edge cases can be unstable.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A recent r/LocalLLaMA discussion praises likeness but also reports less nuanced emotional control, uneven consistency, and sometimes monotone delivery; audition expressive lines before relying on it.",
+      "source": "reddit-localllama",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "The developers say complex numeric sequences and mathematical patterns are not yet optimized, so structured figures need text normalization and audio review.",
+      "source": "paper",
+      "date": "2026-04-01",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose the mode first: provide ref_audio and its ref_text for voice cloning, use instruct for attribute-based voice design, or omit both only when a random auto voice is acceptable.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For cloning, use a 3–10 second reference clip and transcribe that clip in ref_text; longer references slow inference and may reduce cloning quality.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For standard pronunciation, use a reference in the same language as the target speech; cross-lingual cloning carries an accent from the reference language.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write voice-design instruct as comma-separated speaker attributes: gender, age, pitch, whisper style, English accent, or Chinese dialect; use at most one value from each category.",
+      "source": "voice-design",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Omit voice attributes you do not need; the model fills in the rest, and combinations across different categories are allowed.",
+      "source": "voice-design",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use English accent attributes only for English synthesis and Chinese dialect attributes only for Chinese synthesis.",
+      "source": "voice-design",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If a voice-design combination misses an attribute, simplify the instruct string; the developers say some combinations are ignored because of training-data limits.",
+      "source": "voice-design",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put a supported non-verbal tag inline at the point you want it, such as [laughter] or [sigh].",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a specific English pronunciation, use an uppercase CMU phoneme sequence in brackets; for Chinese, use pinyin with tone numbers.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Spell out complex numbers and mathematical text, or enable normalize_text=True for supported number normalization, then listen for omissions or substitutions.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a promptless 1–2 second clip, provide reference audio; the developers say very short clips may be unreliable without it.",
+      "source": "tips",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If reusing a cloned voice across sessions, create and save a VoiceClonePrompt from its reference, then pass that saved prompt to later generations.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "With neither ref_audio nor instruct, auto voice is random; reuse a saved VoiceClonePrompt when you need the same cloned voice again.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If ref_audio and instruct conflict, the model will most likely follow the reference audio; keep the instruction consistent with the clip.",
+      "source": "tips",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Promptless 1–2 second outputs may be unreliable; add reference audio for short clips.",
+      "source": "tips",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Min Nan Chinese (Hokkien) currently requires Tai-lo romanization; Chinese characters are not supported for that language.",
+      "source": "tips",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When both duration and speed are supplied, duration wins. Default output postprocessing may trim trailing silence and shorten the requested duration slightly.",
+      "source": "generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Number normalization is opt-in and requires the text-normalization extra; without it, the developers warn Arabic numerals can be read digit by digit.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card lists Apache-2.0 for code but CC-BY-NC for pretrained weights; check the weight terms for the intended use.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OmniVoice official Python API",
+      "values": {
+        "num_step": 32,
+        "guidance_scale": 2,
+        "t_shift": 0.1
+      },
+      "note": "Documented decoding defaults; more steps improve quality but take longer.",
+      "source": "generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OmniVoice official Python API",
+      "values": {
+        "num_step": 16
+      },
+      "note": "Use 16 steps for faster inference; the developers also report their speed benchmark at this setting.",
+      "source": "generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OmniVoice official Python API",
+      "values": {
+        "position_temperature": 5,
+        "class_temperature": 0
+      },
+      "note": "Documented defaults. Position temperature controls mask-position randomness; class temperature 0 uses greedy token sampling.",
+      "source": "generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OmniVoice official Python API",
+      "values": {
+        "speed": 1
+      },
+      "note": "Default speaking rate. Values above 1.0 shorten the audio; values below 1.0 lengthen it. A supplied duration overrides speed.",
+      "source": "generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OmniVoice official Python API",
+      "values": {
+        "normalize_text": true
+      },
+      "note": "Opt-in number normalization; install the omnivoice[tn] extra. Chinese and English use WeTextProcessing; other languages fall back to num2words for integers.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OmniVoice official Python API",
+      "values": {
+        "postprocess_output": false
+      },
+      "note": "Set false when a requested duration must remain exact; the default silence-removal postprocessing can make duration-controlled output slightly shorter.",
+      "source": "generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OmniVoice official Python API",
+      "values": {
+        "audio_chunk_duration": 15,
+        "audio_chunk_threshold": 30
+      },
+      "note": "Documented long-form defaults: split text into roughly 15-second chunks when estimated speech exceeds 30 seconds, keeping VRAM use near-constant.",
+      "source": "generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-repo",
+      "label": "k2-fsa OmniVoice repository README and API guide",
+      "url": "https://github.com/k2-fsa/OmniVoice/blob/master/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Hugging Face model card for k2-fsa/OmniVoice",
+      "url": "https://huggingface.co/k2-fsa/OmniVoice",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "voice-design",
+      "label": "OmniVoice voice design instructions",
+      "url": "https://github.com/k2-fsa/OmniVoice/blob/master/docs/voice-design.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "tips",
+      "label": "OmniVoice tips and notes",
+      "url": "https://github.com/k2-fsa/OmniVoice/blob/master/docs/tips.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "generation",
+      "label": "OmniVoice generation parameter reference",
+      "url": "https://github.com/k2-fsa/OmniVoice/blob/master/docs/generation-parameters.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "OmniVoice paper and developer benchmarks",
+      "url": "https://arxiv.org/abs/2604.00688",
+      "date": "2026-04-01",
+      "kind": "vendor"
+    },
+    {
+      "id": "turkish-bench",
+      "label": "Independent Turkish benchmark of modern TTS models",
+      "url": "https://arxiv.org/abs/2610.06057",
+      "date": "2026-10-05",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-localllama",
+      "label": "r/LocalLLaMA discussion comparing OmniVoice with other TTS models",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xs46nh/omni_voice_is_the_fastest_and_best_voice_clone/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

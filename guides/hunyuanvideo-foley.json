@@ -1,0 +1,210 @@
+{
+  "models": [
+    "hunyuanvideo-foley"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "For best odds, use one clear 5–10-second scene, name the sound directly, and put unwanted audio in the negative prompt; judge each result because sound and timing vary by cue.",
+  "describes": {
+    "hunyuanvideo-foley": {
+      "name": "HunyuanVideo-Foley"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In a one-listener blind comparison of eight ten-second cues, Hunyuan scored 43.75% overall, above MMAudio V2 (30%) and ThinkSound (20%); its gravel-footsteps cue scored 7/10 with timing judged correct.",
+      "source": "blind-test",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "In Tencent's MovieGen-Audio-Bench table, it had the highest subjective MOS-Q/S/T scores and lowest DeSync among listed peers (0.74 versus MMAudio's 0.80), favoring perceived quality and synchronization in that test.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On DirectorBench, Hunyuan had the highest overall and counterfactual F1 among the tested base V2A models (0.2451 overall; 0.2331 counterfactual), narrowly ahead of MMAudio overall (0.2378).",
+      "source": "foley-director",
+      "date": "2026-04-18",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In that single-listener blind test it ranked 6th of 9 (43.75%); scores included 2/10 for sword unsheathing and 3/10 for a floorboard creak with unwanted dialogue, while unwanted music was noted on three cues.",
+      "source": "blind-test",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "text": "On DirectorBench, its temporal-control F1 (0.2572) trailed MMAudio (0.2972) and FoleyDirector (0.4354); this benchmark suggests the base model is a poor choice for precise sound-on/off timing.",
+      "source": "foley-director",
+      "date": "2026-04-18",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose a single-scene clip around 5–10 seconds; Tencent says frequent cuts can hurt semantic quality and recommends this duration range.",
+      "source": "issue-length",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the target sound in a few words, such as “footsteps,” “gunshot,” or “wind blowing,” rather than leaving the description blank.",
+      "source": "issue-length",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the sound and its corresponding details clearly; avoid filling the prompt with a long description of the video scene.",
+      "source": "issue-prompt",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "To reduce an unwanted sound class, enter it in the separate negative-prompt field; Tencent gives “background music” as an example that can suppress music.",
+      "source": "hf-negative",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not rely on one long global caption with many timestamps for fine timing; an independent V2A study describes such captions as cumbersome and difficult for models to interpret.",
+      "source": "foley-director",
+      "date": "2026-04-18",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Visible lip movement can trigger unintelligible speech; Tencent acknowledged this as behavior of the current model version.",
+      "source": "issue-speech",
+      "date": "2025-09-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Official frame extraction stops at 15 seconds, so later footage does not condition generation.",
+      "source": "tencent-feature-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The inference path applies its default negative prompt only when neg_prompt is None; an explicitly empty string bypasses that fallback.",
+      "source": "tencent-feature-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tencent confirms a maximum generated-audio duration and recommends 5–10-second inputs; longer clips can exceed the audio the model will generate.",
+      "source": "issue-length",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tencent Gradio",
+      "values": {
+        "guidance_scale": 4.5,
+        "num_inference_steps": 50,
+        "sample_nums": 1
+      },
+      "note": "Current panel defaults; sample_nums controls generated alternatives and ranges from 1 to 6. “noisy, harsh” is shown as placeholder text in the negative-prompt box.",
+      "source": "tencent-gradio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent infer.py",
+      "values": {
+        "model_size": "xxl"
+      },
+      "note": "XXL is the default and marked best quality; XL is the memory-friendly option.",
+      "source": "tencent-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent infer.py",
+      "values": {
+        "enable_offload": true
+      },
+      "note": "Optional memory reduction; published VRAM estimates fall from 20 to 12 GB for XXL and from 16 to 8 GB for XL.",
+      "source": "tencent-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "tencent-repo",
+      "label": "Tencent HunyuanVideo-Foley repository and usage guide",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "tencent-gradio",
+      "label": "Official Gradio interface and inference defaults",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/blob/main/gradio_app.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "tencent-feature-code",
+      "label": "Official video feature extraction code",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/blob/main/hunyuanvideo_foley/utils/feature_utils.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model",
+      "label": "Tencent HunyuanVideo-Foley Hugging Face model card",
+      "url": "https://huggingface.co/tencent/HunyuanVideo-Foley",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-negative",
+      "label": "Hugging Face discussion with Tencent's negative-prompt guidance",
+      "url": "https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/5",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-prompt",
+      "label": "Tencent issue reply on concise, sound-focused prompting",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/20",
+      "date": "2025-09-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-length",
+      "label": "Tencent issue reply on scene cuts, short prompts, and audio duration",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/23",
+      "date": "2025-09-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-speech",
+      "label": "Tencent issue reply on unintelligible speech from lip movement",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/issues/25",
+      "date": "2025-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "blind-test",
+      "label": "NorthNoir blind video-to-SFX comparison, one listener and eight cues",
+      "url": "https://northnoir.com/blog/video-to-sfx-models-ranked",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "id": "foley-director",
+      "label": "Independent FoleyDirector paper and benchmarks, arXiv v2",
+      "url": "https://arxiv.org/pdf/2603.19857",
+      "date": "2026-04-18",
+      "kind": "independent"
+    }
+  ]
+}

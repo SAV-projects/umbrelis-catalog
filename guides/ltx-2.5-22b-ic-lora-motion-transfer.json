@@ -1,0 +1,98 @@
+{
+  "models": [
+    "ltx-2.5-22b-ic-lora-motion-transfer"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "The ComfyUI motion-transfer workflow pairs a look still and driving video with a motion caption, using the LTX-2.5 distilled stack.",
+  "describes": {
+    "ltx-2.5-22b-ic-lora-motion-transfer": {
+      "name": "LTX-2.5 22B IC-LoRA Motion Transfer",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use this workflow when motion should come from a driving video; the separate Motion Control workflow uses drawn sparse tracks.",
+      "source": "workflow-compat",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Provide a motion caption alongside the look still and driving video; these are the workflow's named inputs.",
+      "source": "workflow-compat",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the core action as a natural sequence of concrete, present-tense verbs; appearance alone gives the model little to animate.",
+      "source": "ltx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the scene focused with a few clear characters and actions, use coherent lighting, then start simple and layer details as you iterate.",
+      "source": "ltx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Keep the LTX-2.5 distilled model stack with its LTX-2.5 Motion Transfer IC-LoRA; the workflow documentation says LTX-2.3 assets are unsupported.",
+      "source": "workflow-compat",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not substitute sparse-track Motion Control for Motion Transfer; LTX documents them as different capabilities with different inputs.",
+      "source": "workflow-compat",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "steps": 8,
+        "cfg": 1
+      },
+      "note": "The required LTX-2.5 distilled transformer is documented with a fixed 8-step schedule and CFG 1.",
+      "source": "ltx25-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "workflow-compat",
+      "label": "LTX workflow and asset compatibility reference",
+      "url": "https://docs.ltx.io/open-source-model/reference/workflow-asset-compatibility",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx-prompting",
+      "label": "LTX open-source prompting guide",
+      "url": "https://docs.ltx.io/open-source-model/usage-guides/prompting-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx25-card",
+      "label": "Lightricks LTX-2.5 Hugging Face model card",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx2-repo",
+      "label": "Lightricks LTX-2 inference repository",
+      "url": "https://github.com/Lightricks/LTX-2/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

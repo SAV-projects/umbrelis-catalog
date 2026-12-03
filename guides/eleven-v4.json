@@ -1,0 +1,313 @@
+{
+  "models": [
+    "eleven-v4"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Expressive, quality-first TTS: choose a fitting voice, direct delivery inline, and use Turbo when latency matters.",
+  "describes": {
+    "eleven-v4": {
+      "name": "Eleven v4"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For expressive produced speech, Eleven v4 is positioned as the quality-first successor to v3, with improvements in output quality, voice accuracy, consistency, emotion, delivery, and language coverage.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Both variants support 90+ languages; standard v4 is the highest-quality choice for content, while v4 Turbo is optimized for real-time agents at roughly 100 ms median latency.",
+      "source": "models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with earlier models, v4 follows audio tags and direction more accurately and supports cues for emotion, delivery, pacing, reactions, accents, and sound effects.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For cloning, v4 captures source timbre, cadence, and delivery more faithfully than prior models and supports both Instant and Professional Voice Clones.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In multi-speaker use, v4 uses scene context so speakers respond to one another more naturally while preserving speaker identity across dialogue and long-form outputs.",
+      "source": "launch",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one same-voice API comparison using seven scripts repeated three times, v4 generated 1.6× faster than v3 with equal script-reading accuracy, and the tested tags were performed rather than spoken.",
+      "source": "side-by-side",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The documentation names Multilingual v2, rather than v4, as the most stable option for very long-form generations; choose it when long-run consistency outweighs v4's expressive range.",
+      "source": "models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A v4 clone can sound substantially different from its v3 version even as it matches the original source more faithfully; compare both with your actual voice and script before switching.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Voice Design voices may sound less performative or not as good in v4 as they do with earlier models.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Replies in a recent r/ElevenLabs cloning discussion describe changed voice similarity and delivery across model versions, including v4 over-expression or accent shifts; audition old and new renders before migrating.",
+      "source": "reddit-clone",
+      "date": "2026-11-07",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose the voice first: v4 reproduces deliveries found in that voice's training data more easily; test when asking for a different style.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give the model the surrounding scene and emotional context; v4 performs better when it can use the broader scene, not only the isolated line.",
+      "source": "audio-tags",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Place a short, natural-language cue in square brackets immediately before the words whose delivery should change; cues are not limited to a fixed list.",
+      "source": "audio-tags",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use one tag per clause and add another where delivery changes; a tag's emotion carries across the line until the next direction.",
+      "source": "audio-tags",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "If a tag is close but not exact, start with a neighboring emotion and add a few descriptive words, such as [nervous, trying to sound confident].",
+      "source": "audio-tags",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match delivery tags to the selected voice's character; a serious professional voice may not respond well to playful cues.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use punctuation to shape rhythm: ellipses add pauses and weight, capitals add emphasis, and standard punctuation supports natural speech rhythm.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For dialogue, assign a distinct Voice Library voice to each speaker and label each speaker's turns.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a difficult name or technical term, wrap only the needed pronunciation in quoted IPA between forward slashes and include stress marks; test it with the chosen voice.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Test important tag, pronunciation, and voice combinations with representative text; results can vary by voice and phrase.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "SSML break tags are unsupported; use audio tags, punctuation, and text structure to control pauses and pacing.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Style and Speed sliders are unavailable on v4; use the Stability and Similarity controls plus inline directions instead.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tags can be read aloud when the selected model does not support them or their formatting is invalid; check that v4 is selected and tags use square brackets.",
+      "source": "audio-tags",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "A tag can be interpreted as a sound effect instead of a vocal direction, or vice versa; describe the intended voice quality clearly.",
+      "source": "prompting-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When generating in a different language from the reference voice, v4 defaults to a native-sounding target-language accent rather than carrying over the source accent.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model is under continuous development and its behavior may shift; periodically re-test representative material.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "V4 can reproduce source-recording flaws such as clipping, plosives, uneven EQ, or volume jumps; inspect the clone's training audio before treating these as generation defects.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API accepts up to 10,000 characters per v4 request; split longer scripts into multiple requests.",
+      "source": "models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ElevenLabs TTS API/SDK (eleven_v4 and eleven_v4_turbo)",
+      "values": {
+        "stability": 0.5,
+        "similarity_boost": 0.75
+      },
+      "note": "The official reference lists these as defaults. Lower stability allows more expressive variation; higher stability steadies delivery. Higher similarity follows the reference voice more closely but may reduce naturalness.",
+      "source": "voice-settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs TTS API/SDK (eleven_v4; audiobooks and narration)",
+      "values": {
+        "stability": 0.7,
+        "similarity_boost": 0.5
+      },
+      "note": "Vendor preset for a consistent tone with natural variation.",
+      "source": "voice-settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs TTS API/SDK (eleven_v4; conversational and chatbots)",
+      "values": {
+        "stability": 0.4,
+        "similarity_boost": 0.75
+      },
+      "note": "Vendor preset for a more expressive delivery.",
+      "source": "voice-settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs TTS API/SDK (eleven_v4; news and professional narration)",
+      "values": {
+        "stability": 0.8,
+        "similarity_boost": 0.6
+      },
+      "note": "Vendor preset for a very consistent delivery.",
+      "source": "voice-settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs TTS API/SDK (eleven_v4; character voices and drama)",
+      "values": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      },
+      "note": "Vendor's highly expressive preset; combine with delivery directions in the text.",
+      "source": "voice-settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs v4 fine-tuned Professional Voice Clones",
+      "values": {
+        "clone_strength": 0
+      },
+      "note": "Start at 0 for most voices; raise it when distinctive traits or accents need closer adherence to the training recordings.",
+      "source": "eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "eleven-v4",
+      "label": "Eleven v4 model overview and behavior notes",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "prompting-v4",
+      "label": "Eleven v4 prompting and pronunciation best practices",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "models",
+      "label": "ElevenLabs model lineup, latency, and character limits",
+      "url": "https://elevenlabs.io/docs/overview/models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "voice-settings",
+      "label": "Official ElevenLabs repository voice settings reference",
+      "url": "https://github.com/elevenlabs/skills/blob/main/text-to-speech/references/voice-settings.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "audio-tags",
+      "label": "Eleven v4 Audio Tags list and practical guidance",
+      "url": "https://elevenlabs.io/blog/elevenlabs-audio-tags-list",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "launch",
+      "label": "Eleven v4 launch article on dialogue and speaker consistency",
+      "url": "https://elevenlabs.io/blog/eleven-v4",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "side-by-side",
+      "label": "Independent API side-by-side review of Eleven v4 and v3",
+      "url": "https://voicesmiths.com/en/eleven-v4-vs-v3",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-clone",
+      "label": "r/ElevenLabs cloning comparison discussion across model versions",
+      "url": "https://www.reddit.com/r/ElevenLabs/comments/1xqgpr9/issues_with_v2_v3_and_v4_models/",
+      "date": "2026-11-07",
+      "kind": "community"
+    }
+  ]
+}

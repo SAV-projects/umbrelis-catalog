@@ -1,0 +1,202 @@
+{
+  "models": [
+    "stable-audio-3-small-sfx-433m"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Small-SFX is a CPU-capable, 433M sound-effects specialist; specify the source, action and recording character, and set a short duration that matches the effect.",
+  "describes": {
+    "stable-audio-3-small-sfx-433m": {
+      "name": "Stable Audio 3 Small-SFX 433M",
+      "released": "2026-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Stability's compatibility table marks Small-SFX for samples and sound effects; Small-Music covers music and stems, while Medium covers all three.",
+      "source": "sa3_prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "At 433M parameters and with CPU inference support, Small-SFX is the lightweight sound-effects option beside the 1.4B, GPU-oriented Medium model.",
+      "source": "sa3_repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent local text-to-SFX roundup lists Small-SFX as a fast, light CPU option with clips up to 120 seconds; it lists MOSS-SoundEffect at 30 seconds and Woosh at about 5–8 seconds, but reports no head-to-head benchmark.",
+      "source": "independent_roundup",
+      "date": "2026-11-06",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The checkpoint is not designed for speech or voice generation.",
+      "source": "sa3_overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Small-SFX tops out at 120 seconds, while Medium supports up to 380 seconds.",
+      "source": "sa3_repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent roundup names Woosh Flow as its ComfyUI quality pick rather than Small-SFX; it also says the models were not benchmarked head to head, so treat this as an editorial pick, not a measured gap.",
+      "source": "independent_roundup",
+      "date": "2026-11-06",
+      "kind": "independent"
+    },
+    {
+      "text": "The model is trained on English descriptions; Stability says other languages will underperform.",
+      "source": "sa3_overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use English descriptions; English is the model's documented training language.",
+      "source": "sa3_overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When you need to signal an effect rather than music, start with the optional `TrackType: SFX` tag; Stability says it can help with hits, risers, foley and transitions.",
+      "source": "sa3_kb_prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the exact source making the sound, such as an object, instrument or synthesizer.",
+      "source": "sa3_kb_prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe how the sound is triggered and how it changes, including its duration or decay.",
+      "source": "sa3_kb_prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add recording character by specifying microphone placement, room character and processing.",
+      "source": "sa3_kb_prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set the separate `duration` input to the clip length you want; the model interface takes prompt text and duration as distinct inputs.",
+      "source": "sa3_overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For most effects, choose a short duration that fits the described sound.",
+      "source": "sa3_prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Python API defaults to a 120-second duration; set a shorter duration explicitly when the intended SFX is brief.",
+      "source": "sa3_inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "`cfg_scale` and `negative_prompt` have no effect on the post-trained `small-sfx` checkpoint; the guide says these controls apply only to `small-sfx-base` and other base checkpoints.",
+      "source": "sa3_inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The default seed `-1` is random; choose a fixed seed when you need to reproduce a take.",
+      "source": "sa3_inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Stable Audio 3 Python API / Gradio",
+      "values": {
+        "duration": 120,
+        "steps": 8,
+        "cfg_scale": 1,
+        "seed": -1,
+        "batch_size": 1
+      },
+      "note": "Documented API defaults. More than 8 steps does not necessarily improve a post-trained checkpoint; seed -1 selects a random seed.",
+      "source": "sa3_inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "stable-audio-tools Python",
+      "values": {
+        "steps": 8,
+        "cfg_scale": 1,
+        "sampler_type": "pingpong"
+      },
+      "note": "These are the settings shown in the model card's Small-SFX example, not a claim about defaults in other wrappers.",
+      "source": "hf_model_card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sa3_prompting",
+      "label": "Stability AI Stable Audio 3 prompt guide",
+      "url": "https://github.com/Stability-AI/stable-audio-3/blob/main/docs/guides/prompting.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "sa3_kb_prompt",
+      "label": "Stability AI Stable Audio 3 prompt guide (Knowledge Base)",
+      "url": "https://kb.stability.ai/knowledge-base/stable-audio-3-prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "sa3_overview",
+      "label": "Stability AI Stable Audio 3 model overview",
+      "url": "https://github.com/Stability-AI/stable-audio-3/blob/main/docs/guides/model-overview.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "sa3_repo",
+      "label": "Stability AI Stable Audio 3 repository",
+      "url": "https://github.com/Stability-AI/stable-audio-3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "sa3_inference",
+      "label": "Stability AI Stable Audio 3 inference guide",
+      "url": "https://github.com/Stability-AI/stable-audio-3/blob/main/docs/workflows/inference.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf_model_card",
+      "label": "Stable Audio 3 Small SFX model card",
+      "url": "https://huggingface.co/stabilityai/stable-audio-3-small-sfx",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent_roundup",
+      "label": "Independent local text-to-SFX model roundup",
+      "url": "https://freakyjolly.com/best-local-text-to-sfx-ai-models/",
+      "date": "2026-11-06",
+      "kind": "independent"
+    }
+  ]
+}

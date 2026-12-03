@@ -1,0 +1,330 @@
+{
+  "models": [
+    "luma-ray-3.2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Ray 3.2 supports text and image video generation, source-video edits, and reframing; choose the workflow first, then direct motion or the finished look with anchors and preservation controls.",
+  "describes": {
+    "luma-ray-3.2": {
+      "name": "Luma Ray 3.2"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use Dream Machine Modify for footage with a camera move, performance, framing, timing, or layout worth retaining while you restyle it; Luma positions Ray 3.2's V2V workflow around preserving source structure.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-beat art direction, Ray 3.2 allows up to 64 guide frames at arbitrary source-frame indexes; Luma contrasts this with Ray 3.14 Modify's start/end workflow.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the landing composition must match, an independent start/end-frame test produced a final frame almost identical to the supplied end image.",
+      "source": "fuser-review",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "text": "For grading and compositing, the API can return an HDR MP4 with optional EXR export in ACES2065-1; EXR export requires HDR.",
+      "source": "api-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Agents API offers a dedicated video_reframe operation for changing the aspect ratio of existing footage, so an approved clip can be delivered to another canvas.",
+      "source": "api-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Datapoint AI's text-to-video preference board, Ray 3.2 ranked 10th of 15 (997.1 Elo; rank spread 7–11), a middle result on that benchmark rather than a top preference score.",
+      "source": "hf-preferences",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Text-to-video and image-to-video clips have no native audio, so workflows needing synchronized sound must add it downstream or use another model.",
+      "source": "fuser-review",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "text": "In a tight product-shot test, 9:16 Reframe changed a close-up to keep the whole object in frame and softened the push-in, including at draft resolution; inspect results when the original framing or camera move must hold.",
+      "source": "fuser-review",
+      "date": "2026-09-29",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose the API operation before drafting: type=video for text/image generation, video_edit to transform a source clip, and video_reframe to change its canvas ratio.",
+      "source": "api-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For API text-to-video, specify the subject, motion, camera movement, lighting, and pacing.",
+      "source": "api-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image-to-video, spend prompt words on motion, speed, and the camera move; the start frame already sets the subject, light, and style.",
+      "source": "fuser-review",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "text": "In Dream Machine Modify, describe the target end-state; the source video already provides timing, motion, composition, and camera behavior.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Modify, describe the finished look instead of commands or a sequence of changes; the source clip supplies the timeline.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use positive descriptions rather than negation; for a removal, describe the resulting empty scene instead of saying what to remove.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "End a restyle prompt with a short cue for what must stay, such as identity, pose, lighting, or layout; omit any property you intend to change.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a visual change at a specific beat, attach a guide image at its exact frame index instead of relying on timing language in the prompt.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use Prompt Enhance for a rough instruction; turn it off for a carefully approved prompt that must be sent as written.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "On the Agents API, video_edit sources are limited to 18 seconds and the output duration matches the source.",
+      "source": "api-editing",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Dream Machine Modify, the source is required and the output keeps its duration up to 20 seconds; this panel workflow does not expose a separate duration setting.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For API video_edit, provide exactly one source. A URL or inline-data source needs source.media_type set to a video/* MIME type; image_ref is rejected for this request type.",
+      "source": "api-editing",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "API start_frame/end_frame anchors are incompatible with 10s duration; use multi-keyframe anchors if a 10s clip needs image guidance.",
+      "source": "api-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "API loop cannot be combined with 10s duration, HDR, or end_frame; an invalid combination is rejected.",
+      "source": "api-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Dream Machine Modify guide notes that the Adherence direction changed: higher Motion/Structure values now mean stronger preservation, so old slider habits can reverse the intended effect.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the Agents API, 1080p vertical video_reframe is still rolling out and may fail validation; use 720p or 540p for a vertical target until enabled for the caller.",
+      "source": "api-errors",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Luma Agents API",
+      "values": {
+        "model": "ray-3.2",
+        "type": "video",
+        "video.resolution": "720p",
+        "video.duration": "5s"
+      },
+      "note": "For type=video, 720p and 5s are defaults. Set aspect_ratio explicitly when the delivery frame must be fixed; if omitted, the model selects it from the prompt and anchors.",
+      "source": "api-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Luma Agents API",
+      "values": {
+        "video.keyframes": "1–64 guide images",
+        "video.keyframe_indexes": "parallel unique output-frame positions"
+      },
+      "note": "Indexes use the duration × 24 fps grid (5s: 0–120; 10s: 0–240). Use this for arbitrary beats; it supports 10s and HDR, unlike the start_frame/end_frame pair.",
+      "source": "api-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Luma Agents API",
+      "values": {
+        "video.hdr": true,
+        "video.exr_export": true,
+        "video.resolution": "1080p",
+        "video.duration": "5s"
+      },
+      "note": "HDR requires 720p or 1080p and is not supported with 10s; EXR requires HDR. Use this combination for HDR delivery and color-grading handoff.",
+      "source": "api-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Luma Agents API",
+      "values": {
+        "type": "video_edit",
+        "video.edit.auto_controls": true
+      },
+      "note": "Luma recommends auto controls as the first edit setting. If manual tuning is needed, flex_2 is the documented common preset; auto controls cannot be combined with manual per-signal controls.",
+      "source": "api-editing",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Luma Agents API",
+      "values": {
+        "type": "video",
+        "video.loop": true,
+        "video.duration": "5s"
+      },
+      "note": "Use for a seamless looping generation. Loop is create-only and cannot be combined with 10s duration, HDR, or end_frame.",
+      "source": "api-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Dream Machine UI — Modify",
+      "values": {
+        "Prompt Enhance": true
+      },
+      "note": "Enhance is on by default and can rewrite a rough prompt for V2V. Turn it off when the exact carefully written prompt must pass through unchanged.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Dream Machine UI — Modify",
+      "values": {
+        "Adherence Auto": true
+      },
+      "note": "Auto is on by default; Luma recommends leaving it on until you have a reason to tune controls manually. Motion governs source movement; Structure governs spatial layout, with higher values preserving more.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Dream Machine UI — Modify",
+      "values": {
+        "Motion": "near balanced middle",
+        "Structure": "near balanced middle"
+      },
+      "note": "Manual controls use a 1–9 scale, where 9 is strongest preservation. Raise Motion to retain movement or camera behavior; raise Structure to retain framing, geometry, or object placement.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Dream Machine UI — Modify",
+      "values": {
+        "Faces": true,
+        "Bodies": true
+      },
+      "note": "Enable Faces when identity/expression should persist and Bodies when silhouette/build should persist. Disable the relevant lock when replacing the character or changing its body form.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Dream Machine UI — Modify",
+      "values": {
+        "resolution": "540p",
+        "inference mode": "Speed"
+      },
+      "note": "Use 360p or 540p for exploration, 720p for polished review, and 1080p for delivery; use Speed while exploring and Quality for the selected final direction.",
+      "source": "dm-modify-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api-generation",
+      "label": "Luma Agents Ray 3.2 video generation guide",
+      "url": "https://docs.agents.lumalabs.ai/guides/videos/generation/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-editing",
+      "label": "Luma Agents Ray 3.2 video editing guide",
+      "url": "https://docs.agents.lumalabs.ai/guides/videos/editing/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-models",
+      "label": "Luma Agents model capabilities and output specifications",
+      "url": "https://docs.agents.lumalabs.ai/guides/model/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "dm-modify-guide",
+      "label": "Luma Ray 3.2 Video to Video guide",
+      "url": "https://lumalabs.ai/learning-center/articles/ray-3-2-video-to-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "fuser-review",
+      "label": "Fuser Ray 3.2 guide and direct test clips",
+      "url": "https://fuser.studio/articles/luma-ray-3-2-guide",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "id": "hf-preferences",
+      "label": "Datapoint AI text-to-video human preference leaderboard on Hugging Face",
+      "url": "https://huggingface.co/datasets/datapointai/text-to-video-human-preferences-326k/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "api-errors",
+      "label": "Luma Agents API error handling and Ray 3.2 constraints",
+      "url": "https://docs.agents.lumalabs.ai/guides/error-handling/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

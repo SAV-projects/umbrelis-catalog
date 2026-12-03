@@ -1,0 +1,264 @@
+{
+  "models": [
+    "eleven-v3"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Eleven v3 for expressive multilingual speech and multi-speaker scenes; choose a voice that fits, direct delivery inline with bracketed cues, and plan around its narrower cloning support, API controls, and request limits.",
+  "describes": {
+    "eleven-v3": {
+      "name": "Eleven v3"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with Multilingual v2, the official SDK positions v3 for dramatic delivery and multi-speaker dialogue across 70+ languages; choose it when performance expression matters more than v2's stability.",
+      "source": "vendor-python-sdk",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The vendor says v3 works well for character discussions, audiobook narration, and emotional dialogue; it provides inline audio tags and dialogue mode in 70+ languages.",
+      "source": "vendor-v3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For all-around quality, v4 is the better default: the vendor describes it as a net upgrade over v3 with better results in almost every case.",
+      "source": "vendor-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Professional Voice Clones, v3 is not fully optimized and may produce lower clone quality than earlier models; the vendor recommends trying v4 for PVCs or Voice Library voices.",
+      "source": "vendor-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long-form consistency, Multilingual v2 is the safer neighbor: the vendor calls it the most stable model for long-form generations and lists a 10,000-character request limit versus v3's 5,000.",
+      "source": "vendor-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For lower-latency conversation, the catalog separates standard v3 from v3 Conversational (about 165 ms) and v4 Turbo (about 100 ms), which it labels real-time models.",
+      "source": "vendor-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Several r/ElevenLabs participants in a recent clone comparison described v3 as more expressive but less faithful to a Professional Voice Clone than v2; check voice likeness separately from delivery.",
+      "source": "reddit-clone-comparison",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose a voice whose language, accent, and natural delivery fit the script; the vendor ranks voice choice above model settings and recommends voices trained in the target language.",
+      "source": "vendor-v3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the website UI, keep an input in one language: the site detects language from text context and the vendor warns mixed-language prompts can confuse detection.",
+      "source": "vendor-v3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Japanese TTS through the API, pass language_code ja; a Japanese production report found it prevented Chinese-like readings in Japanese text.",
+      "source": "independent-jp-report",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "Write numbers, symbols, and unusual abbreviations the way they should be spoken; the vendor says digits and symbols can be ambiguous across languages even with automatic normalization.",
+      "source": "vendor-v3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use short natural-language audio cues in square brackets, such as [curious], [whispers], or [sighs], and place each cue where the delivery should change.",
+      "source": "vendor-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "v3 reads the wider emotional situation across preceding and following text; give the line enough context for the intended tone.",
+      "source": "vendor-v3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Explicit dialogue tags yield more predictable emotional delivery than context alone; use a tag for the specific feeling or performance.",
+      "source": "vendor-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match tags to the voice's character and training data; the vendor cautions that a serious voice may not suit playful cues and recommends testing tags with the intended voice.",
+      "source": "vendor-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Shape pauses with punctuation and text structure; v3 does not support SSML break tags, while ellipses and dashes can influence pacing.",
+      "source": "vendor-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a multi-speaker script, use Text to Dialogue, assign a voice to each turn, and put that turn's audio cues inside its text.",
+      "source": "vendor-dialogue",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When an agent adds tags to supplied dialogue, preserve the original words and meaning; the vendor's Enhance instructions say to add cues without rewriting the speech.",
+      "source": "vendor-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Set model_id explicitly: Create Speech defaults to eleven_multilingual_v2 when the field is omitted.",
+      "source": "vendor-create-speech",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A standard v3 text-to-speech request is limited to 5,000 characters; split longer input before sending it.",
+      "source": "vendor-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Text to Dialogue, the vendor recommends keeping all speakers' text at or below 2,000 characters total per request for reliable generation.",
+      "source": "vendor-dialogue",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not insert SSML <break> tags for v3; the vendor says v3 does not support SSML breaks.",
+      "source": "vendor-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A 196-output Japanese production report observed 422 errors for stability values between the three v3 modes and for copied v2 settings such as speed, style, and similarity_boost.",
+      "source": "independent-jp-report",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "Generations are nondeterministic; the optional seed can improve consistency but the vendor says subtle differences may remain.",
+      "source": "vendor-dialogue",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A LiveKit issue documented 403 errors when its generic multi-stream-input WebSocket was used with v3; the merged support path routed v3 through Text-to-Dialogue streaming, so verify the wrapper's transport.",
+      "source": "github-livekit-v3",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ElevenLabs UI",
+      "values": {
+        "stability": "about 50% to start"
+      },
+      "note": "The vendor's common starting point is about 50%; lower values add lively, dramatic range, while higher values favor serious, steady delivery. Too low can become erratic and too high can sound monotonous.",
+      "source": "vendor-v3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ElevenLabs Create Speech API",
+      "values": {
+        "stability": 0.5
+      },
+      "note": "Use one of v3's three stability modes: 0.0 Creative, 0.5 Natural, or 1.0 Robust; a community integration issue reports these as discrete options.",
+      "source": "github-v3-settings",
+      "date": "2026-08-29",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-v3-guide",
+      "label": "ElevenLabs Text to Speech product guide: v3 capabilities, voice selection, settings, and limits",
+      "url": "https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-models",
+      "label": "ElevenLabs model catalog and model selection guide",
+      "url": "https://elevenlabs.io/docs/overview/models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-best-practices",
+      "label": "ElevenLabs text-to-speech best practices and v3 prompting guidance",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-dialogue",
+      "label": "ElevenLabs Text to Dialogue API guide",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-dialogue",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-create-speech",
+      "label": "ElevenLabs Create Speech API reference",
+      "url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-python-sdk",
+      "label": "ElevenLabs official Python SDK repository",
+      "url": "https://github.com/elevenlabs/elevenlabs-python",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "github-livekit-v3",
+      "label": "LiveKit issue: Eleven v3 WebSocket route and merged integration support",
+      "url": "https://github.com/livekit/agents/issues/4901",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "id": "github-v3-settings",
+      "label": "Open WebUI issue: v3 stability modes and unsupported voice settings",
+      "url": "https://github.com/open-webui/open-webui/issues/29212",
+      "date": "2026-08-29",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-clone-comparison",
+      "label": "r/ElevenLabs clone comparison discussion with multiple replies",
+      "url": "https://www.reddit.com/r/ElevenLabs/comments/1xqgpr9/issues_with_v2_v3_and_v4_models/",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "independent-jp-report",
+      "label": "Japanese production report: 196 ElevenLabs outputs, updated November 1, 2026",
+      "url": "https://pm-linkle.com/elevenlabs-japanese-production-report/",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ]
+}

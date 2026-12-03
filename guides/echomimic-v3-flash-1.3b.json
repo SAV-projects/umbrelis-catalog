@@ -1,0 +1,140 @@
+{
+  "models": [
+    "echomimic-v3-flash-1.3b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A portrait animation model that pairs an image and speech audio with a text prompt; use text to steer gestures and scene, and audio to drive lip movement.",
+  "describes": {
+    "echomimic-v3-flash-1.3b": {
+      "name": "EchoMimicV3-Flash 1.3B",
+      "released": "2026-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Vendor positions Flash as an 8-step, mask-free release supporting up to 768×768 with a stated 12 GB VRAM requirement.",
+      "source": "ant-readme",
+      "date": "2026-01-23",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a seven-model deployment benchmark, it was singled out for the best quality-to-infrastructure balance; its run took 251.94 s on an L40S and peaked at 33,726 MiB.",
+      "source": "independent-bench",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It was not the lowest-memory option in that benchmark: SoulX-FlashHead Lite peaked at 5,763 MiB versus EchoMimicV3-Flash at 33,726 MiB. The benchmark used each project's own path, hardware, and settings, so treat this as deployment evidence rather than a controlled perceptual ranking.",
+      "source": "independent-bench",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the intended scene and gestures in text; use the speech audio to drive lip movements and facial expressions.",
+      "source": "ant-paper",
+      "date": "2025-07-05",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Running infer_flash.py without an explicit step count uses its 25-step parser default.",
+      "source": "ant-inferflash",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face Flash weights are in the echomimicv3-flash-pro subfolder; select that checkpoint folder when loading Flash rather than the repository-root transformer files.",
+      "source": "hf-flash-folder",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Flash uses chinese-wav2vec2-base; the wav2vec2-base-960h encoder listed in the same README belongs to Preview, so do not substitute it in a Flash setup.",
+      "source": "ant-readme",
+      "date": "2026-01-23",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Ant Group Flash CLI (run_flash.sh example)",
+      "values": {
+        "num_inference_steps": 8,
+        "sampler_name": "Flow_Unipc",
+        "video_length": 81,
+        "guidance_scale": 6,
+        "audio_guidance_scale": 3,
+        "audio_scale": 1,
+        "enable_teacache": true,
+        "teacache_threshold": 0.1,
+        "sample_size": "768 768",
+        "fps": 25
+      },
+      "note": "Concrete values passed by the vendor's Flash launch script.",
+      "source": "ant-runflash",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Ant Group Flash CLI (repository tuning guidance)",
+      "values": {
+        "audio_guidance_scale": "1.8–2.0",
+        "guidance_scale": "3–6",
+        "teacache_threshold": "0–0.1"
+      },
+      "note": "Raise audio guidance for stronger lip sync and text guidance for stronger prompt following; lower values favor visual quality.",
+      "source": "ant-readme",
+      "date": "2026-01-23",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ant-readme",
+      "label": "Ant Group EchoMimicV3 repository README: Flash update, model files, and tuning tips",
+      "url": "https://github.com/antgroup/echomimic_v3/blob/main/README.md",
+      "date": "2026-01-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "ant-runflash",
+      "label": "Ant Group Flash inference launch script",
+      "url": "https://github.com/antgroup/echomimic_v3/blob/main/run_flash.sh",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ant-inferflash",
+      "label": "Ant Group Flash inference CLI parser",
+      "url": "https://github.com/antgroup/echomimic_v3/blob/main/infer_flash.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ant-paper",
+      "label": "EchoMimicV3 paper by the model developers",
+      "url": "https://arxiv.org/abs/2507.03905",
+      "date": "2025-07-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-flash-folder",
+      "label": "Hugging Face EchoMimicV3 Flash checkpoint folder",
+      "url": "https://huggingface.co/BadToBest/EchoMimicV3/tree/main/echomimicv3-flash-pro",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-bench",
+      "label": "Tight Studio seven-model talking-avatar deployment benchmark README",
+      "url": "https://github.com/tight-studio/open-source-talking-avatar-benchmark/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

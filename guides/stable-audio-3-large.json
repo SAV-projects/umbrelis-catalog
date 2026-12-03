@@ -1,0 +1,276 @@
+{
+  "models": [
+    "stable-audio-3-large"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use it for instrumental music, stems, sound effects, and audio edits: describe the sound precisely, set length deliberately, and avoid expecting intelligible vocals.",
+  "describes": {
+    "stable-audio-3-large": {
+      "name": "Stable Audio 3 Large"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Within Stable Audio 3, Stability labels Large its highest-quality tier versus Medium's high-quality, fast-inference tier; Large has 2.7B parameters versus Medium's 1.4B and is API-only.",
+      "source": "vendor-repo",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "The text-to-audio API accepts 1–380 second outputs in 44.1 kHz stereo.",
+      "source": "vendor-api-text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Stable Audio guide covers full tracks, stems, sound effects, audio-to-audio transformations, inpainting, and continuation.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Intelligible vocals are out of scope: Stability says Stable Audio 3 is primarily for instrumental work and is not intended to generate intelligible vocals.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Write prompts in English; Stability says the family was trained on English descriptions and other languages underperform.",
+      "source": "vendor-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For music, lead with genre, then name the main instruments and rhythmic elements; follow with mood, arrangement, and production character.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use an era, location, recording style, or listening context as a style reference when it helps define the sound.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose a full mix or one part; for an isolated instrument or stem, use TrackType: Instrument and name the instrument.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use optional TrackType: Music for a full musical track, TrackType: Instrument for a stem, or TrackType: SFX for a one-shot when the output type needs clarification.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For two instruments together, add Format: Duo; Genre: Funk is an optional direct genre tag.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a stem, specify how it is played and add relevant technique, room, mic perspective, effects, performance energy, or recording character.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For SFX, describe the sound source, triggering action and duration, then its mic or room character and processing.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For audio-to-audio, describe the new direction; lower API strength preserves more of the input, while higher strength changes it more.",
+      "source": "vendor-api-a2a",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For inpainting, describe the replacement for the selected section; for a large change, regenerate a broader region first and refine it afterward.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For continuation, make the prompt fit the audio around the extension; matching its style or next section supports a smoother continuation.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Expect different results across generations and iterate; Stability says there is no single perfect prompt.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Large is API-only and unsupported by the Stable Audio 3 repository; do not expect a local Large checkpoint there.",
+      "source": "vendor-repo",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Stability API model parameter is named stable-audio-3; its text-to-audio reference lists that as the only available model value.",
+      "source": "vendor-api-text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Audio-to-audio strength defaults to 1, which the API defines as behaving as if no input audio were supplied; lower it when you need to retain the source.",
+      "source": "vendor-api-a2a",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Inpainting defaults to mask_start 30 and mask_end 380 seconds; set the interval to the passage you intend to replace.",
+      "source": "vendor-api-inpaint",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An inpaint prompt may fail when it is far from the source audio; a region too small relative to the rest of the audio may cause the prompt to be ignored.",
+      "source": "vendor-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The public Hugging Face card cited here is for Stable Audio 3 Medium and its examples load medium; do not treat it as a Large checkpoint guide.",
+      "source": "hf-medium-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Stability API (Stable Audio 3.0)",
+      "values": {
+        "duration": 190
+      },
+      "note": "Seconds. The API default is 190; accepted range is 1–380.",
+      "source": "vendor-api-text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stability API (Stable Audio 3.0)",
+      "values": {
+        "steps": 8
+      },
+      "note": "The API default is 8; accepted range is 4–8.",
+      "source": "vendor-api-text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stability API (Stable Audio 3.0)",
+      "values": {
+        "cfg_scale": 1
+      },
+      "note": "The API default is 1; accepted range is 1–25. Higher values make audio follow the prompt more closely.",
+      "source": "vendor-api-text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stability API (Stable Audio 3.0)",
+      "values": {
+        "seed": 0
+      },
+      "note": "Omit the seed or use 0 for a random seed; a nonzero value guides generation randomness.",
+      "source": "vendor-api-text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stability API (Stable Audio 3.0)",
+      "values": {
+        "output_format": "mp3"
+      },
+      "note": "The API default is mp3; wav is also available.",
+      "source": "vendor-api-text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stability API audio-to-audio",
+      "values": {
+        "strength": 1
+      },
+      "note": "Default is 1; accepted range is 0–1. Zero returns audio identical to the input; 1 acts as if no input audio were supplied.",
+      "source": "vendor-api-a2a",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stability API inpaint",
+      "values": {
+        "mask_start": 30,
+        "mask_end": 380
+      },
+      "note": "API defaults in seconds; set these to the intended inpaint interval.",
+      "source": "vendor-api-inpaint",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-repo",
+      "label": "Stability AI Stable Audio 3 repository",
+      "url": "https://github.com/Stability-AI/stable-audio-3",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-overview",
+      "label": "Stability AI Stable Audio 3 model overview",
+      "url": "https://github.com/Stability-AI/stable-audio-3/blob/main/docs/guides/model-overview.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-prompt",
+      "label": "Stability AI Stable Audio 3 prompt guide",
+      "url": "https://docs.stability.ai/stable-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-api-text",
+      "label": "Stability AI Stable Audio text-to-audio API reference",
+      "url": "https://docs.stability.ai/api-reference/stable-audio/text-to-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-api-a2a",
+      "label": "Stability AI Stable Audio audio-to-audio API reference",
+      "url": "https://docs.stability.ai/api-reference/stable-audio/audio-to-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-api-inpaint",
+      "label": "Stability AI Stable Audio inpaint API reference",
+      "url": "https://docs.stability.ai/api-reference/stable-audio/inpaint",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-medium-card",
+      "label": "Hugging Face Stability AI Stable Audio 3 Medium model card",
+      "url": "https://huggingface.co/stabilityai/stable-audio-3-medium",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

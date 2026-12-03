@@ -1,0 +1,210 @@
+{
+  "models": [
+    "audiosr"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "AudioSR restores high-frequency bandwidth to 48 kHz across speech, music, and sound effects; feed it audio, use engine-specific sampling controls, and watch for cutoff-pattern limits.",
+  "describes": {
+    "audiosr": {
+      "name": "AudioSR"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with earlier systems described as limited to certain audio types or fixed bandwidth conversions, AudioSR targets sound effects, music, and speech and accepts 2–16 kHz input bandwidth to produce 24 kHz bandwidth at 48 kHz sampling.",
+      "source": "original-paper",
+      "date": "2023-09-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors' subjective evaluation presents AudioSR as a plug-in enhancement stage for generated audio from AudioLDM, FastSpeech2, and MusicGen.",
+      "source": "original-paper",
+      "date": "2023-09-13",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On VCTK speech tests at 8→48 and 16→48 kHz, the 118K-parameter n8 model reported lower (better) LSD than AudioSR-Speech (0.93 vs 1.03; 0.81 vs 0.82); AudioSR-Speech was slightly lower at 24→48 kHz (0.69 vs 0.71).",
+      "source": "independent-n8",
+      "date": "2026-08-25",
+      "kind": "independent"
+    },
+    {
+      "text": "The authors warn that unfamiliar cutoffs, including MP3 compression patterns, and strong noise or reverb can reduce high-frequency inpainting quality.",
+      "source": "upstream-readme",
+      "date": "2024-12-16",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For the ComfyUI node, provide an AUDIO input; its documented controls are model, steps, guidance, and seed, with no natural-language prompt field.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For voice, the ComfyUI node guide recommends the speech checkpoint; for music, sound effects, and general audio it recommends basic.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For MP3-like or otherwise unfamiliar high-frequency cutoffs, low-pass-filter the input to resemble the training degradation before running; the upstream guide says this improves high-frequency inpainting.",
+      "source": "upstream-readme",
+      "date": "2024-12-16",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In the ComfyUI node, overlap defaults to 0.0, which the guide warns may leave seams; set 2–3 seconds for long clips.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI node maintainer says chunk-boundary volume drops were fixed in version 1.0.6 and later; update older installs if they occur.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the official Gradio app, the step slider is reduced by two before a full chunk is processed; a displayed value of 100 therefore passes 98 steps for a full chunk, and fewer for a short final chunk.",
+      "source": "upstream-gradio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI (Saganaki22 AudioSR node)",
+      "values": {
+        "ddim_steps": 50,
+        "guidance_scale": 3.5,
+        "model": "basic",
+        "seed": 0
+      },
+      "note": "The node lists 50 steps, 3.5 guidance, and basic as defaults; seed 0 randomizes.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Saganaki22 AudioSR node, high-quality voice profile)",
+      "values": {
+        "ddim_steps": 100,
+        "guidance_scale": 5,
+        "model": "speech",
+        "show_spectrogram": true
+      },
+      "note": "The node maintainer labels this a high-quality profile for voice; 100 steps are slower, and 5.0 is more faithful than the balanced default.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Saganaki22 AudioSR node, long audio)",
+      "values": {
+        "ddim_steps": 50,
+        "guidance_scale": 3.5,
+        "chunk_size": 15,
+        "overlap": 2
+      },
+      "note": "For clips over about 10 seconds, the node guide recommends 15-second chunks with 2-second overlap; the node input's overlap default is 0.0, so set it explicitly.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "AudioSR CLI",
+      "values": {
+        "model_name": "basic",
+        "ddim_steps": 50,
+        "guidance_scale": 3.5,
+        "seed": 42
+      },
+      "note": "These are the upstream CLI defaults.",
+      "source": "upstream-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Gradio app",
+      "values": {
+        "model_name": "basic",
+        "ddim_steps": 100,
+        "guidance_scale": 2.6
+      },
+      "note": "These are the upstream Gradio panel defaults; the app adjusts the actual steps per audio chunk.",
+      "source": "upstream-gradio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "AudioSR Python API",
+      "values": {
+        "model_name": "basic",
+        "ddim_steps": 200,
+        "guidance_scale": 3.5,
+        "seed": 42
+      },
+      "note": "These are the defaults in the upstream super_resolution function signature.",
+      "source": "upstream-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "original-paper",
+      "label": "AudioSR paper and scope",
+      "url": "https://arxiv.org/abs/2309.07314",
+      "date": "2023-09-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "upstream-readme",
+      "label": "AudioSR upstream README, including cutoff-pattern guidance",
+      "url": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/README.md",
+      "date": "2024-12-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-n8",
+      "label": "Independent VCTK speech benchmark comparing N-GAN n8 with AudioSR",
+      "url": "https://journals.sagepub.com/doi/full/10.3233/FAIA250821",
+      "date": "2026-08-25",
+      "kind": "independent"
+    },
+    {
+      "id": "comfyui-node",
+      "label": "Saganaki22 ComfyUI-AudioSR node maintainer guide",
+      "url": "https://github.com/Saganaki22/ComfyUI-AudioSR/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "upstream-cli",
+      "label": "AudioSR upstream CLI arguments and defaults",
+      "url": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/bin/audiosr",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "upstream-gradio",
+      "label": "AudioSR upstream Gradio app interface and chunk processing",
+      "url": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/app.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "upstream-api",
+      "label": "AudioSR upstream Python API defaults",
+      "url": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/audiosr/pipeline.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

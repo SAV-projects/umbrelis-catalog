@@ -1,0 +1,296 @@
+{
+  "models": [
+    "runway-aleph-2.0"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Aleph 2.0 is for editing existing footage: use a short, specific instruction, add a matching frame when words are not enough, and inspect the whole result.",
+  "describes": {
+    "runway-aleph-2.0": {
+      "name": "Runway Aleph 2.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "It is designed for targeted changes to existing clips—such as removing or replacing objects, changing backgrounds, wardrobe, weather, lighting or style—while aiming to preserve surrounding details.",
+      "source": "runway-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a seven-scenario real-footage comparison with Gemini Video, Aleph better preserved packshot lighting, texture and on-screen text; it fits edits where those source details must survive.",
+      "source": "everypixel-june-test",
+      "date": "2026-06-23",
+      "kind": "independent"
+    },
+    {
+      "text": "In a one-take, text-only six-model test, object removal was clean and relighting moved shadows coherently; Aleph was among four models to get the relight right, unlike Kling 3.0 Pro.",
+      "source": "everypixel-sept-test",
+      "date": "2026-09-23",
+      "kind": "independent"
+    },
+    {
+      "text": "Edit Studio supports edits to existing single-shot or multi-shot videos up to 30 seconds.",
+      "source": "runway-edit-studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Aleph is a video-to-video editor, not a text- or image-to-video starter: supply a source clip; use a generation model if there is no footage to edit.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a seven-scenario real-footage comparison, adding a person and replacing moving animals looked composited or needed cleanup; Gemini integrated those additions better but changed more of the original scene.",
+      "source": "everypixel-june-test",
+      "date": "2026-06-23",
+      "kind": "independent"
+    },
+    {
+      "text": "A six-model, single-generation text-only test found full-clip stylization changed the subject's identity; Wan 3.0 kept the person, and Seedance 2.5 did so after extra prompting.",
+      "source": "everypixel-sept-test",
+      "date": "2026-09-23",
+      "kind": "independent"
+    },
+    {
+      "text": "In the same six-model test, background replacement disturbed untouched pixels the most, with Aleph among the most disruptive; review the full frame after this edit.",
+      "source": "everypixel-sept-test",
+      "date": "2026-09-23",
+      "kind": "independent"
+    },
+    {
+      "text": "On Artificial Analysis's text-instruction video-editing leaderboard, Aleph ranked 9–10 of 10 with 1006±8 Elo; treat this as an overall human-preference snapshot, not a score for a particular edit.",
+      "source": "aa-edit-leaderboard",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Runway Dev lists Aleph at $0.28 per video-second and Gen-4.5 at $0.12 per video-second.",
+      "source": "runway-dev-pricing",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start with an action verb and the requested result—add, remove, change, replace, relight or restyle; keep it simple and add detail only if needed.",
+      "source": "runway-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the target as you would point to it in the frame, including a distinguishing location when useful, such as “the red scooter by the green door.”",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "When preserving the shot matters, say what must stay; identify the visible details or composition you need unchanged.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "For relighting, describe the light source, its direction and its quality.",
+      "source": "runway-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use an edited keyframe when exact appearance is hard to describe; choose a frame that clearly shows the target—wide for a scene change, close for a small detail.",
+      "source": "runway-edit-studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match the keyframe's aspect ratio and framing to the source; Aleph follows the keyframe, and a different frame shape can recompose the scene.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a character or object swap, show the intended pose in the keyframe and state the pose or action in the prompt.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add Extra motion only when the desired movement is absent from both the source clip and keyframe; Aleph usually animates a keyframe edit without it.",
+      "source": "runway-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When Extra motion is needed, describe the movement specifically; Runway's example is fire spreading up the trees.",
+      "source": "runway-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Preview the edited still and refine it before generating the full video.",
+      "source": "runway-edit-studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In Edit Studio, an edit applies to the whole video by default; set the timeline range when only part of the clip should change.",
+      "source": "runway-edit-studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Studio clips over 30 seconds are trimmed, frame rates above 30 fps are downsampled, and 11 or more cuts return an error.",
+      "source": "runway-edit-studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "API ranged edits return MP4 only and cannot be combined with targetAspectRatio; check both constraints before submitting.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "Edit Studio output format is selected before generation; ProRes and PNG sequence require an eligible plan and add 5 credits per second.",
+      "source": "runway-edit-studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Runway's verified Hugging Face organization lists no public models; do not plan on downloading an Aleph 2.0 checkpoint from it.",
+      "source": "runway-hf-org",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Runway Edit Studio",
+      "values": {
+        "video_duration": "more than 2s and less than 30s",
+        "input_resolution": "480p–1080p",
+        "frame_rate": "24–30 fps",
+        "max_shot_changes": 10
+      },
+      "note": "Runway recommends 720p or 1080p. Longer-than-30s clips are trimmed, clips above 30 fps are downsampled, and 11 or more cuts cause an error.",
+      "source": "runway-edit-studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Runway API",
+      "values": {
+        "model": "aleph2",
+        "video_duration": "up to 30 seconds",
+        "promptText_max_characters": 1000,
+        "keyframes_max_count": 5
+      },
+      "note": "Use POST /v1/video_to_video; place keyframes by seconds or by a fraction of the clip length.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Runway API",
+      "values": {
+        "seed": "reuse the same integer"
+      },
+      "note": "With the same request, reusing a seed gives a similar edit; change one input at a time for consistent batches.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Runway API",
+      "values": {
+        "targetAspectRatio": "16:9, 4:3, 3:2, 1:1, 2:3, 3:4, 9:16, 21:9"
+      },
+      "note": "Use to expand into a new ratio; Aleph fills the missing picture, and the prompt can describe the added area.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Runway Edit Studio",
+      "values": {
+        "output_format": "MP4 default; ProRes or PNG sequence on Max, Unlimited Legacy or Enterprise"
+      },
+      "note": "Choose the format at generation time; ProRes and PNG sequence add 5 credits per second.",
+      "source": "runway-edit-studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Runway API",
+      "values": {
+        "outputFormat": "mp4, prores, png_sequence, sdr_rec709_10bit"
+      },
+      "note": "Select the delivery format in the request; formats beyond MP4 add a charge.",
+      "source": "runway-api-guide",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "runway-prompting",
+      "label": "Runway Aleph 2.0 Prompting Guide",
+      "url": "https://help.runwayml.com/hc/en-us/articles/52150503729171-Aleph-2-0-Prompting-Guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "runway-edit-studio",
+      "label": "Runway Creating with Edit Studio guide",
+      "url": "https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "runway-api-guide",
+      "label": "Runway Dev: How to edit and finish existing video with an API",
+      "url": "https://dev.runwayml.com/learn/edit-and-finish-video-api",
+      "date": "2026-10-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "everypixel-june-test",
+      "label": "Everypixel seven-scenario Aleph 2 and Gemini Video comparison",
+      "url": "https://journal.everypixel.com/runway-aleph-2-vs-gemini-omni",
+      "date": "2026-06-23",
+      "kind": "independent"
+    },
+    {
+      "id": "everypixel-sept-test",
+      "label": "Everypixel comparison of six video editing models",
+      "url": "https://journal.everypixel.com/6-video-editing-models",
+      "date": "2026-09-23",
+      "kind": "independent"
+    },
+    {
+      "id": "aa-edit-leaderboard",
+      "label": "Artificial Analysis AA-Video-Editing v1.1 leaderboard",
+      "url": "https://artificialanalysis.ai/video/leaderboard/video-editing/",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "runway-dev-pricing",
+      "label": "Runway Dev API pricing",
+      "url": "https://dev.runwayml.com/pricing",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "runway-hf-org",
+      "label": "Runway's verified Hugging Face organization and model listing",
+      "url": "https://huggingface.co/runwayml/models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

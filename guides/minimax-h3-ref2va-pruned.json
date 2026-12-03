@@ -1,0 +1,230 @@
+{
+  "models": [
+    "minimax-h3-ref2va-pruned"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Ref2VA for clips shaped by multimodal references; give each asset a stable role in a six-section, timed prompt and start from the ComfyUI reference workflow.",
+  "describes": {
+    "minimax-h3-ref2va-pruned": {
+      "name": "MiniMax H3 Ref2VA pruned",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with FL2VA's zero, one, or two first/last-frame images, Ref2VA is the H3 path for mixed references: up to 9 images, 3 video clips, and 3 audio clips, with 12 files maximum across types.",
+      "source": "h3-hf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "H3 jointly predicts video and stereo-audio latents, producing both modalities in one generation.",
+      "source": "h3-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use Ref2VA references to guide identity, style, motion, camera movement, or voice.",
+      "source": "comfy-doc",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For full-reference Ref2VA, write these six sections in order: subject_definitions, summary, retention_analysis, detailed_description, overall_soundscape, non_diegetic_music.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use <Subject N> for reusable visible content, <Picture N> for a concrete frame or composition anchor, <Video N> for a source video's structure/edit/continuation, and <Audio N> for an audio asset; keep each label's meaning stable across sections.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If an image only defines a character, scene, costume, or style, cite it inside that subject's definition instead of creating a standalone <Picture N> entry.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start summary with a bracketed task type chosen by the asset's role; use reference generation for guidance-only media, and say editing, continuation, or audio reuse only when that operation actually happens.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In retention_analysis, list where each label appears and use the matching marker set: visible content uses fully_preserved, partially_preserved, attribute_transfer, or weak_reference; audio uses fully_copy, partially_copy, reference, or weak_reference.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write detailed_description as the playback timeline, not a plot summary; for each shot state composition, subject appearance and position, environment and lighting, actions or state changes, camera movement, sound, and when each reference applies.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "At a subject's first clear appearance, describe its referenced features, frame position, and current action; reuse its label later without redefining it.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Leave Shot 1 untimestamped; give later shots strictly increasing cut times inside the clip, formatted MM:SS.mmm.",
+      "source": "h3-base-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write the rewrite sections in English; preserve requested dialogue, lyrics, and visible text in their original language. Put dialogue or lyrics in <d>[Language] ...</d> and keep speaker IDs stable.",
+      "source": "h3-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Say whether an audio reference is copied or only guides timbre, rhythm, style, or delivery; when only those qualities are referenced, do not carry over the source dialogue.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put ambience and physical sounds across the clip in overall_soundscape, audience-only score in non_diegetic_music, and shot-specific sound and dialogue in detailed_description; do not repeat dialogue in the audio summaries.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For generation prompts, detailed_description is normally 350–500 English words; dialogue-dense prompts should fit the complete spoken timeline instead of forcing that count.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match the prompt timeline to the requested 4–15 second duration and use concrete visual and audio details instead of abstract words such as beautiful or cinematic.",
+      "source": "h3-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In ComfyUI, match <Picture N>, <Video N>, and <Audio N> tags to the order the reference inputs were connected in the R2V node.",
+      "source": "comfy-r2v",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not load FL2VA weights for the R2V node: the official workflow uses a distinct Ref2VA checkpoint.",
+      "source": "comfy-r2v",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The name pruned does not identify a precision by itself: Comfy-Org lists Ref2VA pruned BF16, FP8 scaled, INT8 ConvRot, and W6A8 files.",
+      "source": "comfy-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the R2V template's duration-to-length math node; it converts seconds into a valid H3 frame length.",
+      "source": "comfy-r2v",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A video's embedded sound does not automatically get an <Audio N> label; define the audio asset and its role separately when it should be reused or referenced.",
+      "source": "h3-ref-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "steps": 20,
+        "sampler": "res_multistep",
+        "scheduler": "beta or normal",
+        "ref_image_size": "max"
+      },
+      "note": "The official R2V template uses 20 steps and res_multistep; it says beta or normal tends to outperform simple for reference-heavy prompts. max keeps references larger for stronger identity at a speed cost.",
+      "source": "comfy-r2v",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "duration": "4–15 seconds",
+        "fps": 24,
+        "resolution": "768 px short edge by default"
+      },
+      "note": "These are the open-weight H3-Base output specifications; the separate 2K regeneration module is not open-sourced.",
+      "source": "h3-hf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "h3-repo",
+      "label": "MiniMax H3 developer repository README and model overview",
+      "url": "https://github.com/MiniMax-AI/MiniMax-H3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "h3-hf",
+      "label": "MiniMaxAI MiniMax H3 Hugging Face model card",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "h3-ref-guide",
+      "label": "MiniMax H3 official full-reference Ref2VA prompt guide",
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/skills/h3-prompt-writing/references/ref-en.txt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "h3-base-guide",
+      "label": "MiniMax H3 official base-mode prompt guide",
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/skills/h3-prompt-writing/references/base-en.txt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "h3-skill",
+      "label": "MiniMax H3 official prompt-writing skill",
+      "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3/main/skills/h3-prompt-writing/SKILL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-doc",
+      "label": "ComfyUI MiniMax H3 generation guide",
+      "url": "https://docs.comfy.org/tutorials/video/minimax/minimax-h3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-r2v",
+      "label": "Comfy-Org official MiniMax H3 R2V workflow template",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_minimax_h3_r2v.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-card",
+      "label": "Comfy-Org MiniMax H3 model package and precision variants",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

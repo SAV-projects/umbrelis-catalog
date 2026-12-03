@@ -1,0 +1,175 @@
+{
+  "models": [
+    "dpdfnet-8-48khz"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A causal, single-channel speech enhancer for full-band 48 kHz audio; it takes no text prompt, is Ceva's highest-quality 48 kHz option, and costs about 3x the 2-block sibling's compute.",
+  "describes": {
+    "dpdfnet-8-48khz": {
+      "name": "DPDFNet-8 48kHz",
+      "released": "2025-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Ceva labels dpdfnet8_48khz_hr its best-quality high-resolution 48 kHz speech-enhancement model, making it the quality-first choice among the two 48 kHz HR variants.",
+      "source": "release-v050",
+      "date": "2026-03-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the 48 kHz HR variant, magnitude features replace ERB features; Ceva says this lets it handle more complex noise above 4.8 kHz, beyond the standard DF pipeline's stated limit.",
+      "source": "gh-issue6",
+      "date": "2026-02-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "DPDFNet is designed for causal, single-channel speech enhancement and real-time noise suppression; its DPRNN encoder blocks add longer-range modeling while remaining streaming-friendly.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "At 7.17 G MACs, this uses almost three times the compute listed for the 2-block 48 kHz HR sibling (2.42 G MACs), so it is the more compute-heavy choice at this sample rate.",
+      "source": "vendor-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a text prompt: this is an audio-to-audio, single-channel speech enhancer. Pass noisy speech as audio with its true input sample rate.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "For best results, do not feed the 48 kHz model upsampled narrowband audio: Ceva says 48 kHz models should be used with real 48 kHz audio and that lower-rate audio resampled up performs suboptimally.",
+      "source": "gh-issue14-apr18",
+      "date": "2026-04-18",
+      "kind": "vendor"
+    },
+    {
+      "text": "Current checkpoints are not zero-lookahead and add about 40 ms latency. If you externally mix dry and enhanced audio, delay-compensate the dry path or the two paths can phase against each other.",
+      "source": "gh-issue14-apr16",
+      "date": "2026-04-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "DPDFNet suppresses background noise; it is not acoustic echo cancellation and will not reliably stop echo or feedback. Run a dedicated AEC stage first, then use DPDFNet for residual noise.",
+      "source": "gh-issue14-apr17",
+      "date": "2026-04-17",
+      "kind": "vendor"
+    },
+    {
+      "text": "The attenuation-limit control is offline-only; do not expect attn_limit_db to affect StreamEnhancer output.",
+      "source": "release-v051",
+      "date": "2026-04-05",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "DPDFNet packaged CPU ONNX CLI / Python API (offline)",
+      "values": {
+        "model": "dpdfnet8_48khz_hr",
+        "attn_limit_db": 12
+      },
+      "note": "The vendor's offline CLI and API examples use 12 dB; this is a documented example, not a model-specific optimum.",
+      "source": "package-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "DPDFNet StreamEnhancer (real-time)",
+      "values": {
+        "model": "dpdfnet8_48khz_hr",
+        "sample_rate": 48000,
+        "block_size_samples": 480
+      },
+      "note": "The vendor's 48 kHz streaming example uses one 10 ms hop (480 samples) so each callback returns one hop; any chunk size works, with output beginning after the first 20 ms model frame accumulates.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Ceva DPDFNet real-time demo playback",
+      "values": {
+        "AGC": false
+      },
+      "note": "If demo playback makes speech too loud, the maintainer suggested disabling its AGC toggle; this is a demo playback control.",
+      "source": "gh-issue14-apr17",
+      "date": "2026-04-17",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "Ceva-IP DPDFNet model card on Hugging Face",
+      "url": "https://huggingface.co/Ceva-IP/DPDFNet",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-repo",
+      "label": "Ceva-IP DPDFNet repository README and model profile",
+      "url": "https://github.com/ceva-ip/DPDFNet",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "package-readme",
+      "label": "Ceva-IP DPDFNet package README for CLI, API, and streaming use",
+      "url": "https://github.com/ceva-ip/DPDFNet/blob/main/package/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "release-v050",
+      "label": "Ceva-IP DPDFNet v0.5.0 release introducing the 48 kHz HR 8-block model",
+      "url": "https://github.com/ceva-ip/DPDFNet/releases/tag/v0.5.0",
+      "date": "2026-03-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "gh-issue6",
+      "label": "Ceva maintainer reply about the 48 kHz HR features and compute cost",
+      "url": "https://github.com/ceva-ip/DPDFNet/issues/6",
+      "date": "2026-02-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "gh-issue14-apr16",
+      "label": "Ceva maintainer reply on DPDFNet lookahead and dry/wet alignment",
+      "url": "https://github.com/ceva-ip/DPDFNet/issues/14",
+      "date": "2026-04-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "gh-issue14-apr17",
+      "label": "Ceva maintainer replies on echo cancellation and demo AGC",
+      "url": "https://github.com/ceva-ip/DPDFNet/issues/14",
+      "date": "2026-04-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "gh-issue14-apr18",
+      "label": "Ceva maintainer reply on sample-rate mismatch and upsampled input",
+      "url": "https://github.com/ceva-ip/DPDFNet/issues/14",
+      "date": "2026-04-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "release-v051",
+      "label": "Ceva-IP DPDFNet v0.5.1 release adding offline attenuation limit",
+      "url": "https://github.com/ceva-ip/DPDFNet/releases/tag/v0.5.1",
+      "date": "2026-04-05",
+      "kind": "vendor"
+    }
+  ]
+}

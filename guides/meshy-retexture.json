@@ -1,0 +1,266 @@
+{
+  "models": [
+    "meshy-retexture"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Practitioner guide to Meshy Retexture prompts, model choices, panel settings, and API pitfalls.",
+  "describes": {
+    "meshy-retexture": {
+      "name": "Meshy Retexture"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Meshy 7 is the prompt-capable choice for detailed or close-up assets: it accepts text or reference images and supports full PBR maps at 2K, 4K, or 8K.",
+      "source": "texture-models-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meshy N1 suits stylized and low-poly assets guided by an image; it paints color directly on the mesh and produces fewer projection seams than Meshy 7.",
+      "source": "mesh-texture-guide",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meshy 6 is the available texture variant for assets that need an emission map; Meshy 6 Lite is positioned for fast draft iteration at 2K.",
+      "source": "texture-models-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Meshy 7 uses multi-view projection, so seams, front-to-back color bleed, or conflicting details can appear where views meet; N1 has fewer of these artifacts.",
+      "source": "mesh-texture-guide",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "N1 softens text, patterns, and faces compared with Meshy 7, and only returns a 2K base-color map rather than prompt control or PBR maps.",
+      "source": "texture-models-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A reference image may fit poorly when the depicted object's shape differs greatly from the target mesh.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A one-word prompt on a dense mesh with overlapping UVs can produce visible seams and distortion; Meshy's documented fix is to unwrap the UVs and texture again.",
+      "source": "ai-texturing-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For Meshy 7 text input, name the material and its surface qualities with concrete words, such as ‘weathered oak wood with visible grain’; Meshy says these steer better than style adjectives alone.",
+      "source": "mesh-texture-guide",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep `text_style_prompt` to 800 characters or fewer; longer API prompts return a 400 error.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use an image reference when you need to match a visual target; choose one whose subject shape is close to the mesh.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When details must match around the whole object, use multi-view images of that same object: put the front first, then add back, left, or right views as needed.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use Meshy 7 when writing a text prompt; for N1, supply a reference image because N1 is image-only.",
+      "source": "mesh-texture-guide",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a local change in the web app, use Texture Edit: mark the area with its brush or lasso, describe the replacement material, and regenerate that selection; a full Retexture pass replaces the whole texture.",
+      "source": "mesh-texture-guide",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "After generating, rotate the model fully and check seams, color bleed, and back-side details.",
+      "source": "mesh-texture-guide",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "To check material response, switch the viewer to PBR preview and change the HDRI in environment settings.",
+      "source": "ai-texturing-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The API defaults `enable_pbr` to false, so a successful task may return only base color; set it true for metallic, roughness, and normal maps. N1 rejects PBR requests.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API defaults `enable_original_uv` to false. Set it true to keep UVs on Meshy-generated models or uploads with good UVs; leave it false when an uploaded model needs a new layout.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If an API request includes both `text_style_prompt` and `image_style_url`, the image takes precedence, so the request can succeed without using the written prompt.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "API multi-view needs 1–4 views of the same object, with the front first, and an explicit `ai_model` of `meshy-7` or `meshy-n1`; it cannot be combined with text or single-image input.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "N1 rejects text-only input, PBR, `remove_lighting`, and 4K or 8K requests; it is limited to reference images and a 2K base-color map.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API accepts `remove_lighting` but ignores it for Meshy 7; it applies only to Meshy 6 at 2K or 4K, while N1 and 6 Lite reject the option.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the web app's Texture Edit panel, the preview shows the original texture rather than the PBR preview selected earlier.",
+      "source": "texture-edit-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meshy web app (Retexture panel)",
+      "values": {
+        "model": "Meshy 7 - Flagship",
+        "input": "Text Input or Image Input",
+        "Generate PBR Maps": true,
+        "Texture Resolution": "2K, 4K, or 8K"
+      },
+      "note": "Choose for prompt-led detail or PBR output; 8K is available with Meshy 7 only.",
+      "source": "mesh-texture-guide",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy web app (Retexture panel)",
+      "values": {
+        "model": "Meshy N1",
+        "input": "Image Input",
+        "Texture Resolution": "2K",
+        "Generate PBR Maps": false
+      },
+      "note": "Use for stylized image-guided color with fewer seams; the panel hides prompt and PBR/resolution choices for N1.",
+      "source": "mesh-texture-guide",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API: POST /openapi/v1/retexture",
+      "values": {
+        "ai_model": "meshy-7",
+        "enable_original_uv": true,
+        "enable_pbr": true,
+        "texture_resolution": "2k"
+      },
+      "note": "This requests PBR maps and preserves UVs on a Meshy-generated model or an uploaded model with UVs worth keeping; raise resolution if more surface detail is needed.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API: POST /openapi/v1/retexture",
+      "values": {
+        "ai_model": "meshy-n1",
+        "image_style_url": "<reference image URL or data URI>",
+        "texture_resolution": "2k"
+      },
+      "note": "N1 uses reference images only and returns base color at 2K; use `multiview_image_urls` instead when supplying several views.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API: POST /openapi/v1/retexture",
+      "values": {
+        "ai_model": "meshy-6",
+        "enable_pbr": true,
+        "remove_lighting": true,
+        "texture_resolution": "2k"
+      },
+      "note": "Use when an emission map is needed; Meshy 6 creates it at 2K or 4K, and Remove Lighting applies at those resolutions.",
+      "source": "retexture-api-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API: POST /openapi/v1/retexture",
+      "values": {
+        "ai_model": "meshy-6-lite",
+        "texture_resolution": "2k"
+      },
+      "note": "Use for fast draft iteration when 2K output is sufficient; higher resolutions are unsupported.",
+      "source": "texture-models-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mesh-texture-guide",
+      "label": "Meshy's 2026 AI texturing workflow guide, last updated November 4",
+      "url": "https://www.meshy.ai/tutorials/texture-3d-models-with-ai",
+      "date": "2026-11-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "ai-texturing-docs",
+      "label": "Meshy Docs: AI Texturing workflow, prompt and UV troubleshooting (read November 9)",
+      "url": "https://docs.meshy.ai/en/webapp/guides/3d-model/ai-texturing",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "texture-models-docs",
+      "label": "Meshy Docs: texture model comparison (read November 9)",
+      "url": "https://docs.meshy.ai/en/api/models",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "retexture-api-docs",
+      "label": "Meshy Docs: Retexture API inputs, settings, and failure modes (read November 9)",
+      "url": "https://docs.meshy.ai/en/api/retexture",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "texture-edit-help",
+      "label": "Meshy Help Center: Texture Edit panel workflow, updated November 9",
+      "url": "https://help.meshy.ai/en/articles/11936711-how-to-use-texture-edit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

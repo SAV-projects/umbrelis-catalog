@@ -1,0 +1,249 @@
+{
+  "models": [
+    "gemini-embedding-2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use Gemini Embedding 2 for shared text and media retrieval, apply its task prefixes to text-only inputs, and watch for aggregation, truncation, and score-calibration traps.",
+  "describes": {
+    "gemini-embedding-2": {
+      "name": "Gemini Embedding 2"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with the text-only Gemini Embedding 001, Gemini Embedding 2 handles text, images, video, audio, and PDFs in one shared space, including interleaved inputs for cross-modal search.",
+      "source": "gemini-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Google's benchmark table reports 69.9 on multilingual MTEB and 84.0 on MTEB Code, above Gemini Embedding 001's 68.4 and 76.0 on those benchmarks.",
+      "source": "deepmind-performance",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On speech-to-text retrieval in MSEB, embedding raw audio scored 73.99 MRR@10 versus 70.40 for the same model after ASR transcription, with a larger gain on cross-language retrieval.",
+      "source": "gemini-embedding-paper",
+      "date": "2026-05-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent hard-negative Flickr30k text-to-image benchmark, its retrieval accuracy was statistically indistinguishable from GPT-4.1 and Claude Sonnet 4.6; precomputed embeddings ranked 1,000 queries in under two seconds.",
+      "source": "independent-image-benchmark",
+      "date": "2026-08-11",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For text-only semantic search, clustering, long-form document analysis, and retrieval or question answering, Google recommends its text embedding API as potentially better suited.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On ViDoRe V2 document retrieval, its score was 64.9 versus 65.5 for Voyage-3.5-multimodal, so it was close but not the top result in Google's comparison.",
+      "source": "deepmind-performance",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Audio input is optimized for speech; Google cautions that ambient sound and music might not perform at the highest quality.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For text-only tasks, put the task instruction in the input text; `task_type` is not supported for Gemini Embedding 2.",
+      "source": "gemini-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For search, format a query as `task: search result | query: {content}` and a document as `title: {title} | text: {content}`; use `title: none` when it has no title.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For retrieval questions, fact checks, or code searches, use the matching query task label (`question answering`, `fact checking`, or `code retrieval`); keep documents in the title/text format.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For classification, clustering, or semantic similarity, apply the same prefix to every item being compared: `task: classification`, `task: clustering`, or `task: sentence similarity`; sentence similarity is not for retrieval.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When one embedding should represent related text and media together, provide them as interleaved parts of the same input so their combined meaning is represented.",
+      "source": "gemini-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a single embedding of combined multimodal input, generally leave task-prefix text out; Google says it can help some mixed-input cases and hurt others.",
+      "source": "gemini-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If a text query should match words visible in an image rather than the depicted scene, say so explicitly, such as `the text 'cat'` versus `picture of a cat`.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not rely on the legacy `task_type` field to condition this model; use the documented text prefix for text-only tasks.",
+      "source": "gemini-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Putting several inputs directly into one multimodal request produces one aggregated embedding. If each record needs its own vector, send each in a separate `Content` object or use the Batch API.",
+      "source": "gemini-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "All modalities share an 8192-token budget and excess input is silently truncated. PDFs allow up to six pages, but Google recommends one page per PDF for best quality.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not compare Gemini Embedding 2 vectors directly with Gemini Embedding 001 vectors; their spaces are incompatible, so migration requires re-embedding existing data.",
+      "source": "gemini-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Dot-product similarity is not a calibrated probability and its score distribution varies by use case. Rank results for retrieval or use a sigmoid for classification instead of a fixed threshold.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Vertex AI, video audio extraction is off by default; a video embedding can omit speech and other audio unless `audio_track_extraction` is enabled.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Vertex AI, scanned-PDF OCR is off by default; enable `document_ocr` when text inside scanned pages matters.",
+      "source": "vertex-model-info",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini API",
+      "values": {
+        "output_dimensionality": 3072
+      },
+      "note": "3072 is the default. The API guide recommends 768, 1536, or 3072; smaller outputs save storage and are automatically L2-normalized.",
+      "source": "gemini-api-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Enterprise Agent Platform (Vertex AI)",
+      "values": {
+        "output_dimensionality": 3072
+      },
+      "note": "3072 is the default. The Agent Platform guide recommends 128, 768, or 1536 for smaller vectors; non-default dimensions are automatically L2-normalized.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Enterprise Agent Platform (Vertex AI)",
+      "values": {
+        "audio_track_extraction": true
+      },
+      "note": "Enable when audio in a video should contribute to its embedding; it is off by default and shares the 8192-token input budget with video frames and timestamps.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Enterprise Agent Platform (Vertex AI)",
+      "values": {
+        "document_ocr": true
+      },
+      "note": "Enable when scanned PDF text should contribute. Scanned-PDF OCR is off by default on this engine; the Gemini API always enables OCR and has no toggle.",
+      "source": "vertex-model-info",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Enterprise Agent Platform (Vertex AI)",
+      "values": {
+        "video_metadata.fps": 1
+      },
+      "note": "Default video sampling is 1 frame per second; FPS is configurable. The request is limited to 120 frames, so higher FPS shortens the duration that fits.",
+      "source": "vertex-embedding-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "gemini-api-guide",
+      "label": "Gemini API embeddings guide",
+      "url": "https://ai.google.dev/gemini-api/docs/embeddings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vertex-embedding-guide",
+      "label": "Gemini Enterprise Agent Platform guide to multimodal embeddings",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-multimodal-embeddings",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vertex-model-info",
+      "label": "Gemini Embedding 2 model information and modality limits",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/embedding-2",
+      "date": "2026-11-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "deepmind-performance",
+      "label": "Google DeepMind Gemini Embedding 2 performance page",
+      "url": "https://deepmind.google/models/gemini/embedding/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemini-embedding-paper",
+      "label": "Google authors' Gemini Embedding 2 technical report",
+      "url": "https://arxiv.org/abs/2605.27295",
+      "date": "2026-05-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-image-benchmark",
+      "label": "Independent hard-negative text-to-image retrieval benchmark",
+      "url": "https://arxiv.org/abs/2608.11343",
+      "date": "2026-08-11",
+      "kind": "independent"
+    },
+    {
+      "id": "google-cookbook",
+      "label": "Google Gemini Cookbook embeddings quickstart repository",
+      "url": "https://github.com/google-gemini/cookbook/blob/main/quickstarts/Embeddings.ipynb",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

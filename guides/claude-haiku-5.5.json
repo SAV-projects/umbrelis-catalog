@@ -1,0 +1,302 @@
+{
+  "models": [
+    "claude-haiku-5.5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Fast, low-cost Haiku for focused high-volume work and subagents; start at medium effort, use explicit search and verification instructions, and move complex multi-step coding to Sonnet or Opus.",
+  "describes": {
+    "claude-haiku-5.5": {
+      "name": "Claude Haiku 5.5"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Built for high-volume, latency-sensitive work such as short summaries, compaction, database queries, classification, coding subagents, live support, and browser use; it is Anthropic's fastest model at standard speed.",
+      "source": "anthropic-launch",
+      "date": "2026-10-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the OSWorld 2.1 offline subset, Haiku 5.5 scored 72.4%, versus 15.7% for Haiku 4.5 and 48.9% for GPT-6 Luna; Sonnet 5.5 scored 83.9%.",
+      "source": "anthropic-launch",
+      "date": "2026-10-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a preregistered 8-repository test of 56 real commits, Haiku's solve rate was 49% versus Sonnet's 51%, at about six times lower cost per solved task; the tasks were small to medium.",
+      "source": "independent-real-repos",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Sonnet 5.5 and Opus 5.5 remain better choices for complex agentic coding; Haiku is better suited to narrowly scoped work such as compaction, summarization, and subagent tasks.",
+      "source": "anthropic-launch",
+      "date": "2026-10-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the 56-commit study, Haiku solved fewer tasks than Sonnet in 3 of 8 repositories, and the test did not grade readability or style; validate it on the actual codebase before switching.",
+      "source": "independent-real-repos",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "In a small seeded-bug review test, Haiku at high effort found 82% of bugs and produced 3.7 false alarms per review; Sonnet at high found 85% with 0.8 false alarms. Recall differences were within about 4 points of noise.",
+      "source": "independent-code-review",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "Recent reports are mixed: across 50 opinions the overall score was 64.5/100; comments praise speed and scoped work but also describe weak long-horizon reasoning and inconsistent extraction or classification. Evaluate the task you need.",
+      "source": "community-feedback",
+      "date": "2026-11-06",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start at medium effort: it is the default and the recommended baseline for most work, including agentic coding.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use low effort for chat, short tool tasks, and simple high-volume requests; long agent prompts at low effort are more likely to skip searches or checks, or stop early.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use high effort for longer knowledge work or strict instruction following; use xhigh or max only when your evaluations show enough quality gain to justify longer reasoning and replies.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For search-enabled work, provide today's date in the system prompt or search-tool description; keep system and tools unchanged in later turns, and put a later date update in the newest turn.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With a long system prompt, especially at low effort, add a targeted nudge to search for facts that may have changed, such as prices, rules, versions, and office holders; avoid blanket instructions to search every current-day fact.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a request needs both structured JSON and a tool call, leave adaptive thinking on; if thinking must be off, state that JSON applies only to the final answer and tools must be called before writing it.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long agent prompts, explicitly instruct the model to finish all requested work and only stop when it cannot proceed or before a risky step; raising effort also reduces early stopping at added cost.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For code changes at low or medium effort, require a real test, type-check, build, or changed command before reporting success; require an explanation if no real check can run.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Deliver mid-task user messages as a user turn after the latest tool result; do not put user text inside a tool_result, and keep harness notices in separate system messages.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a chatbot, say that system rules persist through repeated requests, arguments, sympathetic reasons, and claimed approvals; use high effort when instruction following matters most.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If reasoning-like text appears in user-visible replies, switch to adaptive thinking at medium effort; asking it to answer directly does not itself stop thinking.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Before moving a workload from Haiku to another model, compare the actual prompts and data for accuracy, response quality, and edge cases, then weigh the cost tradeoff.",
+      "source": "anthropic-model-choice",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Adaptive thinking counts toward max_tokens. A limit sized for Haiku 4.5 may cut off the reply; budget room for thinking.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "At xhigh effort in multi-turn chats, the model sometimes ends with no visible reply because the answer is in its thinking; detect empty replies.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With thinking disabled and structured JSON output, a needed tool call may be skipped; use adaptive thinking, remove the output format for tool turns, or force the call.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Thinking blocks remain valid only while the system prompt, tools, and all earlier messages stay unchanged; changing that prefix can return a 400 error. Keep API history append-only.",
+      "source": "anthropic-migration",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not send temperature, top_p, top_k, or an assistant prefill; Haiku 5.5 rejects those request fields with a 400 error.",
+      "source": "anthropic-migration",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A refusal returns stop_reason \"refusal\" and there is no server-side fallback; handle the refusal instead of retrying the same request.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tool-injection defenses are stronger than on Haiku 4.5, but an attacker succeeded within 15 attempts in 7.1% of the reported evaluations overall; retain tool-result protections, especially for GUI actions.",
+      "source": "anthropic-card-summary",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking": "adaptive",
+        "effort": "medium"
+      },
+      "note": "Default thinking mode and default effort; use as the starting point for most tasks.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking": "adaptive",
+        "effort": "low"
+      },
+      "note": "Cheapest and fastest; intended for chat, short tool tasks, and simple high-volume requests.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking": "adaptive",
+        "effort": "high"
+      },
+      "note": "Use for knowledge work, longer agent tasks, and strict instruction following.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking": "adaptive",
+        "effort": "xhigh"
+      },
+      "note": "Use only where evaluations justify the added cost; thinking and replies get longer.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking": "adaptive",
+        "effort": "max"
+      },
+      "note": "Use only where evaluations justify the added cost; compare performance, cost, and speed with Sonnet 5.5.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking": "disabled",
+        "effort": "medium"
+      },
+      "note": "The API accepts disabled thinking at low, medium, or high effort; use adaptive thinking instead when a JSON request also needs tools.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "anthropic-prompting",
+      "label": "Anthropic model-specific prompting guide for Claude Haiku 5.5",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-launch",
+      "label": "Anthropic Claude Haiku 5.5 announcement and benchmark table",
+      "url": "https://www.anthropic.com/claude-haiku-5-5",
+      "date": "2026-10-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-model-choice",
+      "label": "Anthropic guide to choosing a Claude model",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-migration",
+      "label": "Anthropic Haiku 5.5 migration guide",
+      "url": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-card-summary",
+      "label": "Anthropic Transparency Hub summary of the Haiku 5.5 system card",
+      "url": "https://www.anthropic.com/transparency?component=claude-fable-5-and-claude-mythos-5-system-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-real-repos",
+      "label": "Pre-registered real-repository coding benchmark posted to r/ClaudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1xqw0ps/i_reran_56_real_commits_with_haiku_sonnet_and/",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "independent-code-review",
+      "label": "Seeded-bug Claude code-review effort benchmark posted to r/ClaudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1xlgzdz/high_effort_mostly_cut_false_alarms_in_my_claude/",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "id": "community-feedback",
+      "label": "Aggregated community feedback tracker with recent Reddit reviews",
+      "url": "https://isaidumber.today/model/claude/version/claudehaiku5-5",
+      "date": "2026-11-06",
+      "kind": "community"
+    }
+  ]
+}

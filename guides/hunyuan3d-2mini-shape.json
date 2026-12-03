@@ -1,0 +1,162 @@
+{
+  "models": [
+    "hunyuan3d-2mini-shape"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "0.6B image-to-shape, described by Tencent as smaller and faster than its earlier 1.1B model; texturing is a separate stage.",
+  "describes": {
+    "hunyuan3d-2mini-shape": {
+      "name": "Hunyuan3D-2mini Shape",
+      "released": "2026-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with Tencent's earlier 1.1B shape generator, Mini is the smaller and faster 0.6B option.",
+      "source": "hf-mini",
+      "date": "2025-03-18",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a seven-model same-input comparison, v2 Mini had the shortest listed median time (34 s across four photos), making it a quick shape-check option in that service.",
+      "source": "same-input",
+      "date": "2026-09-27",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It produced shape without color or texture in the same comparison, while several neighboring models supplied color or material maps.",
+      "source": "same-input",
+      "date": "2026-09-27",
+      "kind": "independent"
+    },
+    {
+      "text": "One single-view cloak test underdetermined depth: Mini measured 0.34 depth/height, versus 0.55 with Hunyuan3D-2mv using four real views.",
+      "source": "mini-mv",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Give the base shape pipeline an image: Tencent's Mini example calls pipeline(image=image), so free text alone is not direct conditioning for this checkpoint.",
+      "source": "hf-mini",
+      "date": "2025-03-18",
+      "kind": "vendor"
+    },
+    {
+      "text": "If starting from words in Tencent's Gradio app, the app sends the caption to HunyuanDiT to render an image before shape generation.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use one clear object centered on a simple background; Tencent warns that scene images can produce unexpected results.",
+      "source": "single-object",
+      "date": "2025-02-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "Show the whole object large and at a slight angle so its depth is visible.",
+      "source": "same-input",
+      "date": "2026-09-27",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In Tencent's Mini example, convert('RGBA') happens before the image.mode == 'RGB' check, so that script never enters its BackgroundRemover branch.",
+      "source": "mini-example",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Gradio Text Prompt tab can appear, but caption-only generation fails unless the app was launched with --enable_t23d; that route uses a separate HunyuanDiT image generator.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Hunyuan3D-2mini Python pipeline",
+      "values": {
+        "steps": 30,
+        "octree_resolution": 380,
+        "num_chunks": 20000,
+        "seed": 12345
+      },
+      "note": "Tencent's model-card example values for the base Mini checkpoint; the page does not call them an optimum.",
+      "source": "hf-mini",
+      "date": "2025-03-18",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent Gradio app (standard Mini)",
+      "values": {
+        "steps": 30,
+        "cfg": 5,
+        "octree_resolution": 256,
+        "num_chunks": 8000,
+        "remove_background": true,
+        "randomize_seed": true
+      },
+      "note": "Defaults shown by the app for a non-Turbo model path; use as UI defaults, not an optimization claim.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-mini",
+      "label": "Tencent Hunyuan3D-2mini model card",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2mini",
+      "date": "2025-03-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "Tencent Hunyuan3D-2 repository README",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/README.md",
+      "date": "2025-03-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "mini-example",
+      "label": "Tencent Mini textured shape example",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/examples/textured_shape_gen_mini.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "gradio",
+      "label": "Tencent Gradio app source",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/gradio_app.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "single-object",
+      "label": "Tencent collaborator reply on scene-image input",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/issues/84",
+      "date": "2025-02-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "same-input",
+      "label": "Seven-model image-to-3D same-input comparison",
+      "url": "https://www.imageto3dapp.com/blog/ai-image-to-3d-models-compared",
+      "date": "2026-09-27",
+      "kind": "independent"
+    },
+    {
+      "id": "mini-mv",
+      "label": "Hunyuan3D-2mini and 2mv local geometry test",
+      "url": "https://shino.dev/posts/sprites-to-meshes-780m/",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "models": [
+    "mmaudio-large-44k-v2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A 44.1 kHz video/text-to-audio model for short synchronized Foley; use texture-specific prompts and watch for speech, music, unfamiliar events, and ComfyUI frame-rate issues.",
+  "describes": {
+    "mmaudio-large-44k-v2": {
+      "name": "MMAudio large_44k_v2",
+      "released": "2024-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Its core target is synchronized video-to-audio: the authors say it accepts video and/or text and uses a synchronization module to align generated audio with video frames.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with the original large_44k checkpoint, developers recommend v2 because in their experience it generalizes better to new data.",
+      "source": "vendor-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A recent r/comfyui thread gives a task-based recommendation: MMAudio for sound synced to existing footage, Stable Audio Open for standalone ambience, and HunyuanVideo-Foley for impacts.",
+      "source": "reddit-sfx",
+      "date": "2026-11-06",
+      "kind": "community"
+    },
+    {
+      "text": "In an independent eight-cue review, the hosted MMAudio V2 text-to-audio route scored 73.75% on a single-rater quality scale, tying Mirelo SFX 2.0 and just behind Stable Audio Open (75%); this is a narrow, route-specific result.",
+      "source": "independent-review",
+      "date": "2026-10-27",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Versus large_44k, v2 has worse benchmark Fréchet distance; choose it for the developers' reported generalization, not for a best-FID result.",
+      "source": "vendor-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is not a speech model: the authors warn that it can produce unintelligible human speech-like sounds.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Music may appear without being requested, and the authors say it is not high quality.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Unfamiliar sound classes are a weak spot: developers say it can generate gunfire but struggles with the more specific 'RPG firing'.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A small independent test of Fal's hosted MMAudio V2 video route scored 30%, below Sonilo v1.1 (72.5%) and Mirelo SFX 2.0 (68.75%); one rater and separate packs make this a caution, not a controlled comparison or local-checkpoint score.",
+      "source": "independent-review",
+      "date": "2026-10-27",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use video-to-audio when sound should follow visible action; the reference CLI supports text-to-audio by omitting --video.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With video input, let the footage carry the visible event and prompt for sound character: surface, weather, and acoustic space.",
+      "source": "independent-runpod",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "Make sound texture concrete; for the same footage, 'heavy rain on a metal roof' and 'light drizzle on leaves' steer toward different sounds.",
+      "source": "independent-runpod",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "In ComfyUI, enable mask_away_clip when you want to reduce visual-semantic conditioning while retaining movement cues; the node removes CLIP frames but keeps Synchformer frames.",
+      "source": "community-comfy-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The reference model is trained for 8 seconds and the demo defaults to 8; the developers warn that a large duration deviation may lower quality.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's negative_prompt field is empty by default; fill it when you need to exclude a sound.",
+      "source": "community-comfy-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "A negative prompt may fail to suppress speech when visible characters strongly cue it; the model owner calls this recurring and suspects visual conditioning can outweigh negative text.",
+      "source": "vendor-voice-issue",
+      "date": "2025-08-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Kijai ComfyUI node assumes input frames already match the 8 fps CLIP and 25 fps Synchformer streams; reports show non-25 fps batches can shorten or mistime audio. Verify your installed revision includes FPS resampling before tuning prompts.",
+      "source": "community-fps-pr",
+      "date": "2026-10-18",
+      "kind": "community"
+    },
+    {
+      "text": "Higher-resolution source video increases encoding and decoding time without improving audio quality; the visual encoders resize frames internally.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Image-to-audio is experimental: the demo duplicates an image into video, and the developers say this use was not a training target.",
+      "source": "vendor-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "MMAudio demo.py",
+      "values": {
+        "variant": "large_44k_v2",
+        "duration": 8,
+        "num_steps": 25,
+        "cfg_strength": 4.5,
+        "seed": 42
+      },
+      "note": "Reference CLI defaults for the selected checkpoint.",
+      "source": "vendor-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (kijai/ComfyUI-MMAudio)",
+      "values": {
+        "MMAudioModelLoader.base_precision": "fp16",
+        "MMAudioFeatureUtilsLoader.mode": "44k",
+        "MMAudioFeatureUtilsLoader.precision": "fp16",
+        "MMAudioSampler.duration": 8,
+        "MMAudioSampler.steps": 25,
+        "MMAudioSampler.cfg": 4.5,
+        "MMAudioSampler.seed": 0,
+        "MMAudioSampler.negative_prompt": "",
+        "MMAudioSampler.mask_away_clip": false,
+        "MMAudioSampler.force_offload": true
+      },
+      "note": "These are the node defaults; Euler flow matching is fixed internally. Negative prompt starts empty, semantic video conditioning stays on, and offload is enabled.",
+      "source": "community-comfy-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-readme",
+      "label": "MMAudio developer repository README",
+      "url": "https://github.com/hkchengrex/MMAudio/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-models",
+      "label": "MMAudio developer MODELS.md; checkpoint guidance and v2/original comparison",
+      "url": "https://github.com/SonyResearch/MMAudio/blob/main/docs/MODELS.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-demo",
+      "label": "MMAudio developer demo.py inference defaults",
+      "url": "https://github.com/hkchengrex/MMAudio/blob/main/demo.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-voice-issue",
+      "label": "MMAudio owner response on negative prompts and visible speech cues",
+      "url": "https://github.com/hkchengrex/MMAudio/issues/76",
+      "date": "2025-08-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-runpod",
+      "label": "Runpod practitioner guide updated October 26, 2026",
+      "url": "https://www.runpod.io/articles/guides/mmaudio-on-runpod",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "id": "independent-review",
+      "label": "Independent review of Fal-hosted MMAudio V2 text/video routes; eight cues and one rater",
+      "url": "https://northnoir.com/blog/sound-effects-models-ranked-text-and-video",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "id": "community-comfy-node",
+      "label": "Kijai ComfyUI-MMAudio node source and Sampler defaults",
+      "url": "https://github.com/kijai/ComfyUI-MMAudio/blob/main/nodes.py",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "community-fps-pr",
+      "label": "Open ComfyUI-MMAudio FPS-resampling PR referencing earlier duration and sync reports",
+      "url": "https://github.com/kijai/ComfyUI-MMAudio/pull/70",
+      "date": "2026-10-18",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-sfx",
+      "label": "Recent r/comfyui sound-effects model discussion and task recommendations",
+      "url": "https://www.reddit.com/r/comfyui/comments/1xpdii4/best_sound_effects_model/",
+      "date": "2026-11-06",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "models": [
+    "octen-embedding-0.6b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A compact long-context text embedder for retrieval; choose query formatting and token limits in the engine you run.",
+  "describes": {
+    "octen-embedding-0.6b": {
+      "name": "Octen-Embedding 0.6B",
+      "released": "2026-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Octen's published RTEB public results, 0.6B scores 0.7241, ahead of Voyage-3.5 (0.7139), Cohere-embed-v4.0 (0.6534) and text-embedding-3-large (0.6110); this is a dated vendor-reported comparison.",
+      "source": "octen-blog",
+      "date": "2026-01-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "Octen positions this 0.6B model for edge and resource-constrained use; it produces 1024-dimensional embeddings and lists a 32,768-token maximum sequence length.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On an independent 170-ticket support-article test across English, French, Dutch and German, the original PyTorch 0.6B model retrieved the matching article in the top 10 for 96.5% of tickets; the author calls the test small and task-specific.",
+      "source": "mlx-review",
+      "date": "2026-10-21",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Octen's RTEB public table reports lower scores for 0.6B (0.7241) than for Octen-4B (0.7747) and 8B (0.7953); its own family comparison favors the larger models for retrieval quality.",
+      "source": "octen-blog",
+      "date": "2026-01-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "On an M3 Max 318-text test, the author's MLX bf16 family run scored 67.1% top-1 at 0.6B versus 72.4% at 4B and 78.2% at 8B; the measured embedding times were 5–6, 35–55 and 70–80 seconds respectively.",
+      "source": "mlx-review",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "text": "The model card warns that retrieval performance can vary across domains and languages, so its general capability claims do not establish quality on a particular corpus.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use it to encode text for semantic search, retrieval or similarity; the model card says it is optimized for retrieval rather than text generation.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The card's Sentence Transformers example sends raw strings to model.encode() and compares the resulting vectors; it does not add an instruction prefix.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The repository also defines a named query prompt, `Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:`, and a document prompt consisting of one space.",
+      "source": "hf-prompts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developer says its training diversified queries across declarative sentences, questions and keyword combinations, including synonym and spelling variations.",
+      "source": "octen-blog",
+      "date": "2026-01-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "A recent local-RAG discussion did not establish an Octen-0.6B head-to-head winner: participants named different embedders and advised evaluating candidates on the target collection.",
+      "source": "reddit-localrag",
+      "date": "2026-10-07",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Sentence Transformers config sets default_prompt_name to null; do not assume a bare encode() call applies its named query/document prompts.",
+      "source": "hf-prompts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The manual Transformers example truncates at 8192 tokens despite the model card's 32,768-token maximum; longer inputs are clipped unless max_length is raised.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "MTEB maintainers reran Octen results after noting a minor discrepancy and closed the issue after a results fix; the issue does not identify the 0.6B RTEB row, so treat the January vendor table as a dated snapshot.",
+      "source": "mteb-rerun",
+      "date": "2026-08-19",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "query.prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "document.prompt": " ",
+        "similarity_fn_name": "cosine"
+      },
+      "note": "These are the repository's named prompts and similarity function; default_prompt_name is null, so the query/document prompts are not selected as the default.",
+      "source": "hf-prompts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "tokenizer.padding_side": "left",
+        "max_length": 8192,
+        "pooling": "last_token",
+        "normalize": true
+      },
+      "note": "These are the model card's manual example values; its listed maximum is 32,768 tokens, so the example truncates inputs earlier.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "octen-blog",
+      "label": "Octen technical blog: model-family training and RTEB results",
+      "url": "https://octen.ai/blog/octen-rteb-first-place",
+      "date": "2026-01-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Octen-Embedding-0.6B model card",
+      "url": "https://huggingface.co/Octen/Octen-Embedding-0.6B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-prompts",
+      "label": "Sentence Transformers configuration in the official model repository",
+      "url": "https://huggingface.co/Octen/Octen-Embedding-0.6B/blob/main/config_sentence_transformers.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mteb-rerun",
+      "label": "MTEB GitHub issue recording an Octen results rerun and correction",
+      "url": "https://github.com/embeddings-benchmark/mteb/issues/5230",
+      "date": "2026-08-19",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-localrag",
+      "label": "r/LocalLLaMA discussion of local RAG embedding choices",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1wzn14o/local_rag_for_a_personal_second_brain_embedder/",
+      "date": "2026-10-07",
+      "kind": "community"
+    },
+    {
+      "id": "mlx-review",
+      "label": "Independent MLX conversion benchmark and retrieval evaluation for Octen-Embedding-0.6B",
+      "url": "https://huggingface.co/juliensimon/Octen-Embedding-0.6B-mlx-bf16/blob/main/README.md",
+      "date": "2026-10-21",
+      "kind": "independent"
+    }
+  ]
+}

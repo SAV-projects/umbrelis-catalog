@@ -1,0 +1,244 @@
+{
+  "models": [
+    "minimax-h3-i2v"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use the first-frame FL2VA path, preserve the still’s visual anchors, and describe a concrete motion and sound timeline; check engine mode and output resolution before troubleshooting.",
+  "describes": {
+    "minimax-h3-i2v": {
+      "name": "MiniMax H3 I2V",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with Wan 2.2’s standard T2V/I2V, H3’s practical edge is native 32 kHz stereo audio with the video and longer 4–15 second clips; choose it when sound or a longer single beat matters.",
+      "source": "h3-wan",
+      "date": "2026-09-06",
+      "kind": "independent"
+    },
+    {
+      "text": "In a controlled I2V benchmark, H3 ranked second of 16 overall across event correctness, structure and reference similarity, with strong reference similarity.",
+      "source": "geoflip",
+      "date": "2026-11-04",
+      "kind": "independent"
+    },
+    {
+      "text": "Public human-vote I2V rankings put H3 first of 48 on Arena and fourth of 82 on Artificial Analysis; treat these as preference signals, not same-input guarantees.",
+      "source": "spicyapi",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For geometry-dependent physical action, do not assume the first-frame details drive the correct event: H3 kept a chair upright after a changed leg spread made the verified reference tip, while Wan 2.2 led event correctness in the same benchmark.",
+      "source": "geoflip",
+      "date": "2026-11-04",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For local H3-Base, provide structured context yourself; H3-Context-IR is critical to output quality, so use it where available or build your own context-processing system from the guide.",
+      "source": "h3-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start I2VA with this exact line, then a blank line: “For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.”",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Begin Shot 1 from the image’s style, subjects, composition and scene; preserve the depicted identity, clothing, colors, key objects and spatial relationships.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Plan the forward motion as first-frame anchor → action onset → continuous development → result or reaction.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep each detail visible or audible and place actions, reactions and synchronized diegetic sounds in chronological order.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Leave Shot 1 untimestamped; number later shots in order and give each cut a strictly increasing time inside the clip duration.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a cut to introduce a new subject, space, state, viewpoint or time; use camera movement for a small distance or angle change.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write camera movement as natural action inside the shot; name the move and add amplitude or speed only when those details matter.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give each speaking or singing subject a stable speaker ID, and put only the language tag and exact supplied words inside the <d> block.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put visible signs, labels and other on-screen words in double quotes and preserve their original text and punctuation.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "After the alignment line, use integrated_multimodal_description, overall_soundscape, then non_diegetic_music.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep dialogue, singing and synchronized diegetic sound in integrated_multimodal_description; use overall_soundscape for ambience, physical sounds and non-verbal human sounds, and non_diegetic_music for audience-only score.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use N/A for overall_soundscape only when complete silence is explicitly requested; use N/A for non_diegetic_music when there is no audience-only score.",
+      "source": "h3-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "For single-image continuation in ComfyUI, start with FL2VA and the first-frame workflow; several users direct true I2V setups to that path, so check the selected checkpoint and mode before rewriting the prompt.",
+      "source": "reddit-mode",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "With no image input, H3-Base-FL2VA runs text-to-video; confirm the source image is connected as first_frame when the opening composition must be anchored.",
+      "source": "h3-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Local H3-Base outputs at 768p; H3-Context-IR and H3-Regenerate-2K are separate hosted modules, so local weights alone do not provide automatic prompt refinement or 2K output.",
+      "source": "h3-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When adapting the ComfyUI graph, preserve the separate audio VAE and decoded-audio connection to the final video node; the template routes audio on its own branch.",
+      "source": "comfy-i2v-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "H3-Base local",
+      "values": {
+        "short_edge_px": 768,
+        "fps": 24,
+        "duration_seconds": "4–15",
+        "audio": "32 kHz stereo"
+      },
+      "note": "This is the local base output profile; 2K requires a separate hosted regeneration stage.",
+      "source": "h3-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI native I2V template",
+      "values": {
+        "width_px": 1344,
+        "height_px": 768,
+        "duration_seconds": 5,
+        "fps": 24
+      },
+      "note": "Use these values in the provided ComfyUI I2V workflow.",
+      "source": "comfy-i2v-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MiniMax Open Platform API, full 2K workflow",
+      "values": {
+        "stage.H3-Base.resolution": "768p",
+        "stage.H3-Regenerate-2K.resolution": "2K"
+      },
+      "note": "Use the hosted regeneration stage after the base result when 2K is required; Context-IR can refine the input in the hosted workflow.",
+      "source": "h3-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "h3-guide",
+      "label": "MiniMax H3 base video prompt writing guide",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "h3-card",
+      "label": "MiniMax H3 model card",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "h3-repo",
+      "label": "MiniMax H3 official repository README",
+      "url": "https://github.com/MiniMax-AI/MiniMax-H3/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-i2v-template",
+      "label": "ComfyUI native MiniMax H3 I2V workflow template",
+      "url": "https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_minimax_h3_i2v.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "geoflip",
+      "label": "GeoFlip controlled image-to-video physics benchmark",
+      "url": "https://arxiv.org/abs/2610.42002",
+      "date": "2026-11-04",
+      "kind": "independent"
+    },
+    {
+      "id": "spicyapi",
+      "label": "SpicyAPI MiniMax H3 test report",
+      "url": "https://spicyapi.ai/reviews/minimax-h3/report",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "h3-wan",
+      "label": "Independent MiniMax H3 and Wan 2.2 comparison",
+      "url": "https://minimaxh3.app/posts/minimax-h3-vs-wan-2-2",
+      "date": "2026-09-06",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-mode",
+      "label": "ComfyUI Reddit discussion on H3 I2V mode selection",
+      "url": "https://www.reddit.com/r/comfyui/comments/1wox6jm/how_to_do_true_i2v_with_minimax_h3/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

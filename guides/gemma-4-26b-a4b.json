@@ -1,0 +1,239 @@
+{
+  "models": [
+    "gemma-4-26b-a4b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use the instruction-tuned checkpoint with its chat template, choose thinking mode deliberately, and inspect parsed answers after tool or long structured-output turns.",
+  "describes": {
+    "gemma-4-26b-a4b": {
+      "name": "Gemma 4 26B-A4B"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Google's instruction-tuned benchmark table, Gemma 4 26B A4B scores 88.3% on AIME 2026, 82.3% on GPQA Diamond, and 77.1% on LiveCodeBench v6; each is above Gemma 4 12B and near the 31B score.",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the same table, it scores 73.8% on MMMU-Pro (vs 69.1% for 12B) and 0.149 average edit distance on OmniDocBench 1.5 (vs 0.164 for 12B; lower is better).",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 26B-A4B MoE activates 3.8B of 25.2B total parameters per token; Google's card says it runs almost as fast as a 4B model.",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Community comparisons repeatedly praise its multilingual ability and world knowledge relative to Qwen models.",
+      "source": "reddit-localllama",
+      "date": "2026-07-28",
+      "kind": "community"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On 128K MRCR v2 eight-needle retrieval, its average is 44.1%, below Gemma 4 31B's 66.4%.",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It also trails the 31B on the official table's Tau2 tool-use score (68.2 vs 76.9) and HLE without tools (8.7 vs 19.5).",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Unlike Gemma 4 E2B, E4B, and 12B, this variant does not list audio among its supported modalities.",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Community comparisons are task-split: users often favor Gemma for language and world-knowledge work, while several report weaker coding and tool-heavy agent performance than Qwen.",
+      "source": "reddit-localllama",
+      "date": "2026-07-28",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Load the instruction-tuned checkpoint google/gemma-4-26B-A4B-it and let its processor apply the chat template with add_generation_prompt=True.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For reasoning mode, put <|think|> at the start of the system instruction, or use enable_thinking=True with Transformers so the processor inserts the control tokens.",
+      "source": "google-thinking",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image questions, place image content before the accompanying text in the prompt.",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For tool use, provide structured tool declarations in the system turn; parse tool_call blocks, execute the named function, and return its result as a tool_response.",
+      "source": "google-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Between ordinary turns, remove the prior thought channel from history; preserve it while completing tool calls in the same model turn.",
+      "source": "google-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long-running agents, summarize useful prior reasoning as ordinary text rather than replaying raw thought blocks.",
+      "source": "google-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "To reduce reasoning tokens, ask in the system instruction for efficient or lower-depth thinking; Google's proof of concept reports about 20% fewer thinking tokens, with no single best wording.",
+      "source": "google-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Thinking off does not guarantee an empty output channel: 26B uses an empty thought prefix, but the model can still emit ghost thoughts. In a panel, separate thought from answer content and display the parsed content field.",
+      "source": "google-thinking",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "A current repository issue reports that with thinking off, the template may omit the empty thought-channel closure after a tool response, allowing thought text to leak into the visible answer.",
+      "source": "github-tool-issue",
+      "date": "2026-11-08",
+      "kind": "community"
+    },
+    {
+      "text": "Community reproductions report long free-text fields inside grammar-constrained JSON repeating until the output limit across multiple serving paths; a JSON grammar can allow the repeated text and still fail to finish valid output.",
+      "source": "github-json-repetition",
+      "date": "2026-08-25",
+      "kind": "community"
+    },
+    {
+      "text": "In those structured-output reproductions, changing repeat_penalty from 1.0 to 1.5 did not prevent the collapse; treat it as an unresolved failure mode, not a sampling problem with a known fix.",
+      "source": "github-json-repetition",
+      "date": "2026-04-11",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "note": "Google lists these as its standardized sampling configuration across use cases.",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "enable_thinking": true
+      },
+      "note": "Enables the reasoning channel; the processor inserts the correct thinking tokens.",
+      "source": "google-thinking",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "enable_thinking": false
+      },
+      "note": "Disables reasoning mode; the 26B template still adds an empty thought channel.",
+      "source": "google-thinking",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "skip_special_tokens": false
+      },
+      "note": "Required for processor.parse_response to split thinking, answer content, and tool calls.",
+      "source": "google-thinking",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "visual_token_budget": 1120
+      },
+      "note": "Use the high-detail budget for OCR, document parsing, or small text; lower supported budgets trade detail for speed in classification or captioning.",
+      "source": "google-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "google-prompt-format",
+      "label": "Google Gemma 4 prompt formatting guide",
+      "url": "https://ai.google.dev/gemma/docs/core/prompt-formatting-gemma4",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-thinking",
+      "label": "Google Gemma thinking-mode guide",
+      "url": "https://ai.google.dev/gemma/docs/capabilities/thinking",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-model-card",
+      "label": "Official Google Gemma 4 model card",
+      "url": "https://github.com/google-gemma/docs/blob/main/docs/models/gemma-4/model-card.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model",
+      "label": "Official Google Gemma 4 26B-A4B instruction-tuned model repository on Hugging Face",
+      "url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "github-tool-issue",
+      "label": "Google Gemma repository issue on empty thought-channel handling after tool responses",
+      "url": "https://github.com/google-deepmind/gemma/issues/829",
+      "date": "2026-11-08",
+      "kind": "community"
+    },
+    {
+      "id": "github-json-repetition",
+      "label": "Google Gemma repository issue with multi-runtime reports of structured-output repetition",
+      "url": "https://github.com/google-deepmind/gemma/issues/622",
+      "date": "2026-04-11",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-localllama",
+      "label": "r/LocalLLaMA comparison discussion on Gemma 4 26B-A4B",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1v95tka/appreciation_for_gemma_4_26b_a4b/",
+      "date": "2026-07-28",
+      "kind": "community"
+    }
+  ]
+}

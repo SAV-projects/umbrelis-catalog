@@ -1,0 +1,152 @@
+{
+  "models": [
+    "unimate-uniml3d-f60-v2"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use a motion-only, object-relative sentence, check rig preparation, and compare multiple samples.",
+  "describes": {
+    "unimate-uniml3d-f60-v2": {
+      "name": "UniMate UniML3D f60 v2",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with the f60 preview model, v2 raises the trained joint range from 5–60 to 5–70 and retains 98.1% rather than 86.9% of training clips; Mixamo's training share rises from under 1% to about 24%.",
+      "source": "v2-card",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "One checkpoint is trained across Truebones ZOO animals, Mixamo humanoids, and rigged Objaverse-XL objects, for skeletons in the 5–70-joint range.",
+      "source": "v2-card",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On the TopX paper's same-data test subset labeled ‘no training clip’ (890 clips), TopX has lower descriptor FID than v2 at UniMate CFG 7 (4.58 vs 5.73); at CFG 3, v2 has lower descriptor FID (4.22 vs 4.58) but higher kinetic FIDs (1.48/1.13 vs 0.55/0.56). Only the first 60 frames are scored, so results depend on metric and guidance.",
+      "source": "topx-paper",
+      "date": "2026-10-28",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "To mirror the v2 training-caption example, use ‘An object’ and a one-sentence motion description; the dataset captions use object-relative directions and omit appearance.",
+      "source": "v2-data",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use direct action wording with a direction or body-part detail, as in the v2 card's examples: ‘A horse gallops forward’ and ‘A person jumps and waves both arms.’",
+      "source": "v2-card",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the action is ignored, try CFG 5–7; the authors say lower guidance gives smoother, calmer motion.",
+      "source": "repo-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Try several phrasings and repetitions because the authors note that generated samples vary.",
+      "source": "repo-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "A target GLB, glTF, or FBX needs `rig_preprocess` to create the asset directory accepted by `--asset`; the sampler does not take the raw rig file directly.",
+      "source": "repo-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Review custom-rig joint labels and the facing pair before building; the authors state that the model is conditioned on both.",
+      "source": "repo-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "V2's trained range is 5–70 joints; skeletons above 70 are outside its training range.",
+      "source": "v2-card",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "Each generated segment is fixed at 60 frames (2 seconds); use motion expansion for longer sequences.",
+      "source": "v2-card",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pin UniML3D revision `faaa817` when reproducing v2; the authors note that captions and annotations change between dataset releases.",
+      "source": "v2-card",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "UniMate PyTorch sampler (v2)",
+      "values": {
+        "cfg_scale": 3
+      },
+      "note": "The v2 config sets the saved default to 3.0.",
+      "source": "v2-config",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "UniMate PyTorch sampler (v2)",
+      "values": {
+        "num_repetitions": 3
+      },
+      "note": "The v2 sampling config defaults to three generated samples per test case.",
+      "source": "v2-config",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo-guide",
+      "label": "UniMate authors' inference and prompt guide",
+      "url": "https://github.com/Friedrich-M/UniMate/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "v2-card",
+      "label": "UniMate model card at the v2 release commit",
+      "url": "https://huggingface.co/Linzhan/UniMate/blob/902b8465567159a974de2d10f129e29787b9e4e4/README.md",
+      "date": "2026-09-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "v2-config",
+      "label": "UniMate v2 sampling configuration",
+      "url": "https://huggingface.co/Linzhan/UniMate/blob/main/unimate_uniml3d_f60_v2/config.json",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "v2-data",
+      "label": "UniML3D dataset card at v2's training revision faaa817",
+      "url": "https://huggingface.co/datasets/Linzhan/UniML3D/blob/faaa81773b315247b03f183548e3898dbec2ce80/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "topx-paper",
+      "label": "TopX paper v2, independent comparison using released UniMate v2 weights",
+      "url": "https://arxiv.org/html/2610.34321",
+      "date": "2026-10-28",
+      "kind": "independent"
+    }
+  ]
+}

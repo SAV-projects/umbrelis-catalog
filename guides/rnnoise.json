@@ -1,0 +1,166 @@
+{
+  "models": [
+    "rnnoise"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "RNNoise is a speech noise suppressor, not a text-prompted model; use the input and frame format required by the chosen engine.",
+  "describes": {
+    "rnnoise": {
+      "name": "RNNoise",
+      "released": "2018-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In its reported PESQ tests, RNNoise outscored a SpeexDSP MMSE suppressor on babble, car, and street noise, with especially large gains on nonstationary noise.",
+      "source": "rnnoise-paper",
+      "date": "2018-05-31",
+      "kind": "vendor"
+    },
+    {
+      "text": "The paper reports about 40 MFLOPS for real-time 48 kHz processing, versus about 1,600 MFLOPS for a cited 16 kHz speech-enhancement network.",
+      "source": "rnnoise-paper",
+      "date": "2018-05-31",
+      "kind": "vendor"
+    },
+    {
+      "text": "In OBS, RNNoise is the higher-quality method than Speex.",
+      "source": "obs-guide",
+      "date": "2022-01-12",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In OBS, the quality advantage over Speex costs more CPU.",
+      "source": "obs-guide",
+      "date": "2022-01-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "OBS describes its noise-suppression filter as suited to mild background or white noise, not large amounts of noise in a loud room.",
+      "source": "obs-guide",
+      "date": "2022-01-12",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "No text prompt controls RNNoise: its C API processes audio sample frames through `rnnoise_process_frame`.",
+      "source": "xiph-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The upstream command-line example expects raw PCM, not WAV; do not pass a WAV container directly to it.",
+      "source": "xiph-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The C API requires input and output arrays at least `rnnoise_get_frame_size()` samples long; buffer short device chunks before calling it.",
+      "source": "xiph-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Destroy every DenoiseState that uses a custom model before freeing that model; when loading from a file or buffer, keep the backing data alive until the model is freed.",
+      "source": "xiph-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "OBS's Suppression Level control applies to Speex only; it is not an RNNoise strength slider.",
+      "source": "obs-guide",
+      "date": "2022-01-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Across OBS forum threads, users repeatedly report RNNoise cutting off or glitching high-pitched voices and screams.",
+      "source": "obs-forum-tags",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Xiph command-line example",
+      "values": {
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_format": "raw 16-bit machine-endian PCM"
+      },
+      "note": "The example expects and emits raw PCM, not WAV.",
+      "source": "xiph-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Xiph C demo",
+      "values": {
+        "frame_samples": 480,
+        "float_input_scale": "16-bit PCM magnitude, cast directly to float"
+      },
+      "note": "The demo processes 480-sample frames and casts signed 16-bit samples to float without rescaling.",
+      "source": "xiph-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OBS Studio Noise Suppression filter",
+      "values": {
+        "method": "RNNoise"
+      },
+      "note": "RNNoise is OBS's default method.",
+      "source": "obs-guide",
+      "date": "2022-01-12",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "xiph-readme",
+      "label": "Xiph RNNoise upstream repository README",
+      "url": "https://github.com/xiph/rnnoise#readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "xiph-demo",
+      "label": "Xiph RNNoise C command-line example",
+      "url": "https://github.com/xiph/rnnoise/blob/main/examples/rnnoise_demo.c",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "xiph-api",
+      "label": "Xiph RNNoise C API header",
+      "url": "https://github.com/xiph/rnnoise/blob/main/include/rnnoise.h",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "rnnoise-paper",
+      "label": "Valin, A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement (arXiv v3)",
+      "url": "https://arxiv.org/abs/1709.08243",
+      "date": "2018-05-31",
+      "kind": "vendor"
+    },
+    {
+      "id": "obs-guide",
+      "label": "OBS Noise Suppression Filter documentation",
+      "url": "https://obsproject.com/kb/noise-suppression-filter",
+      "date": "2022-01-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "obs-forum-tags",
+      "label": "OBS forum RNNoise tag page aggregating microphone-filter reports (threads dated 2020–2024; page read on review date)",
+      "url": "https://obsproject.com/forum/tags/rnnoise/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

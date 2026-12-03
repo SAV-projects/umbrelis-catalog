@@ -1,0 +1,212 @@
+{
+  "models": [
+    "ultrasharp-v2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "UltraSharp V2 is a general-purpose 4× image upscaler with strong detail in independent comparisons; pass it an image rather than a scene prompt, allow more time than Lite, and inspect details the source cannot establish.",
+  "describes": {
+    "ultrasharp-v2": {
+      "name": "UltraSharp V2"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose it as a general 4× model across realistic photos, AI imagery, anime, cartoons, CGI, illustrations, textures and text; the creator lists these image types and describes it as a broad-purpose upscaler.",
+      "source": "kim-release",
+      "date": "2025-05-24",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent 90-image comparison against Real-ESRGAN, Remacri, LDSR, StableSR and Lanczos, the reviewer chose UltraSharpV2 overall, citing a balance between Real-ESRGAN's detail loss and Remacri's exaggerated features.",
+      "source": "independent-90",
+      "date": "2026-02-12",
+      "kind": "independent"
+    },
+    {
+      "text": "When quality matters more than speed, use the full V2 model over Lite: its creator describes Lite as lower quality but much faster.",
+      "source": "kofi",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Full V2 costs speed versus UltraSharp V1: the launch discussion repeatedly flags longer runs, with one comparison putting V2 stages near 3× slower; the author acknowledges the speed tradeoff.",
+      "source": "reddit-release",
+      "date": "2025-05-24",
+      "kind": "community"
+    },
+    {
+      "text": "It cannot recover details erased from the input. An independent reviewer notes that tiny writing, faces, repetitive patterns and other lost details must be guessed, and that even the best tested upscaler usually remains short of ground truth.",
+      "source": "independent-90",
+      "date": "2026-02-12",
+      "kind": "independent"
+    },
+    {
+      "text": "If a natural look is the priority, compare a softer alternative: in a Reddit head-to-head, commenters described V2 as slightly punchier and higher contrast than 4xNomosWebPhoto_RealPLKSR, which they found more natural.",
+      "source": "reddit-comparison",
+      "date": "2025-05-30",
+      "kind": "community"
+    },
+    {
+      "text": "Community launch reports were mixed: some users saw smooth skin, oversharpened or fractal edges and oversaturation, while others praised better detail and color retention than V1. Inspect the actual output around skin and edges.",
+      "source": "reddit-release",
+      "date": "2025-05-24",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a scene prompt for the standalone weights: the vendor card specifies image input and 4× super-resolution but gives no text-prompt syntax. Send the source image through an image-upscale path.",
+      "source": "hf-card",
+      "date": "2025-05-23",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the original available and inspect small text, faces and repeated patterns at full size; super-resolution has to infer details missing from the input, so treat those additions as guesses when fidelity matters.",
+      "source": "independent-90",
+      "date": "2026-02-12",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Avoid the full UltraSharpV2 FP16 ONNX conversion if you have an older copy: the author said DAT2 was unstable in FP16 and that conversion was unusable after a user reported NaN output.",
+      "source": "hf-fp16",
+      "date": "2025-06-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "The current Hugging Face repository lists a full-model FP32 ONNX export; its FP16 ONNX export is for Lite only. Do not assume a full-model FP16 ONNX file is still available or usable.",
+      "source": "hf-files",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not treat Lite as a precision or speed toggle for the same network: the creator identifies Lite as a separate RealPLKSR model, while full V2 uses DAT2.",
+      "source": "hf-card",
+      "date": "2025-05-23",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not load full V2 through an ESRGAN-only loader. The creator says the full model uses DAT; they warned that Auto1111 may lack support for this architecture, while reporting both variants working in ComfyUI.",
+      "source": "reddit-release",
+      "date": "2025-05-24",
+      "kind": "vendor"
+    },
+    {
+      "text": "The weights use CC BY-NC-SA 4.0; check those terms before commercial use or redistribution.",
+      "source": "hf-card",
+      "date": "2025-05-23",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "scale": 4
+      },
+      "note": "Native model scale is 4×. The vendor card supplies no sampler, CFG, step-count or text-prompt recipe.",
+      "source": "hf-card",
+      "date": "2025-05-23",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "model": "4x-UltraSharpV2.safetensors",
+        "path": "models/upscale_models"
+      },
+      "note": "A current ComfyUI workflow expects this exact filename in this model folder; if the workflow uses another filename, select the file in its model loader or update the workflow reference.",
+      "source": "comfy-path",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "Forge",
+      "values": {
+        "folder": "DAT"
+      },
+      "note": "The creator says the full V2 model belongs in the DAT folder; their tested Forge loaded full V2 but not Lite.",
+      "source": "reddit-release",
+      "date": "2025-05-24",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ONNX Runtime",
+      "values": {
+        "precision": "fp32"
+      },
+      "note": "The creator says the full DAT2 model is unstable in FP16; the ONNX Runtime discussion reported NaN output from the FP16 export.",
+      "source": "hf-fp16",
+      "date": "2025-06-05",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "kim-release",
+      "label": "Kim2091's UltraSharpV2 GitHub release notes",
+      "url": "https://github.com/Kim2091/Kim2091-Models/releases/tag/4x-UltraSharpV2",
+      "date": "2025-05-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Kim2091's UltraSharpV2 Hugging Face model card",
+      "url": "https://huggingface.co/Kim2091/UltraSharpV2",
+      "date": "2025-05-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-files",
+      "label": "Current UltraSharpV2 files on Hugging Face",
+      "url": "https://huggingface.co/Kim2091/UltraSharpV2/tree/main",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-fp16",
+      "label": "Hugging Face discussion: full V2 FP16 ONNX inference error",
+      "url": "https://huggingface.co/Kim2091/UltraSharpV2/discussions/3",
+      "date": "2025-06-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "kofi",
+      "label": "Kim2091's UltraSharpV2 Ko-fi description",
+      "url": "https://ko-fi.com/s/4b3245cfe5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-90",
+      "label": "Independent 90-image comparison of free super-resolution methods",
+      "url": "https://spinningsphinx.com/ai/superresolutioncomparison.html",
+      "date": "2026-02-12",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-release",
+      "label": "r/StableDiffusion launch discussion for UltraSharpV2",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1ku1pc1/ultrasharpv2_is_released_the_successor_to_one_of/",
+      "date": "2025-05-24",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-comparison",
+      "label": "r/StableDiffusion comparison discussion: UltraSharpV2 and other upscalers",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1kz9q84/comparing_a_few_different_upscalers_in_2025/",
+      "date": "2025-05-30",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-path",
+      "label": "Community ComfyUI workflow model requirements",
+      "url": "https://github.com/Drm1986/Faithful-Remaster/blob/main/docs/COMFYUI_MODEL_REQUIREMENTS.md",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

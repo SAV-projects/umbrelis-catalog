@@ -1,0 +1,210 @@
+{
+  "models": [
+    "qwen3-tts-12hz-1.7b-base"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A reference-conditioned voice cloner: supply a transcript-matched clip, choose ICL or speaker-only conditioning deliberately, and audition outputs when identity or prosody matters.",
+  "describes": {
+    "qwen3-tts-12hz-1.7b-base": {
+      "name": "Qwen3-TTS-12Hz-1.7B-Base",
+      "released": "2026-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Qwen's SEED content-consistency test, the 12Hz 1.7B Base scores 0.77 Chinese and 1.24 English; both beat the team's 12Hz 0.6B and both 25Hz Base sizes on those language sets.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Qwen describes this Base model as a rapid clone from about three seconds of reference audio and lists ten supported languages; its role in the family is reference-audio cloning.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Base is not the voice-description or instruction-control variant: Qwen marks its instruction-control column blank, while VoiceDesign and CustomVoice document natural-language instructions.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In independent read, meeting, emotional and air-traffic-control comparisons, the 1.7B Base led on intelligibility and pitch register but lagged competing systems on prosody and per-speaker pitch.",
+      "source": "indep-condition",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "text": "Its ICL path is sensitive to reference-transcript errors: an independent stress test found that corrupting a word sharply increased hallucinations on short references.",
+      "source": "indep-condition",
+      "date": "2026-10-16",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat `text` as the line to speak; provide speaker identity through `ref_audio` and its spoken transcript, `ref_text`. This model's documented task is cloning from a reference.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a transcript that matches the reference speech; in ICL mode (`x_vector_only_mode=false`), the model conditions on the reference text and speech codes.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Verify short reference transcripts by ear before ICL: in an independent stress test, replacing one word yielded a 65% hallucination rate for three-word references, falling below 20% above eight words.",
+      "source": "indep-condition",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "text": "Use ICL (`x_vector_only_mode=false`) for a clean, verified transcript over ten words when timbre is the priority; use speaker-only mode (`true`) for short, noisy or untranscribed clips, or when timing matters. The comparison found closer ICL timbre and stronger X-Vector prosody.",
+      "source": "indep-condition",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "text": "If a roughly three-second clip does not hold the voice well, compare it with a five- or ten-second segment; the prompt study found longer prompts produced more speaker similarity in its tested set.",
+      "source": "indep-prompt",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "text": "When choosing a reference crop, trailing silence and higher transcript confidence were modest positive correlates of intelligibility for Qwen3-TTS 1.7B in the prompt study.",
+      "source": "indep-prompt",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "text": "When the target language is known, set `language` to it explicitly; the Base example uses `English`, and the model card lists ten supported languages.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For repeated lines with the same clone, create a `voice_clone_prompt` once and reuse it to avoid recomputing the reference features.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "With ICL (`x_vector_only_mode=false`), omitting `ref_text` raises an error. Speaker-only mode ignores the transcript and may reduce clone quality.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Several reports in an upstream issue describe occasional drift from the reference voice on 12Hz-1.7B-Base, including English, Spanish and German; the reports did not establish a shared cause, so check each generated result.",
+      "source": "gh-drift",
+      "date": "2026-09-07",
+      "kind": "community"
+    },
+    {
+      "text": "For the DarioFT ComfyUI extension, the guide flags generation loops when EOS is not emitted, especially with long references or outputs; lower `max_new_tokens` and shorten the reference if a run hangs.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "qwen-tts Python (Qwen3-TTS-12Hz-1.7B-Base)",
+      "values": {
+        "x_vector_only_mode": false
+      },
+      "note": "Selects ICL conditioning; provide `ref_text` for this mode.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "qwen-tts Python (Qwen3-TTS-12Hz-1.7B-Base)",
+      "values": {
+        "do_sample": true,
+        "temperature": 0.9,
+        "top_p": 1,
+        "top_k": 50,
+        "repetition_penalty": 1.05,
+        "subtalker.dosample": true,
+        "subtalker.temperature": 0.9,
+        "subtalker.top_p": 1,
+        "subtalker.top_k": 50,
+        "max_new_tokens": 8192
+      },
+      "note": "These are the bundled generation defaults for this checkpoint.",
+      "source": "hf-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (DarioFT/ComfyUI-Qwen3-TTS)",
+      "values": {
+        "max_new_tokens": 2048,
+        "ref_audio_max_seconds": 30
+      },
+      "note": "These are this extension's panel defaults; its guide recommends a one-to-ten-second reference clip and warns that long references or outputs can hang.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-repo",
+      "label": "Qwen developers' Qwen3-TTS repository guide and benchmark tables",
+      "url": "https://github.com/QwenLM/Qwen3-TTS/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Qwen3-TTS-12Hz-1.7B-Base model card",
+      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-config",
+      "label": "Bundled generation_config.json for Qwen3-TTS-12Hz-1.7B-Base",
+      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/blob/main/generation_config.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "indep-condition",
+      "label": "Independent evaluation of Qwen3-TTS conditioning and failure modes",
+      "url": "https://arxiv.org/abs/2610.23678",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "id": "indep-prompt",
+      "label": "Independent study of prompt selection for zero-shot TTS",
+      "url": "https://arxiv.org/abs/2610.40372",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "id": "comfyui-guide",
+      "label": "DarioFT ComfyUI-Qwen3-TTS node guide",
+      "url": "https://github.com/DarioFT/ComfyUI-Qwen3-TTS/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "gh-drift",
+      "label": "Qwen3-TTS GitHub issue with multiple Base voice-drift reports",
+      "url": "https://github.com/QwenLM/Qwen3-TTS/issues/80",
+      "date": "2026-09-07",
+      "kind": "community"
+    }
+  ]
+}

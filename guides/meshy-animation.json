@@ -1,0 +1,171 @@
+{
+  "models": [
+    "meshy-animation"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Meshy Text to Motion makes short standalone skeletal clips from action text; use it for humanoid actions missing from presets, then attach the clip to a biped rig if needed.",
+  "describes": {
+    "meshy-animation": {
+      "name": "Meshy Animation"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use Text to Motion when the humanoid action is missing from Meshy's preset library; Meshy's Animate guide positions it as the custom-motion path.",
+      "source": "animate-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a hands-on review, the author found cartwheels, wall climbing, forward rolls, big jumps in place, and a hands-behind-back stretch natural and visually appealing.",
+      "source": "motion-review",
+      "date": "2026-09-16",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "A hands-on review found combined choreography brittle: spin-jump plus sword swing lost the spin; jump plus sword swing lost the jump; picking up and throwing a grenade lost the throw.",
+      "source": "motion-review",
+      "date": "2026-09-16",
+      "kind": "independent"
+    },
+    {
+      "text": "For an action already in the preset library, Text to Motion costs more in the web app: adding a preset costs no credits, while Text to Motion consumes credits.",
+      "source": "animate-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For detailed cinematic work with facial expressions, Meshy directs users to Blender or Maya.",
+      "source": "animate-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Route requests in this order: use rigging's bundled walk/run clips, search the preset library for other known actions, and use Text to Motion only when no preset matches.",
+      "source": "agent-animation",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the motion itself in the prompt; Meshy's examples are 'a character waving' and 'a zombie shambling forward'.",
+      "source": "text-motion-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep to one main action per clip: a hands-on reviewer reported simple actions working but compound prompts losing requested beats.",
+      "source": "motion-review",
+      "date": "2026-09-16",
+      "kind": "independent"
+    },
+    {
+      "text": "Keep the prompt at or below 400 characters; longer prompts return HTTP 400.",
+      "source": "text-motion-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Text to Motion returns a standalone motion clip, not an animated character. To apply it, send its succeeded task ID as motion_task_id with the character's succeeded rig_task_id to the Animation API.",
+      "source": "animation-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Applying a generated clip requires a biped rig; the Animation API rejects quadruped rigs. Apply it within the Text to Motion task's 3-day asset retention window.",
+      "source": "animation-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A successful retarget using motion_task_id may be GLB-only; do not assume animation_fbx_url will be populated.",
+      "source": "animation-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "While an API task is PENDING or IN_PROGRESS, result fields are empty. Read status and progress first; after SUCCEEDED, inspect motion_format, duration_ms, mode, and motion_url.",
+      "source": "text-motion-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Text to Motion tasks created through the API do not appear in the web app's My Assets; use the API task list to recover a lost task ID.",
+      "source": "text-motion-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Content moderation can reject a prompt with HTTP 403; change the prompt before retrying.",
+      "source": "text-motion-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meshy Text to Motion API",
+      "values": {
+        "mode": "prime",
+        "duration": "2–10 seconds, 0.5-second increments"
+      },
+      "note": "Prime is the default higher-quality mode and returns an FBX clip; duration is required.",
+      "source": "text-motion-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy Text to Motion API",
+      "values": {
+        "mode": "swift",
+        "duration": "2–10 seconds, 0.5-second increments"
+      },
+      "note": "Swift is faster and cheaper and returns a BVH clip; it costs 3 credits versus 10 for prime.",
+      "source": "text-motion-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "text-motion-api",
+      "label": "Meshy Text to Motion API reference",
+      "url": "https://docs.meshy.ai/en/api/text-to-motion",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "animation-api",
+      "label": "Meshy Animation API reference",
+      "url": "https://docs.meshy.ai/en/api/animation",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "animate-guide",
+      "label": "Meshy web app Animate guide",
+      "url": "https://docs.meshy.ai/en/webapp/guides/animate",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "agent-animation",
+      "label": "Meshy 3D Agent animation workflow repository guide",
+      "url": "https://github.com/meshy-dev/meshy-3d-agent/blob/main/skills/meshy-3d-generation/references/animation.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "motion-review",
+      "label": "Hands-on review of Meshy text-to-motion results",
+      "url": "https://note.com/miya19/n/n3f9ecbcf2c65?hl=en",
+      "date": "2026-09-16",
+      "kind": "independent"
+    }
+  ]
+}

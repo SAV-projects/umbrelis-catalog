@@ -1,0 +1,198 @@
+{
+  "models": [
+    "lalal-andromeda-v6"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "LALAL.AI's hosted Andromeda v6 separates vocals, instrumentals, drums, bass, piano and combined guitars; choose the target, preview it, and pin v6 in API runs.",
+  "describes": {
+    "lalal-andromeda-v6": {
+      "name": "LALAL.AI Andromeda v6"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against Perseus, LALAL.AI reports up to 40% faster processing and up to 10% better SDR on its benchmark datasets.",
+      "source": "vendor_guide",
+      "date": "2026-05-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "For drums versus Perseus, it retains more original drum content, reduces bass and other-instrument bleed, and keeps separation more consistent across the track.",
+      "source": "vendor_drums_bass",
+      "date": "2026-03-24",
+      "kind": "vendor"
+    },
+    {
+      "text": "For bass versus Perseus, it captures a broader frequency range and preserves harmonics, finger noise, synth texture and pick attack for a fuller stem.",
+      "source": "vendor_drums_bass",
+      "date": "2026-03-24",
+      "kind": "vendor"
+    },
+    {
+      "text": "For dense piano, its Andromeda rebuild holds passages together with less surrounding-instrument bleed than the previous Perseus model.",
+      "source": "vendor_guitars_piano",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "The combined Guitars target avoids acoustic/electric classification splits; LALAL.AI reports roughly 20% fewer failures where guitar parts are split or lost in representative test material.",
+      "source": "vendor_guitars_piano",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent comparative guide ranks LALAL.AI as its best browser option for most users, citing listening comparisons; it identifies Andromeda as the current web model.",
+      "source": "independent_review",
+      "date": "2026-10-17",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On noisy vintage recordings, an older splitter can occasionally work better; the API guide says to try another model if the result is not good enough.",
+      "source": "vendor_api_docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The combined Guitars output does not keep acoustic and electric parts apart; use the retained type-specific stems when that distinction matters.",
+      "source": "vendor_guitars_piano",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "The review says the available LALAL.AI commercial-service SDR entry is for Phoenix, so it does not measure current Andromeda.",
+      "source": "independent_review",
+      "date": "2026-10-17",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose the target in the stem menu, such as Vocal & Instrumental or Voice & Noise, then upload the source audio or video.",
+      "source": "vendor_guide",
+      "date": "2026-05-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose Guitars when all guitar parts can stay together; choose Acoustic Guitar or Electric Guitar when you need one type or need the types kept separate.",
+      "source": "vendor_guitars_piano",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "Preview the target stem and listen before processing the full file; adjust settings at preview if needed.",
+      "source": "vendor_guide",
+      "date": "2026-05-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "If available, try a high-quality WAV or FLAC source; the comparative review says separation quality varies by track and recommends starting with a high-quality file.",
+      "source": "independent_review",
+      "date": "2026-10-17",
+      "kind": "independent"
+    },
+    {
+      "text": "For noisy or vintage material, compare an older splitter on the same input when the Andromeda preview underperforms.",
+      "source": "vendor_api_docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Andromeda runs on LALAL.AI servers and needs a connection; the VST uses local Lyra, so check Cloud mode when the exact v6 model matters.",
+      "source": "vendor_guitars_piano",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "Andromeda replaces Clear Cut and Deep Extraction with one unified network; those older modes are not separate v6 detail-versus-bleed settings.",
+      "source": "vendor_guide",
+      "date": "2026-05-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API docs say splitter=auto is accepted even though the SplitterType enum omits it; pin splitter=andromeda when a run must stay on v6.",
+      "source": "vendor_api_docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "LALAL.AI API v1",
+      "values": {
+        "splitter": "andromeda"
+      },
+      "note": "Pin v6 for repeatable Andromeda runs; auto selects the newest model available for the selected stem.",
+      "source": "vendor_api_examples",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "LALAL.AI web Stem Splitter (Piano)",
+      "values": {
+        "Neural network": "v6 Andromeda"
+      },
+      "note": "The upload settings let you compare Piano against v4 Orion or v5 Perseus by changing Neural network.",
+      "source": "vendor_guitars_piano",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "engine": "LALAL.AI web Stem Splitter (guitar)",
+      "values": {
+        "stem": "Guitars"
+      },
+      "note": "Select the combined Andromeda guitar stem when all guitar parts can be in one output.",
+      "source": "vendor_guitars_piano",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor_guide",
+      "label": "LALAL.AI Andromeda developer guide",
+      "url": "https://www.lalal.ai/blog/andromeda-audio-transformer-neural-network/",
+      "date": "2026-05-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor_drums_bass",
+      "label": "LALAL.AI Andromeda Drums and Bass update",
+      "url": "https://www.lalal.ai/blog/lalalai-andromeda-supports-drums-and-bass/",
+      "date": "2026-03-24",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor_guitars_piano",
+      "label": "LALAL.AI Andromeda Guitars and Piano update",
+      "url": "https://www.lalal.ai/blog/andromeda-supports-guitars-updates-piano/",
+      "date": "2026-08-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor_api_docs",
+      "label": "LALAL.AI Public API v1 documentation",
+      "url": "https://www.lalal.ai/api/v1/docs/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor_api_examples",
+      "label": "LALAL.AI official API v1 Python examples",
+      "url": "https://github.com/OmniSaleGmbH/lalalai/tree/master/api-v1/python",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent_review",
+      "label": "The AI Rankings stem separator comparison",
+      "url": "https://theairankings.com/best-ai-vocal-removers/",
+      "date": "2026-10-17",
+      "kind": "independent"
+    }
+  ]
+}

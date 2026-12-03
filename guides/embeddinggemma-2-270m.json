@@ -1,0 +1,265 @@
+{
+  "models": [
+    "embeddinggemma-2-270m"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use the 270M text/code encoder for retrieval with task-matched prefixes; read its output as vectors for ranking, not generated panel answers.",
+  "describes": {
+    "embeddinggemma-2-270m": {
+      "name": "EmbeddingGemma 2 270M",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Google's MTEB tables, it improves code NDCG@10 over EmbeddingGemma 1 (78.68 vs 68.76) while keeping multilingual text nearly flat (61.36 vs 61.15); the code lift is the clearest comparative win.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "At 256 dimensions, it keeps most measured text/code quality: MTEB multilingual is 60.41 vs 61.36 and code is 76.18 vs 78.68, with one-third the vector storage of 768 dimensions.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 270M text/code setup shares a 768-dimensional space with the larger model's vision and audio encoders, so its text vectors can be compared directly with vectors from those modalities when the larger setup is used.",
+      "source": "google-guide",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "text": "Text and code inputs support up to an 8,192-token context window.",
+      "source": "google-guide",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It produces embeddings rather than user-facing text, so it cannot write an answer for a chat panel by itself.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On one 3,018-query, 15-language personal-notes benchmark, base EmbeddingGemma 2 reached 63.0% R@1 vs the app builder's fine-tuned EmbeddingGemma 1 at 67.9%; its best fine-tuned v2 reached 66.6%. This result is specific to that task.",
+      "source": "reteum-bench",
+      "date": "2026-10-11",
+      "kind": "independent"
+    },
+    {
+      "text": "On one English local-history set of 68 verbatim factual queries, top-8 recall was 45/68 for EmbeddingGemma 2, 44/68 for Nomic, and 58/68 for BM25; the benchmark's pre-set 10-point gate found no material gain over Nomic.",
+      "source": "strata-bench",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "text": "Support for 100+ languages does not mean equal performance: Google notes that quality may vary by language and that ambiguity or figurative language can be difficult.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use the short task instruction that matches the text job; Google says omitting the recommended prefix still works but reduces embedding precision.",
+      "source": "google-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For web or document retrieval, encode each query with `SearchQuery` (`task: search result | query: ...`) and each corpus passage with `Document`.",
+      "source": "hf-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a titled passage, format the text as `title: {title} | text: {content}`; `Document` supplies `title: none`, so add a known title manually.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For code search, use `CodeRetrieval` on the natural-language query and format indexed snippets as `title: {filename} | text: {code}`.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For question answering, use `QuestionAnswering` on the question; for fact checking, use `FactChecking` on the claim, with evidence formatted as titled document text.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For classification, clustering, or sentence similarity, use the matching symmetric prompt on every input being compared.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use `Classification` for standard labels such as positive/neutral/negative; use `Clustering` on both items and candidate labels for custom categories.",
+      "source": "google-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not use `float16`: the activation range can produce NaNs or silently degraded embeddings. Use bfloat16 where supported, otherwise float32.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Sentence Transformers config has no default prompt; a plain `encode()` call adds none. Set `prompt_name` explicitly for text tasks.",
+      "source": "hf-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "After manually truncating vectors for Matryoshka dimensions, L2-normalize them for cosine scoring and keep query and corpus dimensions identical; skipping normalization silently degrades ranking.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Text and code inputs are limited to 8,192 tokens; do not treat this as an unlimited whole-document context.",
+      "source": "google-guide",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "version": ">=6.1.0"
+      },
+      "note": "Use the version required by the model's Sentence Transformers configuration.",
+      "source": "hf-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "query.prompt_name": "SearchQuery",
+        "document.prompt_name": "Document"
+      },
+      "note": "Use for asymmetric web/document search; include known titles manually in the document text.",
+      "source": "google-guide",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "config_kwargs.vision_config": "None",
+        "config_kwargs.audio_config": "None"
+      },
+      "note": "Load the 270M text/code setup when the index contains no images or audio.",
+      "source": "google-guide",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "model_kwargs.torch_dtype": "bfloat16"
+      },
+      "note": "Use on hardware with native bfloat16 support to reduce memory use.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "model_kwargs.torch_dtype": "float32"
+      },
+      "note": "Use on most CPUs or hardware without native bfloat16 support.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "truncate_dim": 768
+      },
+      "note": "Keep the full native vector when retrieval quality matters more than storage.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "truncate_dim": 256,
+        "normalize_embeddings": true
+      },
+      "note": "A 3x vector-storage reduction with most measured text/code quality; normalize after truncation and validate on your queries.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "truncate_dim": 128,
+        "normalize_embeddings": true
+      },
+      "note": "A 6x storage reduction suited to text-only indexes; expect lower code retrieval scores and validate before use.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "google-guide",
+      "label": "Google Developers Blog: EmbeddingGemma 2 developer guide",
+      "url": "https://developers.googleblog.com/en/embeddinggemma-2-the-developer-guide/",
+      "date": "2026-10-06",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-repo",
+      "label": "Google Gemma docs repository: Sentence Transformers inference guide",
+      "url": "https://github.com/google-gemma/docs/blob/main/docs/models/embeddinggemma/inference.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model",
+      "label": "Google's EmbeddingGemma 2 model card on Hugging Face",
+      "url": "https://huggingface.co/google/embeddinggemma-2",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-config",
+      "label": "Google's Sentence Transformers configuration on Hugging Face",
+      "url": "https://huggingface.co/google/embeddinggemma-2/blob/main/config_sentence_transformers.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "reteum-bench",
+      "label": "Reteum on-device AI search benchmark",
+      "url": "https://reteum.com/on-device-ai-benchmark",
+      "date": "2026-10-11",
+      "kind": "independent"
+    },
+    {
+      "id": "strata-bench",
+      "label": "Strata Signal: release-day EmbeddingGemma 2 retrieval benchmark",
+      "url": "https://research.strata2signal.com/embeddinggemma-2-on-release-day/index.html",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ]
+}

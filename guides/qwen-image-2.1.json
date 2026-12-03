@@ -1,0 +1,215 @@
+{
+  "models": [
+    "qwen-image-2.1"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Qwen presents 2.1 as a unified generator/editor with a 7B visual-generation component, native transparency, and up to 10 references.",
+  "describes": {
+    "qwen-image-2.1": {
+      "name": "Qwen-Image-2.1",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "An edit that keeps a subject: a hat added to a real dog photo with face, coat and background intact, 16 s with the model loaded.",
+      "source": "machine",
+      "date": "2026-11-08",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "A painted restyle of a subject, when the instruction names style, tool, refusal and backdrop (traditional oil on canvas; palette-knife edges; rather than smooth blending; a plain warm greige backdrop).",
+      "source": "pet",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Qwen reports stronger preservation of portrait identity and product text, textures, and shape than its prior model; use it for edits where identity or product details must persist.",
+      "source": "qwen-blog",
+      "date": "2026-09-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "On one 1024² white-bottle label task, Qwen scored 100% character accuracy (3/3 lines) versus SenseNova-U1.5 66.7% and FLUX.2-klein-KV 72.1%; a relative strength for short product labels in this spot check.",
+      "source": "ind-bench",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Removing what the subject rests on: told twice by name it kept the couch a head lay on. Cut and composite instead of fighting it.",
+      "source": "pet",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "A shaggy coat in paint: more adjectives did not help; naming the marks the coat must show did (separate loaded brushstrokes, no individual hairs).",
+      "source": "pet",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "On one Chinese health-app mockup, Qwen hit 5/12 requested text lines at 1024² versus SenseNova-U1.5 12/12; Qwen rose to 11/12 at native 2048². For precise Chinese UI, prefer SenseNova at 1K or Qwen at 2K in this spot check.",
+      "source": "ind-bench",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Close with what must not change: Keep the dog's face, markings, teeth and expression exactly as they are.",
+      "source": "pet",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "When an edit misses, rewrite the instruction rather than changing engine, and try several seeds: the verdict on realism moves with the seed.",
+      "source": "lanes",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "For short requests, use the official task-matched prompt rewriter to expand text-to-image or edit instructions into detailed descriptions; in edit mode, it can return a cue to follow an input image's aspect ratio.",
+      "source": "qwen-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI's edit template, image_1 is the image being edited and image_2 through image_10 are references; mention the matching <imageN> in the prompt to identify which reference supplies each asset.",
+      "source": "comfy-edit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For transparent output, use the model card's explicit wrapper: 'This is an RGBA image with transparency. [subject]. The image has alpha channel and the background is transparent.' Save as PNG to keep alpha.",
+      "source": "qwen-card",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "ComfyUI's bundled template sets CFG=1 and says the negative prompt is unused at that value; a filled negative_prompt will not act as a restriction until CFG is raised, as the workflow note directs.",
+      "source": "comfy-t2i",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Across Qwen's GitHub issue and Hugging Face discussion, multiple users reproduced copying, saturation, or noise when they reused the seed that created a reference image during its edit; change the edit seed.",
+      "source": "seed-reports",
+      "date": "2026-10-13",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "cfg": 1,
+        "megapixels": 1
+      },
+      "note": "cfg 2.5 is visibly crunchy and 4 is wrecked. At 2.5 megapixels the same prompt and seed returned a different dog; upscale after the edit.",
+      "source": "lanes",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "steps": 25,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "resolution": "1024x1024"
+      },
+      "note": "The Comfy-Org text-to-image and edit templates start at these values. Editing follows image_1 unless custom size is enabled; the templates note that Qwen's original pipeline uses about 40–50 Euler steps.",
+      "source": "comfy-t2i",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Diffusers (original QwenImage21Pipeline)",
+      "values": {
+        "steps": 40,
+        "resolution": "2048x2048 default"
+      },
+      "note": "Qwen's default table for the original checkpoint; Turbo has a separate saved 8-step schedule.",
+      "source": "qwen-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "machine",
+      "label": "Installed and verified models (Kuleshov)",
+      "held": "Kuleshov docs/MACHINE.md",
+      "date": "2026-11-08",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "pet",
+      "label": "Pet portraits lane (Kuleshov)",
+      "held": "Kuleshov docs/PET_PORTRAITS.md",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "lanes",
+      "label": "Tool lanes (Kuleshov)",
+      "held": "Kuleshov docs/LANES.md",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "qwen-blog",
+      "label": "Qwen-Image-2.1 release guide",
+      "url": "https://qwen.ai/blog?id=qwen-image-2.1",
+      "date": "2026-09-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-repo",
+      "label": "QwenLM model repository and inference guide (read 2026-11-09)",
+      "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-card",
+      "label": "Hugging Face model card for Qwen-Image-2.1",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "date": "2026-09-30",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-t2i",
+      "label": "Comfy-Org Qwen-Image-2.1 text-to-image workflow template (read 2026-11-09)",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_qwen_image_2_1_t2i.json",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-edit",
+      "label": "Comfy-Org Qwen-Image-2.1 image-edit workflow template (read 2026-11-09)",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_qwen_image_2_1_image_edit.json",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ind-bench",
+      "label": "Independent three-model benchmark and vertical task spot checks (read 2026-11-09)",
+      "url": "https://github.com/wangsheng1991/qwen-image-2.1-bench/blob/main/README.en.md",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "id": "seed-reports",
+      "label": "Repeated same-seed edit reports: Qwen GitHub issue #9 and Hugging Face discussion #61",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1/discussions/61",
+      "date": "2026-10-13",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "models": [
+    "qwen3.5-0.8b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A compact vision-language model for direct image questions; use its non-thinking vision defaults and watch thinking runs for loops.",
+  "describes": {
+    "qwen3.5-0.8b": {
+      "name": "Qwen3.5 0.8B",
+      "released": "2026-03"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In the vendor's vision table, Qwen3.5-0.8B scores 53.1 on HallusionBench in thinking mode, close to Qwen3-VL-2B at 54.9; its non-thinking score is 46.7.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It trails Qwen3.5-2B on vendor vision benchmarks including MMBench EN (69.9/68.0 vs 83.3/81.3) and MathVista mini (62.2/58.6 vs 76.7/73.9); paired scores are thinking/non-thinking.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Community OCR reports describe repetition on the 0.8B: passport MRZ chevrons repeated endlessly, and a separate table test expanded blank rows into a loop; the same poster said 2B avoided the MRZ case.",
+      "source": "reddit-ocr",
+      "date": "2026-03-02",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put the image and a plain-text question in the same user message; the Transformers example uses an image item plus 'What animal is on the candy?'.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a caption, ask directly for the output length: the serving example says 'Describe this image in one sentence.'.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use non-thinking mode for routine image questions; the model card says this 0.8B defaults to non-thinking mode.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "To request thinking, set enable_thinking through the API or chat template; /think and /nothink are unsupported soft switches.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "With thinking enabled, Qwen3.5-0.8B is more prone than other Qwen3.5 models to loops that can prevent generation from terminating, even with the recommended sampling values.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "If thinking output starts looping, stream when supported so it can be spotted and interrupted; the vendor also recommends tuning sampling for the use case.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "The listed native context is 262,144 tokens; the vendor says to reduce the configured context if serving runs out of memory.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "vLLM/SGLang OpenAI-compatible API",
+      "values": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1
+      },
+      "note": "Vendor recommendation for non-thinking vision-language tasks; support for sampling parameters varies by framework.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM/SGLang OpenAI-compatible API",
+      "values": {
+        "enable_thinking": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1
+      },
+      "note": "Vendor recommendation for thinking-mode vision or precise coding; this model can loop, so stream output when supported and tune for the task.",
+      "source": "qwen-card",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-card",
+      "label": "Qwen's official Qwen3.5-0.8B model card and repository",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "date": "2026-03-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-ocr",
+      "label": "r/LocalLLaMA discussion reporting OCR repetition with Qwen3.5-0.8B",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1rivzcl/qwen_35_2b_is_an_ocr_beast/",
+      "date": "2026-03-02",
+      "kind": "community"
+    }
+  ]
+}

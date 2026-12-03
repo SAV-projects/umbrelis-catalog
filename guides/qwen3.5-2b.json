@@ -1,0 +1,286 @@
+{
+  "models": [
+    "qwen3.5-2b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Choose mode, output format and tools explicitly; supervise long thinking runs and check visual text for repeated symbols.",
+  "describes": {
+    "qwen3.5-2b": {
+      "name": "Qwen3.5 2B",
+      "released": "2026-03"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Qwen's vision-language table, Qwen3.5-2B scores above Qwen3-VL-2B on OCRBench (84.5/85.4 vs 79.2) and MMLongBench-Doc (45.4/38.8 vs 33.8), marking a relative strength in OCR and document reading.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On shared thinking-mode rows in Qwen's text table, 2B beats 0.8B on MMLU-Pro (66.5 vs 42.3) and IFEval (78.6 vs 44.0), making it the stronger choice when the smallest size falls short.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Qwen's general-agent benchmarks, 2B beats 0.8B on BFCL-V4 (43.6 vs 25.3) and TAU2-Bench (48.8 vs 11.6), a relative strength for bounded tool tasks.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against the Qwen3-4B-2507 reference in its table, Qwen3.5-2B scores 22.9/19.6 vs 57.5/69.6 on the two HMMT sets; it is a weaker pick for competition-level math.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Though its native window is 262,144 tokens, 2B trails Qwen3-4B-2507 on AA-LCR (25.6 vs 32.0) and LongBench v2 (38.7 vs 42.8); context capacity does not guarantee retrieval quality.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "r/LocalLLaMA reports on agent use are mixed: some users found 2B workable for file navigation, summaries and small edits, while others found tool use unreliable and preferred 4B. Keep autonomous jobs short and check tool results.",
+      "source": "reddit-agentic",
+      "date": "2026-03-04",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Qwen3.5-2B defaults to non-thinking; to request thinking, set enable_thinking=true through the API or template settings. The /think and /nothink switches are unsupported.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image questions, attach the image and put the direct question in the same user message; Qwen's usage example supplies both together.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For math, ask it to reason step by step and put the final answer in \\boxed{}.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multiple-choice tasks, request a structured answer field containing only the choice letter, e.g. {\"answer\":\"C\"}.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For tool tasks, expose actual tools through the API or agent framework; the chat template instructs the model to use its named function format and include required parameters.",
+      "source": "qwen35-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In multi-turn history, retain only prior final answers; omit the model's thinking content.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Qwen says the 2B enters thinking loops more readily than other Qwen3.5 sizes under its recommended thinking settings and may not terminate; use streaming so you can spot and stop a runaway response.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Qwen says presence_penalty values from 0 to 2 can reduce repetition in supported frameworks, but higher values may cause language mixing and slightly lower performance; monitor output when raising it.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official chat template rejects image or video content in a system message; attach visual input in a user message instead.",
+      "source": "qwen35-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The native context limit is 262,144 tokens, but the card says to reduce the configured window if memory runs out.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Qwen's serving instructions require main-branch SGLang and vLLM for Qwen3.5; check the model-specific engine recipe before troubleshooting prompt behavior.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "r/LocalLLaMA reports on visual repetition are mixed: some users found 2B OCR stable, while others reported repeated table rows or thinking loops. Review extracted text for repeated symbols before passing it downstream.",
+      "source": "reddit-ocr",
+      "date": "2026-03-02",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "enable_thinking": false,
+        "temperature": 1,
+        "top_p": 1,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 2,
+        "repetition_penalty": 1
+      },
+      "note": "Recommended for non-thinking text tasks, where the engine exposes these controls.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "enable_thinking": false,
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1
+      },
+      "note": "Recommended for non-thinking vision-language tasks, where the engine exposes these controls.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "enable_thinking": true,
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1
+      },
+      "note": "Recommended for thinking-mode text tasks, where the engine exposes these controls.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "enable_thinking": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1
+      },
+      "note": "Recommended for thinking-mode vision-language or precise coding tasks, where the engine exposes these controls.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "max_tokens": 32768
+      },
+      "note": "Qwen recommends this output length for most queries; map it to the engine's output-token limit.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "max_tokens": 81920
+      },
+      "note": "Qwen recommends this for benchmarking highly complex math or programming-competition problems.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "enable-auto-tool-choice": true,
+        "tool-call-parser": "qwen3_coder"
+      },
+      "note": "Qwen's vLLM serving example uses these settings for tool calls.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SGLang",
+      "values": {
+        "tool-call-parser": "qwen3_coder"
+      },
+      "note": "Qwen's SGLang serving example uses this parser for tool calls.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "max-model-len": 262144
+      },
+      "note": "Qwen's serving example sets this native context limit; reduce it if the engine runs out of memory.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SGLang",
+      "values": {
+        "context-length": 262144
+      },
+      "note": "Qwen's serving example sets this native context limit; reduce it if the engine runs out of memory.",
+      "source": "qwen35-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen35-card",
+      "label": "Qwen3.5-2B official Hugging Face model card and best-practices guide",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen35-template",
+      "label": "Qwen3.5-2B official tokenizer config and chat template",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B/blob/main/tokenizer_config.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-agentic",
+      "label": "r/LocalLLaMA discussion of Qwen3.5-2B agentic coding reports",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1rkwarl/qwen35_2b_agentic_coding_without_loops/",
+      "date": "2026-03-04",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-ocr",
+      "label": "r/LocalLLaMA discussion of Qwen3.5-2B OCR and repetition reports",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1rivzcl/qwen_35_2b_is_an_ocr_beast/",
+      "date": "2026-03-02",
+      "kind": "community"
+    }
+  ]
+}

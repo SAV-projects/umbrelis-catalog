@@ -1,0 +1,306 @@
+{
+  "models": [
+    "wan-animate-2-14b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use a reference still for character identity, a driving video for motion, and separate appearance/background text from motion text; keep settings tied to the chosen engine and checkpoint.",
+  "describes": {
+    "wan-animate-2-14b": {
+      "name": "Wan Animate 2 14B",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with skeleton or compressed-motion pipelines, the authors say direct conditioning on the driving video avoids intermediate motion-extractor losses and improves motion fidelity and identity preservation.",
+      "source": "wan-paper",
+      "date": "2026-08-08",
+      "kind": "vendor"
+    },
+    {
+      "text": "A practitioner review judged hand and face detail and preservation of the target character's shape visibly better than Wan Animate 1, while noting the paper has no standard benchmark scores.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    },
+    {
+      "text": "The ComfyUI workflow template advertises text-controlled output camera perspective decoupled from the driving video.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "This animates a reference character into a prompt-described scene; it does not replace a person inside the driving video while keeping that video's original background and lighting.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    },
+    {
+      "text": "The reviewer reports that long chained clips can accumulate errors and drift from the reference character.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    },
+    {
+      "text": "Because the model reads the driver's actual video, the driver's face, clothes, or skin can leak into the generated character, according to the review.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    },
+    {
+      "text": "The official repository says its default configuration targets 720p on 8 A800 GPUs; its 2 A800 test is for 480p generation.",
+      "source": "wan-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Pair a reference image, which supplies the character identity, with a driving video, which supplies the motion.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match framing between the image and driver; the ComfyUI guide flags close-up versus full-body mismatch as a leading cause of poor results.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official caption recipe uses Chinese and asks for objective visible character appearance followed by background; omit movement, subjective judgments, and inferred emotions.",
+      "source": "wan-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the ComfyUI template, put character appearance and background in `text_1`, and describe the motion visible in the driver in `text_2` (the pose prompt).",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the intended background explicitly: the ComfyUI guide says the generated background follows the prompt rather than the reference image or driving video.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "If `positive_pose` is unconnected in the built-in node, it defaults to the main `positive` conditioning; connect a separate motion prompt when using split appearance and motion text.",
+      "source": "comfy-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the pose video has fewer frames than the requested length, the built-in node repeats its last frame to fill the gap.",
+      "source": "comfy-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The starter cache device is set to GPU; the template note recommends CPU to avoid VRAM spikes.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A review found a release gap: ComfyUI documentation advertises text camera control, but the reviewer reports the viewpoint add-on is absent from downloadable weights; verify the installed workflow and checkpoint before relying on angle prompts.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    },
+    {
+      "text": "The template samples driver frames 1:1 without fps resampling; if motion looks too slow, its note recommends resampling the input to about 16–24 fps.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The template generates 81-frame segments and requires manual chaining for longer clips; if a one-frame seam hiccup appears, it suggests dropping the next segment's first frame.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent review reports that transparent PNG references become black because alpha is discarded; flatten transparency before input if the background matters.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    },
+    {
+      "text": "The review reports that mismatched source and output shapes can add black padding that is trimmed later, wasting generated pixels and compute.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    },
+    {
+      "text": "The review reports that the first run may spend minutes compiling attention for the chosen video dimensions, and changing resolution triggers another compile.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    },
+    {
+      "text": "The review says the script copies driving-video audio only when ffmpeg is installed; without it, audio is silently skipped.",
+      "source": "cloney-review",
+      "date": "2026-10-19",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Wan-Animate-2 CLI (Base YAML profile)",
+      "values": {
+        "sample_steps": 20,
+        "sample_guide_scale": 0,
+        "sample_fps": 16,
+        "sample_shift": 5,
+        "width": 640,
+        "height": 800,
+        "frame_num": 37,
+        "flow_solver": "euler"
+      },
+      "note": "Literal values in the repository's checked-in Base YAML profile.",
+      "source": "wan-yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Wan-Animate-2 CLI (Distillation example)",
+      "values": {
+        "step": 10,
+        "sample_guide_scale": 1
+      },
+      "note": "The model card's Distillation CLI example explicitly supplies these overrides.",
+      "source": "wan-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Diffusers (Wan-Animate-2 Base)",
+      "values": {
+        "num_inference_steps": 40,
+        "width": 640,
+        "height": 800,
+        "fps": 24
+      },
+      "note": "Base Diffusers example; fps is passed when exporting the generated frames to video.",
+      "source": "wan-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Diffusers (Wan-Animate-2 Distillation)",
+      "values": {
+        "num_inference_steps": 10,
+        "guidance_scale": 1,
+        "flow_solver": "euler",
+        "fps": 24
+      },
+      "note": "The model card labels guidance scale 1.0 as no classifier-free guidance.",
+      "source": "wan-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (WanAnimate2ToVideo node defaults)",
+      "values": {
+        "width": 832,
+        "height": 480,
+        "length": 81,
+        "pose_strength": 1,
+        "reference_image_strength": 1,
+        "pose_start_percent": 0,
+        "pose_end_percent": 1
+      },
+      "note": "Node defaults; width and height advance in steps of 16, and length in steps of 4.",
+      "source": "comfy-node",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (official INT8 starter workflow)",
+      "values": {
+        "steps": 6,
+        "cfg": 1,
+        "sampler": "lcm",
+        "scheduler": "simple",
+        "shift": 5,
+        "width": 832,
+        "height": 480,
+        "length": 81,
+        "model": "wan_animate_2_int8_convrot.safetensors",
+        "lora": "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "lora_strength": 1
+      },
+      "note": "The official starter workflow pairs this sampler schedule with the listed INT8 checkpoint and LightX2V LoRA.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (WanAnimate2Cache)",
+      "values": {
+        "device": "cpu"
+      },
+      "note": "The template recommends CPU for this cache to avoid VRAM spikes.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "wan-readme",
+      "label": "Wan-Animate-2 official repository README and inference guide",
+      "url": "https://github.com/Wan-Video/Wan-Animate-2/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "wan-card",
+      "label": "Wan-AI Hugging Face model card and inference examples",
+      "url": "https://huggingface.co/Wan-AI/Wan2.2-Animate-2-14B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "wan-paper",
+      "label": "Wan-Animate-2 authors' paper",
+      "url": "https://arxiv.org/abs/2608.06009",
+      "date": "2026-08-08",
+      "kind": "vendor"
+    },
+    {
+      "id": "wan-yaml",
+      "label": "Wan-Animate-2 repository Base CLI YAML",
+      "url": "https://github.com/Wan-Video/Wan-Animate-2/blob/main/infer/wan_animate_2.yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-template",
+      "label": "ComfyUI official Wan Animate 2 workflow template",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan_animate2.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-node",
+      "label": "ComfyUI WanAnimate2ToVideo built-in node documentation",
+      "url": "https://github.com/Comfy-Org/docs/blob/main/built-in-nodes/WanAnimate2ToVideo.mdx",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cloney-review",
+      "label": "Independent Wan Animate 2 implementation review",
+      "url": "https://cloney.app/blog/wan-animate-2",
+      "date": "2026-10-19",
+      "kind": "independent"
+    }
+  ]
+}

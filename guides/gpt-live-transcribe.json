@@ -1,0 +1,227 @@
+{
+  "models": [
+    "gpt-live-transcribe"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Low-latency Realtime speech-to-text for live audio; send concise recording context, expected terms, and language hints, then reconcile provisional deltas with the final transcript for each audio item.",
+  "describes": {
+    "gpt-live-transcribe": {
+      "name": "GPT Live Transcribe"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use it for microphone, call, or other live audio when a panel needs transcript deltas as speech arrives; the final transcript is emitted when the application commits that audio turn.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with gpt-transcribe, this is the recommended path for continuously arriving live audio; gpt-transcribe is for recorded files or turns that should start transcribing only after commit.",
+      "source": "transcription-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI reports lower transcription error than gpt-realtime-whisper on its 22-language Common Voice test (19.70% vs 20.33%) and nine-language Real-World Audio Recording test (9.60% vs 11.65%).",
+      "source": "openai-announcement",
+      "date": "2026-07-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI reports that adding free-form recording context raised semantic accuracy on its Context Aware ASR benchmark from 38.5% to 44.6%.",
+      "source": "openai-announcement",
+      "date": "2026-07-29",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It does not return word-level timestamps, speaker labels, or transcription-confidence scores; the guide directs apps needing timestamps or speaker labels to a compatible file model or an application-level fallback.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Unlike gpt-transcribe, it does not return detected-language predictions; use gpt-transcribe when that metadata is required.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Function calling and structured outputs are listed as unsupported, so do not use it when the interface requires either capability.",
+      "source": "model-page",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On SquadStack's 863-call Hindi-English 8 kHz telesales benchmark, it scored 12.30% semantic WER (8th of 11) and had the slowest reported P80 final-transcript latency (830.8 ms) among ten systems; the card cautions against ranking systems on WER gaps under about one point alone.",
+      "source": "squadstack-benchmark",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use prompt for concise context about the recording or its setting, and keep that context relevant to what may be spoken; do not restate the transcription task.",
+      "source": "transcription-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use keywords for product names, acronyms, and other literal terms that may appear in the audio.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat keywords as recognition hints, not required output; the transcript should contain a hinted term only when it is present in the audio.",
+      "source": "transcription-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set languages to the expected input languages when audio may switch languages; use the plural languages field for this model.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use supported language codes: ISO 639-1, selected ISO 639-3 codes, or regional Chinese codes such as zh-cn; test each target language with representative audio.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not configure server_vad or semantic_vad: this model requires turn_detection omitted or null. Use client-side VAD and send input_audio_buffer.commit at each speech-turn end to receive its final transcript.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use languages rather than the singular language field, and never send both. The API rejects unsupported or incorrectly formatted language codes.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API rejects a session update if a keyword contains <, >, carriage return, or line feed, or if prompt exceeds the model's length limit; keep each keyword on one line and the context concise.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Deltas can be revised by later text, and completion events from different turns are not guaranteed to arrive in order; reconcile partial and final text by item_id instead of assuming append-only, arrival-order output.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The generated OpenAI Python SDK type documents delay as supported only with gpt-realtime-whisper; verify the installed SDK's support before relying on delay with gpt-live-transcribe.",
+      "source": "python-sdk",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "audio.input.transcription.model": "gpt-live-transcribe",
+        "audio.input.transcription.delay": "low"
+      },
+      "note": "The guide recommends low for low-latency live captions. Higher delay gives more audio context and can improve word error rate; exact milliseconds vary, so benchmark with representative audio.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "audio.input.transcription.prompt": "A customer support call about a premium plan and account AC-42."
+      },
+      "note": "Example value from the guide; replace it with brief recording context relevant to the speech.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "audio.input.transcription.keywords": "premium plan; AC-42; billing"
+      },
+      "note": "Example literal keyword list represented as one string; keywords guide recognition but do not force words into the transcript.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "audio.input.transcription.languages": "en, fr"
+      },
+      "note": "Example expected-language list represented as one string; the API field is a list and accepts supported language-code formats only.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "audio.input.format.type": "audio/pcm",
+        "audio.input.format.rate": 24000,
+        "audio.input.turn_detection": "null"
+      },
+      "note": "The guide's example uses 24 kHz PCM and null turn detection. Detect speech end client-side and send input_audio_buffer.commit for the final transcript.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "model-page",
+      "label": "OpenAI GPT-Live-Transcribe model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "realtime-guide",
+      "label": "OpenAI Realtime transcription guide",
+      "url": "https://developers.openai.com/api/docs/guides/realtime-transcription",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "transcription-guide",
+      "label": "OpenAI transcription workflow and quality guide",
+      "url": "https://developers.openai.com/api/docs/guides/transcription",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "python-sdk",
+      "label": "OpenAI Python SDK generated Realtime audio transcription type",
+      "url": "https://github.com/openai/openai-python/blob/main/src/openai/types/realtime/audio_transcription.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "openai-announcement",
+      "label": "OpenAI announcement of GPT-Transcribe and GPT-Live-Transcribe",
+      "url": "https://community.openai.com/t/gpt-live-transcribe-and-gpt-transcribe-two-new-transcription-models-in-the-api/1388318",
+      "date": "2026-07-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "squadstack-benchmark",
+      "label": "SquadStack Conversational Streaming ASR benchmark card on Hugging Face",
+      "url": "https://huggingface.co/datasets/Squadstack/conversational-streaming-asr-benchmark",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

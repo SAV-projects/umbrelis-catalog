@@ -1,0 +1,260 @@
+{
+  "models": [
+    "silero-vad-v6"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Silero VAD v6 scores audio for speech activity; frame the audio for the chosen runtime and tune the speech threshold and endpoint timing on target recordings.",
+  "describes": {
+    "silero-vad-v6": {
+      "name": "Silero VAD v6",
+      "released": "2025-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "With thresholds selected on Multi-Domain Validation, the vendor's 16 kHz v6 table matches v5 on seven of eight speech datasets and is 0.01 higher on Multi-Domain; full-audio noise accuracy is 0.87 vs 0.61 on ESC-50 and 0.71 vs 0.44 on its private noise set.",
+      "source": "silero-quality",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The v6.2 release notes report improved stability on unusual or out-of-distribution audio, with specific gains for unusual, child, cartoon, muted voices or speech, and lower-quality phone calls.",
+      "source": "silero-release-v62",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On an independent human-labelled single-speaker benchmark, Silero v6 scored 93.6% F1 versus 92.7% for Auricle v1; this result is limited to that benchmark's 30 recordings.",
+      "source": "auricle-bench",
+      "date": "2026-10-18",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Auricle's generated two-speaker clips, Silero passed 81% of the quieter speaker's frames while keeping about 98% of foreground speech; Auricle passed 35%. The benchmark authors say real meetings were not measured.",
+      "source": "auricle-bench",
+      "date": "2026-10-18",
+      "kind": "independent"
+    },
+    {
+      "text": "A Hugging Face port's 44-minute English meeting test scored v6 about 0.2–0.4 percentage points below v5 across thresholds 0.3–0.7; its author says the gap is within measurement noise and not a general ranking.",
+      "source": "hf-mlx-v6",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Pass a one-dimensional audio tensor to the documented timestamp helper; its output is a list of speech start and end positions.",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For streaming, send 512-sample chunks at 16 kHz or 256-sample chunks at 8 kHz.",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Preserve recurrent model state between chunks in one stream and reset it when a new stream begins.",
+      "source": "silero-faq",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start with speech threshold 0.5, then plot probabilities and tune the threshold on the target audio when misses or false activations matter.",
+      "source": "silero-faq",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tune minimum speech duration to filter short detections and minimum silence duration to control how long the helper waits before closing a segment.",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use `return_seconds: true` when downstream instructions or a panel need segment positions in seconds instead of sample counts.",
+      "source": "silero-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The default `min_speech_duration_ms` is 250, and shorter detected segments are discarded; lower it if the application must retain brief speech.",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the documented `@ricky0123/vad` browser wrapper, `legacy` remains the default; choose `model: \"v6\"` and serve its model file. `NonRealTimeVAD` ignores the model option and uses legacy.",
+      "source": "vad-js-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Several GitHub reports describe lower probabilities for high-pitched voices at native 8 kHz; one reporter says 8-to-16 kHz resampling helped. Use the correct 256-sample 8 kHz frame and check this case on target audio.",
+      "source": "gh-765",
+      "date": "2026-10-16",
+      "kind": "community"
+    },
+    {
+      "text": "In v6.2.3, audio I/O helpers need an explicitly installed extra (`audio` or `codec`); the model itself only needs torch when audio is loaded separately.",
+      "source": "silero-release-623",
+      "date": "2026-09-23",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Silero Python timestamp helpers",
+      "values": {
+        "threshold": 0.5
+      },
+      "note": "Default speech threshold; the code recommends tuning it separately for each dataset.",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Silero Python timestamp helpers",
+      "values": {
+        "neg_threshold": "max(threshold - 0.15, 0.01)"
+      },
+      "note": "Default exit threshold when no negative threshold is supplied.",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Silero Python get_speech_timestamps",
+      "values": {
+        "min_speech_duration_ms": 250,
+        "max_speech_duration_s": "infinity",
+        "min_silence_duration_ms": 100,
+        "speech_pad_ms": 30
+      },
+      "note": "Documented defaults: short segments below the minimum are discarded, silence closes a segment, and padding is added to both ends.",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Silero Python VADIterator",
+      "values": {
+        "sampling_rate": 16000,
+        "window_size_samples": 512
+      },
+      "note": "16 kHz streaming chunks are 512 samples (32 ms).",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Silero Python VADIterator",
+      "values": {
+        "sampling_rate": 8000,
+        "window_size_samples": 256
+      },
+      "note": "8 kHz streaming chunks are 256 samples (32 ms).",
+      "source": "silero-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "@ricky0123/vad real-time browser API",
+      "values": {
+        "model": "v6"
+      },
+      "note": "The wrapper still defaults to legacy for compatibility; its NonRealTimeVAD currently ignores this option.",
+      "source": "vad-js-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face MLX community port",
+      "values": {
+        "mode": "256ms unified"
+      },
+      "note": "The port documents this mode for offline or batch ASR preprocessing; it aggregates eight 32 ms chunks per call.",
+      "source": "hf-mlx-v6",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "silero-readme",
+      "label": "Official Silero VAD repository README",
+      "url": "https://github.com/snakers4/silero-vad/blob/master/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "silero-utils",
+      "label": "Official timestamp and streaming helper implementation with parameter documentation",
+      "url": "https://github.com/snakers4/silero-vad/blob/master/src/silero_vad/utils_vad.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "silero-faq",
+      "label": "Official Silero VAD FAQ",
+      "url": "https://github.com/snakers4/silero-vad/wiki/FAQ",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "silero-quality",
+      "label": "Official Silero VAD quality metrics and comparison tables",
+      "url": "https://github.com/snakers4/silero-vad/wiki/Quality-Metrics",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "silero-release-v62",
+      "label": "Official v6.2 release notes",
+      "url": "https://github.com/snakers4/silero-vad/releases/tag/v6.2",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "silero-release-623",
+      "label": "Official v6.2.3 release notes",
+      "url": "https://github.com/snakers4/silero-vad/releases/tag/v6.2.3",
+      "date": "2026-09-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-mlx-v6",
+      "label": "Hugging Face MLX community Silero VAD v6 model card and benchmark",
+      "url": "https://huggingface.co/mlx-community/silero-vad-v6",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "gh-765",
+      "label": "GitHub issue reports on high-pitched voices at native 8 kHz",
+      "url": "https://github.com/snakers4/silero-vad/issues/765",
+      "date": "2026-10-16",
+      "kind": "community"
+    },
+    {
+      "id": "auricle-bench",
+      "label": "Independent browser VAD comparison benchmark including Silero v6",
+      "url": "https://himanshu007-creator.github.io/auricle/benchmarks.html",
+      "date": "2026-10-18",
+      "kind": "independent"
+    },
+    {
+      "id": "vad-js-models",
+      "label": "JavaScript browser VAD model selection documentation",
+      "url": "https://docs.vad.ricky0123.com/user-guide/models/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

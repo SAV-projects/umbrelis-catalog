@@ -1,0 +1,309 @@
+{
+  "models": [
+    "wan3.0-video"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use timed shots and typed references on the documented Model Studio route; Megaton's public comparison ranks it third overall on an evaluation run Sept. 1.",
+  "describes": {
+    "wan3.0-video": {
+      "name": "Wan3.0 Video"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Megaton's public Sept. 1 V-Benchmark v2 evaluation, Prompt Adherence scores 94.9, above Kling 4.0 (90.4), Seedance 2.5 (87.9), and Seedance 2.0 (87.8).",
+      "source": "megaton-v2",
+      "date": "2026-11-03",
+      "kind": "independent"
+    },
+    {
+      "text": "In that evaluation, Object and Product Fidelity scores 98.7, above Kling 4.0 (92.5) and Seedance 2.0 (98.2), but below Seedance 2.5 (100).",
+      "source": "megaton-v2",
+      "date": "2026-11-03",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In Megaton's public Sept. 1 evaluation, Physics scores 71.8, below Seedance 2.5 (84.1) and Kling 4.0 (75.3); its page says 17 videos were rated for this category.",
+      "source": "megaton-v2",
+      "date": "2026-11-03",
+      "kind": "independent"
+    },
+    {
+      "text": "In that evaluation, Character Performance and Acting scores 66.0, below Seedance 2.5 (75.0) and Kling 4.0 (80.0); its page says 10 videos were rated for this category.",
+      "source": "megaton-v2",
+      "date": "2026-11-03",
+      "kind": "independent"
+    },
+    {
+      "text": "Compared with Wan 2.7, Wan 3.0 first-frame and first/last-frame modes do not accept driving_audio; use reference_image plus reference_audio if audio-driven output is needed.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose the task mode first: text-to-video sends only prompt and no media; frame control, multimodal reference, editing, and extension use the documented media types.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start with an overall description, then add any needed reference citations, numbered/timed shots with subject, scene, motion and aesthetic control, dialogue, sound effects or BGM, style/mood, and negative prompts; skip sections you do not need.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-shot work, number each shot and give its start and end time so the clip has an explicit order and timing.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Within each shot, describe subject action, dialogue, expression and scene details; avoid high-frequency actions the guide says the model cannot control.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use plain camera directions such as push in, pull out, orbit or handheld follow; state hard cut or dissolve for transitions, or say One continuous shot when you do not want cuts.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Refer to uploads as Image N, Video N or Audio N in their per-type upload order; the numbering is separate by media type, and you can cite the same asset separately for appearance, motion, voice or scene.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When using several subject references, state each asset's role separately (for example, which image supplies the character, prop or setting); the guide says this helps prevent features bleeding across subjects.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write dialogue as speaker + speaking verb + colon + quoted line, and identify each speaker on separate lines for multi-person dialogue.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write No dialogue when no speech is wanted; otherwise the model decides whether to add dialogue.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Append Lip sync when lip synchronization is requested.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe visible action, material and weather to cue matching ambient effects; add a standalone sound-effect line for specific sounds and explicitly describe BGM or say No BGM.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put art style, color tone and mood at the beginning or end of the prompt.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "List only unwanted elements in the negative prompt; do not pad it or repeat the positive prompt there.",
+      "source": "wan-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For prompt drafting in Model Studio's AI chat box, the developer offers the wan3-pe Skill; enter /wan3-pe followed by the prompt to refine it.",
+      "source": "wan-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The prompt limit is 20,000 characters; the API says excess text is automatically truncated.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "A file or webpage input requires prompt_extend=true; the API reference marks this as required for those input types.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "first_frame/last_frame inputs cannot be mixed with reference_image, reference_video, reference_audio, file or link. File and link cannot be combined, while reference image/video/audio types can be combined with one another.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "HTTP generation calls are asynchronous: send X-DashScope-Async: enable or the API returns an unsupported-synchronous-call error.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model, endpoint URL and API key must belong to the same region or the call fails.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Task IDs and generated-video URLs are valid for 24 hours; download successful results before expiry.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developer-linked Wan-Video GitHub organization lists six public repositories but no Wan 3.0 model repository on the review date.",
+      "source": "wan-github",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developer-linked Wan-AI Hugging Face catalog lists 27 models and no Wan 3.0 card on the review date.",
+      "source": "wan-hf-catalog",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A separate Hugging Face listing named wanvideo/wan-3-0-video has three public moderation reports (two Spam, one Illegal or restricted content) dated Sep. 22 and Sep. 30; treat its card as unverified.",
+      "source": "hf-reports",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Alibaba Cloud Model Studio API (wan3.0-video)",
+      "values": {
+        "resolution": "1080P (default); 720P; 480P",
+        "ratio": "adaptive (default); 21:9; 16:9; 4:3; 1:1; 3:4; 9:16"
+      },
+      "note": "Adaptive selects a ratio from input-media proportions and prompt intent.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API (wan3.0-video)",
+      "values": {
+        "duration": 5
+      },
+      "note": "Omitting duration defaults to 5 seconds; use 2-30 seconds without video input, or -1 for smart duration. With video input, input plus output duration must be at most 30 seconds.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API (wan3.0-video)",
+      "values": {
+        "prompt_extend": true
+      },
+      "note": "True is the default; a language model rewrites the prompt, which the API guide says improves short-prompt quality but adds latency.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API (wan3.0-video)",
+      "values": {
+        "audio": true
+      },
+      "note": "True is the default; set false to omit the audio track. The reference says toggling audio does not change pricing.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API (wan3.0-video)",
+      "values": {
+        "seed": "-1 or omitted = random; valid fixed range 0-2147483647"
+      },
+      "note": "The API says a seed can aid reproduction, but identical seeds may still produce different results.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API (wan3.0-video)",
+      "values": {
+        "watermark": false
+      },
+      "note": "False is the default; true adds a watermark.",
+      "source": "wan-api",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "wan-prompt",
+      "label": "Alibaba Cloud Model Studio Wan3.0 Video Generation Prompt Guide; publication date not displayed, read Nov. 9, 2026",
+      "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan3-video-generation-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "wan-guide",
+      "label": "Alibaba Cloud Model Studio Wan3.0 Video Generation Guide; publication date not displayed, read Nov. 9, 2026",
+      "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan3-video-generation-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "wan-api",
+      "label": "Alibaba Cloud Model Studio Wan3.0 Video Generation API Reference; last updated Oct. 15, 2026",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-api-reference/",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "wan-github",
+      "label": "Wan-Video developer GitHub organization; six public repositories listed, read Nov. 9, 2026",
+      "url": "https://github.com/Wan-Video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "wan-hf-catalog",
+      "label": "Wan-AI developer Hugging Face model catalog; current list read Nov. 9, 2026",
+      "url": "https://huggingface.co/Wan-AI/models",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Separate Hugging Face wanvideo/wan-3-0-video model card, read Nov. 9, 2026",
+      "url": "https://huggingface.co/wanvideo/wan-3-0-video/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "hf-reports",
+      "label": "Hugging Face discussion list for the separate wanvideo/wan-3-0-video listing, read Nov. 9, 2026",
+      "url": "https://huggingface.co/wanvideo/wan-3-0-video/discussions",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "megaton-v2",
+      "label": "Megaton independent V-Benchmark v2 report; updated Nov. 3, 2026, evaluation dated Sep. 1, 2026",
+      "url": "https://megaton.ai/evaluations/alibaba/wan-3-0/report",
+      "date": "2026-11-03",
+      "kind": "independent"
+    }
+  ]
+}

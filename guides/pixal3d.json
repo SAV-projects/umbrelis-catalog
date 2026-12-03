@@ -1,0 +1,198 @@
+{
+  "models": [
+    "pixal3d"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Practical notes for image choice, view coverage, engine settings, and output checks.",
+  "describes": {
+    "pixal3d": {
+      "name": "Pixal3D",
+      "released": "2026-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against image-conditioned 3D methods that inject image cues loosely through attention, Pixal3D back-projects image features into 3D for direct pixel-to-3D alignment; the vendor positions this as its route to stronger input-view fidelity and detailed geometry with PBR textures.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one same-image ComfyUI axe test, Pixal3D kept blue runes and a knot close to the input, while TRELLIS.2 changed their shapes and colors. This is a one-object comparison, not a broad ranking.",
+      "source": "comparison",
+      "date": "2026-10-25",
+      "kind": "independent"
+    },
+    {
+      "text": "When real extra views are available, its separate multi-view route aggregates them; ComfyUI's guide says those views produce more accurate side and back profiles than single-image input.",
+      "source": "comfy-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Do not trust a one-image result for unseen sides: in the same axe comparison, both Pixal3D and TRELLIS.2 guessed the back; Pixal3D mirrored the front rune and knot pattern there. Use actual rear views or plan edits.",
+      "source": "comparison",
+      "date": "2026-10-25",
+      "kind": "independent"
+    },
+    {
+      "text": "In one independent Blender audit of five ComfyUI outputs across Pixal3D and TRELLIS.2, every tested mesh had holes and connectivity defects; the reviewer judged none ready for printing without repair. This small sample is not a model-wide failure rate.",
+      "source": "mesh-audit",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat the input image as the prompt for native inference: the documented inference.py CLI requires --image and has no text-prompt argument. Choose or edit the source image to show the view and details you need.",
+      "source": "inference-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For the ComfyUI single-view template, upload a clear object image; the workflow removes the background and centers the crop, so keep the full intended silhouette inside the frame.",
+      "source": "comfy-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If side or back geometry matters, use the multi-view workflow with a separated turnaround sheet or posed views; ComfyUI says those extra viewpoints improve side and back profiles over a single image.",
+      "source": "comfy-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For native multi-view inference, make frame one the canonical front and provide camera transforms that match each image's framing; the code does not crop or rescale the views.",
+      "source": "repository",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not mirror views for asymmetric subjects: in one Pixal3D multi-view field test, the creator left the right-view slot empty rather than flip a left view that would misstate the character's asymmetric ring and tail.",
+      "source": "field-test",
+      "date": "2026-10-27",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Camera FoV estimation can distort proportions: a Pixal3D developer linked a reported chair-leg geometry failure to inaccurate MoGeV2 FoV and said a manual 0.2-rad FoV alleviated it in their tests.",
+      "source": "fov-issue",
+      "date": "2026-05-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a bad result from a transparent PNG, check hidden RGB values under transparent pixels. A Pixal3D developer suggested rerunning background removal and saving the image again before inference; this was a proposed fix for one reported case.",
+      "source": "fov-issue",
+      "date": "2026-05-14",
+      "kind": "vendor"
+    },
+    {
+      "text": "Several commenters in an r/StableDiffusion thread report recurring holes in stock ComfyUI Pixal3D/TRELLIS.2 exports and discuss remesh/decimation or cleanup. They discuss both workflows, so treat this as a workflow warning, not a Pixal3D-only failure rate.",
+      "source": "reddit-mesh",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "TencentARC inference.py",
+      "values": {
+        "resolution": 1536,
+        "low_vram": false
+      },
+      "note": "These are the CLI defaults. With --low_vram, default resolution becomes 1024; the code says peak VRAM drops from about 18 GB to 10–12 GB at slower inference. Resolution can be overridden.",
+      "source": "inference-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "TencentARC inference.py",
+      "values": {
+        "fov": 0.2,
+        "fov_unit": "radians"
+      },
+      "note": "Use this manual camera FoV only if the automatic MoGe-2 estimate distorts proportions; the CLI suggests trying 0.2 rad when distortion is visible.",
+      "source": "inference-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI official Pixal3D & TRELLIS.2 template",
+      "values": {
+        "Boolean (Switch to Trellis2)": false
+      },
+      "note": "False selects Pixal3D and is the workflow default; true selects TRELLIS.2.",
+      "source": "comfy-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "TencentARC Pixal3D Hugging Face model card",
+      "url": "https://huggingface.co/TencentARC/Pixal3D/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "repository",
+      "label": "TencentARC Pixal3D repository README, including multi-view input requirements",
+      "url": "https://github.com/TencentARC/Pixal3D/blob/master/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference-code",
+      "label": "TencentARC Pixal3D inference.py CLI and defaults",
+      "url": "https://github.com/TencentARC/Pixal3D/blob/master/inference.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-guide",
+      "label": "Comfy-Org Pixal3D workflow guide",
+      "url": "https://github.com/Comfy-Org/docs/blob/main/tutorials/3d/pixal3d.mdx",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "fov-issue",
+      "label": "Pixal3D GitHub issue #4 with developer replies on FoV and transparent-image RGB",
+      "url": "https://github.com/TencentARC/Pixal3D/issues/4",
+      "date": "2026-05-14",
+      "kind": "vendor"
+    },
+    {
+      "id": "comparison",
+      "label": "Independent same-image ComfyUI comparison of Pixal3D and TRELLIS.2",
+      "url": "https://note.com/alive_fowl8093/n/na37ccf41531b",
+      "date": "2026-10-25",
+      "kind": "independent"
+    },
+    {
+      "id": "mesh-audit",
+      "label": "Independent Blender mesh audit of Pixal3D and TRELLIS.2 outputs",
+      "url": "https://note.com/alive_fowl8093/n/n9b2d862c9e06?hl=en",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "id": "field-test",
+      "label": "Independent Pixal3D multi-view field test with asymmetric character views",
+      "url": "https://danmanreal.com/tests/pixal3d-blender-2d-art-to-3d-characters",
+      "date": "2026-10-27",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-mesh",
+      "label": "r/StableDiffusion discussion with multiple ComfyUI users reporting mesh holes in Pixal3D/TRELLIS.2 workflows",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1wike3q/comfyui_trellis2_and_pixal3d_leaving_holes_in_mesh/",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ]
+}

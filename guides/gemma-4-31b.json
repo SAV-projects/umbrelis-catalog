@@ -1,0 +1,235 @@
+{
+  "models": [
+    "gemma-4-31b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Quality-first dense model for reasoning, coding and vision; Gemma 4 26B A4B is faster, and 31B has no native audio input..",
+  "describes": {
+    "gemma-4-31b": {
+      "name": "Gemma 4 31B",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Google's same-family tests, 31B beats 26B A4B on AIME 2026 (89.2% vs 88.3%), LiveCodeBench v6 (80.0 vs 77.1), GPQA Diamond (84.3 vs 82.3), and MMLU Pro (85.2 vs 82.6); choose it for difficult reasoning and coding when latency matters less.",
+      "source": "gemma-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image reasoning and document tasks, 31B leads 26B A4B on MMMU Pro (76.9% vs 73.8%), MATH-Vision (85.6 vs 82.4), and OmniDocBench 1.5 edit distance (0.131 vs 0.149; lower is better).",
+      "source": "gemma-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long-context retrieval, 31B scored 66.4% vs 44.1% for 26B A4B on Google's MRCR v2 8-needle 128K test; it also supports a 256K context window. Treat the score as one benchmark, not a guarantee.",
+      "source": "gemma-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For throughput, 31B loses to its 26B A4B sibling: the 31B is dense with 30.7B active parameters, while the MoE uses 3.8B active parameters and Google says it runs almost as fast as a 4B model.",
+      "source": "gemma-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "Unlike Gemma 4 12B Unified, 31B has no native audio input. Use a 12B/E2B/E4B audio-capable model or pass it a transcript for speech tasks.",
+      "source": "gemma-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use the Gemma 4 processor or the engine's Gemma 4 chat template to add roles and turn markers; its format differs from earlier Gemma versions.",
+      "source": "gemma-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put durable behavior instructions in the supported system role and the current request in the user role.",
+      "source": "gemma-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the task and constraints clearly; Google's model card says clearly framed tasks work better than open-ended or highly complex requests.",
+      "source": "gemma-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "Enable thinking for tasks that need multi-step reasoning: use Transformers enable_thinking=True or put the <|think|> token at the start of the system message.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image questions, put the image part before the question text; the model card recommends this order for best performance.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For video questions, put the video before the instruction text; 31B reads video as a sequence of frames.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a high visual-token budget for OCR, documents, or small text; use a lower budget for classification, captioning, or video when speed matters more than fine detail.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Expose tools with precise names, descriptions, typed arguments, and required fields; define nested object properties manually if automatic schema conversion leaves them unspecified.",
+      "source": "gemma-tools",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Remove raw thoughts from earlier turns before the next user message, but keep them while continuing the same turn through tool calls.",
+      "source": "gemma-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Thinking off does not produce an untagged response: 31B still emits an empty thought-channel block. Parse special tokens before displaying raw model output in a panel.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Function calls are requests for your application to execute, not actions the model performs itself; validate tool names and arguments before execution.",
+      "source": "gemma-tools",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Community reports agree that tool-loop reliability is template- and wrapper-sensitive: with thinking off, a post-tool prompt can miss the empty thought marker and expose thought text. Check the installed template/parser before changing prompt wording; the latest reproduction used the 26B sibling's shared template, so treat this as a family risk (hf-template, reddit-template).",
+      "source": "github-template",
+      "date": "2026-11-08",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any (Gemma 4 instruction-tuned model)",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "note": "Google's standardized sampling configuration for Gemma 4.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Transformers (google/gemma-4-31B-it)",
+      "values": {
+        "enable_thinking": true
+      },
+      "note": "Enable for tasks that need multi-step reasoning; disable for routine replies.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemma 4 inference backend exposing visual-token-budget control",
+      "values": {
+        "visual_token_budget": 1120
+      },
+      "note": "Use 560 or 1120 for OCR, document parsing, or small text; use 70, 140, or 280 for faster classification, captioning, or video.",
+      "source": "hf-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "llama.cpp / LM Studio / Ollama",
+      "values": {
+        "checkpoint": "google/gemma-4-31B-it-qat-q4_0-gguf"
+      },
+      "note": "Google's routing guide names the QAT Q4_0 GGUF checkpoint for these local engines.",
+      "source": "gemma-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM / SGLang",
+      "values": {
+        "checkpoint": "google/gemma-4-31B-it-qat-w4a16-ct"
+      },
+      "note": "Google's routing guide names the QAT W4A16 compressed-tensors checkpoint for these serving engines.",
+      "source": "gemma-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "gemma-repo",
+      "label": "Google Gemma 4 model overview in the official docs repository (read 2026-11-09)",
+      "url": "https://github.com/google-gemma/docs/blob/main/docs/models/gemma-4/index.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemma-card",
+      "label": "Google Gemma 4 model card (last updated 2026-07-30)",
+      "url": "https://ai.google.dev/gemma/docs/core/model_card_4",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemma-format",
+      "label": "Google Gemma 4 prompt formatting guide (last updated 2026-06-03)",
+      "url": "https://ai.google.dev/gemma/docs/core/prompt-formatting-gemma4",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemma-tools",
+      "label": "Google Gemma 4 function calling guide (last updated 2026-06-04)",
+      "url": "https://ai.google.dev/gemma/docs/capabilities/text/function-calling-gemma4",
+      "date": "2026-06-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model",
+      "label": "Google's exact Gemma 4 31B IT model card and inference guidance on Hugging Face (read 2026-11-09)",
+      "url": "https://huggingface.co/google/gemma-4-31B-it",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-template",
+      "label": "Hugging Face discussion #147 on the Gemma 4 31B template's empty thought marker after tool results (opened 2026-09-30)",
+      "url": "https://huggingface.co/google/gemma-4-31B-it/discussions/147",
+      "date": "2026-09-30",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-template",
+      "label": "r/LocalLLaMA community discussion on Gemma 4 template improvements and tool-call behavior",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1shbqmx/psa_gemma_4_template_improvements/",
+      "date": "2026-04-10",
+      "kind": "community"
+    },
+    {
+      "id": "github-template",
+      "label": "Google DeepMind Gemma issue #829 on a thinking-off template gap after tool responses (opened 2026-11-08)",
+      "url": "https://github.com/google-deepmind/gemma/issues/829",
+      "date": "2026-11-08",
+      "kind": "community"
+    }
+  ]
+}

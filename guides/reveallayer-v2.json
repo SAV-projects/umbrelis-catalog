@@ -1,0 +1,193 @@
+{
+  "models": [
+    "reveallayer-v2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use the 360 Research API to decompose an image automatically or with selected regions; inspect the returned base layers, enhanced layers, masks and preprocessing previews.",
+  "describes": {
+    "reveallayer-v2": {
+      "name": "RevealLayer V2",
+      "released": "2026-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The developers present V2 as an improved release for turning an RGB image into multiple RGBA layers, including occluded content in natural scenes.",
+      "source": "vendor-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The current 360 API supports both automatic whole-image decomposition and selected-region extraction with 1–20 bounding boxes.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 360 product page contrasts its simple box input with methods requiring detailed masks, and describes RGBA output with occlusion completion.",
+      "source": "vendor-product",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Results include base layers, enhanced layers and foreground masks, along with a resized-image preview and a box preview for checking the selected regions.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat this as a structured image task: the API takes one image plus a mode and box coordinates; its documented request schema has no natural-language prompt field.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use pipeline_type=\"all\" with image_boxes=[] when you want automatic whole-image decomposition.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use pipeline_type=\"crop\" with 1–20 boxes when you want selected regions decomposed.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write each box as [x1,y1,x2,y2] in original-image pixel coordinates, using the top-left as the origin and a lower-right point beyond the upper-left.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The service rescales boxes with the image to a 1024-pixel longest side, so submit coordinates in the original image's pixel space.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If object detection misses a target, add its box manually; if it detects no objects, the API documentation allows whole-image mode.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Submit one image per task as a readable HTTP(S) URL or complete Base64 data URI; a local file path is not accepted.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you send request_id when creating a task, reuse that same identifier when querying it.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The create call may return status \"in_queue\" with an empty output; query by the same task_id until status is \"done\" before reading the layers.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep mode and boxes aligned: all requires an empty image_boxes array, while crop requires 1–20 boxes.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "After resizing the image's longest side to 1024 pixels, each box's shortest side must remain at least 8 pixels or the request fails.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The service filters boxes using an IoU threshold of 0.8, so returned box count or order can differ; use boxes_mapping_index to map retained boxes to the submitted ones.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use image_boxes in original-image coordinates; resized_image_boxes belongs with resized_image and must not be drawn on the original.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not assume one base layer per box: layers_base may include a background, and layers_base_count need not equal the box count.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face model card still lists an improved RevealLayer version as TODO and does not identify its checkpoint as V2.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "360 Research API",
+      "values": {
+        "model": "reveal_layer",
+        "pipeline_type": "all",
+        "image_boxes": "[]",
+        "steps": 10,
+        "seed": 42
+      },
+      "note": "Whole-image mode. The documented defaults are 10 steps and seed 42.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "360 Research API",
+      "values": {
+        "model": "reveal_layer",
+        "pipeline_type": "crop",
+        "image_boxes": "1–20 original-image pixel boxes in [x1,y1,x2,y2] format",
+        "steps": 10,
+        "seed": 42
+      },
+      "note": "Selected-region mode. Steps may be 10, 20 or 30; 10 is the default. Seed defaults to 42.",
+      "source": "vendor-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-repo",
+      "label": "Official RevealLayer repository and V2 release note",
+      "url": "https://github.com/360CVGroup/RevealLayer/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-api",
+      "label": "360 Research layer-decomposition API documentation",
+      "url": "https://research.360.cn/en/workspace/model/Reveal-Layer/doc",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-product",
+      "label": "360 Research model capabilities page",
+      "url": "https://research.360.cn/en/products/Reveal-Layer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "qihoo360/RevealLayer Hugging Face model card",
+      "url": "https://huggingface.co/qihoo360/RevealLayer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

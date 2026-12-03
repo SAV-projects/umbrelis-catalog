@@ -1,0 +1,318 @@
+{
+  "models": [
+    "supir"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "SUPIR is a prompt-guided image-restoration model whose main tradeoff is perceptual detail versus fidelity to its input.",
+  "describes": {
+    "supir": {
+      "name": "SUPIR",
+      "released": "2024-02"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In the authors’ real-world comparison and 20-person study, SUPIR had the highest reported perceptual quality among BSRGAN, Real-ESRGAN, StableSR, DiffBIR and PASD.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Q checkpoint is the developers’ broad starting point: they describe it as using the paper’s default training settings, with high generalization and high image quality in most cases.",
+      "source": "official-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The F checkpoint is trained for light degradations; its Stage 1 encoder retains more detail on lightly degraded inputs.",
+      "source": "official-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Text can steer restoration toward a blurry object, a material texture or a high-level face attribute.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In synthetic comparisons, the authors report stronger non-reference perceptual metrics but disadvantages on full-reference metrics, so SUPIR is not the strongest choice when reference similarity is the only goal.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prompts that do not align with the low-quality input can be ineffective; the authors say SUPIR remains faithful to the input rather than following mismatched text.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Negative-quality prompts may introduce artifacts when the low-quality input has no clear semantic definition.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Write a grounded description of the supplied image. The authors’ pipeline captions a denoised view with LLaVA before diffusion and notes that reconstructed input can correct occasional caption errors.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the particular object or detail to restore, the desired material texture, or the high-level face attribute; these are the targeted controls demonstrated in the paper.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add positive image-quality words to the content description when a more perceptual result is wanted; the authors report gains from positive-quality prompts.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the negative prompt for unwanted quality traits such as blur, dirty or messy appearance, low quality, deformation, low resolution and over-smoothing.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep requested content aligned with the source image; the authors found mismatched prompts may not take effect.",
+      "source": "paper",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, the SUPIR Conditioner appends an optional caption to the positive prompt; for batches or tiles, match each caption to its image or tile.",
+      "source": "comfy-docs",
+      "date": "2026-03-15",
+      "kind": "community"
+    },
+    {
+      "text": "ComfyUI users repeatedly describe tuning prompts and CFG or control settings per image; treat one working setup as a starting point when processing a batch.",
+      "source": "reddit-observations",
+      "date": "2024-12-24",
+      "kind": "community"
+    },
+    {
+      "text": "In batch-use discussions, ComfyUI users recommend describing each source accurately and report that different images can need different settings.",
+      "source": "reddit-batch",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Kijai Hugging Face pruned-weight listing has no model card, so it provides no model-specific prompting or settings guidance.",
+      "source": "hf-pruned",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "ComfyUI SUPIR issue reports include CLIP-L/model-loader failures and node parameters resetting after workflow reload; recheck model connections and visible values after updating or reopening a workflow.",
+      "source": "comfy-issues",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "In ComfyUI SUPIR_sample v2, CFG interpolates from cfg_scale_start to cfg_scale_end; equal values make CFG constant, including the default 4-to-4 setting.",
+      "source": "comfy-sample",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "EDM_s_churn has no effect with DPMPP samplers, and DPMPP_eta has no effect with EDM samplers; check the selected sampler before changing either setting.",
+      "source": "comfy-sample",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "The ComfyUI SUPIR First Stage denoiser often blurs its output by design while handling compression artifacts; that intermediate blur is expected by the node documentation.",
+      "source": "comfy-docs",
+      "date": "2026-03-15",
+      "kind": "community"
+    },
+    {
+      "text": "The ComfyUI SUPIR Model Loader (Legacy) is marked not recommended; the node documentation directs users to the v2 loader.",
+      "source": "comfy-docs",
+      "date": "2026-03-15",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official Python CLI (test.py)",
+      "values": {
+        "SUPIR_sign": "Q",
+        "seed": 1234,
+        "min_size": 1024,
+        "edm_steps": 50,
+        "stage1.s": -1,
+        "s_churn": 5,
+        "s_noise": 1.01,
+        "s_cfg": 4,
+        "stage2.s": 1,
+        "color_fix_type": "Wavelet"
+      },
+      "note": "The developers’ test.py defaults, recorded with stage-specific values.",
+      "source": "official-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Python CLI (quality-oriented profile)",
+      "values": {
+        "edm_steps": 50,
+        "s_cfg": 6,
+        "spt_linear_CFG": 3,
+        "linear_CFG": true,
+        "s_noise": 1.02,
+        "stage2.s": 0.93
+      },
+      "note": "The README’s empirical quality-oriented profile; it favors visual quality and may reduce fidelity.",
+      "source": "official-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Python CLI (fidelity-oriented profile)",
+      "values": {
+        "edm_steps": 50,
+        "s_cfg": 4,
+        "spt_linear_CFG": 1,
+        "linear_CFG": true,
+        "s_noise": 1.01,
+        "stage2.s": 1
+      },
+      "note": "The README’s empirical fidelity-oriented profile; it stays closer to the input and may sacrifice visual appeal.",
+      "source": "official-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Gradio preset (Quality)",
+      "values": {
+        "edm_steps": 50,
+        "s_cfg": 7.5,
+        "spt_linear_CFG": 4
+      },
+      "note": "Values in the official preset config for the Quality setting.",
+      "source": "official-gradio-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Gradio preset (Fidelity)",
+      "values": {
+        "edm_steps": 50,
+        "s_cfg": 4,
+        "spt_linear_CFG": 1
+      },
+      "note": "Values in the official preset config for the Fidelity setting.",
+      "source": "official-gradio-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Kijai ComfyUI SUPIR_sample v2 (default)",
+      "values": {
+        "steps": 45,
+        "cfg_scale_start": 4,
+        "cfg_scale_end": 4,
+        "control_scale_start": 1,
+        "control_scale_end": 1,
+        "EDM_s_churn": 5,
+        "s_noise": 1.003,
+        "DPMPP_eta": 1,
+        "restore_cfg": -1,
+        "sampler": "RestoreEDMSampler"
+      },
+      "note": "The node defaults. CFG and control strength start and end at the same value, so neither uses a ramp.",
+      "source": "comfy-sample",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "Kijai ComfyUI SUPIR_sample v2 (tiled EDM)",
+      "values": {
+        "sampler": "TiledRestoreEDMSampler",
+        "sampler_tile_size": 1024,
+        "sampler_tile_stride": 512
+      },
+      "note": "The wrapper’s tile size and stride defaults. Tiled sampling is slower but saves VRAM for larger outputs.",
+      "source": "comfy-sample",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-readme",
+      "label": "SUPIR developers’ repository README",
+      "url": "https://github.com/Fanghua-Yu/SUPIR/blob/master/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "SUPIR authors’ CVPR 2024 paper",
+      "url": "https://arxiv.org/html/2401.13627",
+      "date": "2024-04-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-gradio-config",
+      "label": "Official SUPIR Gradio preset configuration",
+      "url": "https://github.com/Fanghua-Yu/SUPIR/blob/master/options/SUPIR_v0.yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-docs",
+      "label": "ComfyUI documentation for the SUPIR node pack",
+      "url": "https://comfy.org/cloud/supported-nodes/comfyui-supir/",
+      "date": "2026-03-15",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-sample",
+      "label": "Kijai ComfyUI SUPIR_sample v2 implementation",
+      "url": "https://github.com/kijai/ComfyUI-SUPIR/blob/main/nodes_v2.py",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-issues",
+      "label": "Kijai ComfyUI-SUPIR issue tracker",
+      "url": "https://github.com/kijai/ComfyUI-SUPIR/issues",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "hf-pruned",
+      "label": "Kijai SUPIR pruned checkpoint listing",
+      "url": "https://huggingface.co/Kijai/SUPIR_pruned",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-observations",
+      "label": "r/comfyui discussion of SUPIR settings and output sensitivity",
+      "url": "https://www.reddit.com/r/comfyui/comments/1hlb803/supir_some_observations/",
+      "date": "2024-12-24",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-batch",
+      "label": "r/comfyui discussion of per-image SUPIR settings for batch work",
+      "url": "https://www.reddit.com/r/comfyui/comments/1ebeetk/img2img_batch_supir/",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

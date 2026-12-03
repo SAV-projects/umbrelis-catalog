@@ -1,0 +1,211 @@
+{
+  "models": [
+    "htdemucs-ft"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A four-stem music separator: choose it for a possible modest quality gain over htdemucs, accept about four times the runtime, and provide audio plus a target stem rather than a text prompt.",
+  "describes": {
+    "htdemucs-ft": {
+      "name": "htdemucs_ft"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On the MUSDB-HQ test set, htdemucs_ft scored 9.00 dB overall SDR versus 8.80 dB for standard HT Demucs, a modest average gain on that benchmark.",
+      "source": "htdemucs-paper",
+      "date": "2022-11-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "The reported per-stem gain over standard HT Demucs is concentrated in bass (+0.61 dB) and vocals (+0.27 dB); drums change only +0.03 dB.",
+      "source": "htdemucs-paper",
+      "date": "2022-11-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official model card lists the released weights as a bag of four models.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developers' training guide says htdemucs_ft uses one fine-tuned model for each source: drums, bass, other, and vocals.",
+      "source": "demucs-training",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its four default outputs are stereo 44.1 kHz WAV stems; instruments outside vocals, drums, and bass are grouped as other.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with htdemucs, separation takes about four times longer for only a possible quality improvement.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The average benchmark gain does not apply to every stem: other scored 6.32 dB versus 6.42 dB for standard HT Demucs on MUSDB-HQ.",
+      "source": "htdemucs-paper",
+      "date": "2022-11-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "It has no dedicated guitar or piano output; those parts go into other. The neighboring htdemucs_6s adds guitar and piano, but the developers warn its piano stem has substantial bleed and artifacts.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a natural-language prompt for the documented Demucs CLI: provide the audio track and select the model with -n htdemucs_ft.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For all four stems, pass the music mix to the CLI and leave --two-stems unset; the standard run saves vocals, drums, bass, and other.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For vocals plus accompaniment, use --two-stems=vocals; the supported target names are vocals, drums, bass, and other.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the request names guitar or piano as a separate target, explain that this model puts those instruments in other rather than exposing a dedicated stem.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "--two-stems does not save time or memory: Demucs fully separates the mix, then combines the other stems.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The default rescale clipping mode can change relative volume between stems; use clamp only if hard clipping is acceptable.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Four progress bars per track are expected because htdemucs_ft loads a bag of four models.",
+      "source": "demucs-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When lowering --segment to fit GPU memory, follow the Hybrid Transformer limit of 7.8 seconds; the README also gives generic 8- and 10-second suggestions that exceed this model limit.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upstream repository is archived, and the author says its fork is not actively maintained; only important bug fixes are expected.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "model": "htdemucs_ft"
+      },
+      "note": "Select explicitly with -n; the default model is htdemucs.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "shifts": 1
+      },
+      "note": "CLI default for speed. More random shifts can improve quality, but inference takes proportionally longer; the developers advise using shifts only with a GPU.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "shifts": 10
+      },
+      "note": "The developers report using 10 shifts in the original paper. Use when quality matters more than time; prediction takes about 10 times longer than one shift.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "overlap": 0.25
+      },
+      "note": "Default 25% window overlap; the developers say this is probably fine.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs CLI",
+      "values": {
+        "clip-mode": "clamp"
+      },
+      "note": "Choose if preserving relative loudness between stems matters; this uses hard clipping instead of automatic rescaling.",
+      "source": "demucs-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "demucs-readme",
+      "label": "Demucs developers' project README and usage guide",
+      "url": "https://github.com/facebookresearch/demucs/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "htdemucs-paper",
+      "label": "Developers' HT Demucs research paper",
+      "url": "https://arxiv.org/abs/2211.08553",
+      "date": "2022-11-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Official HTDemucs-ft Hugging Face model card",
+      "url": "https://huggingface.co/adefossez/HTDemucs-ft",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "demucs-training",
+      "label": "Demucs developers' training and model-zoo guide",
+      "url": "https://github.com/facebookresearch/demucs/blob/main/docs/training.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "demucs-cli",
+      "label": "Demucs CLI defaults and model-bag progress behavior",
+      "url": "https://github.com/facebookresearch/demucs/blob/main/demucs/separate.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

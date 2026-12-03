@@ -1,0 +1,242 @@
+{
+  "models": [
+    "voxcpm2-2b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Strong speaker-match evidence in one Turkish test; a recent Reddit comparison reports no clear local-cloner winner.",
+  "describes": {
+    "voxcpm2-2b": {
+      "name": "VoxCPM2 2B",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In an independent Turkish zero-shot cloning test using the same 9-second reference, VoxCPM2 scored highest for speaker similarity among tested synthesis models (0.881), near natural reference speech (0.894).",
+      "source": "turkish",
+      "date": "2026-10-05",
+      "kind": "independent"
+    },
+    {
+      "text": "OpenBMB's Seed-TTS-eval table reports better scores than VoxCPM1.5 on English WER/SIM (2.12%/71.4 to 1.84%/75.3) and Chinese CER/SIM (1.18%/77.0 to 0.97%/79.5).",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Against nearest sibling VoxCPM1.5, VoxCPM2 adds listed support for 30 languages, text-only Voice Design, and controllable cloning; the 1.5 table lists two languages and neither control mode.",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the same Turkish test, CosyVoice scored higher than VoxCPM2 on UTMOS-v2 (3.441 vs 2.886) and TTSDS (79.735 vs 79.156), despite VoxCPM2 leading on speaker similarity; it is not a universal quality winner.",
+      "source": "turkish",
+      "date": "2026-10-05",
+      "kind": "independent"
+    },
+    {
+      "text": "An English reference-conditioned control audit found VoxCPM2's bright instruction moved the signal in the expected direction in 47.8% of pairs, vs CosyVoice3 at 71.1%; confirm style adjectives by listening.",
+      "source": "control-audit",
+      "date": "2026-08-01",
+      "kind": "independent"
+    },
+    {
+      "text": "In a four-language complex-text test, VoxCPM2 had higher CER than OmniVoice for Thai, Vietnamese, and Swahili (14.97/29.39/14.62% vs 7.13/2.09/6.02%), but lower Indonesian CER; its Indonesian language-ID accuracy was 84.17%.",
+      "source": "complex-text",
+      "date": "2026-09-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For basic TTS, put the words to speak in `text`; no language tag is required for the 30 languages the model lists.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For text-only Voice Design in the Python SDK, prefix `text` with a parenthesized description of voice timbre, age, emotion, or speaking rate, then put the spoken words immediately after it.",
+      "source": "official-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For the OpenBMB CLI, put the description in `--control`; current CLI code wraps it in parentheses before the target text.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For controllable cloning, pass the reference clip as `reference_wav_path`; prepend a parenthesized direction for emotion, rate, or expressive style if you want to steer it.",
+      "source": "official-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For high-fidelity continuation cloning, supply `prompt_wav_path` with its exact verbatim transcript in `prompt_text`; passing the same clip as `reference_wav_path` is optional for higher similarity.",
+      "source": "official-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When text has numbers, dates, named entities, or mixed-script words, check the audio against the intended text in the target language; an independent four-language test found these categories exposed errors.",
+      "source": "complex-text",
+      "date": "2026-09-10",
+      "kind": "independent"
+    },
+    {
+      "text": "If very long or expressive text is unstable, split it by sentence or paragraph; this is the developer guide's troubleshooting advice.",
+      "source": "official-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "One Hugging Face quick-start snippet writes the waveform at 16000 Hz, while the card's model details say VoxCPM2 emits 48 kHz; save with `model.tts_model.sample_rate`.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python SDK `from_pretrained()` default enables `load_denoiser=True`, which initializes the separate ZipEnhancer pipeline; set this explicitly if you do not want that loader cost.",
+      "source": "sdk-core",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Voice Design and Style Control may vary between runs; the model card recommends fixing the seed and generating 1–3 candidates to compare.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A small repeated GitHub report from two users describes speaker/timbre drift in long reference-cloned narration; chunked continuation helped, but reports still mention within-chunk drift or chunk-boundary variation.",
+      "source": "gh-longform",
+      "date": "2026-05-25",
+      "kind": "community"
+    },
+    {
+      "text": "Several Hugging Face users in one discussion reported overly fast pacing in Ultimate Cloning; one said a new seed fixed their case, so check file-rate metadata and compare a fixed seed before rewriting the text prompt.",
+      "source": "hf-speed",
+      "date": "2026-05-28",
+      "kind": "community"
+    },
+    {
+      "text": "The Hugging Face example enables `retry_badcase` with ratio threshold 6.0 and notes that slow speech may need a different threshold; do not treat 6.0 as universal for deliberately slow narration.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenBMB Python SDK",
+      "values": {
+        "cfg_value": 2,
+        "inference_timesteps": 10,
+        "normalize": false,
+        "denoise": false,
+        "load_denoiser": false
+      },
+      "note": "Official quick-start profile: CFG 2.0, 10 steps, normalization and prompt denoising off; its loader example sets load_denoiser=False. Fix seed when comparing outputs.",
+      "source": "official-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenBMB CLI (voxcpm design/clone/batch)",
+      "values": {
+        "--cfg-value": 2,
+        "--inference-timesteps": 10,
+        "--normalize": false
+      },
+      "note": "These are current CLI defaults. The CLI recommends CFG 1.0–3.0 and 4–30 steps.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-guide",
+      "label": "OpenBMB VoxCPM2 user guide; read 2026-11-09",
+      "url": "https://openbmb.cn/docs/en/guides/voxcpm/voxcpm-2",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "OpenBMB VoxCPM2 Hugging Face model card; read 2026-11-09",
+      "url": "https://huggingface.co/openbmb/VoxCPM2",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-repo",
+      "label": "OpenBMB VoxCPM repository README and published benchmark tables; read 2026-11-09",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "sdk-core",
+      "label": "OpenBMB Python SDK core loader and generation defaults; read 2026-11-09",
+      "url": "https://github.com/OpenBMB/VoxCPM/blob/main/src/voxcpm/core.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "cli",
+      "label": "OpenBMB current CLI options and control-text handling; read 2026-11-09",
+      "url": "https://github.com/OpenBMB/VoxCPM/blob/main/src/voxcpm/cli.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-speed",
+      "label": "Hugging Face discussion #3 on fast Ultimate Cloning output; reports through 2026-05-28",
+      "url": "https://huggingface.co/openbmb/VoxCPM2/discussions/3",
+      "date": "2026-05-28",
+      "kind": "community"
+    },
+    {
+      "id": "gh-longform",
+      "label": "OpenBMB GitHub issue #302 on long-form voice drift; follow-ups through 2026-05-25",
+      "url": "https://github.com/OpenBMB/VoxCPM/issues/302",
+      "date": "2026-05-25",
+      "kind": "community"
+    },
+    {
+      "id": "turkish",
+      "label": "Independent objective benchmark of modern TTS models for Turkish; published 2026-10-05",
+      "url": "https://arxiv.org/abs/2610.06057",
+      "date": "2026-10-05",
+      "kind": "independent"
+    },
+    {
+      "id": "complex-text",
+      "label": "Independent complex-text robustness test across Thai, Vietnamese, Swahili, and Indonesian; published 2026-09-10",
+      "url": "https://arxiv.org/abs/2609.11545",
+      "date": "2026-09-10",
+      "kind": "independent"
+    },
+    {
+      "id": "control-audit",
+      "label": "Independent attribute-level voice-control audit of VoxCPM2, CosyVoice3, and Fish-Speech-S2; published 2026-08-01",
+      "url": "https://arxiv.org/abs/2608.00545",
+      "date": "2026-08-01",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-mixed",
+      "label": "Recent r/StableDiffusion voice-cloner comparison thread with mixed recommendations; 2026-11-05",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1xo2aco/best_voice_cloner/",
+      "date": "2026-11-05",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "models": [
+    "hunyuan3d-2"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "A source-backed quick guide to Hunyuan3D-2 prompts, per-engine settings, strengths, and traps.",
+  "describes": {
+    "hunyuan3d-2": {
+      "name": "Hunyuan3D-2",
+      "released": "2025-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use it when geometry and appearance can be handled in separate passes: DiT creates a bare mesh, then Paint can texture that output or a hand-crafted mesh.",
+      "source": "hf-card",
+      "date": "2025-01-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tencent's comparison reports Hunyuan3D-2 ahead of its listed open- and closed-source baselines on CMMD, FID-CLIP, FID, and CLIP-score; this is the vendor's own evaluation.",
+      "source": "repo-readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Avoid it for quick iteration: a same-image RTX 4090 comparison measured a 239-second median for Hunyuan3D-2, versus 21 seconds for Trellis v1 and 8.5 seconds for Hi3DGen; the reviewer notes the pipelines do different work.",
+      "source": "reddit-review",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For Text Prompt, describe the desired conditioning image: the Gradio field says HunyuanDiT generates that image and gives “A 3D model of a cute cat, white background” as its example.",
+      "source": "gradio-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a supplied reference image, use Image Prompt; in the current Gradio path, a caption is converted to an image only when no image was supplied, so it is not an extra shape control.",
+      "source": "gradio-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The current local API server cannot complete text input: its worker leaves pipeline_t2i initialization commented out, then calls pipeline_t2i(text) in the text branch. Use image input or another text-to-3D path unless that code has changed.",
+      "source": "api-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The local Gradio text tab is disabled unless the app is launched with --enable_t23d; check that flag when the text option is missing.",
+      "source": "gradio-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tencent Gradio (Hunyuan3D-2 base weights)",
+      "values": {
+        "steps": 30,
+        "guidance_scale": 5,
+        "octree_resolution": 256,
+        "remove_background": true
+      },
+      "note": "Current non-Turbo panel defaults; treat them as a starting point, not a measured optimum.",
+      "source": "gradio-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent Gradio (Hunyuan3D-2 Turbo subfolder)",
+      "values": {
+        "steps": 5,
+        "guidance_scale": 5,
+        "octree_resolution": 256
+      },
+      "note": "The Turbo panel selects 5 steps and recommends Turbo for most cases; these settings apply to Turbo weights.",
+      "source": "gradio-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python Hunyuan3DDiTFlowMatchingPipeline (base weights)",
+      "values": {
+        "steps": 50,
+        "guidance_scale": 5,
+        "octree_resolution": 384
+      },
+      "note": "Pipeline call defaults; use them as a reproducible starting point, not as a quality claim.",
+      "source": "pipeline-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "Tencent Hunyuan3D-2 model card",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2",
+      "date": "2025-01-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-readme",
+      "label": "Tencent Hunyuan3D-2 repository README and benchmark table",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "gradio-code",
+      "label": "Tencent Gradio app source: prompt behavior and panel defaults (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/gradio_app.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "pipeline-code",
+      "label": "Tencent shape-generation Python pipeline defaults (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/hy3dgen/shapegen/pipelines.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-code",
+      "label": "Tencent API server source: text-to-image worker path (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/api_server.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-review",
+      "label": "Same-input RTX 4090 comparison of four open-source image-to-3D models on Reddit (read 2026-11-09)",
+      "url": "https://www.reddit.com/r/TopologyAI/comments/1w1xbt1/i_tested_4_opensource_imageto3d_models_on_the/",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ]
+}

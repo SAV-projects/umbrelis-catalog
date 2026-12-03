@@ -1,0 +1,294 @@
+{
+  "models": [
+    "infinitetalk-single"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "InfiniteTalk Single animates one speaker from a reference image or video and speech audio; describe the scene and camera plainly, use clean speech, and plan for long-run color drift and slow renders.",
+  "describes": {
+    "infinitetalk-single": {
+      "name": "InfiniteTalk Single",
+      "released": "2025-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "InfiniteTalk supports audio-driven video-to-video dubbing and image-audio-to-video generation, synchronizing lips with head movement, posture and facial expression.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The single-speaker path uses one reference image or source video with one speaker audio track to drive that performance.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with mouth-only dubbing methods, InfiniteTalk edits the whole video area, so it can align head and body performance along with the mouth.",
+      "source": "meigen-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with MultiTalk, the developers claim more accurate lip sync and fewer hand and body distortions.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a matched hosted comparison, the 720p run held a one-minute clip without drift, which makes it useful when a longer single take matters more than render time.",
+      "source": "clipia-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For single-image I2V, the developers report more pronounced color shift beyond about one minute; they suggest turning the still into a translated or zooming video for longer high-quality output.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "FusionX LoRA can speed inference and improve quality, but beyond one minute it worsens color shift and reduces identity preservation.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In V2V, it imitates the source camera movement but not exactly; SDEdit improves the camera match at the cost of color shift and is recommended for short clips.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with mouth-only editing, it changes the whole video area, so it is a poor fit when everything outside the mouth must remain untouched.",
+      "source": "meigen-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the matched hosted test, a 10-second InfiniteTalk 720p clip took about 5.2 minutes versus about 20 seconds for MiniMax H3; timing depends on the service and configuration.",
+      "source": "clipia-test",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For the local single-image workflow, keep the prompt and speaker audio separate: the prompt describes the video, while cond_audio.person1 supplies the speech track.",
+      "source": "meigen-single-example",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the visible performance and staging in plain prose, including what the speaker does and where they look; the ComfyUI example asks for a character looking toward a microphone and rapping.",
+      "source": "comfy-character",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name visible details such as clothing, expression, setting, lighting, and shot size when they matter; the official single-image example uses these details in its scene description.",
+      "source": "meigen-single-example",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use descriptive camera and staging language instead of a heavy style prompt; Comfy warns that strong text or style conditioning can pull the output away from the source look.",
+      "source": "comfy-infinitetalk",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use clean single-speaker audio with clear diction and little background noise; Comfy's workflow guidance says this improves lip sync.",
+      "source": "comfy-infinitetalk",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The PyTorch CLI defaults to mode=clip, which generates one chunk; the repository's long-video example explicitly sets streaming.",
+      "source": "meigen-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Streaming still defaults to max_frame_num 1000, or about 40 seconds at 25 fps; raise the cap for longer audio.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The CLI frame_num is the per-chunk length, defaults to 81, and must be 4n+1; keep that constraint when changing chunk size.",
+      "source": "meigen-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the official single-image JSON, the image path is stored under cond_video; keep that field name even when the value is a still image.",
+      "source": "meigen-single-example",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For the PyTorch CLI, do not reuse base guidance values with a LoRA: the recommendation changes from text/audio 5/4 without LoRA to 1/2 with LoRA.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The published ComfyUI character workflow is set to 750 frames, or 30 seconds at 25 fps; change its Length input to match a longer or shorter audio track.",
+      "source": "comfy-character",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "MeiGen-AI PyTorch CLI, base weights at 480p",
+      "values": {
+        "size": "infinitetalk-480",
+        "sample_steps": 40,
+        "mode": "streaming",
+        "motion_frame": 9,
+        "sample_text_guide_scale": 5,
+        "sample_audio_guide_scale": 4,
+        "max_frame_num": 1000
+      },
+      "note": "The official single-GPU recipe uses 40 steps, streaming, and motion_frame 9. The no-LoRA guidance values are 5/4; max_frame_num defaults to 1000 frames, about 40 seconds.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MeiGen-AI PyTorch CLI, base weights at 720p",
+      "values": {
+        "size": "infinitetalk-720",
+        "sample_steps": 40,
+        "mode": "streaming",
+        "motion_frame": 9,
+        "sample_text_guide_scale": 5,
+        "sample_audio_guide_scale": 4,
+        "max_frame_num": 1000
+      },
+      "note": "The official 720p recipe keeps the same 40-step streaming setup; the default frame cap still applies.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MeiGen-AI PyTorch CLI with FusionX LoRA",
+      "values": {
+        "size": "infinitetalk-480",
+        "sample_steps": 8,
+        "mode": "streaming",
+        "motion_frame": 9,
+        "sample_text_guide_scale": 1,
+        "sample_audio_guide_scale": 2,
+        "sample_shift": 2,
+        "lora_scale": 1,
+        "max_frame_num": 1000
+      },
+      "note": "The repository's FusionX example uses 8 steps, LoRA scale 1, text/audio guidance 1/2, and shift 2. The frame cap remains 1000 unless raised.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MeiGen-AI PyTorch CLI with LightX2V LoRA",
+      "values": {
+        "sample_steps": 4,
+        "sample_text_guide_scale": 1,
+        "sample_audio_guide_scale": 2
+      },
+      "note": "The repository says LightX2V requires 4 steps and recommends text/audio guidance 1/2 when using a LoRA.",
+      "source": "meigen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI, Comfy Hub Make your character sing workflow",
+      "values": {
+        "MultiTalkModelLoader.model": "Wan2_1-InfiniTetalk-Single_fp16.safetensors",
+        "WanVideoSampler.steps": 7,
+        "BasicScheduler.steps": 4,
+        "BasicScheduler.scheduler": "normal",
+        "WanVideoSampler.cfg": 1,
+        "WanVideoSampler.sampler": "dpm++_sde",
+        "WanVideoSampler.shift": 11,
+        "WanVideoImageToVideoMultiTalk.frame_window_size": 81,
+        "WanVideoImageToVideoMultiTalk.motion_frame": 9,
+        "MultiTalkWav2VecEmbeds.num_frames": 750,
+        "MultiTalkWav2VecEmbeds.audio_cfg_scale": 1,
+        "MultiTalkWav2VecEmbeds.audio_scale": 1,
+        "CreateVideo.fps": 25,
+        "WanVideoLoraSelect.strength": 1,
+        "ImageResizeKJv2.width": 480,
+        "ImageResizeKJv2.height": 832
+      },
+      "note": "These are the published graph values for the Single fp16 checkpoint with a LightX2V LoRA, not universal ComfyUI defaults. WanVideoSampler uses 7 steps, BasicScheduler uses 4, and 750 frames at 25 fps is 30 seconds.",
+      "source": "comfy-character",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "meigen-project",
+      "label": "InfiniteTalk official project page",
+      "url": "https://meigen-ai.github.io/InfiniteTalk/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "meigen-repo",
+      "label": "MeiGen-AI InfiniteTalk repository and README",
+      "url": "https://github.com/MeiGen-AI/InfiniteTalk",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "MeiGen-AI InfiniteTalk Hugging Face model card",
+      "url": "https://huggingface.co/MeiGen-AI/InfiniteTalk",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "meigen-single-example",
+      "label": "Official single-image input JSON example",
+      "url": "https://github.com/MeiGen-AI/InfiniteTalk/blob/main/examples/single_example_image.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "meigen-cli",
+      "label": "Official PyTorch inference CLI source",
+      "url": "https://github.com/MeiGen-AI/InfiniteTalk/blob/main/generate_infinitetalk.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-character",
+      "label": "ComfyUI Make your character sing InfiniteTalk workflow",
+      "url": "https://comfy.org/hub/workflows/singing-character/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-infinitetalk",
+      "label": "ComfyUI InfiniteTalk workflow guidance and questions",
+      "url": "https://comfy.org/hub/workflows/infinitetalk-audio-driven-full-body-video-dubbing-b95499a55c9f/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "clipia-test",
+      "label": "Clipia matched talking-photo model comparison",
+      "url": "https://clipia.ai/en/blog/best-lip-sync-ai",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ]
+}

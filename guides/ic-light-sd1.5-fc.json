@@ -1,0 +1,197 @@
+{
+  "models": [
+    "ic-light-sd1.5-fc"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use FC for prompt-led foreground relighting: name the target light, choose a directional initial cue only when useful, and inspect the result for changes to color, detail, and framing.",
+  "describes": {
+    "ic-light-sd1.5-fc": {
+      "name": "IC-Light SD1.5 FC",
+      "released": "2024-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with FBC, FC is the text-and-foreground variant for relighting an existing foreground without supplying a target background; choose FBC when the background image should condition the result.",
+      "source": "dev-readme",
+      "date": "2025-02-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developer reports that standard fc slightly outperformed the offset-noise fcon variant in a user study, making fc the default starting point within that pair.",
+      "source": "dev-readme",
+      "date": "2025-02-20",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Portrait-relighting practitioners in Stable Diffusion discussions report drift in skin color, face identity, and fine detail; inspect the subject closely when fidelity matters.",
+      "source": "reddit-portrait",
+      "date": "2024-06-06",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the subject or scene, then state the intended light in concrete short phrases; official examples include 'sunshine from window', 'neon light, city', 'shadow from window', and 'soft studio lighting'.",
+      "source": "dev-readme",
+      "date": "2025-02-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the Gradio panel, use Left, Right, Top, or Bottom as an initial directional cue alongside the lighting phrase; the preference seeds an initial latent rather than replacing the text prompt.",
+      "source": "official-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For subject retention, portrait-relighting practitioners keep prompts focused on the requested lighting cue, such as sunlight or neon; broader prompt changes can also shift skin color or identity.",
+      "source": "reddit-portrait",
+      "date": "2024-06-06",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not confuse the weights: fc is foreground plus text, fbc adds a background condition, and fcon is the FC variant trained with offset noise.",
+      "source": "dev-readme",
+      "date": "2025-02-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Gradio Lighting Preference creates a directional grayscale gradient used as an initial latent; it is not a target background image.",
+      "source": "official-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official demo adds the FC file as an offset to a base SD1.5 UNet; it is not a complete Stable Diffusion checkpoint to load by itself.",
+      "source": "official-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Gradio demo center-crops the foreground to the selected width and height; match the output aspect ratio to the input when edge content must remain visible.",
+      "source": "official-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Gradio demo uses BRIA RMBG-1.4 for foreground removal; the developer says it is non-commercial, and advises using another remover for commercial projects.",
+      "source": "dev-readme",
+      "date": "2025-02-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Kijai's ComfyUI nodes, place the weight under the UNet model folder and apply it to an SD1.5 model; the loader rejects other model families.",
+      "source": "comfyui-kijai",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "Kijai's optional opt_background conditioning input is only for the FBC weight; connecting it with FC causes an input-channel mismatch.",
+      "source": "comfyui-kijai",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "In the native ComfyUI workflow, fill masked or transparent foreground pixels with gray before VAE encoding; otherwise the FC output can obscure the background.",
+      "source": "comfyui-native",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "Native ComfyUI channel errors can indicate FC/FBC weights crossed between workflows; match the foreground-only or background-conditioned workflow to its corresponding weight.",
+      "source": "comfyui-native",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "When color and fine detail need restoration, ComfyUI practitioners use frequency separation, color matching, or original-image mixing after relighting; these are post-processing workarounds.",
+      "source": "reddit-detail",
+      "date": "2024-06-12",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "IC-Light Gradio demo",
+      "values": {
+        "steps": 25,
+        "cfg": 2,
+        "sampler": "DPM++ 2M SDE Karras",
+        "width": 512,
+        "height": 640,
+        "lighting_preference": "None",
+        "highres_scale": 1.5,
+        "highres_denoise": 0.5,
+        "lowres_denoise": 0.9,
+        "added_prompt": "best quality",
+        "negative_prompt": "lowres, bad anatomy, bad hands, cropped, worst quality",
+        "base_model": "stablediffusionapi/realistic-vision-v51"
+      },
+      "note": "Official Gradio panel defaults. Lowres denoise is used when a directional initial latent is chosen; the added prompt is appended to the prompt field.",
+      "source": "official-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Kijai IC-Light nodes)",
+      "values": {
+        "base_model": "SD1.5",
+        "ic_light_model": "iclight_sd15_fc.safetensors",
+        "model_folder": "ComfyUI/models/unet/IC-Light",
+        "conditioning_multiplier": 0.18215
+      },
+      "note": "Kijai's node default multiplier; its loader requires an SD1.5 model and applies IC-Light weights as UNet patches.",
+      "source": "comfyui-kijai",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dev-readme",
+      "label": "IC-Light developer README",
+      "url": "https://github.com/lllyasviel/IC-Light",
+      "date": "2025-02-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-demo",
+      "label": "IC-Light developer Gradio FC implementation and panel defaults",
+      "url": "https://github.com/lllyasviel/IC-Light/blob/main/gradio_demo.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-kijai",
+      "label": "Kijai's ComfyUI IC-Light README and node definitions",
+      "url": "https://github.com/kijai/ComfyUI-IC-Light",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "comfyui-native",
+      "label": "Huchenlei's native ComfyUI IC-Light setup and troubleshooting guide",
+      "url": "https://github.com/huchenlei/ComfyUI-IC-Light-Native",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-portrait",
+      "label": "r/StableDiffusion portrait relighting discussion on preserving details and color",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1d9nbsi/sanity_check_relighting_people_while_preserving/",
+      "date": "2024-06-06",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-detail",
+      "label": "r/StableDiffusion ComfyUI color and detail preservation workflow discussion",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1de28bz/relight_people_preserve_colors_and_details/",
+      "date": "2024-06-12",
+      "kind": "community"
+    }
+  ]
+}

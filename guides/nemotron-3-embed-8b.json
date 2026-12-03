@@ -1,0 +1,242 @@
+{
+  "models": [
+    "nemotron-3-embed-8b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use it as a high-quality multilingual text retriever: label queries and passages consistently, keep inputs within 32,768 tokens, and judge retrieval on your own corpus.",
+  "describes": {
+    "nemotron-3-embed-8b": {
+      "name": "Nemotron-3-Embed-8B",
+      "released": "2026-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Its reported RTEB score is 78.46 across 16 tasks, ahead of the 1B BF16 sibling at 72.38 and the earlier 1B baseline at 61.98.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is intended for multilingual and cross-lingual text retrieval; NVIDIA evaluated it across 34 languages.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent same-harness MuSiQue test, it matched NV-Embed-v2 on multi-hop retrieval: Recall@5 was 69.79 vs 69.55, a statistically insignificant gap.",
+      "source": "musique",
+      "date": "2026-08-17",
+      "kind": "independent"
+    },
+    {
+      "text": "Its L2-normalized vectors make dot product and cosine similarity equivalent for ranking.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "This checkpoint accepts text inputs only; it cannot retrieve directly from document-page images.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "NVIDIA says its newer 3.5 Embed adds image retrieval for tables and charts and expects text-only embeddings to remain unchanged.",
+      "source": "newer",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "For latency- or cost-sensitive serving, NVIDIA positions the 1B BF16 as its efficient option and the 1B NVFP4 for smaller-footprint, high-throughput use; 8B is its quality-focused tier.",
+      "source": "launch",
+      "date": "2026-07-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the independent MuSiQue test, it did not significantly outperform NV-Embed-v2; its Recall@10 was 77.54 vs 78.12, also not a significant difference.",
+      "source": "musique",
+      "date": "2026-08-17",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Prefix each retrieval query with `query: ` and each indexed text passage with `passage: `.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the same checkpoint for both indexed passages and incoming queries so their vectors share one embedding space.",
+      "source": "musique",
+      "date": "2026-08-17",
+      "kind": "independent"
+    },
+    {
+      "text": "With Sentence Transformers, use `encode_query` and `encode_document`; these methods apply the saved query and document prompts.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With vLLM `/v2/embed`, send raw query or document strings and set `input_type` to `query` or `document`; the endpoint applies the saved prompts.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With vLLM offline `LLM.embed` or OpenAI-compatible `/v1/embeddings`, manually add `query: ` or `passage: ` to each string.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use it to create retrieval vectors, not answer text; its output is a float array for each input string.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Chunk or truncate inputs longer than 32,768 tokens, the documented maximum sequence length.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The `nemotron-3` fine-tuning profile loads the 1B checkpoint. NVIDIA says an 8B profile needs its own model, runtime settings, NIM identity, fingerprint, and dependencies; do not use the 1B profile for this checkpoint.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Prefix handling depends on the API: `/v2/embed` applies saved prompts from `input_type`, while offline `LLM.embed` and `/v1/embeddings` need literal prefixes.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card sets a 32,768-token maximum, while its reported benchmark results use 4,096-token sequences; do not treat the maximum context as proof of retrieval quality at that length.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A Transformers warning about unrecognized `apply_yarn_scaling` is expected and does not block inference; NVIDIA says to keep that key in `config.json`.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card warns that a query may fail to retrieve its correct passage; benchmark rank and similarity score are not per-query guarantees.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent review found no like-for-like RTEB or MTEB comparison against the newer 3.5 8B challenger; treat the launch leaderboard rank as historical, not a current comparative verdict.",
+      "source": "review",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Transformers",
+      "values": {
+        "max_length": 32768,
+        "dtype": "bfloat16",
+        "padding_side": "left",
+        "attn_implementation": "flash_attention_2"
+      },
+      "note": "NVIDIA's CUDA example uses these settings. Use SDPA if FlashAttention-2 is unavailable.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "max_seq_length": 32768,
+        "dtype": "bfloat16",
+        "padding_side": "left",
+        "attn_implementation": "flash_attention_2",
+        "transformers": ">=5.2.0",
+        "sentence_transformers": ">=5.4.1"
+      },
+      "note": "NVIDIA's BF16 CUDA example uses these settings; use SDPA if FlashAttention-2 is unavailable.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "vllm": "0.25.0",
+        "endpoint": "/v2/embed"
+      },
+      "note": "NVIDIA recommends this version for BF16 retrieval serving.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "dimensions": 4096
+      },
+      "note": "Native output width. The first 2048 or 1024 dimensions can be kept if the sliced vector is L2-normalized again.",
+      "source": "card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "card",
+      "label": "NVIDIA Nemotron-3-Embed-8B-BF16 model card",
+      "url": "https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16",
+      "date": "2026-07-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "launch",
+      "label": "NVIDIA Nemotron 3 Embed launch evaluation",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-3-embed-wins-rteb",
+      "date": "2026-07-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "NVIDIA NeMo Nemotron text embedding fine-tuning guide",
+      "url": "https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/embed/text.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "musique",
+      "label": "Independent MuSiQue retrieval comparison",
+      "url": "https://arxiv.org/abs/2608.16096",
+      "date": "2026-08-17",
+      "kind": "independent"
+    },
+    {
+      "id": "newer",
+      "label": "NVIDIA Nemotron 3.5 Embed and Rerank release guide",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "review",
+      "label": "Independent current embedding comparison review",
+      "url": "https://rightsignal.co.uk/slots/embeddings/",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ]
+}

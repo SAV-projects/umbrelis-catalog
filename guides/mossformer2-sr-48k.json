@@ -1,0 +1,126 @@
+{
+  "models": [
+    "mossformer2-sr-48k"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "MossFormer2_SR_48K extends speech bandwidth to 48 kHz; use clean speech from at least 16 kHz, and denoise noisy input with MossFormer2_SE_48K before upscaling.",
+  "describes": {
+    "mossformer2-sr-48k": {
+      "name": "MossFormer2_SR_48K",
+      "released": "2025-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On VoiceBank+DEMAND, the developers evaluated speech downsampled from 48 kHz to 16, 24, and 32 kHz; they attribute most LSD gains at those input rates to super-resolution, while MossFormer2_SE_48K contributes chiefly to 16 kHz PESQ.",
+      "source": "clearvoice-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Poor choice for noisy speech by itself: the model card says it is trained for clean speech and recommends MossFormer2_SE_48K first for noisy input.",
+      "source": "hf-model-card",
+      "date": "2025-01-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "For heavily hissed, low-bitrate audiobooks, one 21-clip review found Resemble Enhance best overall; all tested books shared one narrator, so treat that comparison as narrow.",
+      "source": "audiobook-review",
+      "date": "2026-06-21",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose speech as the task: ClearerVoice describes super-resolution input with an effective sampling rate of at least 16 kHz and 48 kHz output.",
+      "source": "clearvoice-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the speech is noisy, denoise it with MossFormer2_SE_48K first, then send that output to MossFormer2_SR_48K.",
+      "source": "hf-model-card",
+      "date": "2025-01-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the documented ClearVoice call, set task='speech_super_resolution' and model_names=['MossFormer2_SR_48K'], then pass the speech file through input_path.",
+      "source": "hf-model-card",
+      "date": "2025-01-21",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ClearerVoice-Studio (official inference YAML)",
+      "values": {
+        "sampling_rate": 48000
+      },
+      "note": "The reference inference configuration sets sampling_rate to 48,000 Hz.",
+      "source": "clearvoice-inference-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ClearerVoice-Studio (official inference YAML)",
+      "values": {
+        "one_time_decode_length": 20,
+        "decode_window": 4
+      },
+      "note": "The reference config sets a 20-second maximum one-pass decode length; longer audio uses segmented decoding. It sets decode_window to 4 as the one-pass decoding length.",
+      "source": "clearvoice-inference-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ClearerVoice-Studio (official inference YAML)",
+      "values": {
+        "use_cuda": 1,
+        "num_gpu": 1
+      },
+      "note": "The reference config enables CUDA and selects one GPU; its comment maps use_cuda 0 to false.",
+      "source": "clearvoice-inference-config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "clearvoice-guide",
+      "label": "ClearerVoice-Studio speech super-resolution guide and evaluation",
+      "url": "https://github.com/modelscope/ClearerVoice-Studio/blob/main/clearvoice/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "clearvoice-repo",
+      "label": "ClearerVoice-Studio repository overview",
+      "url": "https://github.com/modelscope/ClearerVoice-Studio/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Official Hugging Face model card",
+      "url": "https://huggingface.co/alibabasglab/MossFormer2_SR_48K",
+      "date": "2025-01-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "clearvoice-inference-config",
+      "label": "Official MossFormer2_SR_48K inference configuration",
+      "url": "https://github.com/modelscope/ClearerVoice-Studio/blob/main/clearvoice/clearvoice/config/inference/MossFormer2_SR_48K.yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "audiobook-review",
+      "label": "Independent audiobook restoration benchmark and review",
+      "url": "https://blog.waterology.dev/posts/002-super-audiobooks/",
+      "date": "2026-06-21",
+      "kind": "independent"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "models": [
+    "tripo-smart-retopology-v2.0"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Treat v2.0 as a mesh-processing tier: feed it a high-poly model, choose a topology and face budget, and inspect the returned wireframe and UVs before delivery.",
+  "describes": {
+    "tripo-smart-retopology-v2.0": {
+      "name": "Tripo Smart Retopology v2.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with v1.0's basic decimation, v2.0 is Tripo's smart high-poly-to-low-poly tier for clean topology preservation.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with v1.0, v2.0 can bake textures onto the low-poly result and decimate named parts; v1.0 supports neither `bake` nor `part_names`.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tripo directs Retopo toward H Series or other high-poly sources; its Smart Mesh/P Series route already creates production-ready topology and usually does not need this post-process.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "v2.0 cannot unwrap UVs in the retopo task; v3.0 adds `smart_uv`, so v3.0 fits better when combined retopo and UV unwrapping matter.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "v2.0's `face_limit` range tops out at 20,000 triangle or 10,000 quad faces. v1.0 Basic accepts up to 2,000,000 triangle or 150,000 quad faces, but lacks texture baking and named-part decimation.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a text-to-3D prompt for this task: the retopology request takes a mesh `input` and processing options, not prompt text.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pass exactly one source: a generation `task_id`, uploaded `file_token`, or public direct model-file URL; supported formats are GLB, GLTF, FBX, OBJ, and STL.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a high-poly H Series result or uploaded high-poly mesh; Tripo says Smart Mesh/P Series output already has production-ready topology and usually does not need Retopo.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose Quad for characters that need rigging, animation, or subdivision; choose Triangle for static props when maximizing detail per polygon.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set a target polycount from the scene budget; start low and increase only if the silhouette or important forms break down, especially on thin features.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Inspect the wireframe for stretched faces, uneven density, and broken edge loops; export as FBX when the quad topology must remain quads.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Studio Retopo, plan to reapply textures after the mesh changes because Tripo says the new topology invalidates the existing UV mapping.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Passing `smart_uv=true` with `model=v2.0` returns HTTP 400, error 1004; same-task UV unwrap is supported only by v3.0.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat `decimate.face_limit` as a target, not a ceiling: Tripo's CLI guide warns a 1,500-face request can return about 1,900 triangles, so check the actual count before a hard-budget handoff.",
+      "source": "tripo-cli-game-asset",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Studio Retopo changes the mesh and invalidates its UV mapping; the Studio guide says to reapply textures afterward.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Studio export can triangulate quads in GLB and OBJ; use FBX when preserving quad topology matters.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API retopology task does not accept a `format` setting: its v2.0 output is GLB, or FBX when `quad=true`.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, extension 1.x and `tripo3d` 0.x stop working after the Tripo API v2 shutdown on 2026-10-31; the current extension 2.0.0 uses API v3.",
+      "source": "tripo-comfyui-repo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tripo API v3 /mesh/decimate",
+      "values": {
+        "model": "v2.0",
+        "quad": false,
+        "bake": true
+      },
+      "note": "Pin the algorithm to v2.0. These are the API defaults: v2.0, triangle output, and texture baking enabled.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo API v3 /mesh/decimate",
+      "values": {
+        "face_limit": 5000
+      },
+      "note": "The v2.0 request example uses 5,000. The documented target range is 500–20,000 triangles or 500–10,000 quads; omit the field for adaptive reduction.",
+      "source": "tripo-api-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo Studio Retopo panel (backend version unspecified in the guide)",
+      "values": {
+        "topology": "Triangle or Quad",
+        "target_polycount": "500–50,000",
+        "Smart Mesh P1.0": false
+      },
+      "note": "The panel guide defaults to Triangle and Smart Mesh P1.0 Off. It says enabling that toggle selects P1.0, but does not identify the untoggled panel's API model version.",
+      "source": "tripo-studio-retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tripo CLI",
+      "values": {
+        "decimate.face_limit": 5000,
+        "decimate.model": "v2.0"
+      },
+      "note": "The documented CLI chain uses a 5,000-face target and v2.0 is the default decimate model; check the returned count before treating it as a hard cap.",
+      "source": "tripo-cli-game-asset",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "tripo-api-retopo",
+      "label": "Tripo Developers API reference for retopology",
+      "url": "https://developers.tripo3d.ai/en/docs/mesh-decimate",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tripo-studio-retopo",
+      "label": "Tripo Studio Retopo panel guide",
+      "url": "https://www.tripo3d.ai/product-doc/module-post-processing/retopo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tripo-cli-game-asset",
+      "label": "Tripo Developer plugin game-asset skill: decimate workflow and face-budget behavior",
+      "url": "https://github.com/Tripo-Developer/Tripo3D-Plugin-dsh/blob/master/plugin/skills/tripo-game-asset/SKILL.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tripo-comfyui-repo",
+      "label": "Tripo Developer official ComfyUI custom-node repository and migration notes",
+      "url": "https://github.com/Tripo-Developer/ComfyUI-Tripo",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    }
+  ]
+}

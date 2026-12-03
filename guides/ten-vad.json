@@ -1,0 +1,132 @@
+{
+  "models": [
+    "ten-vad"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "TEN VAD detects speech frame by frame from audio; configure 16 kHz input and 256-sample frames, then tune its default 0.5 threshold to the target domain.",
+  "describes": {
+    "ten-vad": {
+      "name": "TEN VAD",
+      "released": "2025-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The vendor's manually annotated comparisons report stronger precision-recall performance than WebRTC VAD and Silero VAD.",
+      "source": "ten-vad-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On an independent noisy LibriVAD-small test, TEN scored ROC AUC 0.917 and average precision 0.968 at 16 ms; in the 20–50 ms window sweep its AUC was 0.916–0.919 versus 0.754–0.767 for the RMS baseline.",
+      "source": "noisy-vad-benchmark",
+      "date": "2026-10-14",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Low-SNR babble was a weak condition in the independent benchmark: ROC AUC was 0.509 at −5 dB and 0.555 at 0 dB, close to chance.",
+      "source": "noisy-vad-benchmark",
+      "date": "2026-10-14",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat the input as audio, not prose: the API processes an audio buffer and returns a speech probability and a binary flag.",
+      "source": "ten-vad-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Resample other input rates to 16 kHz before inference.",
+      "source": "ten-vad-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Send signed 16-bit PCM frames with exactly hop_size samples per call.",
+      "source": "ten-vad-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Read the probability as a score from 0 to 1; the flag is 1 when that score is at least the configured threshold.",
+      "source": "ten-vad-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat 0.5 as the default starting threshold and tune it for the target task using domain-specific data.",
+      "source": "ten-vad-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "With hop_size below 256 samples, the first call can return −1 and later calls can repeat the previous score while the system waits for a 256-sample (16 ms) inference window; a 10 ms call is not necessarily a fresh prediction.",
+      "source": "ten-vad-hop-issue",
+      "date": "2025-08-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not read F1 at threshold 0.5 alone as a reliable comparison on speech-heavy data: the benchmark notes an always-speech detector would score F1 0.854 on its test set.",
+      "source": "noisy-vad-benchmark",
+      "date": "2026-10-14",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "TEN VAD native/Python API",
+      "values": {
+        "sample_rate": 16000,
+        "hop_size": 256,
+        "threshold": 0.5
+      },
+      "note": "Documented 16 ms frame setup; 0.5 is the default and should be tuned for the target task.",
+      "source": "ten-vad-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ten-vad-guide",
+      "label": "TEN VAD developer guide",
+      "url": "https://theten.ai/docs/ten_vad",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ten-vad-model-card",
+      "label": "TEN VAD Hugging Face model card and repository README",
+      "url": "https://huggingface.co/TEN-framework/ten-vad",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ten-vad-api",
+      "label": "TEN VAD C API header",
+      "url": "https://huggingface.co/TEN-framework/ten-vad/blob/main/include/ten_vad.h",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ten-vad-hop-issue",
+      "label": "TEN VAD maintainer response on hop sizes, GitHub issue #58",
+      "url": "https://github.com/TEN-framework/ten-vad/issues/58",
+      "date": "2025-08-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "noisy-vad-benchmark",
+      "label": "Independent TEN VAD, Silero VAD, and RMS benchmark on LibriVAD-small",
+      "url": "https://arxiv.org/abs/2610.14607",
+      "date": "2026-10-14",
+      "kind": "independent"
+    }
+  ]
+}

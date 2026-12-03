@@ -1,0 +1,254 @@
+{
+  "models": [
+    "gemini-notebook-video-overview"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Gemini Notebook turns notebook sources into narrated video overviews; choose a format and focus, then review producer notes before rendering.",
+  "describes": {
+    "gemini-notebook-video-overview": {
+      "name": "Gemini Notebook Video Overview"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Explainer is suited to a structured, comprehensive overview that connects ideas across the notebook’s sources.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Short is designed for a quick grasp of key concepts in about 60 seconds.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Cinematic is the immersive storytelling option for unpacking complex source ideas with generated visuals; Google describes it as moving beyond narrated slides.",
+      "source": "cinematic-blog",
+      "date": "2026-03-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Video Overviews can make data, processes, and abstract concepts more tangible by pairing narration with visuals, diagrams, quotes, and numbers from notebook sources.",
+      "source": "video-launch",
+      "date": "2025-07-29",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Short is a poor fit for a comprehensive walkthrough: it targets about 60 seconds of key concepts, while Explainer is the structured, comprehensive format.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Cinematic is a poor fit when narration must be non-English; the current help page says it supports English only.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not use a generated overview as the only fact check: its AI-generated voices and visuals may contain inaccuracies or audio glitches.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Create the overview from a notebook that contains the sources you want covered.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In chat, make a direct request and name the topic; the help page’s example is “Create a video summarizing [topic]”.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you already know the desired outcome, state it in the initial prompt so Notebook can go straight to the review flow.",
+      "source": "cocreate-blog",
+      "date": "2026-10-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose a suggested topic or supply a custom topic to focus the overview.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the returned cards to steer the content, visual style, and format after Notebook suggests topics from your sources.",
+      "source": "cocreate-blog",
+      "date": "2026-10-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose Explainer when you need a structured, comprehensive account connecting ideas across sources.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose Short when you want a quick overview of key concepts in about 60 seconds.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose Cinematic for an immersive, story-led treatment of complex ideas in your sources.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Turn on Review producer notes to inspect the video plan before final rendering.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put requested revisions together in one producer-notes review; after Proceed, you cannot refine those notes further.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Generated voices and visuals may be inaccurate or have audio glitches; check important details against notebook sources.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Generation can take more than 30 minutes; it runs in the background, so return to the notebook later if needed.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Generate later schedules the video without producer notes, so use Generate now when you need to review the plan first.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "After selecting Proceed, producer notes cannot be refined; finish feedback before rendering.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The visual-style picker is unavailable for Cinematic and Short; Cinematic narration is English-only.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "format": "Explainer"
+      },
+      "note": "Structured, comprehensive overview connecting ideas across sources.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "format": "Short"
+      },
+      "note": "About 60 seconds, aimed at key concepts.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "format": "Cinematic"
+      },
+      "note": "Immersive visual storytelling; English narration only; available to users 18+.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "language": "Any supported language"
+      },
+      "note": "Cinematic Video Overviews support English only.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "visual_style": "Auto-select; Classic; Whiteboard; Watercolor; Retro Print; Heritage; Paper-craft; Kawaii; Anime; Custom"
+      },
+      "note": "Style selection is for users 18+ and is unavailable for Cinematic and Short; Custom takes a description.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "review_producer_notes": true
+      },
+      "note": "Review the plan and submit feedback before final rendering.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Notebook UI",
+      "values": {
+        "generation": "Generate later"
+      },
+      "note": "Schedules video generation without producer notes.",
+      "source": "official-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-help",
+      "label": "Gemini Notebook Help: Generate Video Overviews",
+      "url": "https://support.google.com/gemininotebook/answer/16454555?hl=en",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cocreate-blog",
+      "label": "Google product blog: co-creating slides and videos",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/co-create-slides-videos/",
+      "date": "2026-10-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "cinematic-blog",
+      "label": "Google product blog: Cinematic Video Overviews",
+      "url": "https://blog.google/innovation-and-ai/products/notebooklm/generate-your-own-cinematic-video-overviews-in-notebooklm/",
+      "date": "2026-03-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "video-launch",
+      "label": "Google product blog: Video Overviews launch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-video-overviews-studio-upgrades/",
+      "date": "2025-07-29",
+      "kind": "vendor"
+    }
+  ]
+}

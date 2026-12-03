@@ -1,0 +1,140 @@
+{
+  "models": [
+    "seedvr2-video-upscaler"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical guide to SeedVR2's upstream inference path and ComfyUI video-upscaling controls.",
+  "describes": {
+    "seedvr2-video-upscaler": {
+      "name": "SeedVR2 Video Upscaler"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The model authors report comparable or better performance than existing video-restoration approaches with one inference step.",
+      "source": "bd-repo",
+      "date": "2026-01-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a side-by-side review of generated anime-like clips, the reviewer preferred SeedVR2 7B FP16 to Starlight 2.6 and ByteDance's hosted upscaler, reporting added detail without color shifts or oversharpening.",
+      "source": "reddit-review",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The authors say heavy degradation and very large motion can defeat restoration: the output may retain degradation or generate unpleasant details.",
+      "source": "bd-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Lightly degraded material such as 720p AIGC can be over-detailed and oversharpened.",
+      "source": "bd-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the reviewer's 7B FP16 run, moving objects still had noticeable smear or artificial blur; that workflow used split latents with overlap 4.",
+      "source": "reddit-review",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "Multiple users in the ComfyUI implementation discussion reported ghosting or temporal leakage on moving subjects, and a node maintainer reproduced an animation example.",
+      "source": "ghosting-thread",
+      "date": "2026-01-05",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat the source clip as the content instruction: the upstream inference command takes a video path and target dimensions but exposes no text-prompt input.",
+      "source": "bd-repo",
+      "date": "2026-01-27",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "For ByteDance's upstream path, input height and width must be multiples of 32; the project demo resizes then crops to comply, so check frame edges after preprocessing.",
+      "source": "bd-project",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the Numz ComfyUI node, batch sizes follow 4n+1 (1, 5, 9, ...); its uniform_batch_size default is false, and its help warns that a much smaller final batch can cause temporal artifacts.",
+      "source": "numz-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "The Numz node defaults temporal_overlap to 0 (off); its help says overlap can improve consistency across batch boundaries and lists 1-4 as values that work well for most content.",
+      "source": "numz-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI custom node (Numz)",
+      "values": {
+        "resolution": 1080,
+        "batch_size": "5, 9, 13, ... (4n+1)",
+        "uniform_batch_size": true,
+        "temporal_overlap": "1-4",
+        "color_correction": "lab"
+      },
+      "note": "The node uses resolution as the target short edge and keeps aspect ratio; 1080 is its default. Its help says higher 4n+1 batch sizes improve temporal consistency and speed but use more VRAM. It recommends uniform final batches, says overlap 1-4 works well, and recommends LAB color matching.",
+      "source": "numz-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bd-project",
+      "label": "SeedVR2 project page from the model authors",
+      "url": "https://iceclear.github.io/projects/seedvr2/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "bd-card",
+      "label": "ByteDance SeedVR2-3B Hugging Face model card",
+      "url": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "bd-repo",
+      "label": "ByteDance SeedVR repository README",
+      "url": "https://github.com/ByteDance-Seed/SeedVR/blob/main/readme.md",
+      "date": "2026-01-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "numz-node",
+      "label": "Numz ComfyUI node input schema and settings tooltips",
+      "url": "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/blob/main/src/interfaces/video_upscaler.py",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "ghosting-thread",
+      "label": "ComfyUI implementation discussion on frame ghosting, opened 2025-10-09 with replies through 2026-01-05",
+      "url": "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/discussions/187",
+      "date": "2026-01-05",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-review",
+      "label": "Side-by-side review of 11 video upscaling models on generated anime-like clips",
+      "url": "https://www.reddit.com/r/upscaling/comments/1xh9zab/ive_tested_11_video_upscaling_models/",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ]
+}

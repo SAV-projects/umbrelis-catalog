@@ -1,0 +1,163 @@
+{
+  "models": [
+    "deoldify"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "DeOldify colorizes video frame by frame; use its Video variant and tune render_factor, since it has no text prompt and cannot recover ground-truth color from grayscale.",
+  "describes": {
+    "deoldify": {
+      "name": "DeOldify",
+      "released": "2018-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The developers reserve the Video variant for video, describing it as tuned for smooth, consistent footage; it is less colorful than Artistic but close to Stable.",
+      "source": "repo",
+      "date": "2024-10-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developers say DeOldify's video mode can colorize frames independently while keeping color decisions consistent, without temporal modeling.",
+      "source": "dev-guide",
+      "date": "2019-05-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "A review reports stronger results than the cited 2016 Colorful Image Colorization method and good video temporal consistency despite processing frames independently.",
+      "source": "ipol-review",
+      "date": "2022-09-05",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with Artistic, Video is less colorful; the developers describe Artistic as more vibrant and detailed for images, while Video favors smoothness.",
+      "source": "repo",
+      "date": "2024-10-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the review's DeOldify video examples, archive or degraded footage often flickers or shifts toward sepia; higher-quality footage is usually more consistent, though slight flicker can remain.",
+      "source": "ipol-review",
+      "date": "2022-09-05",
+      "kind": "independent"
+    },
+    {
+      "text": "Grayscale does not determine one true color: a car could plausibly be gray, red, or many other colors, so treat the output as an estimate rather than recovered historical color.",
+      "source": "ipol-review",
+      "date": "2022-09-05",
+      "kind": "independent"
+    },
+    {
+      "text": "The review shows failure cases with uncolored regions and close-up flowers taking on background colors; inspect fine details and object boundaries.",
+      "source": "ipol-review",
+      "date": "2022-09-05",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a text prompt: the official video workflow takes a video source and exposes render_factor and watermark controls, with no text-prompt input.",
+      "source": "video-notebook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Select the Video variant for clips; the developers describe Artistic and Stable as image colorizers.",
+      "source": "repo",
+      "date": "2024-10-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start at render_factor 21, then compare a representative frame at several factors before rendering the full clip.",
+      "source": "video-notebook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For older, low-quality footage try a lower factor; for higher-quality video, higher values often reduce flashiness but may wash out color.",
+      "source": "video-notebook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "If render_factor exceeds available memory, the code catches the memory error, logs a warning, and returns its pre-colorization model image instead of raising; inspect logs and output for uncolored frames.",
+      "source": "filter-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Colab notebook is intended for short videos and GIFs; multi-minute clips can hit processing-space limits, so the developers recommend local Jupyter for longer videos.",
+      "source": "video-notebook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the output will not play, the notebook says processing may not have finished and the file may be half-built; wait for the cell to complete before downloading.",
+      "source": "video-notebook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The original GitHub repository is archived and read-only; treat its code and instructions as frozen.",
+      "source": "repo",
+      "date": "2024-10-19",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official DeOldify VideoColorizer Colab",
+      "values": {
+        "runtime_type": "Python 3",
+        "hardware_accelerator": "GPU",
+        "render_factor": 21,
+        "watermarked": true
+      },
+      "note": "Notebook defaults; the render_factor slider spans 5–40. Lower factors are faster and tend to look more vibrant; its guidance suggests lowering for old or low-quality film. Higher factors often reduce inconsistencies on higher-quality video but can wash colors out.",
+      "source": "video-notebook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "dev-guide",
+      "label": "Decrappification, DeOldification, and Super Resolution, by the developers",
+      "url": "https://www.fast.ai/posts/2019-05-03-decrappify.html",
+      "date": "2019-05-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "jantic/DeOldify README (repository archived by its owner)",
+      "url": "https://github.com/jantic/DeOldify",
+      "date": "2024-10-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "video-notebook",
+      "label": "jantic/DeOldify VideoColorizerColab notebook",
+      "url": "https://github.com/jantic/DeOldify/blob/master/VideoColorizerColab.ipynb",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "filter-code",
+      "label": "jantic/DeOldify inference filter code",
+      "url": "https://github.com/jantic/DeOldify/blob/master/deoldify/filters.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ipol-review",
+      "label": "Independent review and implementation of DeOldify",
+      "url": "https://www.ipol.im/pub/art/2022/403/article.pdf",
+      "date": "2022-09-05",
+      "kind": "independent"
+    }
+  ]
+}

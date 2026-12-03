@@ -1,0 +1,231 @@
+{
+  "models": [
+    "parakeet-tdt-0.6b-v3"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Prepare supported-language audio, choose the runtime for the recording, and review the transcript against the source audio.",
+  "describes": {
+    "parakeet-tdt-0.6b-v3": {
+      "name": "Parakeet TDT 0.6B v3",
+      "released": "2025-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with English-only v2, v3 covers Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish, Swedish, Russian and Ukrainian, with automatic language detection.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It produces punctuated, capitalized text and supports word-, segment- and character-level timestamps.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long recordings, NVIDIA documents up to 24 minutes with full attention on an A100 80 GB, or up to 3 hours with local attention.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Recent local-ASR users recommend v3 when speed matters on clear, straightforward speech, and contrast it with Whisper Turbo when accuracy on noisier audio matters more.",
+      "source": "reddit-local-asr",
+      "date": "2026-11-01",
+      "kind": "community"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It is an ASR model, not a speech-to-text translator; NVIDIA recommends Canary-1B V2 when translation between supported languages is needed.",
+      "source": "nvidia-picker",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For instruction control or vocabulary context, NVIDIA points users to Nemotron 3.5 Transcribe; those controls are not listed for Parakeet TDT v3.",
+      "source": "nvidia-picker",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The vendor's FLEURS WER varies sharply by language: Italian is 3.00% and Slovenian 24.03%; punctuation and capitalization errors are excluded, so check your target language on representative audio.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card warns that accuracy varies with accent, noise, domain, speech type and context; rare words absent from its vocabulary may be missed, and incomplete or word-for-word fragments are not recommended.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Recent user reports agree on v3's speed advantage but disagree on accuracy; one comparison found it very inaccurate on movie audio, so try a representative recording before choosing it.",
+      "source": "reddit-mixed-results",
+      "date": "2026-11-03",
+      "kind": "community"
+    },
+    {
+      "text": "For speaker-attributed meeting transcripts NVIDIA recommends Nemotron 3.5; for real-time overlapping speech it recommends Multitalker Parakeet. Parakeet TDT v3 is positioned as ASR.",
+      "source": "nvidia-picker",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not add a natural-language instruction or language prefix for standard inference: v3 detects the speech language and transcribes without additional prompting.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Send complete utterances or sentences where possible; the model card warns that word-for-word or incomplete-sentence inputs vary in accuracy with context.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Separate discussions on the model's Hugging Face board report missing or dropped sentences; compare each full transcript against its recording before treating it as complete.",
+      "source": "hf-discussions",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "In NeMo-Speech.cpp, Parakeet TDT v3 is full-utterance offline only; cache-aware streaming requests are rejected. Use that engine for recorded audio, not live streaming.",
+      "source": "nvidia-cpp-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In NeMo-Speech.cpp, this model has no word boosting, VAD masking, endpointing or language metadata controls; those options are not available for v3 in that engine.",
+      "source": "nvidia-cpp-customization",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "format": "wav or flac"
+      },
+      "note": "The model card specifies 16 kHz, monochannel audio in WAV or FLAC format; resample and downmix before inference when needed.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NVIDIA NeMo",
+      "values": {
+        "timestamps": true
+      },
+      "note": "Pass timestamps=true to transcribe() to read word, segment and character timing output.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "return_dict_in_generate": true,
+        "timestamp_decode": "processor.decode(..., durations=output.durations)"
+      },
+      "note": "Preserve generation durations and pass them to processor.decode() to obtain timestamped tokens.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NVIDIA NeMo",
+      "values": {
+        "self_attention_model": "rel_pos_local_attn",
+        "att_context_size": "[256, 256]"
+      },
+      "note": "The model card uses this local-attention configuration for long-form audio; it lists support up to 3 hours with local attention.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NVIDIA NeMo chunked RNNT inference",
+      "values": {
+        "chunk_secs": 2,
+        "left_context_secs": 10,
+        "right_context_secs": 2,
+        "batch_size": 32
+      },
+      "note": "These are the model card's example values for its RNNT streaming-inference script; treat batch size as hardware-dependent.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NeMo-Speech.cpp",
+      "values": {
+        "diar-model": "Sortformer GGUF path"
+      },
+      "note": "Speaker tags require a separately loaded Sortformer model; TDT v3 does not provide them by itself.",
+      "source": "nvidia-cpp-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nvidia-picker",
+      "label": "NVIDIA NeMo Speech model selection guide",
+      "url": "https://docs.nvidia.com/nemo/speech/nightly/starthere/choosing_a_model.html",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "NVIDIA Parakeet TDT 0.6B v3 model card",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-cpp-models",
+      "label": "NVIDIA NeMo-Speech.cpp ASR model guide",
+      "url": "https://github.com/NVIDIA/NeMo-Speech.cpp/blob/main/docs/asr/models.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "nvidia-cpp-customization",
+      "label": "NVIDIA NeMo-Speech.cpp ASR customization matrix",
+      "url": "https://github.com/NVIDIA/NeMo-Speech.cpp/blob/main/docs/asr/customization.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-discussions",
+      "label": "Hugging Face model discussion index and sentence-omission reports",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/discussions",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-local-asr",
+      "label": "r/LocalLLaMA local speech-to-text recommendations",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xl4f4h/what_is_the_best_speech_to_text_local_model/",
+      "date": "2026-11-01",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-mixed-results",
+      "label": "r/LocalLLaMA local ASR comparisons and user reports",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xmnepj/best_asr_tts_models_to_date_to_use_locally/",
+      "date": "2026-11-03",
+      "kind": "community"
+    }
+  ]
+}

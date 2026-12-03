@@ -1,0 +1,271 @@
+{
+  "models": [
+    "qwen3-tts-12hz-1.7b-customvoice"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Choose a named preset, set the spoken language when known, and put delivery direction in a separate natural-language instruction; this 12Hz variant favors first-audio latency over the tested 25Hz model's long-speech consistency.",
+  "describes": {
+    "qwen3-tts-12hz-1.7b-customvoice": {
+      "name": "Qwen3-TTS 12Hz 1.7B CustomVoice",
+      "released": "2026-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with Base's reference-audio cloning role and VoiceDesign's create-a-voice-from-description role, 1.7B CustomVoice offers nine fixed timbres with natural-language style control.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Qwen's single-stream benchmark, 12Hz 1.7B reached 101 ms first-packet latency versus 150 ms for 25Hz 1.7B, favoring quick first audio.",
+      "source": "qwen-report",
+      "date": "2026-01-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "It supports the vendor's ten listed languages, and each preset can speak any supported language; Qwen recommends the speaker's native language for best quality.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Qwen's long-speech benchmark, this 12Hz checkpoint scored WER 2.356/2.812 on long Chinese/English versus 1.517/1.225 for 25Hz 1.7B CustomVoice, so it was weaker on text consistency in that test.",
+      "source": "qwen-report",
+      "date": "2026-01-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "Unlike Base, the documented CustomVoice API selects a named preset speaker rather than accepting reference audio for an arbitrary target voice.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Mittwald's hosted route, short German lines were a text-accuracy risk: in one sweep, 19-character and 58-character samples had clearly wrong readbacks in 2/6 and 3/6 runs, while 99- and 187-character samples were clean.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose a preset by timbre: Vivian is bright and edgy; Serena warm and gentle; Uncle_Fu low and mellow; Dylan Beijing; Eric Sichuan; Ryan rhythmic; Aiden clear American; Ono_Anna playful Japanese; Sohee warm Korean.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a speaker's native language for best quality; if another language is needed, Qwen says each preset can speak any of the model's supported languages.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the spoken language is known, set its supported name explicitly; use Auto or omit the language for automatic detection.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the words to be spoken in text/input and place delivery direction in the separate optional instruct/instructions field.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write the delivery direction as a plain natural-language sentence about tone, emotion, or prosody; the vendor examples use short mood directions.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Reddit commenters converged on the practical rule that inline markup is unreliable: keep style in the separate instruction field, and use punctuation to shape the spoken line.",
+      "source": "reddit-format",
+      "date": "2026-08-02",
+      "kind": "community"
+    },
+    {
+      "text": "On the Mittwald API, use an English instruction even with German spoken text; its tests with Ryan showed English instructions changed delivery while German instructions barely shifted pitch.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "For German text on the Mittwald API, retain real umlauts and spell out abbreviations and numbers; its tests found transliterations and short forms were often misread.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On the Mittwald API, adjust tempo with its speed parameter rather than relying only on wording; its measured duration changed roughly inversely as speed moved from 0.5 to 2.0.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In the Qwen Python wrapper, non_streaming_mode=false simulates streaming text input; it does not turn on true streaming input or generation.",
+      "source": "qwen-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python wrapper disables instruct for 0.6B CustomVoice; confirm the loaded checkpoint is 1.7B if style instructions have no effect.",
+      "source": "qwen-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Python batch generation, text, language, speaker, and instruct lists must align; mismatched lengths raise ValueError.",
+      "source": "qwen-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the Mittwald endpoint, voice is required and language accepts names such as German, not ISO codes such as de; invalid values return HTTP 400, sometimes with a generic message.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On the Mittwald endpoint, instructions longer than 500 characters return HTTP 400.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On the Mittwald endpoint, stream=true works only with response_format wav or pcm; other formats return HTTP 400.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "The Mittwald route does not parse SSML or bracket tags; cues may be read aloud or skipped, and laugh tags can add unwanted audio. Keep delivery directions in instructions.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Short German output on the Mittwald route can be wrong while still returning HTTP 200; listen to short labels and greetings before publishing.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On the Mittwald route, an accepted seed does not reproduce identical audio; save the generated file when exact replay matters.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Mittwald output is 24 kHz, 16-bit mono and not loudness-normalized; its tested clips varied about 11 dB in peak level, so normalize clips before joining them.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On the Mittwald route, proper names may be wrong even after alternate spellings or instructions; its test got a proper name right once in 21 attempts, and the route has no pronunciation lexicon.",
+      "source": "mittwald",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Qwen qwen-tts Python",
+      "values": {
+        "speaker": "Vivian|Serena|Uncle_Fu|Dylan|Eric|Ryan|Aiden|Ono_Anna|Sohee",
+        "language": "Auto|Chinese|English|Japanese|Korean|German|French|Russian|Portuguese|Spanish|Italian",
+        "instruct": "Optional natural-language delivery direction"
+      },
+      "note": "Use a listed speaker name. Language defaults to Auto when omitted.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Qwen qwen-tts Python with this Hugging Face checkpoint",
+      "values": {
+        "do_sample": true,
+        "temperature": 0.9,
+        "top_k": 50,
+        "top_p": 1,
+        "repetition_penalty": 1.05,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1,
+        "max_new_tokens": 8192
+      },
+      "note": "These are the checkpoint's saved generation values; the Python wrapper uses explicit overrides first, then checkpoint config, then hard defaults.",
+      "source": "hf-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Qwen qwen-tts Python",
+      "values": {
+        "non_streaming_mode": true
+      },
+      "note": "Setting false simulates streaming text input; it does not enable true streaming input or generation in this wrapper.",
+      "source": "qwen-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-repo",
+      "label": "Official Qwen3-TTS repository README",
+      "url": "https://github.com/QwenLM/Qwen3-TTS/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Official Hugging Face model card and usage examples",
+      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-inference",
+      "label": "Official Qwen Python inference wrapper",
+      "url": "https://github.com/QwenLM/Qwen3-TTS/blob/main/qwen_tts/inference/qwen3_tts_model.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-generation",
+      "label": "Checkpoint generation_config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/blob/main/generation_config.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-report",
+      "label": "Qwen3-TTS technical report on arXiv",
+      "url": "https://arxiv.org/abs/2601.15621",
+      "date": "2026-01-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "mittwald",
+      "label": "Mittwald hosted endpoint guide and measurements for this model",
+      "url": "https://developer.mittwald.de/de/docs/v2/platform/aihosting/models/qwen3-tts-customvoice/",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-format",
+      "label": "Reddit Qwen TTS formatting discussion",
+      "url": "https://www.reddit.com/r/TextToSpeech/comments/1vd172x/qwentts_formatting/",
+      "date": "2026-08-02",
+      "kind": "community"
+    }
+  ]
+}

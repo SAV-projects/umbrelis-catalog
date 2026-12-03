@@ -1,0 +1,245 @@
+{
+  "models": [
+    "qwen3.5-27b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use explicit image questions, request exact output formats, and select a task-mode sampler; Qwen’s scores show strong visual-math and instruction-following results, with weaker OCR and some agent tasks.",
+  "describes": {
+    "qwen3.5-27b": {
+      "name": "Qwen3.5 27B"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Qwen's vision evaluations, 27B matches or beats 35B-A3B on MathVision (86.0 vs 83.9), MathVista-mini (87.8 vs 86.2), DynaMath (87.7 vs 85.0), and CountBench (97.8 vs 97.8); it nearly matches 122B-A10B on the first two and scores higher on the latter two.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Against Qwen3.5-122B-A10B and 35B-A3B, 27B scores higher on CharXiv(RQ) (79.5 vs 77.2/77.5) and MMLongBench-Doc (60.2 vs 59.0/59.5).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Among the listed Qwen3.5 sizes, 27B leads on IFEval (95.0), IFBench (76.5), HMMT Feb 25 (92.0), and PolyMATH (71.2).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Qwen's agent evaluations, 27B leads the listed Qwen3.5 sizes on VITA-Bench (41.9 vs 33.6 for 122B-A10B and 31.9 for 35B-A3B) and HLE with tools (48.5 vs 47.5/47.4).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with Qwen3.5-122B-A10B and 35B-A3B, 27B scores lower on SimpleVQA (56.0 vs 61.7/58.3) and OCRBench (89.4 vs 92.1/91.0); its visual-math results do not imply a lead on general VQA or OCR.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "27B trails 122B-A10B on BFCL-V4 (68.5 vs 72.2) and TAU2-Bench (79.0 vs 79.5); 35B-A3B scores 81.2 on TAU2-Bench.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Terminal Bench 2, 27B scores 41.6 versus 49.4 for Qwen3.5-122B-A10B; terminal coding is a weaker area against the larger sibling in Qwen's table.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For image questions, send the image and a direct text question together in one user message; Qwen's examples use this image-plus-question pattern.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For benchmark-style math prompts, Qwen recommends explicitly asking for step-by-step reasoning and a final answer in \\boxed{}.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For benchmark-style multiple-choice prompts, request a JSON `answer` field containing only the choice letter.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In multi-turn history, keep prior assistant final answers and omit their thinking content; Qwen says its Jinja template does this, while other frameworks must handle it themselves.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Qwen3.5 does not support Qwen3's `/think` and `/nothink` soft switches; it thinks by default. Disable thinking with the engine-specific API parameters in settings.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The card's two non-thinking reasoning presets conflict: its API section says temperature=1, top_p=0.95, top_k=20, presence_penalty=1.5; Best Practices says top_p=1, top_k=40, presence_penalty=2.0. Verify on the target framework.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The card warns that parameter support varies by inference framework; presence_penalty can reduce repetition, but higher values may cause language mixing and slightly reduce performance.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "YaRN uses static scaling in the listed open-source frameworks, which can affect shorter inputs; Qwen advises applying it only when longer-than-native context is needed and tuning the factor to typical context length.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Community reports indicate that declaring tools can shorten visible reasoning even when no tool is used: an open Qwen issue reports this on 27B, with an Oct 31 paired test reporting the same direction on 9B. Verify reasoning depth with the real tool schema and backend.",
+      "source": "qwen-tool-issue",
+      "date": "2026-10-31",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1
+      },
+      "note": "Qwen's recommended thinking-mode preset for general tasks; framework support for sampling parameters varies.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1
+      },
+      "note": "Qwen's recommended thinking-mode preset for precise coding tasks such as WebDev; framework support varies.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1
+      },
+      "note": "Qwen's recommended instruct/non-thinking preset for general tasks; framework support varies.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1
+      },
+      "note": "The Chat Completions API section gives this preset for instruct/non-thinking reasoning; the later Best Practices section lists a different preset, noted under traps.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "max_tokens": 32768
+      },
+      "note": "Qwen recommends 32,768 output tokens for most queries and 81,920 for highly complex competition math or programming tasks.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM/SGLang",
+      "values": {
+        "max_model_len": 262144
+      },
+      "note": "This is the model's native context length. If memory causes OOM, Qwen advises reducing it while maintaining at least 128K tokens to preserve thinking capability.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM/SGLang",
+      "values": {
+        "chat_template_kwargs.enable_thinking": false
+      },
+      "note": "Use this API template parameter for direct, non-thinking responses on these open-source serving frameworks.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API",
+      "values": {
+        "enable_thinking": false
+      },
+      "note": "For direct, non-thinking responses, Qwen says Model Studio uses this parameter instead of chat_template_kwargs.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM/SGLang",
+      "values": {
+        "reasoning_parser": "qwen3",
+        "tool_call_parser": "qwen3_coder"
+      },
+      "note": "These are Qwen's documented server parser settings for tool use.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-card",
+      "label": "Qwen developers' Qwen3.5-27B Hugging Face repository and model card",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-tool-issue",
+      "label": "Qwen GitHub issue discussion on shorter reasoning with declared tools",
+      "url": "https://github.com/QwenLM/Qwen3.8/issues/89",
+      "date": "2026-10-31",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "models": [
+    "minicpm-o-4.5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A practical prompt recipe and failure guide for image, audio, video, and live duplex work with MiniCPM-o 4.5.",
+  "describes": {
+    "minicpm-o-4.5": {
+      "name": "MiniCPM-o 4.5",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Its distinctive use case is full-duplex interaction: the 9B model can process continuous audio and video while producing text and speech in parallel, and can initiate scene-based comments or reminders.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In OpenBMB's OpenCompass table, its 77.6 average is above the listed Qwen3-VL-8B (76.5) and Qwen3-Omni-30B-A3B (75.7), and 0.9 below Gemini 2.5 Flash non-thinking (78.5).",
+      "source": "openbmb-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For document panels and scans, OpenBMB reports strong English document parsing on OmniDocBench, above Gemini-3 Flash, GPT-5, and DeepSeek-OCR 2; the card says it accepts images up to 1.8 million pixels in any aspect ratio.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Long-form cinematic video is a weak spot in one external 5-minute video-to-script benchmark: full-clip input scored 3.9 overall and 3.2 temporal IoU, versus 37.7 and 69.3 for the benchmark's 8B OmniScript model. One-minute segmentation raised MiniCPM-o to 31.8 and 54.7, but did not close the gap.",
+      "source": "omniscript-paper",
+      "date": "2026-04-13",
+      "kind": "independent"
+    },
+    {
+      "text": "Live omni speech is less polished than its headline vision results: OpenBMB says full-duplex foundations need improvement, speech may mispronounce words or mix English and Chinese, and its remote web demo can add latency or drop output fragments.",
+      "source": "openbmb-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put a direct task question beside the image in the same user message; the model card's example is: \"What is in the image?\"",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multiple images, refer to their order explicitly and ask for the comparison you want; the example asks for differences between image 1 and image 2.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For repeated image extraction, show examples as user image-plus-question turns with assistant answers, then provide the target image with the same question.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For video understanding, supply the extracted video frames with a specific question; the model card's basic example asks, \"Describe the video.\"",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ASR, explicitly request verbatim transcription in the expected language; the guide provides separate English and Chinese transcription prompts.",
+      "source": "openbmb-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For general audio captioning, ask for a summary of the audio's main content.",
+      "source": "openbmb-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For sound-scene tagging, request one keyword for the audio or its scene.",
+      "source": "openbmb-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For voice cloning or TTS, provide the reference audio in the system message and explicitly tell the model to imitate that voice; put the exact text to read in the user message.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For character role-play, pair the reference voice clip with a short text profile describing the character and speaking style; the model card says the model follows the profile as well as the voice.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For live omni speech, set the intended language in the system prompt; the model-card example initializes omni mode with an explicit English language setting.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Keep the combined non-streaming multimodal input within 8K tokens. Raising max_inp_length only raises preprocessing truncation; OpenBMB says quality is not guaranteed beyond the trained range and inputs above 12K can produce empty or repetitive answers. Use streaming for continuous audio-video rather than packing arbitrarily long clips into one prefix.",
+      "source": "long-context-issue",
+      "date": "2026-08-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Transformers non-streaming multi-turn TTS, a current reply cut short by max_new_tokens can return text without audio when a previous turn contains a completed speech marker; OpenBMB acknowledged the edge case, so verify audio on truncated replies.",
+      "source": "tts-truncation-issue",
+      "date": "2026-09-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "Local-run reports are mixed: some commenters say the demo feels very responsive once working, while others report voice glitches, cutoffs, or broken chunks. Test the exact runtime and audio path before treating those symptoms as prompt failures.",
+      "source": "reddit-local-run",
+      "date": "2026-02-27",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Transformers (AutoModel, image-only)",
+      "values": {
+        "trust_remote_code": true,
+        "attn_implementation": "sdpa",
+        "torch_dtype": "bfloat16",
+        "init_vision": true,
+        "init_audio": false,
+        "init_tts": false
+      },
+      "note": "The model-card image example uses these load settings to initialize vision without loading audio or TTS.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers (model.chat, visual Q&A)",
+      "values": {
+        "use_tts_template": false,
+        "enable_thinking": false,
+        "max_new_tokens": 128,
+        "max_slice_nums": 1,
+        "use_image_id": false
+      },
+      "note": "These are the model-card video example values; it notes that max_slice_nums can be increased for HD mode and thinking can be enabled when wanted.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers (minicpmo.utils video helper)",
+      "values": {
+        "stack_frames": 5
+      },
+      "note": "The model card identifies stack_frames=5 as the high-refresh-rate video mode; its basic example uses 1.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers (model.chat, zero-shot TTS)",
+      "values": {
+        "init_tts": true,
+        "do_sample": true,
+        "max_new_tokens": 512,
+        "use_tts_template": true,
+        "generate_audio": true,
+        "temperature": 0.1
+      },
+      "note": "These are the model-card text-to-speech example settings; that example uses a reference voice and writes a WAV file.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers (model.chat, audio understanding example)",
+      "values": {
+        "init_tts": true,
+        "do_sample": true,
+        "max_new_tokens": 512,
+        "use_tts_template": true,
+        "generate_audio": true,
+        "temperature": 0.3
+      },
+      "note": "These are the repository's audio-understanding sample values; that sample also enables speech output and saves a WAV.",
+      "source": "openbmb-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers (model.chat, multimodal input)",
+      "values": {
+        "max_inp_length": 8192
+      },
+      "note": "OpenBMB says this is the recommended maximum multimodal input length and the model.chat default; a larger value only raises preprocessing truncation, not the quality limit.",
+      "source": "long-context-issue",
+      "date": "2026-08-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "openbmb-guide",
+      "label": "OpenBMB MiniCPM-o 4.5 model guide",
+      "url": "https://github.com/OpenBMB/MiniCPM-V/blob/main/docs/minicpm_o4dot5_en.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "OpenBMB MiniCPM-o 4.5 Hugging Face model card",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-4_5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "long-context-issue",
+      "label": "OpenBMB maintainer guidance on multimodal input length in issue 1131",
+      "url": "https://github.com/OpenBMB/MiniCPM-V/issues/1131",
+      "date": "2026-08-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "tts-truncation-issue",
+      "label": "OpenBMB maintainer acknowledgement of a non-streaming TTS truncation edge case in issue 1141",
+      "url": "https://github.com/OpenBMB/MiniCPM-V/issues/1141",
+      "date": "2026-09-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "omniscript-paper",
+      "label": "Independent OmniScript 5-minute audio-visual script benchmark",
+      "url": "https://arxiv.org/abs/2604.11102",
+      "date": "2026-04-13",
+      "kind": "independent"
+    },
+    {
+      "id": "reddit-local-run",
+      "label": "r/LocalLLaMA MiniCPM-o 4.5 local-run thread and user replies",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1qv0p7u/minicpmo4_5_full_duplex_multimodal_with_vision/",
+      "date": "2026-02-03",
+      "kind": "community"
+    }
+  ]
+}

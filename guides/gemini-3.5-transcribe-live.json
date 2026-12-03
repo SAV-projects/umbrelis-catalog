@@ -1,0 +1,207 @@
+{
+  "models": [
+    "gemini-3.5-transcribe-live"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A live speech-to-text endpoint for captions and dictation: choose verbatim or cleaned output, bias domain terms, and present interim text as provisional until final output arrives.",
+  "describes": {
+    "gemini-3.5-transcribe-live": {
+      "name": "Gemini 3.5 Transcribe Live"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Coval's rolling endpoint benchmark measured 2.9% WER, sixth of 30 speech-to-text systems and below the benchmark's 4.4% median.",
+      "source": "coval-live",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "Use the Live endpoint when transcript text must arrive while audio is streaming; the sibling gemini-3.5-transcribe handles completed audio files in a synchronous request.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It supports automatic language detection across 85+ languages, including language changes mid-session, which suits multilingual live captions.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In Coval's comparison, its mean time to final segment was 379 ms, 23rd of 28 endpoints versus a 142 ms median across the field; turn-finalization speed is a weak spot.",
+      "source": "coval-live",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "The Live endpoint does not provide word-level timestamps or speaker diarization, while the batch sibling supports both; use the file endpoint when either is required.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "On Google Cloud Agent Platform, system instructions and function calling are unsupported for this model; configure transcription options instead of writing a chat-style instruction.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose SMART for cleaned dictation: it removes fillers and false starts, resolves spoken self-corrections, and formats lists and values; keep VERBATIM for exact wording, which is the default.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put product names, proper nouns, and jargon in customVocabulary; Google says the vocabulary is generally followed more reliably when a language is specified too.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use BCP-47 languageCodes as hints when the expected language is known; omit or leave the list empty for automatic language detection.",
+      "source": "live-api-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Interim hypotheses are frequently updated. In a panel, show interimInputTranscription as draft text and treat the separate inputTranscription event as final.",
+      "source": "live-api-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Wait for setup_complete before sending audio; sending it earlier can cancel the session and produce empty transcripts, especially for short clips.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "SMART mode with automatic VAD may split an utterance at natural pauses; disable automatic detection and send explicit activityStart/activityEnd boundaries.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Live streaming supports up to 10 minutes of audio per session.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Google's model card warns that the transcription models may hallucinate and can occasionally be slow or time out.",
+      "source": "deepmind-audio-card",
+      "date": "2026-08-26",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "responseModalities": "[\"TEXT\"]"
+      },
+      "note": "Use text-only output for a speech-to-text session.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "inputAudioTranscription.mode": "VERBATIM"
+      },
+      "note": "Default mode; returns spoken wording without smart cleanup.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "inputAudioTranscription.mode": "SMART",
+        "realtimeInputConfig.automaticActivityDetection.disabled": true
+      },
+      "note": "For smart cleanup, use manual activityStart/activityEnd boundaries; automatic VAD may split a thought during natural pauses.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "inputAudioTranscription.languageCodes": "[\"en-US\"]"
+      },
+      "note": "Supply BCP-47 language hints when known; an omitted or empty list enables automatic detection.",
+      "source": "live-api-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "inputAudioTranscription.customVocabulary": "[\"<domain term>\", \"<proper name>\"]"
+      },
+      "note": "Bias recognition toward domain terms; up to 1,000 terms are supported, with best results typically at 100 or fewer.",
+      "source": "cloud-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "audio.mimeType": "audio/pcm;rate=16000",
+        "audio.channels": 1,
+        "audio.sampleSizeBits": 16,
+        "audio.byteOrder": "little-endian"
+      },
+      "note": "The developer guide specifies mono, signed 16-bit little-endian PCM; 16 kHz is the native rate.",
+      "source": "live-api-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "cloud-transcribe",
+      "label": "Google Cloud Gemini 3.5 Transcribe documentation",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "deepmind-audio-card",
+      "label": "Google DeepMind model card for Gemini 3.5 Audio",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-5-audio/",
+      "date": "2026-08-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "live-api-reference",
+      "label": "Google Live API WebSockets reference",
+      "url": "https://ai.google.dev/api/live",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "live-api-skill",
+      "label": "Google Gemini Live API developer guide repository",
+      "url": "https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-live-api-dev/SKILL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "coval-live",
+      "label": "Coval rolling benchmark for Gemini 3.5 Transcribe Live",
+      "url": "https://benchmarks.coval.ai/models/gemini-3.5-transcribe-live",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

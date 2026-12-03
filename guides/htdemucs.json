@@ -1,0 +1,268 @@
+{
+  "models": [
+    "htdemucs"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "htdemucs is a four-stem song separator, not a text-conditioned generator; start with clean audio and check the vocal and other stems for bleed.",
+  "describes": {
+    "htdemucs": {
+      "name": "htdemucs",
+      "released": "2022-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use it for a standard song split into vocals, drums, bass and other; htdemucs is the Demucs default, trained on MUSDB HQ plus 800 extra songs.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the authors' MUSDB-HQ test, the 800-extra-song HTDemucs scored 8.80 overall SDR versus 8.34 for Hybrid Demucs trained with the same extra data (+0.46 dB).",
+      "source": "htdemucs-paper",
+      "date": "2022-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a faster first pass than htdemucs_ft, use this single non-fine-tuned model; the guide says the fine-tuned variant may be slightly better but takes four times longer.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "MVSEP's current comparison describes Demucs4 HT as strongest for bass, drums and other; it lists base htdemucs as faster but lower quality than htdemucs_ft.",
+      "source": "mvsep-algorithms",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the same MUSDB-HQ table, Band-Split RNN scores 8.97 overall and 10.47 on vocals versus HTDemucs at 8.80 and 8.93; it uses 1,750 extra mix-only tracks, so HTDemucs is not the table leader.",
+      "source": "htdemucs-paper",
+      "date": "2022-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "In that test, other is HTDemucs's weakest stem at 6.42 SDR, compared with 10.05 for drums and 9.78 for bass.",
+      "source": "htdemucs-paper",
+      "date": "2022-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "MVSEP's Multisong table lists htdemucs at 8.18 vocal SDR versus 11.31 for its listed BS Roformer model, making the base model a weaker choice there for vocal-only separation.",
+      "source": "mvsep-algorithms",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "An independent MUSDB18 sample test found dense arrangements with strong harmonic overlap harder to separate; harmonic complexity was its strongest correlate of vocal SDR.",
+      "source": "stemsplitter-tests",
+      "date": "2026-03-14",
+      "kind": "independent"
+    },
+    {
+      "text": "In a producer discussion of stem separation that included htdemucs use, several replies reported bleed and artifacts and said splits are more useful for rough remixes or learning than polished production.",
+      "source": "producer-thread",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat it as source separation, not generation: pass an audio track and choose a target stem with the Demucs options; the documented CLI has no text-prompt input.",
+      "source": "demucs-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For vocals versus accompaniment, request --two-stems=vocals; this still separates the full set of stems before mixing the requested pair.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a lossless or high-bitrate source when available: one benchmark measured 0.24 dB lower mean SDR from 128-kbps MP3 than 24-bit WAV, with the largest loss on vocals; its 320-kbps MP3 result was close to lossless.",
+      "source": "stemsplitter-tests",
+      "date": "2026-03-14",
+      "kind": "independent"
+    },
+    {
+      "text": "If vocals or bass are the deliverable and the base output has audible spill, try htdemucs_ft and allow for its longer runtime.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The guide gives a general recommendation of at least 10-second segments, but says Hybrid Transformer models such as htdemucs cap at 7.8 seconds; follow the model-specific cap.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "The base model returns only vocals, drums, bass and other. Guitar and piano outputs belong to htdemucs_6s; the official guide warns that its piano stem has substantial bleed and artifacts.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "Default clipping protection rescales each output stem to avoid clipping, which can change relative stem loudness; --clip-mode=clamp hard-clips instead.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "Input is resampled to the model rate and outputs are stereo 44.1-kHz WAV by default, encoded as int16; do not assume the original rate or bit depth is preserved.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upstream GitHub repository is archived read-only and its README says it is no longer maintained.",
+      "source": "demucs-archive",
+      "date": "2025-01-01",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face entry is a weights bundle with checkpoint metadata and points to the Demucs repository for usage; it is not deployed as an inference provider.",
+      "source": "hf-weights",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Several users have asked whether the weights can be used or redistributed commercially, but the Hugging Face discussion page does not resolve those terms.",
+      "source": "hf-license-thread",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Demucs PyTorch CLI/API",
+      "values": {
+        "-n": "htdemucs"
+      },
+      "note": "Select this base checkpoint explicitly; it is also the documented default.",
+      "source": "demucs-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs PyTorch CLI/API",
+      "values": {
+        "--overlap": 0.25
+      },
+      "note": "Default overlap; the guide calls it fine. Lowering to 0.1 may improve speed.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs PyTorch CLI/API",
+      "values": {
+        "--shifts": 10
+      },
+      "note": "The CLI says the original paper used 10 shifts and that more shifts improve quality while increasing runtime; use this when GPU time is available.",
+      "source": "demucs-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs PyTorch CLI/API",
+      "values": {
+        "segment": "model default (7.8 seconds)"
+      },
+      "note": "Keep the checkpoint's trained window for quality. If VRAM is tight, the CLI accepts an integer override such as 7 seconds; smaller segments can reduce quality.",
+      "source": "demucs-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs PyTorch CLI/API",
+      "values": {
+        "--two-stems": "vocals"
+      },
+      "note": "Return vocals and accompaniment when only a karaoke-style split is needed; this does not reduce separation work.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Demucs PyTorch CLI/API",
+      "values": {
+        "--float32": true
+      },
+      "note": "Use for float32 WAV output during further editing; the default WAV output is int16.",
+      "source": "demucs-guide",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "demucs-guide",
+      "label": "Demucs developers' README and usage guide",
+      "url": "https://github.com/facebookresearch/demucs/blob/main/README.md",
+      "date": "2023-11-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "demucs-cli",
+      "label": "Demucs inference CLI implementation",
+      "url": "https://github.com/facebookresearch/demucs/blob/main/demucs/separate.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "htdemucs-paper",
+      "label": "Hybrid Transformers for Music Source Separation paper",
+      "url": "https://arxiv.org/abs/2211.08553",
+      "date": "2022-11-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-weights",
+      "label": "HTDemucs checkpoint model card on Hugging Face",
+      "url": "https://huggingface.co/adefossez/HTDemucs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-license-thread",
+      "label": "Hugging Face discussion about checkpoint licensing",
+      "url": "https://huggingface.co/adefossez/HTDemucs/discussions/1",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "mvsep-algorithms",
+      "label": "MVSEP algorithm comparisons and score tables",
+      "url": "https://mvsep.com/en/algorithms",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "stemsplitter-tests",
+      "label": "Independent HTDemucs benchmark results and format tests",
+      "url": "https://stemsplitter.github.io/htdemucs-benchmark-results/",
+      "date": "2026-03-14",
+      "kind": "independent"
+    },
+    {
+      "id": "producer-thread",
+      "label": "r/musicproduction discussion of stem separation quality",
+      "url": "https://www.reddit.com/r/musicproduction/comments/1ui0db2/anyone_else_feel_we_brushed_over_just_how/",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "demucs-archive",
+      "label": "Original Demucs GitHub repository archive status",
+      "url": "https://github.com/facebookresearch/demucs",
+      "date": "2025-01-01",
+      "kind": "vendor"
+    }
+  ]
+}

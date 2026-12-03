@@ -1,0 +1,285 @@
+{
+  "models": [
+    "flux-3-image-klein-distilled"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Klein Distilled is a fast image editor and generator when its scene-caption upsampler is enabled; references and boxes add control, but anatomy, exact text, small details and hard edit boundaries need inspection.",
+  "describes": {
+    "flux-3-image-klein-distilled": {
+      "name": "FLUX 3 Image Klein Distilled",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For generation and editing, Distilled trades Base's 50 guided steps for 16 steps without CFG; BFL's reference repo reports about 3 s versus 12 s for a 1 MP image on one H200.",
+      "source": "bfl-inference-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Against FLUX.2 [klein] 9B, BFL's internal evaluation reports +91 Elo in text-to-image and +70 Elo in editing with 38% fewer image-transformer parameters.",
+      "source": "bfl-release",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one independent 1K test, a distilled edit changed a gray wool coat to green leather while the face, pose, clothing and yellow background stayed visually close.",
+      "source": "independent-edit-review",
+      "date": "2026-10-21",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Human-image reliability is unsettled in early comparisons with FLUX.2 [klein] 9B: users report anatomy problems, while some full-stack tests describe them as occasional. Inspect faces and limbs and allow retries.",
+      "source": "independent-comparison-review",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "text": "The recurring Hugging Face community concern is human anatomy, including distorted faces and extra limbs; feedback is mixed, so treat people as a risk to inspect rather than a guaranteed failure.",
+      "source": "hf-community-discussions",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "Surface-finish control was weaker than broad composition in an independent 1K test: the requested matte ceramic cup looked satin or glazed even though object count and order were right.",
+      "source": "independent-edit-review",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "text": "For pixel-exact edits, self-hosted box guidance is less exact than BFL's API pixel-restoration path; the review notes local box edits can alter content outside the box.",
+      "source": "independent-comparison-review",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Run the prompt upsampler for text-to-image, editing and layout; a short request sent directly to the image model gives generic output. The BFL API runs it automatically.",
+      "source": "bfl-klein-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you already have a full scene caption, skip or disable the upsampler so it is not expanded a second time.",
+      "source": "bfl-klein-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "State hard requirements explicitly: subject identity and count, attributes, spatial constraints, style cues and exact wording. The upsampler is instructed to preserve those and decide only what is left open.",
+      "source": "bfl-pup-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a new image, name the medium or style and the scene; the upsampler expands this into a caption covering framing, lighting, camera and each subject's colors, materials and position.",
+      "source": "bfl-pup-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an edit, attach the reference image and say both what changes and what must stay, naming preserved details by appearance; the upsampler reads the reference and folds the edit into a full caption.",
+      "source": "bfl-klein-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-reference work, put the main image first and describe the role of each later image in upload order; the first reference sets the default output size, and up to ten references are supported.",
+      "source": "bfl-api-reference",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For style transfer, describe visible traits such as palette, stroke and texture instead of relying only on an artwork name.",
+      "source": "bfl-klein-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For BFL API layouts, append a JSON row list after the caption, cite each row's id as <id>, and use integer [top, left, bottom, right] boxes on a 0-1000 grid; match the output aspect ratio to the layout.",
+      "source": "bfl-bbox-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a boxed edit, add a Keep row with identical source and target boxes for every element that must stay put.",
+      "source": "bfl-bbox-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "To remove an object with boxes, set its target box to null, name the removal in the instruction, and mention its shadow or other residue if that should disappear too.",
+      "source": "bfl-bbox-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give every required text line its own box and put the exact wording in quotes in its description.",
+      "source": "bfl-bbox-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give new small elements enough room: BFL reports that elements in boxes around 40 x 25 pixels often do not appear.",
+      "source": "bfl-bbox-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Boxes guide placement and scale; they are not masks. Elements can extend beyond them, small elements may vanish, and edits can alter pixels outside the target area.",
+      "source": "bfl-klein-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The prompt upsampler resizes references to at most 1 MP for one image and less when there are several, so it can misdescribe small reference details.",
+      "source": "bfl-pup-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Rendered text may be inaccurate or distorted; proofread exact lettering in the output.",
+      "source": "bfl-klein-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not judge from old ComfyUI launch templates: maintainers reported prompt upsampling missing or off and distilled steps set to 15; the corrected templates use upsampling and 16 steps.",
+      "source": "comfy-community-fix",
+      "date": "2026-10-18",
+      "kind": "community"
+    },
+    {
+      "text": "Do not copy box coordinates between engines: the BFL API prompt format uses integers from 0 to 1000, while the reference CLI's external boxes.json format uses coordinates from 0 to 1.",
+      "source": "bfl-inference-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the Hugging Face Space's prefilled box workflow, replacing the main prompt did not clear old descriptions in individual boxes; review each box description for stale instructions before generating.",
+      "source": "independent-edit-review",
+      "date": "2026-10-21",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "BFL API",
+      "values": {
+        "steps": 16,
+        "resolution": "1k",
+        "aspect_ratio": "auto"
+      },
+      "note": "The endpoint defaults to 16 steps and 1k for text-to-image, and runs prompt upsampling automatically. For edits, the first reference sets the default output size and aspect ratio.",
+      "source": "bfl-api-reference",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "steps": 16,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "prompt_upsampling": true
+      },
+      "note": "The official distilled edit workflow uses these sampler values and includes the prompt-upsampler stage.",
+      "source": "comfy-official-workflow",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bfl-klein-guide",
+      "label": "Black Forest Labs FLUX 3 Image Klein guide",
+      "url": "https://docs.bfl.ai/flux_3/flux3_image_klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-klein-card",
+      "label": "Black Forest Labs Hugging Face FLUX 3 Image Klein model card",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-pup-card",
+      "label": "Black Forest Labs Hugging Face prompt upsampler model card",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-pup",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-bbox-guide",
+      "label": "Black Forest Labs bounding-box guide",
+      "url": "https://docs.bfl.ai/flux_3/flux3_image_bounding_boxes",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-api-reference",
+      "label": "Black Forest Labs FLUX 3 Image Klein API reference",
+      "url": "https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-inference-repo",
+      "label": "Black Forest Labs reference inference repository README",
+      "url": "https://github.com/black-forest-labs/flux-3-image-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-official-workflow",
+      "label": "Comfy official FLUX 3 Image Klein Distilled edit workflow",
+      "url": "https://comfy.org/hub/workflows/flux-3-image-klein-distilled-image-edit-c5ed0bca3748/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-release",
+      "label": "Black Forest Labs FLUX 3 Image Klein release evaluation",
+      "url": "https://bfl.ai/blog/flux-3-image-klein",
+      "date": "2026-10-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-edit-review",
+      "label": "Independent FLUX 3 Image Klein hands-on test",
+      "url": "https://joinoasis.com/blog/flux-3-image-klein-review",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "id": "independent-comparison-review",
+      "label": "Independent FLUX 3 Klein comparison and community review",
+      "url": "https://www.eesel.ai/blog/flux-3-klein-review",
+      "date": "2026-11-09",
+      "kind": "independent"
+    },
+    {
+      "id": "comfy-community-fix",
+      "label": "ComfyUI maintainer report on corrected Klein workflow defaults",
+      "url": "https://www.reddit.com/r/comfyui/comments/1x8qn3d/flux_3_image_klein_our_launchday_example/",
+      "date": "2026-10-18",
+      "kind": "community"
+    },
+    {
+      "id": "hf-community-discussions",
+      "label": "Recent Hugging Face community discussions on FLUX 3 Image Klein",
+      "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein/discussions",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ]
+}

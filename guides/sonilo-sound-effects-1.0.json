@@ -1,0 +1,213 @@
+{
+  "models": [
+    "sonilo-sound-effects-1.0"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use the video path for effects driven by visible action; use text for standalone cues. For precise direction, map the real cut into sparse timed beats and name each source, material, and action.",
+  "describes": {
+    "sonilo-sound-effects-1.0": {
+      "name": "Sonilo Sound Effects 1.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For video, it returns one sound-effects track placed against scene action and timing, rather than leaving cue placement to the editor.",
+      "source": "sonilo-release",
+      "date": "2026-07-25",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the reported Movie Gen Audio Bench and CineBench video-to-audio tables, it beats Mirelo v1.6 on both DeSync measures and ImageBind in each dataset; the public table gives no sample counts.",
+      "source": "audio-eval",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On text-to-SFX, it has the highest CLAP score among Sonilo, ElevenLabs SFX v2, and Mirelo v1.6 on both Clotho and AudioCaps; the AudioCaps lead over ElevenLabs is 0.005.",
+      "source": "audio-eval",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In audio_eval's text-to-SFX tables, ElevenLabs SFX v2 has higher PANNs Inception Score on both Clotho and AudioCaps, and lower OpenL3 and PaSST Fréchet Distance on both; Sonilo's CLAP lead is not an across-metric win.",
+      "source": "audio-eval",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On Movie Gen Audio Bench against Mirelo v1.6, Mirelo leads PANNs Inception Score and PANNs/PaSST Fréchet Distance, even though Sonilo leads the reported timing and audiovisual-alignment metrics.",
+      "source": "audio-eval",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose video_to_sfx when effects should follow footage; choose text_to_sfx for one standalone cue, because text-only generation has no video timing to follow.",
+      "source": "text-sfx-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For AI-generated footage, treat the source video prompt as a hint and describe only what is actually visible in the rendered frames.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Before video prompting, map the beats with timestamps; sample faster than one frame per second for sub-second action and mark the one or two hero beats the sound must nail.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the optional video prompt as a one-line scene summary covering setting, materials, and ambience for the overall sound bed.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Place segment boundaries on cuts or action beats rather than splitting the duration evenly.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give each segment one dominant physical event and its immediate by-products; split unrelated events into separate segments.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write each segment as source plus material plus action, using concrete nouns and tactile verbs; avoid abstract requests and mix-level directions.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep quiet scenes sparse; do not fill all 30 segment slots when only a few events make sound.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For text-only cues, describe the action and materials directly and combine audible details, such as rain on a tin roof instead of only rain.",
+      "source": "text-sfx-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the user gives no length for a text-only cue, omit duration and use the documented 8-second default.",
+      "source": "text-sfx-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a hero beat misses, isolate it in a tighter segment with more specific material words; if two revisions fail, revisit the action map instead of cycling synonyms.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Cut-point alignment is best-effort; do not promise frame-exact sync, and check the generated track against the edit before delivery.",
+      "source": "preflight",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Segments are strictly validated: the first start must be 0; ranges must be contiguous and positive; prompts must be non-empty and at most 200 characters; at most 30 segments are allowed. A final uncovered tail receives no generated SFX.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Negative constraints such as 'no crowd noise' are passed as best-effort text, not enforced; verify them by listening.",
+      "source": "sfx-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "SFX calls run asynchronously. A client timeout does not cancel the charged backend task; recover it with the returned task_id.",
+      "source": "video-sfx-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Sonilo API / text-to-sfx",
+      "values": {
+        "duration_min_seconds": 0.5,
+        "duration_max_seconds": 180,
+        "duration_default_seconds": 8,
+        "audio_format": "aac"
+      },
+      "note": "Duration is optional; omit it to use 8 seconds. WAV, MP3, AAC, and FLAC are supported; AAC saves as .m4a in the SDK and MCP tools.",
+      "source": "text-sfx-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sonilo API / video-to-sfx",
+      "values": {
+        "max_video_seconds": 480,
+        "prompt_max_characters": 2000,
+        "segments_max": 30,
+        "segment_prompt_max_characters": 200,
+        "audio_format": "aac"
+      },
+      "note": "The scene prompt and segments are optional. Segment ranges must start at 0, be contiguous, and stay within the clip; WAV, MP3, AAC, and FLAC are supported.",
+      "source": "video-sfx-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sonilo-release",
+      "label": "Sonilo announcement: Introducing Sonilo Sound Effects 1.0",
+      "url": "https://sonilo.com/news/sonilo-sound-effects-1-0",
+      "date": "2026-07-25",
+      "kind": "vendor"
+    },
+    {
+      "id": "sfx-prompting",
+      "label": "Sonilo skills repository: SFX prompting guide",
+      "url": "https://github.com/sonilo-ai/skills/blob/main/references/sfx-prompting.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "preflight",
+      "label": "Sonilo skills repository: generation preflight",
+      "url": "https://github.com/sonilo-ai/skills/blob/main/references/preflight.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "video-sfx-skill",
+      "label": "Sonilo skills repository: video-to-SFX skill",
+      "url": "https://github.com/sonilo-ai/skills/blob/main/video-to-sfx/SKILL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "text-sfx-skill",
+      "label": "Sonilo skills repository: text-to-SFX skill",
+      "url": "https://github.com/sonilo-ai/skills/blob/main/text-to-sfx/SKILL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "audio-eval",
+      "label": "audio_eval repository: reported SFX benchmark tables",
+      "url": "https://github.com/shwj114514/audio_eval",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

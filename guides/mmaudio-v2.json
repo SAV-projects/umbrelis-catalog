@@ -1,0 +1,195 @@
+{
+  "models": [
+    "mmaudio-v2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical notes for prompt writing, panel defaults, and documented limits.",
+  "describes": {
+    "mmaudio-v2": {
+      "name": "MMAudio V2"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The project describes MMAudio as generating synchronized audio from video and/or text, with a synchronization module aligning generated audio to video frames.",
+      "source": "repo-readme",
+      "date": "2025-03-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with large_44k, the developers recommend large_44k_v2 and report better generalization to new data in their experience.",
+      "source": "model-variants",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with large_44k, large_44k_v2 performs worse on benchmark metrics such as Fréchet distance, according to the developers.",
+      "source": "model-variants",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developers say it sometimes generates unintelligible speech-like sounds or background music, and that its music quality is low because it was not explicitly trained for music.",
+      "source": "repo-readme",
+      "date": "2025-03-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It struggles with unfamiliar sound concepts; the developers contrast generic gunfire, which it can generate, with a specific concept such as RPG firing, which it may not handle.",
+      "source": "repo-readme",
+      "date": "2025-03-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Name the primary audible sources concretely; Wiro's video tests recommend concrete prompts that identify the main sounds.",
+      "source": "independent-tests",
+      "date": "2026-04-09",
+      "kind": "independent"
+    },
+    {
+      "text": "Keep the prompt short when asking for layered audio; Wiro cautions that too many sounds can compete.",
+      "source": "independent-tests",
+      "date": "2026-04-09",
+      "kind": "independent"
+    },
+    {
+      "text": "Put sounds to exclude in the separate negative_prompt field; the official demo passes this string as negative text and leaves it blank by default.",
+      "source": "official-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The official demo and training default to 8 seconds; the developers say a large deviation from that duration may reduce quality.",
+      "source": "repo-readme",
+      "date": "2025-03-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Higher-resolution input video takes longer to encode and decode but does not improve output quality, according to the developers.",
+      "source": "repo-readme",
+      "date": "2025-03-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Synchformer path resizes frames and center-crops to the central square, so its visual timing features focus on that crop.",
+      "source": "repo-readme",
+      "date": "2025-03-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Image-to-audio is an experimental interface path that duplicates a still image into a video; the developers say the model was not trained for it.",
+      "source": "repo-readme",
+      "date": "2025-03-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Kijai's ComfyUI wrapper, the MMAudio author says video inputs other than 25 FPS may be processed incorrectly.",
+      "source": "fps-issue",
+      "date": "2026-04-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "Kijai's ComfyUI loader chooses the 44k or 16k sequence configuration from the model filename; keep the matching sample-rate marker in the filename.",
+      "source": "comfy-node",
+      "date": "2025-12-12",
+      "kind": "community"
+    },
+    {
+      "text": "The official Hugging Face checkpoints are marked CC BY-NC 4.0 and are for non-commercial use only.",
+      "source": "hf-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official Python demo",
+      "values": {
+        "variant": "large_44k_v2",
+        "duration": 8,
+        "num_steps": 25,
+        "cfg_strength": 4.5,
+        "sampler": "euler",
+        "seed": 42
+      },
+      "note": "These are the demo.py defaults; the implementation uses Euler flow matching.",
+      "source": "official-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Kijai MMAudio nodes)",
+      "values": {
+        "duration": 8,
+        "steps": 25,
+        "cfg": 4.5,
+        "sampler": "euler",
+        "seed": 0,
+        "mode": "44k",
+        "base_precision": "fp16",
+        "feature_precision": "fp16"
+      },
+      "note": "The sampler defaults to 8 seconds, 25 steps, CFG 4.5, and seed 0; Euler is fixed in code. The loaders default to 44k and fp16. Select the large 44k v2 checkpoint in the ModelLoader.",
+      "source": "comfy-node",
+      "date": "2025-12-12",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo-readme",
+      "label": "Official MMAudio repository README",
+      "url": "https://github.com/hkchengrex/MMAudio/blob/main/README.md",
+      "date": "2025-03-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-variants",
+      "label": "Official pretrained model guide",
+      "url": "https://github.com/hkchengrex/MMAudio/blob/main/docs/MODELS.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-demo",
+      "label": "Official Python inference demo and defaults",
+      "url": "https://github.com/hkchengrex/MMAudio/blob/main/demo.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model",
+      "label": "Official Hugging Face model card and checkpoint license",
+      "url": "https://huggingface.co/hkchengrex/MMAudio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-tests",
+      "label": "Wiro's four MMAudio video-to-audio tests and prompt notes",
+      "url": "https://wiro.ai/blog/mmaudio-4-video-to-audio-before-after-tests/",
+      "date": "2026-04-09",
+      "kind": "independent"
+    },
+    {
+      "id": "comfy-node",
+      "label": "Kijai ComfyUI-MMAudio node implementation",
+      "url": "https://github.com/kijai/ComfyUI-MMAudio/blob/main/nodes.py",
+      "date": "2025-12-12",
+      "kind": "community"
+    },
+    {
+      "id": "fps-issue",
+      "label": "MMAudio author response on ComfyUI frame-rate handling",
+      "url": "https://github.com/kijai/ComfyUI-MMAudio/issues/68",
+      "date": "2026-04-13",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "models": [
+    "moshika"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Moshika is an English, female-voice full-duplex speech model for casual low-latency conversation; the tested stock path has no text-prompt input and weak task-following results.",
+  "describes": {
+    "moshika": {
+      "name": "Moshika",
+      "released": "2024-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with cascaded, turn-based voice pipelines, it models user and assistant audio in parallel for overlapping full-duplex speech-to-speech, with 160 ms theoretical and about 200 ms practical latency.",
+      "source": "paper",
+      "date": "2024-09-17",
+      "kind": "vendor"
+    },
+    {
+      "text": "Moshika is the female synthetic-voice fine-tune in the Moshiko/Moshika pair; choose it over Moshiko for that voice.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It has limited ability on complex tasks and no tool access; its best fit is natural, low-latency interaction, and it is not recommended for professional duties.",
+      "source": "hf-card",
+      "date": "2024-09-18",
+      "kind": "vendor"
+    },
+    {
+      "text": "On a run of the exact bf16 checkpoint with no text instruction, it passed 3/50 spoken-task items and 7/50 grounding probes, with 41% timing; hosted systems in that test scored 67–88% grounding after receiving a text instruction.",
+      "source": "benchmark",
+      "date": "2026-11-02",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For the tested PyTorch bf16 WebSocket path, do not depend on a system prompt: this checkpoint accepted no text instruction, so requests must arrive as spoken audio.",
+      "source": "benchmark",
+      "date": "2026-11-02",
+      "kind": "independent"
+    },
+    {
+      "text": "Keep spoken interactions to casual conversation, basic facts, recipes, trivia or roleplay.",
+      "source": "hf-card",
+      "date": "2024-09-18",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use English: Moshi speaks English only and has basic translation support for some words or sentences.",
+      "source": "faq",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "It often begins speaking during the user’s question and commonly opens with a greeting; do not assume it waits for a complete turn.",
+      "source": "benchmark",
+      "date": "2026-11-02",
+      "kind": "independent"
+    },
+    {
+      "text": "In the WMA implementation, generated audio can contain a word piece missing from the text stream; check the audio before treating panel text as verbatim.",
+      "source": "fal-docs",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "With speaker playback, the microphone can feed the model’s own voice back into it; use headphones or browser echo cancellation.",
+      "source": "fal-docs",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "MLX and Rust implementations stop after about five minutes because they retain a fixed buffer. PyTorch can run longer, but is mostly untested and may degrade in quality.",
+      "source": "faq",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The PyTorch int8 Moshika checkpoint is experimental; a PyTorch bf16 checkpoint is also available.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Kyutai PyTorch LMGen",
+      "values": {
+        "use_sampling": true,
+        "text.temp": 0.7,
+        "audio.temp": 0.8,
+        "text.top_k": 25,
+        "audio.top_k": 250,
+        "cfg_coef": 1
+      },
+      "note": "PyTorch LMGen constructor defaults for sampling and CFG.",
+      "source": "torch-defaults",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Kyutai MLX run_inference.py",
+      "values": {
+        "temp": 0.8,
+        "text.top_k": 25,
+        "audio.top_k": 250,
+        "cfg_coef": 1
+      },
+      "note": "Offline CLI defaults; its one temperature argument is used by both text and audio samplers.",
+      "source": "mlx-defaults",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "paper",
+      "label": "Kyutai Moshi paper",
+      "url": "https://arxiv.org/abs/2410.00037",
+      "date": "2024-09-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "Kyutai Moshi repository README",
+      "url": "https://github.com/kyutai-labs/moshi",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Kyutai Moshika PyTorch bf16 model card",
+      "url": "https://huggingface.co/kyutai/moshika-pytorch-bf16",
+      "date": "2024-09-18",
+      "kind": "vendor"
+    },
+    {
+      "id": "faq",
+      "label": "Kyutai Moshi FAQ",
+      "url": "https://github.com/kyutai-labs/moshi/blob/main/FAQ.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "benchmark",
+      "label": "InteractionBench real-time voice system benchmark",
+      "url": "https://arxiv.org/abs/2611.02430",
+      "date": "2026-11-02",
+      "kind": "independent"
+    },
+    {
+      "id": "fal-docs",
+      "label": "fal Moshi WebRTC Media Adapter documentation",
+      "url": "https://fal.ai/docs/examples/audio-speech/deploy-realtime-voice-chat",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "torch-defaults",
+      "label": "Kyutai PyTorch LMGen defaults",
+      "url": "https://github.com/kyutai-labs/moshi/blob/main/moshi/moshi/models/lm.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "mlx-defaults",
+      "label": "Kyutai MLX run_inference.py defaults",
+      "url": "https://github.com/kyutai-labs/moshi/blob/main/moshi_mlx/moshi_mlx/run_inference.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

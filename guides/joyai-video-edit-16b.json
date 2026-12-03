@@ -1,0 +1,189 @@
+{
+  "models": [
+    "joyai-video-edit-16b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use direct edit instructions for existing video; 1.1 improves reference-guided character replacement, while engine settings remain version-specific.",
+  "describes": {
+    "joyai-video-edit-16b": {
+      "name": "JoyAI-Video-Edit 16B",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "JoyAI-Video-Edit 1.1 improves reference-image-guided character replacement while preserving source motion and gestures; use it when the edit should change the character without replacing the source performance.",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developers' LongV2VBench report scores JoyAI-Video-Edit 3.30 versus XMax-X2.0 at 1.71, and reports throughput of 30.19 versus 20.90 FPS at 720×1280 versus 832×1440.",
+      "source": "technical-report",
+      "date": "2026-08-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The documented task range covers global style changes, local object edits, subject addition, removal and replacement, background replacement, and motion edits.",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Temporal consistency is still a known weakness: maintainers say chunk-boundary flicker remains an area for improvement after 1.1.",
+      "source": "flicker-issue",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For 1.1 reference-guided character replacement, upload the reference photo, enable Prompt Enhance, and use the vendor's example: ‘Replace me with the character in the reference picture.’",
+      "source": "reference-issue",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For direct edits, name the target and requested change as in the repository examples: dress the girl in a brown down jacket and blue baseball cap, or make all dogs white and sunglasses hot pink.",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For reference-guided garment transfer, identify both the source image and target in the video; the repository example says to put an item from Image 1 on the model in the video.",
+      "source": "official-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Hugging Face Diffusers card describes the 0811 checkpoint; keep its step count and input constraints scoped to that pipeline and version.",
+      "source": "hf-diffusers",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face Diffusers pipeline uses flow-matching without classifier-free guidance and does not accept negative_prompt or guidance_scale.",
+      "source": "hf-diffusers",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face model card labels joyai_video_edit_dit_0811.pth as the current DiT weights and does not describe a 1.1 checkpoint.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The current local deployment guide defaults to joyai_video_edit_dit_1101_face++.pth for JoyAI-Video-Edit 1.1.",
+      "source": "deployment-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "JoyAI-Video-Edit local server (1.1)",
+      "values": {
+        "JOYOMNI_WIDTH": 840,
+        "JOYOMNI_HEIGHT": 480,
+        "JOYOMNI_FPS": 24,
+        "JOYOMNI_PE_BACKEND": "qwen"
+      },
+      "note": "Deployment guide defaults to 840×480 at 24 FPS and uses the local Qwen prompt-enhancement backend by default.",
+      "source": "deployment-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "JoyAI-Video-Edit local server (B200 profile)",
+      "values": {
+        "JOYOMNI_WIDTH": 1248,
+        "JOYOMNI_HEIGHT": 720,
+        "JOYOMNI_FPS": 30
+      },
+      "note": "The deployment guide's B200 recipe for its documented 720p, 30 FPS configuration.",
+      "source": "deployment-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "JoyAI Hugging Face demo (1.1 reference replacement)",
+      "values": {
+        "reference_image": true,
+        "prompt_enhance": true
+      },
+      "note": "Upload a reference photo and enable Prompt Enhance for the vendor's 1.1 character-replacement workflow.",
+      "source": "reference-issue",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Diffusers pipeline (0811 checkpoint)",
+      "values": {
+        "num_inference_steps": 2,
+        "video_frames": "8 * n + 1",
+        "output_height_multiple": 24,
+        "output_width_multiple": 24
+      },
+      "note": "The card calls two steps the standard setting; frame count is checked after preprocessing and output dimensions must be divisible by 24.",
+      "source": "hf-diffusers",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-repo",
+      "label": "Official JoyAI-Video-Edit repository README",
+      "url": "https://github.com/jd-opensource/JoyAI-Video-Edit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "deployment-guide",
+      "label": "Official deployment guide",
+      "url": "https://github.com/jd-opensource/JoyAI-Video-Edit/blob/main/DEPLOYMENT.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Hugging Face JoyAI-Video-Edit model card",
+      "url": "https://huggingface.co/jdopensource/JoyAI-Video-Edit",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-diffusers",
+      "label": "Hugging Face Diffusers checkpoint card and usage notes",
+      "url": "https://huggingface.co/jdopensource/JoyAI-Video-Edit-Diffusers",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "reference-issue",
+      "label": "Maintainer guidance for 1.1 reference-image replacement",
+      "url": "https://github.com/jd-opensource/JoyAI-Video-Edit/issues/26",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "flicker-issue",
+      "label": "Maintainer response on chunk-boundary flicker",
+      "url": "https://github.com/jd-opensource/JoyAI-Video-Edit/issues/36",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "technical-report",
+      "label": "JoyAI-Video-Edit technical report",
+      "url": "https://arxiv.org/abs/2608.03974",
+      "date": "2026-08-04",
+      "kind": "vendor"
+    }
+  ]
+}

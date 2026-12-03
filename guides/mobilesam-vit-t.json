@@ -1,0 +1,193 @@
+{
+  "models": [
+    "mobilesam-vit-t"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "MobileSAM ViT-T is a fast point/box mask segmenter; use spatial prompts, compare returned candidates, and add a separate text-grounding stage when the target is named in words.",
+  "describes": {
+    "mobilesam-vit-t": {
+      "name": "MobileSAM ViT-T",
+      "released": "2023-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against original SAM, the developers report MobileSAM's 5M-parameter encoder at 8 ms versus 611M/452 ms; the whole pipeline is 9.66M/12 ms versus 615M/456 ms in their single-GPU table.",
+      "source": "readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Against FastSAM, their table gives MobileSAM 9.66M parameters and 12 ms versus 68M and 64 ms; in a two-point mIoU comparison against SAM, MobileSAM scores 0.71–0.74 across 100–500 px point spacing versus FastSAM's 0.27–0.41.",
+      "source": "readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "SamPredictor calculates an image embedding at set_image() and keeps the features for later predict() calls, so point or box corrections on the same image reuse the encoding.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official API supports both one-object prompting through SamPredictor and whole-image mask proposals through SamAutomaticMaskGenerator.",
+      "source": "readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with text-grounded setups such as Grounded SAM, MobileSAM alone cannot select an object from a phrase: the authors evaluate point and box prompts because the base SAM project has no pretrained text-guided decoder.",
+      "source": "paper",
+      "date": "2023-06-25",
+      "kind": "vendor"
+    },
+    {
+      "text": "The paper's numerical mIoU comparison measures agreement with original SAM masks, and its parity summary is visual; read these as similarity to SAM rather than ground-truth accuracy across image domains.",
+      "source": "paper",
+      "date": "2023-06-25",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For a target named in words, first use a separate text-grounding model to turn the phrase into a box, then give that box to MobileSAM; the paper describes GroundingDINO plus SAM for this route.",
+      "source": "paper",
+      "date": "2023-06-25",
+      "kind": "vendor"
+    },
+    {
+      "text": "For point prompts, provide original-image pixel coordinates in (x, y) order and a matching label for each point: 1 means foreground and 0 means background.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a box prompt, provide [x1, y1, x2, y2] in XYXY order; the predictor applies its resize transform to the original-image coordinates.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pass set_image() an HWC uint8 image with values from 0 to 255, and declare its color format as RGB or BGR; the predictor resizes it and caches the image embedding.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For one ambiguous click, leave multimask_output=true: the predictor returns three masks and predicted quality scores, which can be compared before choosing.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For several non-ambiguous points, set multimask_output=false; the predictor documentation says a single-mask output can work better for multiple prompts.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a correction pass, select one candidate's low-resolution logits as mask_input (1×256×256 for SAM); the predictor says these logits need no further transform.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For proposals across the whole image rather than one selected object, call SamAutomaticMaskGenerator.generate(image); the official README documents it as the automatic-mask path.",
+      "source": "readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Call set_image() before predict(); the predictor raises if there is no current image, and it requires point_labels whenever point_coords is supplied.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Automatic-mask records report each bbox in XYWH order (x, y, width, height), so check this format before reusing a returned box.",
+      "source": "generator",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not treat automatic-mask generator defaults as MobileSAM-specific tuning: its documentation says they were chosen for SAM with a ViT-H backbone.",
+      "source": "generator",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official MobileSAM PyTorch API",
+      "values": {
+        "model.model_type": "vit_t",
+        "model.device": "cuda if torch.cuda.is_available() else cpu"
+      },
+      "note": "The official loading example selects vit_t and uses CUDA when available, otherwise CPU.",
+      "source": "readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official MobileSAM Python SamPredictor",
+      "values": {
+        "set_image.image_format": "RGB",
+        "predict.multimask_output": true,
+        "predict.return_logits": false
+      },
+      "note": "These are the predictor defaults. A single ambiguous click returns three masks; for non-ambiguous multiple prompts, the API says false can work better.",
+      "source": "predictor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official MobileSAM Python SamAutomaticMaskGenerator",
+      "values": {
+        "points_per_side": 32,
+        "points_per_batch": 64,
+        "pred_iou_thresh": 0.88,
+        "stability_score_thresh": 0.95,
+        "crop_n_layers": 0,
+        "output_mode": "binary_mask"
+      },
+      "note": "These are implementation defaults, which the docs say were chosen for SAM with ViT-H, not tuned specifically for MobileSAM. Higher points_per_batch may be faster but uses more GPU memory.",
+      "source": "generator",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "readme",
+      "label": "Official MobileSAM repository README",
+      "url": "https://github.com/ChaoningZhang/MobileSAM#readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "MobileSAM authors' paper",
+      "url": "https://arxiv.org/abs/2306.14289",
+      "date": "2023-06-25",
+      "kind": "vendor"
+    },
+    {
+      "id": "predictor",
+      "label": "Official SamPredictor implementation and API documentation",
+      "url": "https://github.com/ChaoningZhang/MobileSAM/blob/master/mobile_sam/predictor.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "generator",
+      "label": "Official automatic-mask generator implementation and API documentation",
+      "url": "https://github.com/ChaoningZhang/MobileSAM/blob/master/mobile_sam/automatic_mask_generator.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

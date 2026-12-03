@@ -1,0 +1,183 @@
+{
+  "models": [
+    "paradee-8m-v1.0"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Prompting, runtime-selection, and output-review guidance for the requested release.",
+  "describes": {
+    "paradee-8m-v1.0": {
+      "name": "Paradee-8M v1.0",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use v1.0 when local CPU narration needs low model storage and fast generation: its int8 ONNX file is 9 MB and about 18× real time on one Apple M4 Pro CPU thread; the model card reports 5.7% Whisper WER, equal to Kokoro-82M on its held-out set.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the paper's 200-sentence comparison, Paradee's UTMOS is 4.41, above Kokoro-7M-Distill (4.18), Piper (4.36) and KittenTTS nano (4.01); its 5.7% WER beats the first two but is slightly above KittenTTS's 5.5%.",
+      "source": "paper",
+      "date": "2026-10-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developer positions v1.0 for local browser reading on CPU-only or lower-resource devices where Kokoro is too resource-intensive.",
+      "source": "vendor-guide",
+      "date": "2026-10-05",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with its Kokoro-82M teacher, v1.0's reported UTMOS is lower (4.41 versus 4.52); the small footprint comes with a measurable naturalness gap.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is English-only, uses American pronunciation and offers one fixed voice, `af_heart`; it cannot provide the voice or language choice of multi-voice models.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Numbers, abbreviations and unusual words are pronounced only as well as misaki handles them.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A faint buzz remains on some voiced sounds after the phase-locking filter; the developer notes it on some stressed syllables.",
+      "source": "vendor-guide",
+      "date": "2026-10-05",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "With the Python wrapper, pass the narration text you want spoken; it converts text to phonemes with misaki before synthesis.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If calling the ONNX graph directly, convert text to misaki's phoneme spelling and send phoneme IDs, with a zero pad at each end; the graph does not take raw words.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write for English with American pronunciation expectations; v1.0 has only the `af_heart` voice.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Listen back to numbers, abbreviations and unusual words, since their pronunciation depends on misaki's handling.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For browser pipelines that produce eSpeak phonemes, run the repository's `web/misaki.js` spelling conversion before sending IDs to Paradee.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In a browser, raw eSpeak phoneme spelling does not match what v1.0 learned: the repository reports about 31% Whisper WER without `misaki.js` conversion versus about 2% with it.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not use UTMOS alone to check for the voiced-sound buzz: the developer says that score does not measure it, and some buzz remains audible in v1.0.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The raw ONNX graph accepts at most 512 phoneme IDs total, including its two zero pads; longer input does not fit its documented input shape.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 9 MB figure describes the model file, not the complete Python installation; an independent review found the runtime and phonemizer dependencies add substantially more storage.",
+      "source": "review",
+      "date": "2026-10-08",
+      "kind": "independent"
+    },
+    {
+      "text": "Keep the speed figures tied to their engine: 25× real time is the paper's PyTorch result, while the released int8 ONNX Runtime path is about 18× on one Apple M4 Pro CPU thread.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Paradee Python package",
+      "values": {
+        "version": "1.0"
+      },
+      "note": "Selects the earlier v1.0 release through the package's version selector.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ONNX Runtime",
+      "values": {
+        "speed": 1,
+        "precision": "int8"
+      },
+      "note": "1.0 is normal speed. The card recommends the int8 ONNX file; its fp32 file is 37 MB and is reported to sound the same.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-guide",
+      "label": "Sahil Mahendrakar's Paradee guide and listening comparison",
+      "url": "https://www.sahilmahendrakar.com/writings/paradee",
+      "date": "2026-10-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Paradee-8M-v1.0 Hugging Face model card",
+      "url": "https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.0",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "Paradee source repository and README",
+      "url": "https://github.com/sahilmahendrakar/paradee",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "Paradee distillation paper",
+      "url": "https://arxiv.org/abs/2610.06817",
+      "date": "2026-10-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "review",
+      "label": "Independent technical review of Paradee v1.0",
+      "url": "https://ai.thesatyajit.com/articles/paradee-tiny-tts",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ]
+}

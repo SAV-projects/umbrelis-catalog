@@ -1,0 +1,242 @@
+{
+  "models": [
+    "qwen3.8-27b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "For image descriptions, send a direct question with the image; tune thinking to task complexity and check tool and template failures before trusting a local agent run.",
+  "describes": {
+    "qwen3.8-27b": {
+      "name": "Qwen3.8 27B",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Native image input supports direct visual questions; Qwen's example caption request is, \"Describe this image in one sentence.\"",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Qwen's reported coding scores improve over Qwen3.6-27B: DeepSWE 1.1 is 42.2 vs 13.3 and QwenSWEBench is 79.0 vs 49.3.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Qwen's multimodal-agent table, it beats Qwen3.6-27B on OSWorld-Verified (84.3 vs 63.9), WebArena-Verified (64.8 vs 48.8), and Vision2Web (62.9 vs 45.0).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against Qwen3.7-Plus and Opus 4.6 Max, Qwen's table is lower on GPQA Diamond (89.2 vs 90.3/91.3) and HLE (30.8 vs 34.7/40.0).",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "One independent 10-task, GPT-5.5-judged comparison with Qwen3.6-27B reported nine wins for 3.8 but almost 3x the tokens and slower runs; the reviewer says this is one harness, so budget for latency as well as quality.",
+      "source": "orcarouter-review",
+      "date": "2026-10-15",
+      "kind": "independent"
+    },
+    {
+      "text": "LocalLLaMA participants in a multi-effort test flag xhigh's much higher token and time cost; replies disagree on whether its quality gain justifies it, so default xhigh is not a free win.",
+      "source": "reddit-effort",
+      "date": "2026-08-16",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For an image caption, attach the image and ask one direct question, such as \"Describe this image in one sentence.\"",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a quick, direct visual answer, disable thinking for that request; the model thinks by default, and Qwen shows a direct image question in non-thinking mode.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For complex multi-step work, use xhigh; choose medium to balance accuracy and speed, or low to prioritize speed and cost.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-turn agents, retain prior thinking with preserve_thinking enabled; Qwen says this supports context continuity and decision consistency while reducing repeated reasoning.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not lower effort only to speed up each turn in an agent loop: Qwen warns that weaker analysis can cause retries and increase total time and token use.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The stock template accepts xhigh, medium, or low; a vLLM Anthropic-compatible endpoint returned HTTP 500 when Claude Code sent its default effort label high.",
+      "source": "gh-high-effort",
+      "date": "2026-08-19",
+      "kind": "community"
+    },
+    {
+      "text": "In one measured hosted/vLLM setup, xhigh returned empty content with finish_reason=stop on 18/93 calls, while low/medium returned 0/95; a llama.cpp path did not reproduce it. Check content before treating a clean stop as a completed answer.",
+      "source": "gh-empty-answer",
+      "date": "2026-08-27",
+      "kind": "community"
+    },
+    {
+      "text": "A non-leading system message can make the stock chat template raise \"System message must be at the beginning\" and return HTTP 500; agents that inject per-turn system context need a compatible template.",
+      "source": "gh-system-order",
+      "date": "2026-09-22",
+      "kind": "community"
+    },
+    {
+      "text": "One SGLang report found that disabling thinking made long tool prompts return prose instead of tool_calls; verify the exact tool path before using non-thinking mode in an agent.",
+      "source": "gh-tool-off",
+      "date": "2026-09-07",
+      "kind": "community"
+    },
+    {
+      "text": "The native context is 262144 tokens; 1M needs YaRN, and Qwen warns that static scaling can affect shorter inputs, so enable it only when long context is needed.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In streamed output, keep reasoning_content separate from content; the model card's example treats content as the final answer rather than showing reasoning as the reply.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "vLLM",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1,
+        "reasoning_effort": "xhigh",
+        "chat_template_kwargs.preserve_thinking": true
+      },
+      "note": "Qwen's recommended thinking-mode sampler; support for individual sampling parameters varies by framework.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1,
+        "chat_template_kwargs.enable_thinking": false
+      },
+      "note": "Qwen's recommended non-thinking sampler for direct answers. On Qwen Cloud, pass enable_thinking=false directly instead of under chat_template_kwargs.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "reasoning_effort": "medium"
+      },
+      "note": "Use medium for a balance of accuracy and speed; low prioritizes speed and cost, while xhigh is the default for complex analysis.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any (framework with separate reasoning and final limits)",
+      "values": {
+        "reasoning.max_tokens": 262144,
+        "final_response.max_tokens": 131072
+      },
+      "note": "Qwen's agentic-task recommendation within a 1M-context setup, only for frameworks that expose separate limits.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "max_model_len": 1000000,
+        "VLLM_ALLOW_LONG_MAX_MODEL_LEN": "1",
+        "hf_overrides.text_config.rope_parameters": "{\"mrope_interleaved\":true,\"mrope_section\":[11,11,10],\"rope_type\":\"yarn\",\"rope_theta\":10000000,\"partial_rotary_factor\":0.25,\"factor\":4.0,\"original_max_position_embeddings\":262144}"
+      },
+      "note": "YaRN extension for workloads beyond the native 262144-token window. Static scaling may affect shorter prompts; Qwen suggests factor 2.0 for a typical 524288-token context.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-card",
+      "label": "Qwen's official Qwen3.8-27B model card and usage guide",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "gh-high-effort",
+      "label": "Qwen3.8 GitHub issue reproducing an unsupported effort label on vLLM",
+      "url": "https://github.com/QwenLM/Qwen3.8/issues/217",
+      "date": "2026-08-19",
+      "kind": "community"
+    },
+    {
+      "id": "gh-empty-answer",
+      "label": "Qwen3.8 GitHub issue measuring empty final responses at xhigh",
+      "url": "https://github.com/QwenLM/Qwen3.8/issues/216",
+      "date": "2026-08-27",
+      "kind": "community"
+    },
+    {
+      "id": "gh-system-order",
+      "label": "Qwen3.8 GitHub issue on mid-conversation system messages",
+      "url": "https://github.com/QwenLM/Qwen3.8/issues/244",
+      "date": "2026-09-22",
+      "kind": "community"
+    },
+    {
+      "id": "gh-tool-off",
+      "label": "Qwen3.8 GitHub issue on tool calls with thinking disabled",
+      "url": "https://github.com/QwenLM/Qwen3.8/issues/236",
+      "date": "2026-09-07",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-effort",
+      "label": "LocalLLaMA discussion comparing Qwen3.8 reasoning effort settings",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1vpuh7m/qwen38_27b_reasoning_effort_lowmediumxhigh/",
+      "date": "2026-08-16",
+      "kind": "community"
+    },
+    {
+      "id": "orcarouter-review",
+      "label": "Independent ten-task Qwen3.8-27B and Qwen3.6-27B comparison",
+      "url": "https://www.orcarouter.ai/blog/qwen-3-8-27b-review",
+      "date": "2026-10-15",
+      "kind": "independent"
+    }
+  ]
+}

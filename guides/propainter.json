@@ -1,0 +1,261 @@
+{
+  "models": [
+    "propainter"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A mask-driven video inpainter for object removal and completion, strongest when nearby frames contain usable background; it favors temporal stability over text-directed, novel fills.",
+  "describes": {
+    "propainter": {
+      "name": "ProPainter"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Built for object removal and masked video completion: dual-domain propagation gathers image and feature evidence across frames, then a mask-guided sparse Transformer refines the fill.",
+      "source": "propainter-paper",
+      "date": "2023-09-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the authors' 480p DAVIS benchmark, ProPainter scored better than E²FGVI and STTN on PSNR, SSIM, and VFID; reported PSNR/SSIM/VFID were 33.81/0.9739/0.035.",
+      "source": "propainter-paper",
+      "date": "2023-09-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a 2026 DAVIS comparison, three diffusion removers had 2–4× ProPainter's hole warping error, making ProPainter a strong choice when temporal stability and nearby background evidence matter.",
+      "source": "independent-eval",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The documented inference path has no text conditioning, so prose cannot direct a semantic replacement such as adding a specific new object or style.",
+      "source": "propainter-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the background is never visible in any frame, there are no observed pixels to propagate. An independent DAVIS evaluation attributes part of ProPainter's low error on these unrecoverable regions to over-smoothing, so detailed novel fills can look soft or generic.",
+      "source": "independent-eval",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a prose fill prompt: specify the task by supplying the video and a mask over the pixels to reconstruct; the official inference takes frames and masks.",
+      "source": "propainter-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use white mask pixels for the region to fill and black for retained context; the paper defines mask value 1 as the corrupted region, and the CLI reads grayscale masks.",
+      "source": "propainter-paper",
+      "date": "2023-09-07",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a moving target, provide an aligned mask for each frame. The CLI repeats a single mask image unchanged across the full clip, which suits fixed regions rather than moving objects.",
+      "source": "propainter-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the official Hugging Face panel, upload and load the video, then use positive/negative point clicks on the template frame to refine the SAM2.1 mask; these are segmentation clicks, not text instructions to ProPainter.",
+      "source": "hf-demo-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add each target as a mask, run Step 3: Video Segmentation, inspect that result, then run Step 4: Video Inpainting with the intended mask selection.",
+      "source": "hf-demo-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For local CLI inference, supply an MP4 or split-frame folder together with frame-wise mask images.",
+      "source": "propainter-repo",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, connect video frames and a same-size mask to the ProPainter node; use a separate upstream node or tool to create the mask.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "Check the CLI's masked_in.mp4 before judging the fill: its green overlay shows the dilated region that ProPainter will reconstruct.",
+      "source": "propainter-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The CLI repeats a lone mask file unchanged on every frame; a moving object needs frame-wise masks or the mask will stay fixed in image coordinates.",
+      "source": "propainter-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Hugging Face demo rejects videos over 500 frames when loading; use a shorter clip or local inference.",
+      "source": "hf-demo-app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Changing the template start frame or SAM2.1 variant in the Hugging Face demo clears the existing masks and tracking output; make these choices before building the mask set.",
+      "source": "hf-demo-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "ComfyUI's inpainting node defaults fp16 to enabled, while its outpainting node defaults fp16 to disabled; check the active node before comparing or reproducing a run.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official PyTorch CLI — inpainting defaults",
+      "values": {
+        "mask_dilation": 4,
+        "ref_stride": 10,
+        "neighbor_length": 10,
+        "subvideo_length": 80,
+        "resize_ratio": 1,
+        "raft_iter": 20,
+        "width": -1,
+        "height": -1,
+        "fp16": false
+      },
+      "note": "CLI defaults; width and height of -1 keep the input dimensions. fp16 is opt-in.",
+      "source": "propainter-cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official PyTorch CLI — memory controls",
+      "values": {
+        "neighbor_length": 10,
+        "ref_stride": 10,
+        "resize_ratio": 1,
+        "subvideo_length": 80,
+        "fp16": false
+      },
+      "note": "When VRAM is tight, lower neighbor_length, raise ref_stride, reduce resize_ratio or dimensions, enable fp16, or shorten subvideo_length. The repository estimates 25 GB for 720p/80 frames in fp16 and OOM in fp32.",
+      "source": "propainter-repo",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Hugging Face demo panel — SAM2.1 and ProPainter",
+      "values": {
+        "sam2_model": "small",
+        "resize_ratio": 1,
+        "raft_iter": 20,
+        "mask_dilation": 8,
+        "subvideo_length": 80,
+        "neighbor_length": 10,
+        "ref_stride": 10
+      },
+      "note": "Defaults shown in the expandable Model Settings panel. The Small, Base+, and Large SAM2.1 choices affect segmentation and mask propagation.",
+      "source": "hf-demo-app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI — daniabib ProPainter Inpainting node",
+      "values": {
+        "width": 640,
+        "height": 360,
+        "mask_dilates": 5,
+        "flow_mask_dilates": 8,
+        "ref_stride": 10,
+        "neighbor_length": 10,
+        "subvideo_length": 80,
+        "raft_iter": 20,
+        "fp16": "enable"
+      },
+      "note": "Third-party node defaults. Its mask input must match the video-frame dimensions; fp16 defaults to enabled for inpainting.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI — daniabib ProPainter Outpainting node",
+      "values": {
+        "width": 640,
+        "height": 360,
+        "width_scale": 1.2,
+        "height_scale": 1,
+        "mask_dilates": 5,
+        "flow_mask_dilates": 8,
+        "ref_stride": 10,
+        "neighbor_length": 10,
+        "subvideo_length": 80,
+        "raft_iter": 20,
+        "fp16": "disable"
+      },
+      "note": "Third-party node defaults for outpainting; fp16 defaults to disabled.",
+      "source": "comfyui-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "propainter-repo",
+      "label": "Official ProPainter repository README",
+      "url": "https://github.com/sczhou/ProPainter",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "propainter-paper",
+      "label": "ProPainter authors' ICCV 2023 paper",
+      "url": "https://arxiv.org/abs/2309.03897",
+      "date": "2023-09-07",
+      "kind": "vendor"
+    },
+    {
+      "id": "propainter-cli",
+      "label": "Official PyTorch inference script and CLI defaults",
+      "url": "https://github.com/sczhou/ProPainter/blob/main/inference_propainter.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-demo-guide",
+      "label": "Official Hugging Face demo user guide",
+      "url": "https://github.com/sczhou/ProPainter/blob/main/web-demos/hugging_face/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-demo-app",
+      "label": "Official Hugging Face demo app code and panel defaults",
+      "url": "https://huggingface.co/spaces/sczhou/ProPainter/blob/main/web-demos/hugging_face/app.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-node",
+      "label": "Third-party ComfyUI ProPainter nodes documentation",
+      "url": "https://github.com/daniabib/ComfyUI_ProPainter_Nodes",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "independent-eval",
+      "label": "Independent DAVIS evaluation of diffusion video removers and propagation methods",
+      "url": "https://arxiv.org/abs/2611.01578",
+      "date": "2026-11-01",
+      "kind": "independent"
+    }
+  ]
+}

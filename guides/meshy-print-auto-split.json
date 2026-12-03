@@ -1,0 +1,233 @@
+{
+  "models": [
+    "meshy-print-auto-split"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use Auto to fit oversized models to a build plate and named splits for distinct parts or color regions; request a separate-part export and verify the files before printing.",
+  "describes": {
+    "meshy-print-auto-split": {
+      "name": "Meshy Print Auto Split"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For an oversized Meshy model, Auto Split can divide it into parts sized to fit the build plate instead of rescaling or manually cutting it.",
+      "source": "vendor-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use split by part when a model has visibly distinct structures such as separate limbs, wheels, or removable props, and you want pieces to print, paint, or assemble separately.",
+      "source": "vendor-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use split by color when each color region should become its own part for a different filament, resin, or printer.",
+      "source": "vendor-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meshy caps cut surfaces as watertight parts, which the help guide says avoids a Blender repair step before slicing.",
+      "source": "vendor-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "It does not make a precise cut at an angle chosen by the user.",
+      "source": "vendor-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose auto when you want Meshy to pick the cuts; this mode needs no prompt and ignores prompt text.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For by_parts, name the structural pieces to separate instead of describing the whole model.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name 1–10 pieces, keep the prompt within 600 characters, and do not ask for no split.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Naming one piece is enough: the unnamed remainder becomes another part, so naming the head produces a head and a remainder.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For by_color, name the color regions to separate; Meshy reads them from the source image, not the model texture.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Multi-Image to 3D inputs, use color regions visible in the first source image; that is the image by_color reads.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The web app shows Auto Split only for Standard models generated with Meshy 6 or Meshy 7.1; Low Poly models are excluded.",
+      "source": "vendor-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API requires a succeeded task from a supported Meshy 6 or 7 model; Smart Topology models and externally uploaded models are not accepted, even after remesh, convert, or resize.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API rejects inputs over 8,000,000 faces; its guide says to remesh first and submit the remesh task ID.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If by_parts or by_color reads no names, the API falls back to the reference image and sets prompt_ignored; that fallback is charged when it runs, but returns 400 without charge if there is no image or fewer than two detected parts. Check the field.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "By_color uses source-image regions rather than input texture regions and only accepts image-generated inputs; Multi-Image to 3D uses its first source image.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API defaults keep_texture to false, so a textured input does not keep its texture on split parts unless keep_texture is enabled.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API defaults to assembled layout and GLB. STL fuses parts into one solid; request 3MF and on_plate when the slicer needs separately selectable pieces laid out for printing.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one 3DPrinting.com review test, the split preview looked sensible but the STL download was empty twice and the slicer handoff showed fewer shells than the expected seven parts; inspect the exported files and part count before printing.",
+      "source": "ind-review",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meshy API",
+      "values": {
+        "mode": "auto"
+      },
+      "note": "API default. Meshy chooses the cuts and ignores prompt text.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "mode": "by_parts",
+        "prompt": "head, torso, left arm, right arm, legs"
+      },
+      "note": "Documented example: name the parts to split, within the 1–10 part limit.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "mode": "by_color"
+      },
+      "note": "Requires a prompt naming color regions and an Image to 3D or Multi-Image to 3D source.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "layout": "on_plate",
+        "target_formats": "3mf"
+      },
+      "note": "Spreads parts on the build plate; 3MF keeps each part as a separate selectable object in the slicer.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "keep_texture": true
+      },
+      "note": "Preserves input textures when possible; the API guide says this takes about twice as long without extra credits.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "connectors": true,
+        "connector_type": "cylinder",
+        "connector_size": 0.4
+      },
+      "note": "Documented example for adding mortise-and-tenon connectors; size is relative to the cut surface.",
+      "source": "vendor-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy web app",
+      "values": {
+        "Avoid Thin Walls": true
+      },
+      "note": "Optional panel toggle that thickens thin surfaces before cutting.",
+      "source": "vendor-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-help",
+      "label": "Meshy Help Center: Auto Split overview and usage",
+      "url": "https://help.meshy.ai/en/articles/15898622-how-does-auto-split-work-in-meshy",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-api",
+      "label": "Meshy API documentation: Auto Split",
+      "url": "https://docs.meshy.ai/en/api/auto-split",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ind-review",
+      "label": "3DPrinting.com independent Meshy 7.1 review",
+      "url": "https://3dprinting.com/reviews/meshy-7-1-review/",
+      "date": "2026-11-09",
+      "kind": "independent"
+    }
+  ]
+}

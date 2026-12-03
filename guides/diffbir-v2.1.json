@@ -1,0 +1,271 @@
+{
+  "models": [
+    "diffbir-v2.1"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Prompting and settings notes for the DiffBIR v2.1 image-restoration checkpoint.",
+  "describes": {
+    "diffbir-v2.1": {
+      "name": "DiffBIR v2.1",
+      "released": "2024-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with DiffBIR v2, the developers report that v2.1 improves reconstruction quality and prompt understanding.",
+      "source": "release-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "v2.1 reuses one stage-two model across restoration tasks and switches its stage-one cleaner between super-resolution or denoising and face restoration.",
+      "source": "pretrained-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tiled inference is a low-VRAM option: the developers say v2.1 can run on 8 GB graphics cards with tiling enabled.",
+      "source": "release-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For degraded text in scenes, v2.1 trails a text-aware restoration system: an independent comparison using the official v2.1 weights reports stronger text-spotting results for TeReDiff on its SA-Text and Real-Text tests.",
+      "source": "terediff-iclr",
+      "date": "2026-04-23",
+      "kind": "independent"
+    },
+    {
+      "text": "For speed, compare with HYPIR: the DiffBIR developers say it significantly outperforms DiffBIR and runs tens of times faster; that statement does not name a specific DiffBIR release.",
+      "source": "current-readme",
+      "date": "2025-07-29",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose the restoration task before composing prompts; the CLI has separate super-resolution, face, denoising, and unaligned-face branches.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start with the LLaVA captioner, which is the v2.1 CLI default.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a captioner is active, its image caption is prepended to the positive prompt; add desired refinements in `pos_prompt`.",
+      "source": "loop-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the positive prompt for good-image-quality descriptors and content you want to appear.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the negative prompt for bad-image-quality descriptors and content you do not want.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "Begin with `noise_aug=0`; the CLI describes higher noise augmentation as more creative.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The CLI defaults to `task=sr` and `upscale=4`; override them for face-restoration or denoising jobs.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "For unaligned faces, the CLI accepts `unaligned_face`; `face_background` is not an accepted task value.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "The CLI parser defaults `cfg_scale` to 6.0; set it explicitly when using another guidance value.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "The default positive prompt includes cinematic, Canon EOS R, 32k, ultra-HD, and skin-pore cues; replace it if those photo-style cues do not fit the target.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "The `start_point_type=cond` guidance is documented as working only for v1 and v2, not v2.1.",
+      "source": "readme-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "text": "The linked Hugging Face model card is empty and supplies no inference or prompt instructions.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "DiffBIR upstream CLI v2.1.0",
+      "values": {
+        "version": "v2.1",
+        "task": "sr",
+        "upscale": 4,
+        "captioner": "llava",
+        "cfg_scale": 8,
+        "noise_aug": 0
+      },
+      "note": "Upstream blind super-resolution example.",
+      "source": "readme-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "engine": "DiffBIR upstream CLI v2.1.0",
+      "values": {
+        "version": "v2.1",
+        "task": "face",
+        "upscale": 1,
+        "captioner": "llava",
+        "cfg_scale": 8,
+        "noise_aug": 0
+      },
+      "note": "Upstream aligned-face restoration example.",
+      "source": "readme-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "engine": "DiffBIR upstream CLI v2.1.0",
+      "values": {
+        "version": "v2.1",
+        "task": "denoise",
+        "upscale": 1,
+        "captioner": "llava",
+        "cfg_scale": 8,
+        "noise_aug": 0
+      },
+      "note": "Upstream blind-denoising example.",
+      "source": "readme-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "engine": "DiffBIR upstream CLI v2.1.0",
+      "values": {
+        "sampler": "edm_dpm++_3m_sde",
+        "steps": 10,
+        "cfg_scale": 6,
+        "precision": "fp16",
+        "strength": 1
+      },
+      "note": "CLI parser defaults; set task-specific values explicitly when needed.",
+      "source": "inference-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "engine": "DiffBIR upstream CLI v2.1.0",
+      "values": {
+        "stage1.cleaner_tiled": true,
+        "stage1.cleaner_tile_size": 256,
+        "stage1.cleaner_tile_stride": 128,
+        "stage2.vae_encoder_tiled": true,
+        "stage2.vae_encoder_tile_size": 256,
+        "stage2.vae_decoder_tiled": true,
+        "stage2.vae_decoder_tile_size": 256,
+        "stage2.cldm_tiled": true,
+        "stage2.cldm_tile_size": 512,
+        "stage2.cldm_tile_stride": 256
+      },
+      "note": "Upstream tiled-sampling example for low-VRAM inference.",
+      "source": "readme-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "engine": "DiffBIR upstream CLI v2.1.0",
+      "values": {
+        "captioner": "ram"
+      },
+      "note": "The upstream quick start names RAM or none as low-VRAM alternatives to LLaVA.",
+      "source": "readme-v21",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "release-v21",
+      "label": "DiffBIR v2.1 release notes",
+      "url": "https://github.com/XPixelGroup/DiffBIR/releases/tag/v2.1.0",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "readme-v21",
+      "label": "Official README pinned to DiffBIR v2.1.0",
+      "url": "https://github.com/XPixelGroup/DiffBIR/blob/v2.1.0/README.md",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference-v21",
+      "label": "Official DiffBIR v2.1.0 CLI options and defaults",
+      "url": "https://github.com/XPixelGroup/DiffBIR/blob/v2.1.0/inference.py",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "loop-v21",
+      "label": "Official DiffBIR v2.1.0 caption and prompt flow",
+      "url": "https://github.com/XPixelGroup/DiffBIR/blob/v2.1.0/diffbir/inference/loop.py",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "pretrained-v21",
+      "label": "Official DiffBIR v2.1.0 task and checkpoint mapping",
+      "url": "https://github.com/XPixelGroup/DiffBIR/blob/v2.1.0/diffbir/inference/pretrained_models.py",
+      "date": "2024-11-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Hugging Face DiffBIR-v2 model repository",
+      "url": "https://huggingface.co/lxq007/DiffBIR-v2",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "current-readme",
+      "label": "Official DiffBIR README update announcing HYPIR",
+      "url": "https://github.com/XPixelGroup/DiffBIR/blob/main/README.md",
+      "date": "2025-07-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "terediff-iclr",
+      "label": "Independent ICLR 2026 text-aware restoration comparison including DiffBIR v2.1",
+      "url": "https://openreview.net/pdf?id=jt2c2H6auR",
+      "date": "2026-04-23",
+      "kind": "independent"
+    }
+  ]
+}

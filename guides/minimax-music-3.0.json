@@ -1,0 +1,287 @@
+{
+  "models": [
+    "minimax-music-3.0"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use structured captions and section-tagged lyrics to guide full songs, but plan the duration and listen for adherence failures; instrumental prompts can still produce vocals in local runs.",
+  "describes": {
+    "minimax-music-3.0": {
+      "name": "MiniMax Music 3.0",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The model card presents Music 3 for complete songs up to five minutes, with themes, rhythm, vocal identity, and arrangement progression carried across long sequences.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Sogni's matched comparison with ACE-Step 1.5 XL Turbo, the reviewer found Music 3's mixes clearer, vocals more believable, and long-form arrangements more coherent.",
+      "source": "sogni-compare",
+      "date": "2026-08-14",
+      "kind": "independent"
+    },
+    {
+      "text": "Compared with MiniMax Music-01, Music 3 is the text-directed option: written style, section tags, and a duration cap up to 300 seconds; Music-01 instead uses a supplied reference track and was limited to 60 seconds in Fuser's test.",
+      "source": "fuser-compare",
+      "date": "2026-10-02",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against ACE-Step XL Turbo, Music 3 trades speed and hard controls for sound quality: Sogni measured 201-376 seconds for roughly 2.5-minute renders on an RTX 5090 versus about 25 seconds for ACE, which also exposes BPM/key controls and fills the requested duration.",
+      "source": "sogni-compare",
+      "date": "2026-08-14",
+      "kind": "independent"
+    },
+    {
+      "text": "On Artificial Analysis's blind vocal board, Music 3 is rank 9 of 13 with a plausible placement of 7-12, behind Suno v6 at the top; it is not the overall vocal-preference leader.",
+      "source": "aa-vocal",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "In Fuser, Music 3 has no reference-audio input like Music-01; it is a worse fit when the goal is to reuse the sound of a supplied demo.",
+      "source": "fuser-compare",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "text": "Community feedback in r/comfyui is mixed: commenters praise raw sound quality but also report unreliable genre and arrangement control; some share structured-caption workflows as a workaround.",
+      "source": "reddit-comfyui",
+      "date": "2026-08-13",
+      "kind": "community"
+    },
+    {
+      "text": "Reports in r/StableDiffusion are also mixed: one user said caption rewriting improved key and tempo matching, while others still described ignored details, pacing problems, or abrupt endings.",
+      "source": "reddit-stablediffusion",
+      "date": "2026-08-22",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For SGLang-Omni, put the lyric sheet in `input` and the sound description in `instructions`; keep the two texts separate.",
+      "source": "model-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, use the separate Caption and Lyrics inputs: Caption describes the music, and Lyrics supplies the words and section structure.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "For finer control, label the caption's three blocks `Global Metadata`, `Vocal Details`, and `Arrangement`; the official rewriter produces this structure and keeps lyrics in their own input.",
+      "source": "caption-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Global Metadata, specify genre and subgenre, BPM, key and scale, emotional progression, listening scenario, and production profile.",
+      "source": "caption-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Vocal Details, name the lead voice's gender, timbre and register, delivery by section, harmonies or backing vocals, and vocal effects.",
+      "source": "caption-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Arrangement, describe instrument roles and how they enter or leave across sections, plus groove, bass, percussion, transitions, textures, and spatial effects.",
+      "source": "caption-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the documented lyric tags `[Intro]`, `[Verse]`, `[Pre-Chorus]`, `[Chorus]`, `[Post-Chorus]`, `[Bridge]`, `[Instrumental]`, `[Solo]`, and `[Outro]`, each on its own line.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "A concise natural-language description works for a simple idea; expand it into a Structured Caption when you need more precise control.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Match lyric and section length to the intended runtime: the duration setting is a ceiling, and a short ceiling can cut the lyrics off rather than compress them into the time.",
+      "source": "fuser-compare",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "text": "For an instrumental in Fuser, use a full tag skeleton such as `[Intro]`, `[Instrumental]`, `[Solo]`, `[Outro]`; its test found wordless vocals with only `[Instrumental]`, but no detected voice with the fuller structure.",
+      "source": "fuser-guide",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "text": "Write requested tempo, key, instruments, lyrics, and structure as steering cues, not guarantees; the model card says generated details may differ from the request.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Section tags and captions are generative steering, not strict symbolic controls: tempo, key, instrumentation, lyrics, and song structure may not match every request.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Open-weight users report vocal leakage on instrumental requests: the Hugging Face discussion describes wordless vocals despite tagged or blank lyrics and no-vocals wording; a separate break test worked in only 1 of 9 runs after adding a tag.",
+      "source": "hf-instrumental",
+      "date": "2026-08-19",
+      "kind": "community"
+    },
+    {
+      "text": "The ComfyUI template starts with `max_duration` at 60 seconds, so its default will not exercise the model's five-minute capability unless you raise the cap.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "The official API guide says paid Music and Lyrics APIs are closed to new users and free music endpoints were discontinued; existing paying users can continue using the API.",
+      "source": "minimax-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "max_duration": 60
+      },
+      "note": "Template default. Raise it toward the desired ceiling, up to 300 seconds; longer songs take more time and VRAM.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "seed": "fixed"
+      },
+      "note": "Keep the same seed to reproduce a take; change it to request a different take.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "tiled_decode": true
+      },
+      "note": "Enable for lower VRAM use on long songs; it is slightly slower and can leave tile seams. Turn it off on high-VRAM GPUs for best quality.",
+      "source": "comfy-guide",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "MiniMax Music Generation API",
+      "values": {
+        "is_instrumental": true
+      },
+      "note": "The hosted API lists this flag for instrumental-only generation; do not assume the same control exists in local workflows.",
+      "source": "minimax-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "minimax-api",
+      "label": "MiniMax official Music Generation API guide",
+      "url": "https://platform.minimax.io/docs/guides/music-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "MiniMax Music 3 official Hugging Face model card",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-repo",
+      "label": "MiniMax Music 3 official GitHub README",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Music3/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "caption-skill",
+      "label": "MiniMax official music-caption-rewriter skill",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Music3/tree/main/skills/music-caption-rewriter",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-guide",
+      "label": "ComfyUI MiniMax Music 3 workflow and prompt guide",
+      "url": "https://docs.comfy.org/tutorials/audio/minimax/minimax-music-3",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "hf-instrumental",
+      "label": "Hugging Face discussion on instrumental vocal leakage",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/discussions/23",
+      "date": "2026-08-19",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-comfyui",
+      "label": "r/comfyui discussion of Music 3 quality and prompt adherence",
+      "url": "https://www.reddit.com/r/comfyui/comments/1vni9fq/minimax_music_3_is_live_in_comfyui_enjoy_state_of/",
+      "date": "2026-08-13",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-stablediffusion",
+      "label": "r/StableDiffusion discussion of prompt results and rewrites",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1vvr2zc/has_anyone_figured_out_how_to_make_good_music/",
+      "date": "2026-08-22",
+      "kind": "community"
+    },
+    {
+      "id": "fuser-guide",
+      "label": "Fuser independent prompt guide and hands-on tests",
+      "url": "https://fuser.studio/articles/minimax-music-3-prompt-guide",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "id": "fuser-compare",
+      "label": "Fuser same-lyrics comparison of MiniMax Music 3 and Music-01",
+      "url": "https://fuser.studio/articles/minimax-music-3-vs-music-01",
+      "date": "2026-10-02",
+      "kind": "independent"
+    },
+    {
+      "id": "sogni-compare",
+      "label": "Sogni matched comparison of MiniMax Music 3 and ACE-Step 1.5 XL Turbo",
+      "url": "https://blog.sogni.ai/blogs/minimax-music3-vs-ace-step-15-xl/",
+      "date": "2026-08-14",
+      "kind": "independent"
+    },
+    {
+      "id": "aa-vocal",
+      "label": "Artificial Analysis blind vocal music leaderboard",
+      "url": "https://artificialanalysis.ai/music/leaderboard/vocals",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

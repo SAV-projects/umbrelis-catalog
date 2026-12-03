@@ -1,0 +1,230 @@
+{
+  "models": [
+    "devstral-2-123b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A repository-focused coding agent for codebase exploration and multi-file work; use its matching system prompt and validate tool calls on the chosen serving stack.",
+  "describes": {
+    "devstral-2-123b": {
+      "name": "Devstral 2 123B",
+      "released": "2025-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Mistral's reported SWE-bench Verified score of 72.2% is above Qwen 3 Coder Plus (69.6%) and MiniMax M2 (69.4%), and just below DeepSeek V3.2 (73.1%).",
+      "source": "hf-card",
+      "date": "2025-12-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent nine-function Python evaluation, it scored 9/9 at a 2.1-second mean; Codestral 2508 scored 8/9 at 2.5 seconds. The evaluation did not test repository or tool use.",
+      "source": "independent-review",
+      "date": "2026-10-03",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Mistral's publicly reported competitor table, Devstral trails DeepSeek V3.2, GPT 5.1 Codex High/Max, Gemini 3 Pro, and Claude Sonnet 4.5 on SWE-bench Verified; its Terminal Bench 2 score is also lower than each.",
+      "source": "hf-card",
+      "date": "2025-12-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with Devstral Small 2, the 123B checkpoint lacks image understanding; Mistral says the smaller model supports vision.",
+      "source": "hf-vision-discussion",
+      "date": "2026-02-12",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use it for software-engineering tasks that benefit from exploring a repository and making coordinated changes across files; provide relevant tools when available.",
+      "source": "mistral-launch",
+      "date": "2025-12-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start Mistral Vibe at the project root, reference relevant files with @path, and state the requested change against a specific file or function.",
+      "source": "vibe-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For direct API or vLLM chat, load the supplied CHAT_SYSTEM_PROMPT; Mistral's serving example loads this file.",
+      "source": "hf-card",
+      "date": "2025-12-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "When using Mistral Vibe, use the VIBE_SYSTEM_PROMPT supplied with the checkpoint.",
+      "source": "hf-vibe-prompt",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "When using function calling, define tools with clear names, descriptions, properties, and required parameters; the model card's example supplies JSON schemas.",
+      "source": "hf-card",
+      "date": "2025-12-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "State exact parameter values when they matter; the supplied chat prompt tells the agent to preserve quoted values and ask only for missing required inputs.",
+      "source": "hf-chat-prompt",
+      "date": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a long task, ask it to proceed step by step and use available tools to carry out the request.",
+      "source": "hf-vibe-prompt",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Mistral's current model page marks this checkpoint deprecated and names Mistral Medium 3.5 as the replacement for new integrations.",
+      "source": "mistral-model-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With vLLM, Mistral warns that an outdated install can parse tool calls incorrectly; use an install containing its referenced parser fix and mistral_common 1.8.6 or newer.",
+      "source": "hf-card",
+      "date": "2025-12-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "An earlier CHAT_SYSTEM_PROMPT claimed image reading; Mistral corrected it and confirmed the 123B checkpoint has no vision. Refresh cached prompts before use with image tasks.",
+      "source": "hf-vision-discussion",
+      "date": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "The supplied CHAT_SYSTEM_PROMPT identifies itself as a Devstral Medium 124B variant, while the repository checkpoint is Devstral 2 123B; a panel based on self-introduction may show the wrong model identity.",
+      "source": "hf-chat-prompt",
+      "date": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Local-user reports show that chat can work while coding-agent tool calls fail or appear as raw text, with results varying by UI and runtime; verify the exact backend and template with a real tool call.",
+      "source": "reddit-locallama",
+      "date": "2025-12-10",
+      "kind": "community"
+    },
+    {
+      "text": "In reports about local Vibe with llama.cpp, interrupting a turn and sending another can trigger the template's role-alternation error; multiple issue commenters describe the same failure.",
+      "source": "vibe-template-issue",
+      "date": "2026-08-18",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Mistral API",
+      "values": {
+        "temperature": 0.2
+      },
+      "note": "Mistral recommends this temperature for optimal performance.",
+      "source": "mistral-launch",
+      "date": "2025-12-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "temperature": 0.15,
+        "tool_call_parser": "mistral",
+        "enable_auto_tool_choice": true,
+        "tensor_parallel_size": 8
+      },
+      "note": "The model card uses 0.15 in its client example and gives this server setup; include the referenced parser fix and mistral_common 1.8.6 or newer.",
+      "source": "hf-card",
+      "date": "2025-12-22",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any",
+      "values": {
+        "context_window": "256k"
+      },
+      "note": "Published model context window.",
+      "source": "hf-card",
+      "date": "2025-12-22",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mistral-launch",
+      "label": "Mistral launch post for Devstral 2 and Mistral Vibe",
+      "url": "https://mistral.ai/news/devstral-2-vibe-cli/",
+      "date": "2025-12-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "mistral-model-docs",
+      "label": "Mistral Docs model page and current lifecycle status",
+      "url": "https://docs.mistral.ai/models/devstral-2-25-12",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Mistral Hugging Face model card and serving examples",
+      "url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512",
+      "date": "2025-12-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-chat-prompt",
+      "label": "Mistral Hugging Face CHAT_SYSTEM_PROMPT file",
+      "url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512/blob/main/CHAT_SYSTEM_PROMPT.txt",
+      "date": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-vibe-prompt",
+      "label": "Mistral Hugging Face VIBE_SYSTEM_PROMPT file",
+      "url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512/blob/main/VIBE_SYSTEM_PROMPT.txt",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-vision-discussion",
+      "label": "Mistral maintainer correction on vision support in the Hugging Face discussion",
+      "url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512/discussions/22",
+      "date": "2026-02-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "vibe-repo",
+      "label": "Mistral Vibe CLI repository README and usage guide",
+      "url": "https://github.com/mistralai/mistral-vibe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vibe-template-issue",
+      "label": "Mistral Vibe issue with multiple reports of local Devstral template role errors",
+      "url": "https://github.com/mistralai/mistral-vibe/issues/255",
+      "date": "2026-08-18",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-locallama",
+      "label": "r/LocalLLaMA discussion on Devstral 2 local use and tool-call reliability",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1pkflfw/run_mistral_devstral_2_locally_guide_fixes_25gb/",
+      "date": "2025-12-10",
+      "kind": "community"
+    },
+    {
+      "id": "independent-review",
+      "label": "DataLLM Lab independent nine-task coding evaluation of Devstral 2",
+      "url": "https://www.datallmlab.com/blog/devstral-review.html",
+      "date": "2026-10-03",
+      "kind": "independent"
+    }
+  ]
+}

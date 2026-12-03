@@ -1,0 +1,189 @@
+{
+  "models": [
+    "octen-embedding-8b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical retrieval setup for Octen API and local encoders, with task-specific results and input-handling pitfalls.",
+  "describes": {
+    "octen-embedding-8b": {
+      "name": "Octen-Embedding 8B",
+      "released": "2025-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On RTEB, it scored a Mean (Task) of 0.8045, above voyage-3-large (0.7812) and Qwen3-Embedding-8B (0.7547).",
+      "source": "octen-guide",
+      "date": "2026-01-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "On an independently tested Estonian archive set of 2,451 page chunks, it was the highest-ranked dense model among nine; its semantic-paraphrase slice reached 0.4748 Hit@1.",
+      "source": "archive-rag",
+      "date": "2026-05-30",
+      "kind": "independent"
+    },
+    {
+      "text": "On SABER-MATH it was the strongest general-purpose bi-encoder evaluated, while reasoning-trained retrieval models scored higher overall.",
+      "source": "saber-math",
+      "date": "2026-10-24",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In an 809-CVE patch-retrieval test, Recall@1 was 12.73% with the researchers' task-aligned prompt and 2.97% with Octen's official web-search prompt, below Qwen3-Embedding-8B at 43.39%.",
+      "source": "patchholmes",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "On one archive test, dense retrieval Hit@1 was 2.2% for dates and 0.8% for numbers; a character n-gram and dense hybrid more than doubled overall Hit@1. Use lexical search for exact values and identifiers.",
+      "source": "archive-rag",
+      "date": "2026-05-30",
+      "kind": "independent"
+    },
+    {
+      "text": "It is optimized for retrieval tasks, not text generation.",
+      "source": "octen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For retrieval questions sent through Octen's API, set input_type to query; the API prepends its internal retrieval instruction.",
+      "source": "octen-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For corpus text sent through Octen's API, set input_type to document; the API says document and null inputs receive no special internal prompt.",
+      "source": "octen-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For vulnerability-patch retrieval, use an instruction matched to that task: the tested CVE prompt outperformed the generic Octen web-search prompt.",
+      "source": "patchholmes",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The model card warns that document encoding without an instruction prefix may behave unexpectedly; it recommends prefixing each local document with `- ` (dash plus space).",
+      "source": "octen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API defaults to octen-embedding-4b, so specify octen-embedding-8b explicitly when that is the intended model.",
+      "source": "octen-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The card lists 32,768 tokens in its model-family table and 40,960 in model details, while its Transformers example truncates at 8,192; check the active engine limit before indexing long inputs.",
+      "source": "octen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Octen's API limits each input to 10,000 characters and can return a truncation warning in response metadata; check it when long-input retrieval misses content.",
+      "source": "octen-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If API dimension is below 4,096, the response is truncated to the first N values rather than returned at full model width.",
+      "source": "octen-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Octen API",
+      "values": {
+        "model": "octen-embedding-8b",
+        "dimension": 4096,
+        "input_type": "query"
+      },
+      "note": "This requests the 8B model's maximum output width; query mode applies the API's internal query instruction.",
+      "source": "octen-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Octen API",
+      "values": {
+        "model": "octen-embedding-8b",
+        "dimension": 4096,
+        "input_type": "document"
+      },
+      "note": "Use document mode for indexed corpus text; the API applies no special internal prompt to documents.",
+      "source": "octen-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers (local)",
+      "values": {
+        "padding_side": "left",
+        "max_length": 8192,
+        "truncation": true,
+        "pooling": "last token",
+        "normalize_embeddings": true
+      },
+      "note": "These are the model card's direct Transformers example settings.",
+      "source": "octen-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "octen-guide",
+      "label": "Octen team's embedding optimization guide and RTEB comparison",
+      "url": "https://octen-team.github.io/octen_blog/posts/octen-rteb-first-place/",
+      "date": "2026-01-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "octen-card",
+      "label": "Octen-Embedding-8B Hugging Face model card and repository",
+      "url": "https://huggingface.co/Octen/Octen-Embedding-8B/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "octen-api",
+      "label": "Octen Embedding API reference",
+      "url": "https://docs.octen.ai/api-reference/embedding",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "patchholmes",
+      "label": "PatchHolmes academic patch-retrieval evaluation",
+      "url": "https://aclanthology.org/2026.aacl-long.115.pdf",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "archive-rag",
+      "label": "ArchXAI archive retrieval benchmark and follow-up",
+      "url": "https://archxai.github.io/updates/embedding-rag-retrieval-follow-up/",
+      "date": "2026-05-30",
+      "kind": "independent"
+    },
+    {
+      "id": "saber-math",
+      "label": "SABER-MATH benchmark paper in EMNLP 2026 proceedings",
+      "url": "https://aclanthology.org/2026.emnlp-main.2500.pdf",
+      "date": "2026-10-24",
+      "kind": "independent"
+    }
+  ]
+}

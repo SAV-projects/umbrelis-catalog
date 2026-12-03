@@ -1,0 +1,256 @@
+{
+  "models": [
+    "gemini-3.8-flash-tts"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Practical guidance for choosing a voice, writing literal speech, directing delivery, and reviewing dialogue output.",
+  "describes": {
+    "gemini-3.8-flash-tts": {
+      "name": "Gemini 3.8 Flash TTS"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose Flash over Flash-Lite when voice fidelity, acting nuance, expressive control, difficult pronunciation, regional dialects, frequent vocal bursts, or complex multi-speaker dialogue matter; Google positions Flash-Lite for throughput, low latency, and lower cost.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Hume's blinded three-rater evaluation of preview models, Flash scored 0.920 on Hume's expressivity-reliability composite, just above Flash-Lite at 0.914; treat this as one benchmark's quality-and-reliability result, not a universal ranking.",
+      "source": "hume-voiceeq",
+      "date": "2026-09-24",
+      "kind": "independent"
+    },
+    {
+      "text": "Hume's held-out evaluation measured extended long-form stability at 2.89/5 for Flash, up from 1.22/5 for Gemini 3.1 Flash TTS.",
+      "source": "hume-voiceeq",
+      "date": "2026-09-24",
+      "kind": "independent"
+    },
+    {
+      "text": "For creating a custom voice from a natural-language persona description, Flash TTS supports Voice Design; Google's audio page marks this capability as Flash TTS-only.",
+      "source": "deepmind-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Hume ranked Flash first overall in its Voice Design evaluation, with the highest point estimates for accent and gender among the tested models.",
+      "source": "hume-voiceeq",
+      "date": "2026-09-24",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For interactive, unstructured voice conversations, use Gemini Live; Google describes TTS as suited to exact transcript recitation and Live as the dynamic conversation path.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "This TTS model accepts text and emits audio only; it cannot directly condition speech generation on audio, image, or video input.",
+      "source": "gemini-audio-card",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Voice replication similarity is a relative weakness: Hume ranked Flash 11th of 13 models at 3.53/5, below the field average of 3.69, despite stronger naturalness scores.",
+      "source": "hume-voiceeq",
+      "date": "2026-09-24",
+      "kind": "independent"
+    },
+    {
+      "text": "Specific voice controls can be imprecise: Hume measured 34% young-adult voice accuracy and a 56.9% volume-control pass rate for Flash, so broad voice-design strength does not guarantee exact attribute matching.",
+      "source": "hume-voiceeq",
+      "date": "2026-09-24",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put only the words to be spoken in the transcript: Gemini 3.8 Flash TTS reads its text field verbatim.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put sustained emotion, delivery, prosody, and pace in the turn's speech_metadata.style; keep those directions out of the transcript.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use inline angle-bracket tags such as <short pause>, <breath>, or <sigh> for events at exact points; use human vocalizations rather than sound-effect tags.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Shape rhythm at the right scope: punctuation and ellipses for natural hesitation, inline pause tags for exact silence, and style for the pace across a turn.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose or design the speaker identity up front; use style for optional turn-level changes, not to change age, gender, name, or a permanent accent.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start with an empty style, then add one concise delivery string only where needed; reuse the same short string across turns for a consistent baseline.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When naturalness matters, write a real spoken transcript with fitting hesitations or disfluencies rather than polished prose alone.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-speaker dialogue, split each turn into its own text item, mark its speaker, and map each speaker to a voice; conversational mode is the guide's setting for natural turn-taking.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put brief backchannels or overlapping reactions inside a turn with pipe segments such as |oh really?|; Google says pipe-based overlap works best with Flash TTS.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Create the persona once with Voice Design and reuse its voice ID; avoid repeating long persona blocks or instructions like 'maintain identical timbre,' which Google says can increase drift.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a streaming voice agent, make one TTS call per turn as text arrives, keep identity in the configured voice, and split long replies into shorter turns instead of strengthening style prompts.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For implementation examples, use the repository's Gemini 3.8 TTS quickstart for speech generation and its separate Voices guide for voice design or replication.",
+      "source": "gemini-cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Stage directions or explanatory preambles placed in the transcript can be spoken aloud because the text field is treated as verbatim content.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A single multi-speaker request supports at most two prebuilt voices; designed or replicated voices require synthesizing turns individually and concatenating their audio frames.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Unary output is WAV with a RIFF header, while streaming defaults to headerless L16 PCM; do not save streamed chunks as WAV without adding a valid container header.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Recent API-forum reports describe repeatable voice-identity shifts in longer multi-speaker output, including female turns rendered male-sounding; listen-check speaker identity across the full dialogue.",
+      "source": "forum-multispeaker",
+      "date": "2026-11-08",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini API (gemini-3.8-flash-tts)",
+      "values": {
+        "speech_metadata.style": ""
+      },
+      "note": "Start with an empty style; add a concise turn-level delivery cue only when needed.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API (gemini-3.8-flash-tts), multi-speaker",
+      "values": {
+        "generation_config.speech_config.mode": "conversational"
+      },
+      "note": "Use for natural turn-taking and configure each speaker separately.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API (gemini-3.8-flash-tts), non-streaming",
+      "values": {
+        "response_format.mime_type": "audio/wav"
+      },
+      "note": "Unary output defaults to WAV; this explicit value is useful when downstream handling expects WAV.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini API (gemini-3.8-flash-tts), streaming",
+      "values": {
+        "response_format.mime_type": "audio/l16"
+      },
+      "note": "Streaming output defaults to headerless linear PCM; match the format to the audio pipeline.",
+      "source": "google-tts-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "google-tts-guide",
+      "label": "Google AI for Developers Gemini text-to-speech guide",
+      "url": "https://ai.google.dev/gemini-api/docs/speech-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemini-audio-card",
+      "label": "Google DeepMind Gemini 3.8 Audio model card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-8-audio/",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemini-cookbook",
+      "label": "Google Gemini API Cookbook repository with TTS and Voices quickstarts",
+      "url": "https://github.com/google-gemini/cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "deepmind-audio",
+      "label": "Google DeepMind Gemini Audio model overview",
+      "url": "https://deepmind.google/models/gemini-audio/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hume-voiceeq",
+      "label": "Hume Real World VoiceEQ independent evaluation of Gemini 3.8 TTS",
+      "url": "https://www.hume.ai/blog/newly-released-google-s-gemini-3-8-flash-tts-tops-hume-s-real-world-voiceeq-leaderboard",
+      "date": "2026-09-24",
+      "kind": "independent"
+    },
+    {
+      "id": "forum-multispeaker",
+      "label": "Google AI Developers Forum reports of multi-speaker voice identity shifts",
+      "url": "https://discuss.ai.google.dev/t/gemini-3-8-flash-tts-multi-speaker-female-speakers-turns-rendered-in-a-male-sounding-voice-at-fixed-token-positions/198552",
+      "date": "2026-11-08",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "models": [
+    "gpt-transcribe"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use it for completed recordings or committed Realtime turns; add relevant topic, vocabulary, and language context, then check brief replies and output-format needs.",
+  "describes": {
+    "gpt-transcribe": {
+      "name": "GPT Transcribe"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "OpenAI positions GPT-Transcribe for completed files and committed Realtime turns; its context, keyword, and language hints are intended to help with domain terms, multilingual audio, and code-switching.",
+      "source": "model-page",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On PERIT's same-audio English benchmark, GPT-Transcribe scored 1.76% WER (#6/22) versus GPT-4o Transcribe's 3.17% (#20/22), with median latency of 1.0 s versus 1.2 s.",
+      "source": "perit",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "In Hugging Face's German FLEURS table, GPT-Transcribe scored 2.34% WER, below the same table's Whisper large v3 turbo result of 2.91%.",
+      "source": "hf-de",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On PERIT's English test, short clips under 5 s ranked 19/22 at 5.17% WER, and 5–15 s clips ranked 22/22 at 4.66%; inspect brief replies carefully.",
+      "source": "perit",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "The current OpenAI guide still routes word timestamps and SRT/VTT output to Whisper, and speaker labels to GPT-4o Transcribe Diarize; check these requirements before switching to GPT-Transcribe.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use prompt for brief context about the recording's topic or setting.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use keywords for literal names, acronyms, product terms, or other specific words likely to be spoken.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep keywords relevant: they are hints, not required output, so check that they do not cause unspoken terms to appear.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multilingual or code-switched audio, pass the expected input languages in the languages list using ISO-639-1 codes such as en and fr.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With GPT-Transcribe, use languages instead of the singular language field; do not send both.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write the prompt in the language of the audio.",
+      "source": "audio-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use prompt to request transcript conventions such as punctuation, capitalization, filler-word preservation, or a preferred writing system.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When splitting a long recording, split between sentences and use prompt to carry context from the previous chunk.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use context fields only for information relevant to the recording; do not restate the transcription task.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "GPT-Transcribe on Realtime waits for an audio-buffer commit before transcribing a turn; use gpt-live-transcribe when you need low-latency text as live audio arrives.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The file API accepts up to 25 MB; compress or split larger recordings, and avoid cutting in the middle of a sentence.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For this model, languages replaces language. Do not send both fields.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Each keyword must be a single-line string without <, >, carriage returns, or line feeds; invalid keyword characters or an overlong prompt reject the request.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not assume Whisper output settings carry over: the current migration guide says GPT-Transcribe returns JSON and warns that text, verbose_json, SRT, and VTT may not remain valid.",
+      "source": "migration",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An empty languages array means the model could not reliably predict the input language; it does not indicate that the transcript is empty.",
+      "source": "audio-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenAI Audio Transcriptions API",
+      "values": {
+        "model": "gpt-transcribe",
+        "response_format": "json",
+        "temperature": 0
+      },
+      "note": "JSON is the API default. Temperature 0 is also the default; the API may raise it automatically based on token log probabilities.",
+      "source": "audio-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Audio Transcriptions API",
+      "values": {
+        "prompt": "A customer support call about a premium plan and account AC-42.",
+        "keywords": "premium plan; AC-42; billing",
+        "languages": "en, fr"
+      },
+      "note": "Example context for a multilingual support call; replace it with terms and languages relevant to the recording.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Audio Transcriptions API, completed-file streaming",
+      "values": {
+        "model": "gpt-transcribe",
+        "stream": true
+      },
+      "note": "Streams transcript events while processing a completed recording; a Realtime session is not required.",
+      "source": "file-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Realtime transcription session over WebSocket",
+      "values": {
+        "model": "gpt-transcribe"
+      },
+      "note": "Use when transcription should begin after an audio turn is committed or detected-language output is needed; commit each turn to receive its transcript.",
+      "source": "realtime-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "model-page",
+      "label": "OpenAI GPT-Transcribe model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "file-guide",
+      "label": "OpenAI file transcription guide",
+      "url": "https://developers.openai.com/api/docs/guides/speech-to-text",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "audio-api",
+      "label": "OpenAI transcription API reference",
+      "url": "https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "realtime-guide",
+      "label": "OpenAI Realtime transcription guide",
+      "url": "https://developers.openai.com/api/docs/guides/realtime-transcription",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "migration",
+      "label": "OpenAI Whisper-to-GPT-Transcribe migration guide",
+      "url": "https://developers.openai.com/cookbook/examples/migrating_from_whisper_to_gpt_transcribe",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-de",
+      "label": "Hugging Face multilingual-evals German FLEURS results",
+      "url": "https://huggingface.co/datasets/hf-audio/multilingual_evals/discussions/63/files",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "perit",
+      "label": "PERIT-STT English speech-to-text leaderboard",
+      "url": "https://perit.ai/research/benchmark/speech-to-text/leaderboard?open=openai%2Fgpt-4o-transcribe&sort=wer_p90",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

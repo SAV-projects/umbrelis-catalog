@@ -1,0 +1,292 @@
+{
+  "models": [
+    "pixal3d-multi-view"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use matched, camera-posed images; the upstream runner reads views and camera transforms.",
+  "describes": {
+    "pixal3d-multi-view": {
+      "name": "Pixal3D Multi-View",
+      "released": "2026-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Comfy's multi-view guide says extra viewpoints recover side and back profiles that the single-image path cannot see.",
+      "source": "comfy-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Toys4K, the authors report Pixal3D-MV significantly outperformed VGGT and multi-view TRELLIS on CD, EMD, and F-score using 2, 4, or 6 views.",
+      "source": "pixal3d-paper",
+      "date": "2026-05-11",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with single-image generators, the multi-view path requires known, reasonably accurate camera poses for every view; the authors list pose accuracy as a limitation.",
+      "source": "pixal3d-paper",
+      "date": "2026-05-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors warn that pixel-level noise, including imperfect segmentation boundaries, can be back-projected into small geometric artifacts.",
+      "source": "pixal3d-paper",
+      "date": "2026-05-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "Several users in an October Reddit discussion report distortion when supporting views do not match closely and holes in generated meshes; repair suggestions conflict, so inspect the mesh before export.",
+      "source": "reddit-mv",
+      "date": "2026-10-12",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat upstream inference as image-and-pose conditioned: inference_mv.py takes a views directory and transforms.json, with no text-prompt argument in its CLI.",
+      "source": "tencent-mv-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ComfyUI conditioning, prepare front, left, back, and right views at 90-degree orbit intervals; wire the square views to those named inputs.",
+      "source": "comfy-mv-node",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep ComfyUI views of the same subject at the same scale; use square frames with the object spanning about 1/1.1 of the frame at its widest.",
+      "source": "comfy-mv-node",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the ComfyUI node's 20-degree horizontal FOV for rig renders or most multi-view generators; for photos, estimate FOV from one view with MoGeGeometryToFOV.",
+      "source": "comfy-mv-node",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For upstream inference, give every frame a 4x4 camera-to-world transform and horizontal camera_angle_x FOV in radians; use Z-up world coordinates with cameras facing -Z and +Y up.",
+      "source": "tencent-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a four-view eye-level orbit at 0, 90, 180, and 270 degrees, reuse the repository's sample transforms.json and point each file_path to the matching image.",
+      "source": "tencent-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep upstream images framed exactly as described by their camera transforms; inference_mv.py does not crop or rescale input views.",
+      "source": "tencent-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use alpha as the object mask when available; upstream inference automatically segments views without alpha.",
+      "source": "tencent-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI workflow accepts separate views or a mixed turnaround sheet; its guide recommends isolating the subject from the background.",
+      "source": "comfy-hub",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The TencentARC Hugging Face card still shows the single-image inference.py --image example; use the repository's later inference_mv.py path for multi-view runs.",
+      "source": "tencent-hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Multi-view inference uses separate *_mv checkpoints selected by pipeline_mv.json; single-view weights are not the multi-view model.",
+      "source": "tencent-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upstream runner assumes frame 0 is the canonical front; if it is not, it logs a warning but returns the mesh posed in that first view's frame.",
+      "source": "tencent-mv-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Upstream inference never crops or rescales views, so changing image framing without updating transforms.json breaks the camera-to-image match.",
+      "source": "tencent-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When --num_views N is set upstream, only the first N frames in transforms.json are used; it does not select an arbitrary subset.",
+      "source": "tencent-mv-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, the first connected input in front, left, back, right order becomes the mesh front; a side view wired first is treated as front, with a warning logged.",
+      "source": "comfy-mv-node",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "One open ComfyUI issue reports multi-view failure at Trellis2TextureStage on Apple MPS with ComfyUI 0.43.2, PyTorch 2.15.0, and macOS 26.6.2; the report says front-only succeeds.",
+      "source": "comfy-mps-issue",
+      "date": "2026-10-31",
+      "kind": "community"
+    },
+    {
+      "text": "The benchmark in the paper is not a result for today's main weights: TencentARC identifies main as TRELLIS.2-based and paper as the original Direct3D-S2 branch.",
+      "source": "tencent-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "TencentARC inference_mv.py CLI",
+      "values": {
+        "low_vram": false,
+        "resolution": 1536
+      },
+      "note": "Standard-mode effective default; resolution -1 selects 1536 when low_vram is off.",
+      "source": "tencent-mv-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "TencentARC inference_mv.py CLI",
+      "values": {
+        "low_vram": true,
+        "resolution": 1024
+      },
+      "note": "Low-VRAM effective default; the runner loads models on demand and selects 1024 unless resolution is overridden.",
+      "source": "tencent-mv-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "TencentARC inference_mv.py Python run_inference()",
+      "values": {
+        "stage_defaults.sparse_structure.steps": 12,
+        "stage_defaults.sparse_structure.guidance_strength": 7.5,
+        "stage_defaults.shape_slat.steps": 12,
+        "stage_defaults.shape_slat.guidance_strength": 7.5,
+        "stage_defaults.texture_slat.steps": 12,
+        "stage_defaults.texture_slat.guidance_strength": 1
+      },
+      "note": "Python function defaults; the CLI does not expose these stage sampling values as flags.",
+      "source": "tencent-mv-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI native Pixal3D Multi-View template",
+      "values": {
+        "fov_degrees": 20,
+        "ksampler_nodes": "{\"label\":\"KSampler\",\"steps\":12,\"cfg\":7.5,\"sampler\":\"euler\",\"scheduler\":\"normal\"}, {\"label\":\"KSampler (512)\",\"steps\":20,\"cfg\":7.5,\"sampler\":\"euler\",\"scheduler\":\"normal\"}, {\"label\":\"KSampler (1024, CFG 7.5)\",\"steps\":12,\"cfg\":7.5,\"sampler\":\"euler\",\"scheduler\":\"simple\"}, {\"label\":\"KSampler (1024, CFG 1)\",\"steps\":12,\"cfg\":1,\"sampler\":\"euler\",\"scheduler\":\"normal\"}",
+        "cfg_override.cfg": 1,
+        "cfg_override.start_percent": "0.667, 0.769",
+        "cfg_override.end_percent": 1,
+        "rescale_cfg_multipliers": "0.7, 0.5"
+      },
+      "note": "These are the official workflow template defaults; it uses multiple stage-specific KSampler nodes and CFG wrappers rather than one global sampler setting.",
+      "source": "comfy-mv-template",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI native Pixal3D Multi-View workflow troubleshooting",
+      "values": {
+        "KSampler.steps": "Increase above the template default for warped or holey geometry",
+        "seed": "Try a different seed",
+        "CFGOverride": "Keep at the workflow default",
+        "RescaleCFG": "Keep at the workflow default"
+      },
+      "note": "The official workflow FAQ recommends these troubleshooting actions and gives no numeric step target.",
+      "source": "comfy-hub",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "pixal3d-paper",
+      "label": "Pixal3D authors' paper, including multi-view results and limitations",
+      "url": "https://arxiv.org/html/2605.10922",
+      "date": "2026-05-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "tencent-repo",
+      "label": "TencentARC Pixal3D repository README and multi-view usage guide",
+      "url": "https://github.com/TencentARC/Pixal3D",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tencent-mv-code",
+      "label": "TencentARC upstream multi-view inference implementation",
+      "url": "https://github.com/TencentARC/Pixal3D/blob/master/inference_mv.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tencent-hf-card",
+      "label": "TencentARC Hugging Face model card",
+      "url": "https://huggingface.co/TencentARC/Pixal3D",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-guide",
+      "label": "Comfy-Org Pixal3D tutorial with multi-view workflow",
+      "url": "https://github.com/Comfy-Org/docs/blob/main/tutorials/3d/pixal3d.mdx",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-hub",
+      "label": "Comfy official Pixal3D Multi Views to 3D workflow guide and FAQ",
+      "url": "https://comfy.org/hub/workflows/pixal3d-multi-views-to-3d-25c14ca59910/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-mv-node",
+      "label": "Comfy-Org embedded docs for Pixal3D Multi-View Conditioning",
+      "url": "https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Pixal3DMultiViewConditioning/en.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-mv-template",
+      "label": "Official ComfyUI Pixal3D Multi-View workflow template JSON",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/3d_pixal3d_multi_views.json",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-mps-issue",
+      "label": "ComfyUI GitHub issue reporting an Apple MPS multi-view texture-stage failure",
+      "url": "https://github.com/Comfy-Org/ComfyUI/issues/17459",
+      "date": "2026-10-31",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-mv",
+      "label": "r/TopologyAI multi-view workflow discussion and user replies",
+      "url": "https://www.reddit.com/r/TopologyAI/comments/1wrmshq/the_best_local_free_3d_ai_generator_just_got_a/",
+      "date": "2026-10-12",
+      "kind": "community"
+    }
+  ]
+}

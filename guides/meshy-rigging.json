@@ -1,0 +1,297 @@
+{
+  "models": [
+    "meshy-rigging"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Public Meshy Rigging differs by engine: the web app lists humanoid, Quadruped Dog and Smart Rig beta; the API supports textured humanoids only. [webapp 2026-11-09 vendor; api 2026-11-09 vendor]",
+  "describes": {
+    "meshy-rigging": {
+      "name": "Meshy Rigging"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In StraySpark's May 14, 2026 comparison on one roughly 30K-triangle humanoid through Blender 5.1 and UE 5.7, Meshy handled uploaded meshes with wider topology variation than competitors and offered a broader animation library than Tripo; the review rated it fast and useful for prototypes.",
+      "source": "strayspark",
+      "date": "2026-05-14",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In that same single-humanoid test, hip/pelvis weighting was inconsistent (some pivots 5–15 cm off), causing foot-IK mismatch and sliding; UE 5.7 required manual bone remapping. StraySpark measured about 8 minutes to a test animation for Meshy versus 3 for Tripo, which it rated stronger end-to-end.",
+      "source": "strayspark",
+      "date": "2026-05-14",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Rigging itself takes a task ID or model URL, not prose; prepare the model first, then pass its successful task ID or a GLB URL.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For the standard humanoid API path, use one upright, forward-facing full-body character with arms and legs clearly separated from the body and each other, and little background clutter.",
+      "source": "cookbook",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Avoid animals, vehicles, seated or crouching poses, and cloaks or long dresses that hide the legs on the standard humanoid API path; the cookbook says these inputs will not rig well because the rigger cannot place unseen joints.",
+      "source": "cookbook",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a predictable rig-ready pose, choose Meshy's A-Pose or T-Pose control; its help page says a text prompt that merely says “T-pose” is not reliable pose control.",
+      "source": "pose-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the web app's humanoid marker flow, check every auto-placed marker and move it onto the actual body part before confirming; with symmetry on, one side mirrors to the other.",
+      "source": "webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Preview the bundled walk and run and inspect shoulders, elbows, and knees; Meshy's cookbook says some stretching where armor plates meet is normal for automatic rigging.",
+      "source": "cookbook",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Rigging API is documented for textured humanoids with clear limb and body structure; Meshy lists untextured meshes, non-humanoid assets, and unclear humanoids as unsuitable.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API's model_url accepts GLB only, and the character must face +Z; pose estimation fails when it faces another axis.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The API returns a 400 error above 380,000 triangles (quads count as two); remesh first to 300,000 triangles or less, or 150,000 or less with quad topology.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For API files over 100 MB, Draco compression is unsupported and the file must have at most 10 million faces; URL inputs max out at 400 MB and data URIs at 100 MB.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "An API input_task_id must refer to a successful task; Meshy returns a bad request if the source task is not ready, so wait for SUCCEEDED before retrying.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not send the deprecated API texture_image_url for an already textured model: Meshy says it becomes the rigged model's only texture and drops the embedded PBR maps.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The web app's Smart Rig is beta, cannot use the animation library, and downloads as GLB only; it is a different path from marker-based humanoid rigging.",
+      "source": "webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The web app reports marker placement outside the model as a rigging failure; it advises placing every marker on the body and using A-pose or T-pose when bones land incorrectly.",
+      "source": "webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The CLI guidance calls for a textured biped GLB under 300,000 faces with clear limbs; remesh first when the mesh is denser.",
+      "source": "cli-skill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meshy's CLI directory download skips bundled walk/run clips and FBX copies unless --all-assets is enabled.",
+      "source": "cli-skill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Meshy's October MeshyRig article labels the agent project experimental and says its pig, tank, and tentacled-mech results are case studies rather than a broad performance benchmark.",
+      "source": "hf-meshyrig",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meshy web app (generation)",
+      "values": {
+        "Pose": "A-Pose or T-Pose",
+        "limb_gap": "clear"
+      },
+      "note": "The Rigging guide recommends a T-pose or A-pose with a visible gap between limbs and body.",
+      "source": "webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy web app (Animate > Rig)",
+      "values": {
+        "character_type": "Humanoid, Quadruped Dog, Smart Rig (Beta)"
+      },
+      "note": "Humanoids receive walk and run clips; Quadruped Dogs receive a walk; Smart Rig has no animation-library support and exports as GLB only.",
+      "source": "webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy web app (humanoid marker flow)",
+      "values": {
+        "symmetry": true
+      },
+      "note": "Symmetry is on by default for humanoids; moving one marker mirrors it to the other side.",
+      "source": "webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy web app (Rig Model panel)",
+      "values": {
+        "orientation": "Humanoid: front; four-legged: left",
+        "height_meters": "set approximate character height",
+        "offset": "humanoid only"
+      },
+      "note": "Use Rotate, Offset and Height to center and orient the character; four-legged characters face left, and Offset applies only to humanoids.",
+      "source": "webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy web app (uploaded model)",
+      "values": {
+        "formats": "FBX, OBJ, STL, GLTF, GLB",
+        "max_file_size_mb": 100,
+        "texture_required": false
+      },
+      "note": "The web app guide lists these upload formats up to 100 MB and says the model does not need textures.",
+      "source": "webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "height_meters": 1.7
+      },
+      "note": "This is the default approximate height in meters; Meshy says it uses the value to scale and rig the model more accurately.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "model_url_format": "textured GLB",
+        "max_triangles": 380000,
+        "forward_axis": "+Z",
+        "max_remote_url_mb": 400,
+        "max_data_uri_mb": 100
+      },
+      "note": "Quads count as two triangles. For remeshing first, Meshy recommends a target of 300,000 triangles or less, or 150,000 or less with quad topology. Files over 100 MB also need at most 10 million faces and no Draco compression.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "texture_image_url": "omit"
+      },
+      "note": "This field is deprecated; when supplied, it replaces the model's own texture and removes its PBR maps.",
+      "source": "api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy CLI",
+      "values": {
+        "rigging_input": "textured biped GLB",
+        "max_faces": "under 300000"
+      },
+      "note": "The CLI guide requires clear limbs and recommends remeshing a denser model before rigging.",
+      "source": "cli-skill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy CLI",
+      "values": {
+        "--all-assets": true
+      },
+      "note": "When saving to a directory, enable this to download bundled walking/running clips and FBX copies; default output skips these extra assets.",
+      "source": "cli-skill",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "webapp",
+      "label": "Meshy Auto Rigging guide for the web app",
+      "url": "https://docs.meshy.ai/en/webapp/guides/3d-model/rigging",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api",
+      "label": "Meshy Rigging API documentation",
+      "url": "https://docs.meshy.ai/en/api/rigging",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "cookbook",
+      "label": "Meshy Cookbook recipe: rig a 3D character with walk and run animations",
+      "url": "https://www.meshy.ai/developers/cookbook/recipes/rig-3d-character/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "pose-help",
+      "label": "Meshy Help Center: fix character pose, face, and hand issues",
+      "url": "https://help.meshy.ai/en/articles/16102152-fix-character-pose-face-and-hand-issues-in-meshy",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "cli-skill",
+      "label": "Meshy CLI agent skill in the developers' GitHub repository",
+      "url": "https://github.com/meshy-dev/meshy-cli/blob/main/skills/meshy-cli/SKILL.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-meshyrig",
+      "label": "Meshy AI team's Hugging Face article on experimental MeshyRig",
+      "url": "https://huggingface.co/blog/meshy-ai-team/meshyrig-agent-driven-rigging-beyond-standard-temp",
+      "date": "2026-10-27",
+      "kind": "vendor"
+    },
+    {
+      "id": "strayspark",
+      "label": "StraySpark hands-on comparison of five auto-riggers in Blender and Unreal Engine 5.7",
+      "url": "https://www.strayspark.studio/blog/ai-auto-rigging-showdown-2026-tripo-meshy-cascadeur-accurig-mixamo",
+      "date": "2026-05-14",
+      "kind": "independent"
+    }
+  ]
+}

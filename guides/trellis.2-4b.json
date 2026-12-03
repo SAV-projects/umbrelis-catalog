@@ -1,0 +1,237 @@
+{
+  "models": [
+    "trellis.2-4b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "TRELLIS.2-4B turns one image into a PBR mesh, with unusual-topology support as its clearest edge; use an image condition, check the ComfyUI model switch, and inspect geometry and materials before delivery.",
+  "describes": {
+    "trellis.2-4b": {
+      "name": "TRELLIS.2-4B",
+      "released": "2025-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with iso-surface fields such as SDF and FlexiCubes, Microsoft says O-Voxel handles open surfaces (for example clothing and leaves), non-manifold geometry, and enclosed interiors that those methods struggle with.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with basic color-only meshes, TRELLIS.2 can generate base color, roughness, metallic, and opacity/alpha attributes, giving the asset PBR material channels and transparency support.",
+      "source": "ms-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Creative AI News's October survey of 17 open model families, TRELLIS.2 was the only family available in all four creator apps checked: ComfyUI, Wan2GP, LocalAI, and Lemonade.",
+      "source": "open3d-survey",
+      "date": "2026-10-21",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "ComfyUI's August review says its leading closed-source alternatives (Hunyuan 3D, Tripo, and Rodin) still produce better overall results; it presents TRELLIS.2 as the open, local option.",
+      "source": "comfy-review",
+      "date": "2026-08-31",
+      "kind": "independent"
+    },
+    {
+      "text": "Against Pixal3D, ComfyUI's review says Pixal3D generally aligns more closely with the input view because it uses pixel-aligned generation.",
+      "source": "comfy-review",
+      "date": "2026-08-31",
+      "kind": "independent"
+    },
+    {
+      "text": "The model card describes TRELLIS.2-4B as an unaligned base model, without human-preference alignment or aesthetic-specific tuning; output style can vary with its training distribution.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not send a text description as the model prompt: the official card defines the input as one image, and the reference Python example passes that image directly to `pipeline.run(image)`.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI's current template, background removal and a centered subject crop happen before image conditioning; inspect that mask/crop preview to confirm the intended object is what reaches TRELLIS.2.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The model card says raw meshes can contain small holes or minor topological discontinuities; inspect and fill them when a watertight or print-ready mesh is required.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The reference Python example exports GLB in OPAQUE mode by default even when the alpha channel is preserved in its texture; connect alpha to the material's opacity/alpha input to activate transparency.",
+      "source": "ms-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI combined workflow's switch defaults to Pixal3D; set `Boolean (Switch to Trellis2)` to true before running if TRELLIS.2 is the intended model.",
+      "source": "comfy-workflow",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For the reference Python implementation, Microsoft says Linux is the only tested system and an NVIDIA GPU with at least 24 GB memory is necessary; CUDA Toolkit 12.4 is recommended.",
+      "source": "ms-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Creative AI News's October pipeline audit says Microsoft's reference script invokes Bria RMBG-2.0 when the input lacks transparency; a pre-cut transparent PNG skips that background-removal step.",
+      "source": "open3d-survey",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "text": "Bria's model card licenses its self-hosted RMBG-2.0 weights CC BY-NC 4.0 and says commercial use requires a separate Bria agreement; account for this helper in the reference pipeline.",
+      "source": "bria-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "TRELLIS.2 reference Python pipeline",
+      "values": {
+        "pipeline_type": "1024_cascade",
+        "structure.steps": 12,
+        "structure.guidance_strength": 7.5,
+        "structure.guidance_rescale": 0.7,
+        "structure.guidance_interval": "0.6, 1",
+        "structure.rescale_t": 5,
+        "shape.steps": 12,
+        "shape.guidance_strength": 7.5,
+        "shape.guidance_rescale": 0.5,
+        "shape.guidance_interval": "0.6, 1",
+        "shape.rescale_t": 3,
+        "texture.steps": 12,
+        "texture.guidance_strength": 1,
+        "texture.guidance_rescale": 0,
+        "texture.guidance_interval": "0.6, 0.9",
+        "texture.rescale_t": 3
+      },
+      "note": "These are the Microsoft Hugging Face pipeline.json defaults. Keep the structure, shape, and texture values stage-specific; they are not a single global steps/CFG setting.",
+      "source": "hf-pipeline",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "TRELLIS.2 reference Python pipeline",
+      "values": {
+        "voxel_resolution_choices": "512³, 1024³, 1536³"
+      },
+      "note": "Microsoft reports total shape-plus-material times on an H100 of about 3s, 17s, and 60s at these resolutions, respectively.",
+      "source": "ms-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI native combined workflow",
+      "values": {
+        "switch_to_trellis2": true,
+        "target_resolution": 1536,
+        "structure.steps": 12,
+        "structure.cfg": 7.5,
+        "structure.sampler": "euler",
+        "structure.scheduler": "normal",
+        "structure.model_sampling_shift": 5,
+        "structure.rescale_cfg": 0.7,
+        "structure.cfg_override": 1,
+        "structure.cfg_override_start": 0.667,
+        "shape.steps": 20,
+        "shape.cfg": 7.5,
+        "shape.sampler": "euler",
+        "shape.scheduler": "normal",
+        "shape.rescale_cfg": 0.5,
+        "shape.cfg_override": 1,
+        "shape.cfg_override_start": 0.769,
+        "upsample.steps": 12,
+        "upsample.cfg": 7.5,
+        "upsample.sampler": "euler",
+        "upsample.scheduler": "simple",
+        "upsample.rescale_cfg": 0.5,
+        "upsample.cfg_override": 1,
+        "upsample.cfg_override_start": 0.769,
+        "texture.steps": 12,
+        "texture.cfg": 1,
+        "texture.sampler": "euler",
+        "texture.scheduler": "normal"
+      },
+      "note": "Values transcribed from ComfyUI's combined workflow graph, which loads the Comfy-Org INT8 ConvRot TRELLIS.2 checkpoint. The stage settings are workflow defaults, not a measured optimum.",
+      "source": "comfy-workflow",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ms-repo",
+      "label": "Microsoft TRELLIS.2 repository README",
+      "url": "https://github.com/microsoft/TRELLIS.2/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Microsoft TRELLIS.2-4B Hugging Face model card",
+      "url": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-pipeline",
+      "label": "Microsoft TRELLIS.2-4B Hugging Face pipeline.json",
+      "url": "https://huggingface.co/microsoft/TRELLIS.2-4B/blob/main/pipeline.json",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-docs",
+      "label": "Comfy-Org TRELLIS.2 workflow guide",
+      "url": "https://github.com/Comfy-Org/docs/blob/main/tutorials/3d/trellis2.mdx",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-workflow",
+      "label": "ComfyUI Pixal3D and TRELLIS.2 workflow graph",
+      "url": "https://comfy.org/hub/workflows/pixal3d-trellis-2-image-to-model-920c795f693a/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-review",
+      "label": "ComfyUI review of TRELLIS.2 and Pixal3D",
+      "url": "https://blog.comfy.org/p/trellis2-and-pixal3d-are-now-native",
+      "date": "2026-08-31",
+      "kind": "independent"
+    },
+    {
+      "id": "open3d-survey",
+      "label": "Creative AI News survey and source audit of 17 open 3D model families",
+      "url": "https://www.creativeainews.com/articles/best-open-source-ai-3d-models-2026/",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "id": "bria-card",
+      "label": "BRIA RMBG-2.0 Hugging Face model card",
+      "url": "https://huggingface.co/briaai/RMBG-2.0",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "models": [
+    "gemini-3.8-live"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Choose Gemini 3.8 Live for low-latency multimodal voice and background tools; write concise, ordered Live API instructions and account for reported voice and audio-delivery inconsistencies.",
+  "describes": {
+    "gemini-3.8-live": {
+      "name": "Gemini 3.8 Live"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Google positions gemini-3.8-live as the default for most low-latency voice-agent experiences and real-time dialogue without reasoning-induced delays.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card lists text, image, audio, and video inputs, with text and audio outputs, for live spoken sessions that also use visual context.",
+      "source": "live-model-card",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Google says it processes visual input near real time and automatically switches among 97 supported languages during a conversation.",
+      "source": "launch-blog",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "It can execute tools and API calls in the background while the conversation continues.",
+      "source": "launch-blog",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Artificial Analysis's blind live voice arena currently ranks it third by preference among 30 listed models; its rank interval is 2-5 across 606 samples.",
+      "source": "aa-speech-arena",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For voice tasks needing higher background reasoning or complex multi-step work, Google recommends the separate Gemini 3.8 Live Extended Thinking model.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Forum voice-agent developers repeatedly describe 3.8 Live as flatter, less natural, and less expressive than 3.1 Live; several say prompt changes have not restored the earlier delivery.",
+      "source": "forum-flat-delivery",
+      "date": "2026-11-02",
+      "kind": "community"
+    },
+    {
+      "text": "The model page lists structured outputs, code execution, file search, Google Maps grounding, image generation, and URL context as unsupported; function calling and Search grounding are supported.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Give each agent a distinct system instruction with its name, role, and preferred traits; if you specify an accent, state the output language too.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write conversational rules in the order they should happen, separating one-time information gathering from repeatable dialogue loops.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a tool flow, spell out the sequence in separate sentences: what to ask first, when to call the function, and what to do after its result.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe each tool precisely and state the condition for calling it.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep prompts clear and concise, with one persona or role at a time; give examples of desired and undesired behavior, and chain long tasks instead of writing multi-page prompts.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add guardrails after the persona and conversation rules, using concrete if/then examples; the Live API guide suggests trying the word unmistakably when more precision is needed.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If the model should speak before the user, explicitly instruct it to greet or begin; otherwise the Live API expects user input before responding.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For non-English replies, explicitly name the required output language in the system instruction, even though the model can switch languages automatically.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not send thinking_level or thinking_config: this model does not support either field, despite supporting interleaved reasoning.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Proactive audio is permanently enabled; setting proactive_audio to false returns an error.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Sending client content with turn_complete=true unconditionally interrupts active generation; without turn_complete, the server waits for subsequent messages before responding.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Turn coverage defaults to TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO, so video frames are sent by default; send them only when needed for context and cost.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Audio tokens accumulate at about 25 per second; without context compression, the guide gives session limits of 15 minutes for audio-only and 2 minutes for audio-video.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Separate Live API teams report complete output transcripts alongside silent or zero-filled audio, sometimes without an API error; a readable caption alone has not guaranteed audible output.",
+      "source": "forum-silent-audio",
+      "date": "2026-10-26",
+      "kind": "community"
+    },
+    {
+      "text": "Developers report occasional lower, male-sounding shifts across configured prebuilt voices including Kore, Aoede, and Callirrhoe; the forum thread documents no workaround.",
+      "source": "forum-voice-shift",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "Google ADK JS 2.1.0 routed gemini-3.8-live microphone audio through a legacy field that the server silently ignored; the issue closed with an upstream fix, so old adapters can accept setup but fail to pass audio.",
+      "source": "adk-js-routing-issue",
+      "date": "2026-09-17",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "response_modalities": "AUDIO",
+        "output_audio_transcription": true
+      },
+      "note": "Audio is the supported response modality; enable output transcription when the interface needs readable text captions.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "tool.behavior": "NON_BLOCKING"
+      },
+      "note": "Non-blocking function execution is the default; BLOCKING remains available for backwards compatibility.",
+      "source": "live-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Live API",
+      "values": {
+        "context_window_compression.trigger_tokens": 25000,
+        "context_window_compression.sliding_window.target_tokens": 8000
+      },
+      "note": "The Live API guide gives these as example compression settings for long sessions.",
+      "source": "live-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Google GenAI SDK (Python Live API)",
+      "values": {
+        "speech_config.voice_config.prebuilt_voice_config.voice_name": "Zephyr"
+      },
+      "note": "The official Live API cookbook example configures the Zephyr prebuilt voice.",
+      "source": "google-cookbook",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "live-model",
+      "label": "Gemini 3.8 Live model documentation",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "live-best-practices",
+      "label": "Gemini Live API best practices",
+      "url": "https://ai.google.dev/gemini-api/docs/live-api/best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "live-model-card",
+      "label": "Gemini 3.8 Audio model card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-8-audio/",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-cookbook",
+      "label": "Google Gemini Live API cookbook quickstart",
+      "url": "https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "aa-speech-arena",
+      "label": "Artificial Analysis Speech Agent Arena leaderboard",
+      "url": "https://artificialanalysis.ai/speech-to-speech/arena",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "adk-js-routing-issue",
+      "label": "Google ADK JS issue on Gemini 3.x Live audio routing",
+      "url": "https://github.com/google/adk-js/issues/911",
+      "date": "2026-09-17",
+      "kind": "community"
+    },
+    {
+      "id": "forum-flat-delivery",
+      "label": "Gemini API forum discussion on 3.8 Live speech expressiveness versus 3.1 Live",
+      "url": "https://discuss.ai.google.dev/t/gemini-3-8-tts-voice-is-a-downgrade-for-personal-assistant-and-companion-apps/184911",
+      "date": "2026-09-25",
+      "kind": "community"
+    },
+    {
+      "id": "forum-voice-shift",
+      "label": "Gemini API forum reports of intermittent prebuilt voice shifts",
+      "url": "https://discuss.ai.google.dev/t/gemini-3-8-live-prebuilt-voice-kore-intermittently-switches-to-a-different-male-sounding-speaker-for-a-whole-reply/187351",
+      "date": "2026-10-07",
+      "kind": "community"
+    },
+    {
+      "id": "forum-silent-audio",
+      "label": "Gemini API forum reports of silent audio despite output transcription",
+      "url": "https://discuss.ai.google.dev/t/gemini-3-8-live-model-replies-with-transcription-but-no-audio/186220",
+      "date": "2026-10-01",
+      "kind": "community"
+    },
+    {
+      "id": "launch-blog",
+      "label": "Google introduction of Gemini 3.8 Live and Extended Thinking",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-live-gemini-3-8-live-extended-thinking/",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "models": [
+    "ace-step-1.5-xl-base",
+    "ace-step-1.5-base",
+    "ace-step-1.5-xl-sft"
+  ],
+  "reviewed": "2026-11-08",
+  "summary": "The full-step ACE-Step checkpoints. We ran the turbo tier; what is here applies to the family.",
+  "describes": {
+    "ace-step-1.5-xl-base": {
+      "name": "ACE-Step 1.5 XL Base",
+      "released": "2026-04"
+    },
+    "ace-step-1.5-base": {
+      "name": "ACE-Step 1.5 Base",
+      "released": "2026-02"
+    },
+    "ace-step-1.5-xl-sft": {
+      "name": "ACE-Step 1.5 XL SFT",
+      "released": "2026-02"
+    }
+  },
+  "prompting": [
+    {
+      "text": "Start each lyric section with its language tag as well as its structure tag: an omitted language tag silently mispronounces.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "--use-sage-attention corrupts ACE-Step audio with no error (ComfyUI#12270).",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "The VAE encode returns silence 10 to 20% of the time on a round trip (ComfyUI#14096). Check the level of repaint and cover results.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ]
+}

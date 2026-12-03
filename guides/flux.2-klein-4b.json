@@ -1,0 +1,258 @@
+{
+  "models": [
+    "flux.2-klein-4b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "A speed-first four-step generator and editor; write complete scene descriptions, assign each reference a role, and inspect rendered text.",
+  "describes": {
+    "flux.2-klein-4b": {
+      "name": "FLUX.2 Klein 4B",
+      "released": "2026-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For fast iteration, BFL positions 4B as the fastest Klein variant; its distilled checkpoint is the speed-first choice for real-time work.",
+      "source": "bfl-klein-product",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with 4B Base, distilled 4B is aimed at speed: BFL recommends its 4-step version for production and real-time use, while Base is the 50-step option for fine-tuning and flexibility.",
+      "source": "bfl-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "One checkpoint covers text-to-image, single-reference edits, and multi-reference edits using up to four references.",
+      "source": "bfl-klein-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a hands-on local ComfyUI trial, the reviewer reported that 13 of 15 edit requests were followed; clothing, hair, background, expression, weather, and style changes worked well.",
+      "source": "nov7-review",
+      "date": "2026-11-07",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For quality-first work, BFL calls Klein 9B the higher-quality neighbor; choose 4B when speed matters more.",
+      "source": "bfl-model-choice",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "For typography-heavy designs, BFL points to FLUX.2 Flex as its typography specialist rather than Klein.",
+      "source": "bfl-model-choice",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card warns that generated text can be inaccurate or distorted, so do not rely on Klein 4B for exact lettering.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a local ComfyUI trial, a sign-text edit was ignored and Japanese text did not render; proofread or replace generated lettering.",
+      "source": "nov7-review",
+      "date": "2026-11-07",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Write a complete scene in narrative prose instead of a keyword list; Klein has no prompt upsampling, so put the needed detail in the prompt yourself.",
+      "source": "bfl-klein-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify the subject and action, then add the setting, mood, lighting, composition, and style.",
+      "source": "bfl-klein-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-reference edits, identify images by their displayed order and state what each one contributes, such as transferring a pattern from image 2 onto the object in image 1.",
+      "source": "comfy-distilled-edit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For edits, state the requested change and what must stay the same; ComfyUI's example names shape, size, position, backdrop, lighting, and shadow.",
+      "source": "comfy-distilled-edit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use hexadecimal color codes when a particular color matters.",
+      "source": "bfl-klein-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the positive visible result instead of using a negative prompt, such as asking for an empty street instead of saying “no people.”",
+      "source": "bfl-negative-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "ComfyUI has separate 4B Base and Distilled workflows. Confirm you loaded the distilled checkpoint before using the four-step settings; Base is a different model variant.",
+      "source": "comfy-docs",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI distilled edit graph scales the source image to one megapixel and returns that size; change the megapixel setting if you expect the original pixel dimensions.",
+      "source": "comfy-distilled-edit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not assume prompt upsampling is active: BFL says Klein does not include it.",
+      "source": "bfl-klein-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not expect negative prompts to work; BFL says FLUX.2 does not support them.",
+      "source": "bfl-negative-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Klein supports up to four reference images; more than four is outside the documented support.",
+      "source": "bfl-klein-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "BFL official inference repository",
+      "values": {
+        "num_steps": 4,
+        "guidance": 1
+      },
+      "note": "The reference registry sets these defaults and marks both fixed for distilled Klein 4B.",
+      "source": "bfl-util",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Hugging Face Diffusers",
+      "values": {
+        "num_inference_steps": 4,
+        "guidance_scale": 1,
+        "width": 1024,
+        "height": 1024
+      },
+      "note": "These are the values in the model card's Flux2KleinPipeline example; 1024 by 1024 is that example's size.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Klein 4B Distilled image-edit template)",
+      "values": {
+        "steps": 4,
+        "cfg": 1,
+        "sampler": "euler",
+        "megapixels": 1
+      },
+      "note": "The official edit graph uses Euler, four steps, CFG 1, and a one-megapixel input scale.",
+      "source": "comfy-distilled-edit",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "BFL API (FLUX.2 Klein)",
+      "values": {
+        "minimum_dimension_px": 64,
+        "maximum_megapixels": 4,
+        "dimension_multiple_px": 16
+      },
+      "note": "BFL's Klein guide states a 64-pixel minimum, a 4-megapixel maximum, and dimensions in multiples of 16.",
+      "source": "bfl-klein-guide",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bfl-klein-guide",
+      "label": "BFL fast generation and prompting guide for FLUX.2 Klein",
+      "url": "https://help.bfl.ai/articles/7592221790-how-do-i-generate-quickly-with-flux-2-klein",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-negative-guide",
+      "label": "BFL guide to negative prompting in FLUX.2",
+      "url": "https://help.bfl.ai/articles/7734566352-does-flux-2-support-negative-prompting",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-model-choice",
+      "label": "BFL guide comparing FLUX.2 model variants",
+      "url": "https://help.bfl.ai/articles/6122710168-which-flux-2-model-should-i-choose",
+      "date": "2026-06-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-klein-product",
+      "label": "BFL FLUX.2 Klein product page",
+      "url": "https://bfl.ai/models/flux-2-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-repo",
+      "label": "BFL official FLUX.2 inference repository",
+      "url": "https://github.com/black-forest-labs/flux2",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "bfl-util",
+      "label": "BFL reference inference model registry and defaults",
+      "url": "https://github.com/black-forest-labs/flux2/blob/main/src/flux2/util.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Black Forest Labs FLUX.2 Klein 4B Hugging Face model card",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-docs",
+      "label": "ComfyUI FLUX.2 Klein guide",
+      "url": "https://docs.comfy.org/tutorials/flux/flux-2-klein",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-distilled-edit",
+      "label": "ComfyUI official FLUX.2 Klein 4B Distilled edit template and graph",
+      "url": "https://comfy.org/hub/workflows/flux-2-klein-4b-distilled-image-edit-ac37ba4d362c/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "nov7-review",
+      "label": "Independent ComfyUI review with 15 FLUX.2 Klein 4B edit requests",
+      "url": "https://note.com/nobrain/n/nd0d4c8f8fbd0?hl=en",
+      "date": "2026-11-07",
+      "kind": "independent"
+    }
+  ]
+}

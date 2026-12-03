@@ -1,0 +1,252 @@
+{
+  "models": [
+    "hypir"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "For the public HYPIR-SD2 release, describe the image and any intended missing details in natural language, then check ambiguous features against the original.",
+  "describes": {
+    "hypir": {
+      "name": "HYPIR",
+      "released": "2025-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against multi-step diffusion restorers, HYPIR replaces iterative sampling with one forward pass; its authors report much faster inference while maintaining or improving restoration quality.",
+      "source": "paper",
+      "date": "2025-07-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "When degraded pixels leave semantic ambiguity, prompt guidance can steer objects and text; the authors report better text-character recovery than previous state-of-the-art restoration methods.",
+      "source": "paper",
+      "date": "2025-07-28",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On difficult large-factor real-world super-resolution, the authors say a non-trivial share of inputs lose fine detail in HYPIR's single pass; their HYPIR++ successor improves perceptual quality and local structure.",
+      "source": "hypirpp-paper",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "text": "The developers describe their newer hosted model as more stable and flexible than the public SD 2.1 release; they are distinct versions.",
+      "source": "repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For bitstream-corrupted images, an independent benchmark found its specialized BiNar method scored better than HYPIR on all eight reported metrics.",
+      "source": "binar-paper",
+      "date": "2026-10-16",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the degraded image's actual subject and scene, then name the missing or ambiguous detail you want; the authors say semantic prompts narrow the restoration solution space.",
+      "source": "paper",
+      "date": "2025-07-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a small object is ambiguous, state the intended identity or property explicitly; the authors show prompts steering uncertain content toward different objects and scene details.",
+      "source": "paper",
+      "date": "2025-07-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "For signs or documents, include the intended wording verbatim; the authors report clearer, semantically faithful characters with explicit text prompts and incorrect characters without them.",
+      "source": "paper",
+      "date": "2025-07-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use natural-language guidance to state the desired style or fidelity to the input; the authors say prompts can adjust both.",
+      "source": "paper",
+      "date": "2025-07-28",
+      "kind": "vendor"
+    },
+    {
+      "text": "If a region is unrecoverable but its intended content is known, specify that content directly; the paper describes prompts as a way to fill missing details to the user's specification.",
+      "source": "paper",
+      "date": "2025-07-28",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In the Gradio app, typing auto invokes GPT captioning only when it was launched with --gpt_caption and GPT_API_KEY, GPT_BASE_URL and GPT_MODEL are configured; otherwise the app returns an error.",
+      "source": "app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Gradio sliders allow stride to exceed patch_size, but the enhancer rejects patch_size < stride; keep patch_size at least as large as stride.",
+      "source": "enhancer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Gradio panel exposes prompt, upscale, patch_size, stride and seed; it has no separate texture-richness or fidelity slider.",
+      "source": "app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In test.py, omitting --txt_dir requires --captioner empty or --captioner fixed; fixed also requires --fixed_caption, or the script raises an error.",
+      "source": "cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official public panel uses one forward pass; model_t and coeff_t are input and conversion-coefficient timesteps, not a denoising step count, CFG scale or sampler choice.",
+      "source": "sd2-enhancer",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The lxq007 Hugging Face HYPIR model card contains no usage instructions; its README is empty.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "Repeated GitHub setup reports flag access to stabilityai/stable-diffusion-2-1-base; verify that the base_model_path resolves before loading the app.",
+      "source": "gh-issues",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "Across several GitHub issues, users report changed faces, text or textures and inconsistent split-patch details; inspect fine features and tile joins against the input.",
+      "source": "gh-issues",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "HYPIR official Gradio app",
+      "values": {
+        "upscale": 1,
+        "patch_size": 512,
+        "stride": 256,
+        "seed": -1
+      },
+      "note": "Panel defaults. Upscale ranges from 1 to 8; patch_size from 512 to 1024 and stride from 256 to 1024, both in steps of 128. Seed -1 is replaced with a random seed.",
+      "source": "app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "HYPIR official SD2 Gradio config",
+      "values": {
+        "base_model_type": "sd2",
+        "model_t": 200,
+        "coeff_t": 200,
+        "lora_rank": 256
+      },
+      "note": "Values in the shipped SD2 config, loaded when the app starts.",
+      "source": "config",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "HYPIR official test.py CLI",
+      "values": {
+        "base_model_type": "sd2",
+        "patch_size": 512,
+        "stride": 256,
+        "scale_by": "factor",
+        "upscale": 4,
+        "seed": 231,
+        "device": "cuda"
+      },
+      "note": "CLI defaults. The command also requires model_t, coeff_t, LoRA rank/modules, base model and weights; the README example uses 200, 200 and 256 for the first three.",
+      "source": "cli",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo",
+      "label": "Official XPixelGroup HYPIR repository and README",
+      "url": "https://github.com/XPixelGroup/HYPIR",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "app",
+      "label": "Official HYPIR Gradio app source",
+      "url": "https://github.com/XPixelGroup/HYPIR/blob/main/app.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "config",
+      "label": "Official SD2 Gradio configuration",
+      "url": "https://github.com/XPixelGroup/HYPIR/blob/main/configs/sd2_gradio.yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "cli",
+      "label": "Official batch inference CLI source",
+      "url": "https://github.com/XPixelGroup/HYPIR/blob/main/test.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "enhancer",
+      "label": "Official enhancer inference and patch validation source",
+      "url": "https://github.com/XPixelGroup/HYPIR/blob/main/HYPIR/enhancer/base.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "sd2-enhancer",
+      "label": "Official SD2 enhancer timestep conditioning source",
+      "url": "https://github.com/XPixelGroup/HYPIR/blob/main/HYPIR/enhancer/sd2.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "HYPIR paper by the developers",
+      "url": "https://arxiv.org/abs/2507.20590",
+      "date": "2025-07-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "hypirpp-paper",
+      "label": "HYPIR++ paper comparing against HYPIR",
+      "url": "https://proceedings.mlr.press/v306/xie26n.html",
+      "date": "2026-07-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "binar-paper",
+      "label": "Independent BiNar benchmark on bitstream-corrupted image restoration",
+      "url": "https://arxiv.org/abs/2610.24094",
+      "date": "2026-10-16",
+      "kind": "independent"
+    },
+    {
+      "id": "hf-card",
+      "label": "Hugging Face HYPIR model card linked by the official repository",
+      "url": "https://huggingface.co/lxq007/HYPIR",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "gh-issues",
+      "label": "HYPIR issue tracker and reports #9, #26, #47, #49, #50, #55, #59 and #60",
+      "url": "https://github.com/XPixelGroup/HYPIR/issues",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "models": [
+    "elevenlabs-sound-effects-v2"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use concise, concrete prompts for single effects; split complex scenes when fidelity matters or set duration when keeping events together. Choose v2 for seamless loops and pin its model ID deliberately.",
+  "describes": {
+    "elevenlabs-sound-effects-v2": {
+      "name": "ElevenLabs Sound Effects v2"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "When seamless looping matters, v2 is the practical choice: ElevenLabs says the API loop option currently works only with eleven_text_to_sound_v2.",
+      "source": "v3-dev-guide",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one 19-generation comparison, v2 rendered all four ordered sounds when duration was set to 15 seconds, matching v3's result at that length; v2 can handle this sequence when given enough time.",
+      "source": "aifm-ab",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "text": "For A/B listening, level-match the outputs: in one 19-generation comparison, v2 clips were roughly normal loudness while some v3 clips were 15–20 dB quieter.",
+      "source": "aifm-ab",
+      "date": "2026-10-29",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with v3, v2 follows prompts containing several instructions less closely, according to ElevenLabs.",
+      "source": "official-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with v3, v2 handles prompts with music or vocals less well, according to ElevenLabs.",
+      "source": "official-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one matched 10-second crowd prompt, v2 played cheering throughout instead of switching to boos; v3 made the switch partway through.",
+      "source": "aifm-ab",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "text": "In one matched gong, chime and whistle sequence, the reviewer heard a low-quality v2 whistle while v3 omitted the gong; neither model delivered the requested sequence.",
+      "source": "aifm-ab",
+      "date": "2026-10-29",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Replace a broad label with acoustic specifics: the official skill contrasts “Rain” with “Heavy rain on a tin roof.”",
+      "source": "official-skills-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a concise effect prompt, name the source, material or weight, action, and one location cue; the v2 guide recommends naming the space once.",
+      "source": "fuser-v2-guide",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "text": "Keep a simple prompt clear and concise; add only enough detail to distinguish the sound, balancing description against brevity.",
+      "source": "official-prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a complex sequence where each sound must land well, generate the effects separately and combine them in an audio editor; this is ElevenLabs' recommended approach for best results.",
+      "source": "official-prompt-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If one clip must carry several events, state them in their intended order and connect the steps with “then.”",
+      "source": "fuser-v2-guide",
+      "date": "2026-09-29",
+      "kind": "independent"
+    },
+    {
+      "text": "For several ordered events in one clip, set duration long enough to fit them: in one comparison v2 auto-selected 2 seconds and dropped footsteps, but rendered all four events when set to 15 seconds.",
+      "source": "aifm-ab",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "text": "Use sound-design terms such as whoosh, ambience, one-shot, loop, stem, braam, glitch, and drone when they name the sound you want.",
+      "source": "official-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The API currently defaults to v2, but ElevenLabs marks it deprecated for removal on 2027-03-01; set model_id explicitly when v2 is intentional.",
+      "source": "official-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ElevenLabs Sound Effects prompt box has a 450-character maximum.",
+      "source": "official-ui-help",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ElevenLabs API",
+      "values": {
+        "model_id": "eleven_text_to_sound_v2",
+        "duration_seconds": "0.5–30 seconds; omit for prompt-estimated duration",
+        "prompt_influence": 0.3,
+        "loop": false,
+        "output_format": "mp3_44100_128"
+      },
+      "note": "Defaults are v2, prompt influence 0.3, loop off, and MP3 44.1 kHz at 128 kbps. Higher prompt influence follows the prompt more closely with less variation; omitted duration is estimated from the prompt.",
+      "source": "official-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-overview",
+      "label": "ElevenLabs Sound Effects capability and prompting guide",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/sound-effects",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-prompt-guide",
+      "label": "ElevenLabs Help Center: prompting for sound effects",
+      "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/sound-effects/how-do-i-prompt-for-sound-effects",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-api",
+      "label": "ElevenLabs Create sound effect API reference",
+      "url": "https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-ui-help",
+      "label": "ElevenLabs Help Center: Sound Effects product controls",
+      "url": "https://elevenlabs.io/docs/help-center/product/core-capabilities/sound-effects/what-is-sound-effects",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-skills-repo",
+      "label": "ElevenLabs official sound-effects skill repository",
+      "url": "https://github.com/elevenlabs/skills/blob/main/sound-effects/SKILL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "v3-dev-guide",
+      "label": "ElevenLabs developer guide to SFX v3 and v2 comparisons",
+      "url": "https://elevenlabs.io/blog/sfx-v3-for-developers",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "aifm-ab",
+      "label": "AI for Mortals matched v2/v3 sound-effects comparison (19 generations)",
+      "url": "https://www.aiformortals.co/blog/elevenlabs-sfx-v3",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "id": "fuser-v2-guide",
+      "label": "Fuser tested guide to ElevenLabs Sound Effects v2",
+      "url": "https://fuser.studio/articles/elevenlabs-sound-effects-guide",
+      "date": "2026-09-29",
+      "kind": "independent"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "models": [
+    "woosh-dflow"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Fast four-step text-to-audio for short sound effects; describe a concrete audible event and use the settings for your runtime.",
+  "describes": {
+    "woosh-dflow": {
+      "name": "Woosh-DFlow",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Woosh-DFlow is Sony AI’s distilled text-to-audio member of its sound-effect model family; use it to create effects from text, while Woosh-VFlow is the separate video-to-audio option.",
+      "source": "sony-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the Stable Audio 3 report’s 5-second BBC Sound Effects benchmark, DFlow had the shortest listed runtime (0.06 s), versus 1.92 s for Woosh-Flow and 1.90 s for TangoFlux.",
+      "source": "stable-audio-bench",
+      "date": "2026-05-18",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the same 5-second benchmark, DFlow scored worse than Woosh-Flow and every tested Stable Audio 3 variant on both FAD and CLAP; choose a higher-quality option when fidelity matters more than latency.",
+      "source": "stable-audio-bench",
+      "date": "2026-05-18",
+      "kind": "independent"
+    },
+    {
+      "text": "The report lists DFlow for up to 5 seconds, while it lists TangoFlux up to 30 seconds and Stable Audio 3 sound-effect variants up to 120 seconds; use a longer-duration model for extended ambience.",
+      "source": "stable-audio-bench",
+      "date": "2026-05-18",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the audible source and action in natural language; Sony’s DFlow demo gives “sportscar engine revving and driving away quickly” as its prompt example.",
+      "source": "sony-dflow-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When a cue contains multiple events, link them in a short caption; Sony’s examples include “An engine humming and brakes squealing.”",
+      "source": "sony-project-page",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If a keyword fragment is quiet, rewrite it as a subject-and-action sentence before changing sampler settings: in seed-7 runs, “A ceramic mug shatters on a tile floor” peaked at 0.893 versus 0.082 for “ceramic mug shattering on a tile floor.”",
+      "source": "mere-prompt-measurements",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "If adding modifiers makes a take nearly silent, simplify the event sentence: the seed-7 piano test peaked at 0.003 for “grand piano lid closing, soft thud, long room tail” and 0.573 for “A grand piano lid closes with a soft thud.”",
+      "source": "mere-prompt-measurements",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The drbaph Hugging Face card lists DFlow at CFG 1.0 without naming a runtime; treat it as that card’s entry and check the setting for your actual engine.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "ComfyUI-Woosh shows generic sampler defaults of 50 steps and CFG 4.5, but its DFlow row says 4 steps and CFG 3.5; set the DFlow-specific values explicitly.",
+      "source": "comfyui-woosh-readme",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "If you use ComfyUI’s optional Woosh TextConditioning node with DFlow, set its mode to T2A; V2A is for the video models.",
+      "source": "comfyui-woosh-readme",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "Sony’s DFlow Gradio panel exposes solver, absolute-tolerance, and relative-tolerance controls, but generation calls fixed four-step Euler sampling without passing those values; changing them does not alter this path.",
+      "source": "sony-dflow-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI-Woosh README describes its “Error loading state_dict in strict mode” warning as normal because non-strict loading handles unmatched checkpoint keys; confirm that generation works before treating that warning alone as a failed load.",
+      "source": "comfyui-woosh-readme",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Sony Gradio demo",
+      "values": {
+        "steps": 4,
+        "cfg": 4.5,
+        "sampler": "Euler",
+        "renoise": "0,0.5,0.5,0.3",
+        "seed": -1,
+        "batch_size": 2,
+        "latent_frames": 501
+      },
+      "note": "The demo defaults to two outputs; a negative seed is randomized. 501 latent frames is approximately 5 seconds at 48 kHz.",
+      "source": "sony-dflow-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Saganaki22/ComfyUI-Woosh)",
+      "values": {
+        "steps": 4,
+        "cfg": 3.5,
+        "seed": 0,
+        "latent_frames": 501
+      },
+      "note": "These are the node README’s DFlow values; seed 0 is random each time and 501 frames is approximately 5 seconds.",
+      "source": "comfyui-woosh-readme",
+      "date": "2026-11-10",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "sony-repo",
+      "label": "Sony AI Woosh repository README",
+      "url": "https://github.com/SonyResearch/Woosh/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "sony-paper",
+      "label": "Sony AI Woosh technical report, version 3",
+      "url": "https://arxiv.org/html/2604.01929",
+      "date": "2026-04-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "sony-dflow-demo",
+      "label": "Sony AI Woosh-DFlow Gradio inference demo source",
+      "url": "https://github.com/SonyResearch/Woosh/blob/main/gradio_Woosh-DFlow.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "sony-project-page",
+      "label": "Sony AI Woosh project page and sound-effect examples",
+      "url": "https://sonyresearch.github.io/Woosh/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Hugging Face drbaph/Woosh model-card mirror",
+      "url": "https://huggingface.co/drbaph/Woosh",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "comfyui-woosh-readme",
+      "label": "ComfyUI-Woosh custom-node README",
+      "url": "https://github.com/Saganaki22/ComfyUI-Woosh",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "stable-audio-bench",
+      "label": "Stable Audio 3 technical report, sound-effects benchmark",
+      "url": "https://arxiv.org/html/2605.17991",
+      "date": "2026-05-18",
+      "kind": "independent"
+    },
+    {
+      "id": "mere-prompt-measurements",
+      "label": "Third-party seeded Woosh-DFlow prompt loudness comparisons",
+      "url": "https://github.com/sawfwair/mere-run/blob/main/docs/runtime/sfx.md",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

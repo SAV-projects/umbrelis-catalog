@@ -1,0 +1,237 @@
+{
+  "models": [
+    "sdxl-1.0"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use plain language to describe the scene and its layout, style and colors; work near 1 megapixel, keep negatives targeted, and verify text and exact spatial relationships.",
+  "describes": {
+    "sdxl-1.0": {
+      "name": "SDXL 1.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Preference comparisons favor SDXL 1.0 Base over SDXL 0.9, SD 1.5 and SD 2.1; Base plus Refiner scores best overall.",
+      "source": "stability-launch",
+      "date": "2023-07-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "It covers many art styles, including photorealism, with vivid colors, contrast, lighting and shadows.",
+      "source": "stability-launch",
+      "date": "2023-07-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with earlier versions, it handles difficult hands, text and foreground/background compositions better.",
+      "source": "stability-launch",
+      "date": "2023-07-26",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Photorealism is imperfect; legible text, relational scenes (such as one object on another), and faces or people can fail.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a particular anime style, one image comparison suggests a custom fine-tuned model may fit better; the base still made decent general anime images.",
+      "source": "independent-review",
+      "date": "2025-10-20",
+      "kind": "independent"
+    },
+    {
+      "text": "It was not trained to provide factual or true representations of people or events.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start with a brief, ordinary-language description; a few words can be enough for a detailed image.",
+      "source": "stability-launch",
+      "date": "2023-07-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Skip generic quality padding such as \"masterpiece\"; it is not needed to get high-quality output.",
+      "source": "stability-launch",
+      "date": "2023-07-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the style or medium you want; the base model does not impose one fixed visual feel.",
+      "source": "stability-launch",
+      "date": "2023-07-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name a palette when color matters; the model's example prompt uses a cold palette and muted colors.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For staged scenes, state who or what is in the foreground and background and what each is doing.",
+      "source": "stability-launch",
+      "date": "2023-07-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "When adapting an SD 1.5 prompt, strip long tag and quality word-salad; keep the main prompt short and precise, with few negative terms.",
+      "source": "reddit-prompts",
+      "date": "2023-11-22",
+      "kind": "community"
+    },
+    {
+      "text": "Do not copy prompt syntax blindly across SDXL-derived checkpoints; standard SDXL and Pony-derived models use different prompting practices.",
+      "source": "sdnext-prompting",
+      "date": "2026-05-13",
+      "kind": "community"
+    },
+    {
+      "text": "If exact lettering or object positions matter, inspect the result; text and relation-heavy compositions remain difficult.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When using Base plus Refiner, give both stages the same scene prompt and pass the Base latents to the Refiner.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Diffusers enables classifier-free guidance only when guidance_scale > 1; at 1 there is no CFG steering.",
+      "source": "diffusers-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Refiner specializes in final denoising from Base latents; do not use it as the text-to-image starting model.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Sizes below 512 pixels on a side do not work well for the base unless it is fine-tuned for low resolution; judge quality near its native scale.",
+      "source": "diffusers-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "resolution": "1024x1024"
+      },
+      "note": "The official SDXL example recommends this size or a similar pixel count at another aspect ratio, such as 896x1152 or 1536x640.",
+      "source": "comfyui-sdxl",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stability AI generative-models",
+      "values": {
+        "width": 1024,
+        "height": 1024,
+        "steps": 50,
+        "scale": 6,
+        "sampler": "DPMPP2M"
+      },
+      "note": "These are the SamplingParams defaults in this repository's inference API, for runs using that implementation.",
+      "source": "stability-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Diffusers",
+      "values": {
+        "width": 1024,
+        "height": 1024,
+        "steps": 50,
+        "guidance_scale": 5
+      },
+      "note": "These are the SDXL pipeline API defaults; the docs set 1024 pixels as the best-results size.",
+      "source": "diffusers-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Diffusers base + refiner",
+      "values": {
+        "steps": 40,
+        "base.denoising_end": 0.8,
+        "refiner.denoising_start": 0.8
+      },
+      "note": "The official two-stage example splits the 40-step schedule at 80/20 and hands the Base latents to the Refiner.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "stability-launch",
+      "label": "Stability AI SDXL 1.0 announcement",
+      "url": "https://stability.ai/news-updates/stable-diffusion-sdxl-1-announcement",
+      "date": "2023-07-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "SDXL Base 1.0 model card on Hugging Face",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "stability-api",
+      "label": "Stability AI generative-models inference API defaults",
+      "url": "https://github.com/Stability-AI/generative-models/blob/main/sgm/inference/api.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "diffusers-api",
+      "label": "Hugging Face Diffusers SDXL pipeline API documentation",
+      "url": "https://huggingface.co/docs/diffusers/main/api/pipelines/stable_diffusion/stable_diffusion_xl",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-sdxl",
+      "label": "ComfyUI developers' SDXL examples",
+      "url": "https://comfyanonymous.github.io/ComfyUI_examples/sdxl/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "reddit-prompts",
+      "label": "r/StableDiffusion discussion on accurate SDXL prompting",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/180zoaz/getting_the_most_responsive_accuratetoprompting/",
+      "date": "2023-11-22",
+      "kind": "community"
+    },
+    {
+      "id": "sdnext-prompting",
+      "label": "SD.Next community prompting guide",
+      "url": "https://github.com/vladmandic/sdnext/wiki/Prompting",
+      "date": "2026-05-13",
+      "kind": "community"
+    },
+    {
+      "id": "independent-review",
+      "label": "Stable Diffusion Art SDXL 1.0 comparison and tests",
+      "url": "https://stable-diffusion-art.com/sdxl-model/",
+      "date": "2025-10-20",
+      "kind": "independent"
+    }
+  ]
+}

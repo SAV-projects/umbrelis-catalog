@@ -1,0 +1,252 @@
+{
+  "models": [
+    "ace-step-1.5-2b-turbo"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use 2B Turbo for fast, balanced drafts: describe the overall sound in Caption, map the song over time in Lyrics, keep them consistent, and use the recommended Turbo settings.",
+  "describes": {
+    "ace-step-1.5-2b-turbo": {
+      "name": "ACE-Step 1.5 2B Turbo",
+      "released": "2026-02"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with 2B SFT and Base, Turbo is the fast iteration choice: it uses 8 denoising steps, and the developers recommend it for daily use and rapid iteration.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Among the Turbo shift variants, the default model is the recommended first choice: its joint shift 1/2/3 distillation balances creativity and semantics, while shift1 favors detail and shift3 can sound dry with less orchestration.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ACE-Step 1.5 planner can expand a simple request into song metadata, lyrics, and a caption before the DiT renders audio, which helps when starting from a broad idea.",
+      "source": "hf-model-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For classifier-free guidance tuning, choose 2B SFT instead: Turbo has CFG off, while SFT supports CFG and the developers recommend it when you want to tune detail and guidance.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Turbo cannot do the Base-only extract, lego, or complete tasks; use Base to isolate a stem, add a track, or complete accompaniment.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put the overall sound in Caption: genre or style, mood, instruments, timbre or production, vocal character, and broad progression.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Be concrete and combine sound dimensions; the developers give ‘sad piano ballad with female breathy vocal’ as stronger direction than ‘a sad song.’",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Caption accepts short style words, comma-separated tags, or natural-language descriptions; use the form that lets you state the sound clearly.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI's ACE-Step text-to-audio blueprint, the encoder has separate `tags` and `lyrics` inputs; use them for the global sound description and time-ordered script, respectively.",
+      "source": "comfy-workflow",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep BPM, key, and time signature in their own controls instead of Caption; leave them on auto unless you have a specific musical target.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use Lyrics as the temporal script for words, section changes, vocal or instrumental performance cues, and energy changes.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Mark lyric sections with tags such as `[Verse]`, `[Chorus]`, and `[Bridge]`; one short refinement after a dash can specify delivery, as in `[Chorus - anthemic]`.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep section tags concise and put detailed style directions in Caption; stacked tags can be mistaken for sung words or confuse the model.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Make Caption and Lyrics agree on instruments, mood or energy, and vocal character; conflicting directions lower output quality.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a vocal-free track, use `[Instrumental]` in Lyrics or enable the Gradio Instrumental control.",
+      "source": "official-gradio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For lyric rhythm, aim for about 6-10 syllables per line and keep corresponding lines close in syllable count.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start with a broad direction and refine after listening; less Caption detail leaves more room for variation, while more detail constrains the result.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "For this 2B model, select `acestep-v15-turbo` or ComfyUI's `acestep_v1.5_turbo.safetensors`; `acestep-v15-xl-turbo` is the separate 4B XL model.",
+      "source": "official-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The generic `guidance_scale=7.0` default is for Base/SFT; Turbo auto-corrects CFG to 1.0 and ignores guidance, so raising it will not increase Turbo prompt adherence.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The generic inference code's `shift=1.0` is not corrected for Turbo; set shift to 3.0 explicitly when the engine or workflow does not already do so.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "BPM, key, meter, and duration guide generation rather than enforce exact results; conflicting metadata and Caption directions can confuse the model.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Repeated vowels used to stretch a lyric are unstable: the model may ignore or mispronounce them.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "model": "acestep_v1.5_turbo.safetensors",
+        "KSampler.steps": 8,
+        "KSampler.cfg": 1,
+        "KSampler.sampler_name": "euler",
+        "KSampler.scheduler": "simple",
+        "ModelSamplingAuraFlow.shift": 3
+      },
+      "note": "The Comfy-Org text-to-audio blueprint uses these values for the 2B Turbo workflow; shift is set on ModelSamplingAuraFlow.",
+      "source": "comfy-workflow",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ACE-Step 1.5 Gradio/API",
+      "values": {
+        "model": "acestep-v15-turbo",
+        "inference_steps": 8,
+        "guidance_scale": 1,
+        "shift": 3,
+        "infer_method": "ode"
+      },
+      "note": "Use the recommended 8-step Turbo path and shift 3.0; Turbo does not use CFG, and ODE is the faster deterministic method.",
+      "source": "official-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ACE-Step 1.5 Gradio",
+      "values": {
+        "model": "acestep-v15-turbo",
+        "lm_model_path": "acestep-5Hz-lm-1.7B"
+      },
+      "note": "The developers recommend Turbo plus the 1.7B LM for daily use; choose no LM or 0.6B for the fastest path or lower VRAM.",
+      "source": "official-tutorial",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ACE-Step 1.5 Gradio",
+      "values": {
+        "BPM": "Auto",
+        "Key Scale": "Auto",
+        "Time Signature": "Auto",
+        "Audio Duration": -1
+      },
+      "note": "Keep metadata on Auto unless it must match a musical target; -1 lets the model choose duration from the lyrics.",
+      "source": "official-gradio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-tutorial",
+      "label": "ACE-Step 1.5 developers' tutorial",
+      "url": "https://github.com/ace-step/ACE-Step-1.5/blob/main/docs/en/Tutorial.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-inference",
+      "label": "ACE-Step 1.5 developers' inference guide",
+      "url": "https://github.com/ace-step/ACE-Step-1.5/blob/main/docs/en/INFERENCE.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-gradio",
+      "label": "ACE-Step Gradio interface guide",
+      "url": "https://github.com/ace-step/ACE-Step-1.5/blob/main/docs/en/GRADIO_GUIDE.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "official-readme",
+      "label": "ACE-Step 1.5 repository README and model zoo",
+      "url": "https://github.com/ace-step/ACE-Step-1.5/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "ACE-Step 1.5 Hugging Face model card",
+      "url": "https://huggingface.co/ACE-Step/Ace-Step1.5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-workflow",
+      "label": "ComfyUI ACE-Step 1.5 text-to-audio blueprint",
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/master/blueprints/Text%20to%20Audio%20%28ACE-Step%201.5%29.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "models": [
+    "assemblyai-universal-3.6-pro"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Hosted real-time speech recognition for voice agents: provide accurate audio context and rare-term spellings, then tune the latency-versus-accuracy mode to the interaction.",
+  "describes": {
+    "assemblyai-universal-3.6-pro": {
+      "name": "AssemblyAI Universal-3.6 Pro"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In AssemblyAI's same-audio English voice-agent benchmark, it scored 5.19% WER, below Universal-3.5 Pro (5.72%), ElevenLabs Scribe v2 (7.78%) and Deepgram Nova-3 (8.64%).",
+      "source": "aai-release",
+      "date": "2026-09-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "It misread or dropped short caller answers less often than 3.5 Pro in AssemblyAI's test: 1.45% versus 2.65% overall, with a 52% relative reduction in heavy background noise.",
+      "source": "aai-release",
+      "date": "2026-09-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Across five English-to-European code-switch pairs, it scored 7.20% mean WER versus 8.65% for 3.5 Pro and 17.13% for Deepgram Nova-3 Multi in AssemblyAI's benchmark.",
+      "source": "aai-release",
+      "date": "2026-09-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pipecat's 1,000-sample streaming benchmark places it on the accuracy/latency frontier at 0.96% pooled semantic WER and 307 ms median from speaker silence to final transcript.",
+      "source": "pipecat-benchmark",
+      "date": "2026-08-26",
+      "kind": "independent"
+    },
+    {
+      "text": "AssemblyAI reports background-speech leakage falling from 3.53 to 2.52 words per 1,000, and text on 0.27% of clips with no speech, versus 38.75% for Deepgram Flux EN.",
+      "source": "aai-release",
+      "date": "2026-09-29",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In Pipecat's same benchmark, 3.6 Pro is 25 ms slower than 3.5 Pro at median finalization (307 vs 282 ms) and 105 ms slower at P99 (498 vs 393), despite lower pooled WER (0.96% vs 1.22%).",
+      "source": "pipecat-benchmark",
+      "date": "2026-08-26",
+      "kind": "independent"
+    },
+    {
+      "text": "On Cekura's eight Ocular phone calls, 3.6 Pro has 4.50% WER versus 4.23% for 3.5 Pro; the reported 95% ranges overlap, so this small sample does not establish a reliable regression.",
+      "source": "cekura-benchmark",
+      "date": "2026-09-16",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start without `prompt` or `keyterms_prompt`; add context only after you observe persistent errors on important domain vocabulary.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the least-specific context that fits: a 2–5 word domain, a 5–15 word scenario, then 20–50 words of detail only when the audio contains uncommon names or identifiers.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write `prompt` as one short, plain-language description of the audio; describe the recording rather than issuing transcription commands.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Include only details your application actually knows about the call; known names, products, locations or IDs can help when they are spoken.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use `keyterms_prompt` for distinct names, brands and domain terms, with the exact spelling and capitalization you want in the transcript.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep keyterms unique and omit common words; send no more than 100 terms, each 50 characters or fewer.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Combine contextual `prompt` with `keyterms_prompt` when useful: the first describes the conversation, while the second lists exact spellings.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a live voice agent, seed `agent_context` with its opening greeting and update it after each spoken reply so the next user turn is interpreted in light of the question.",
+      "source": "aai-context",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Let the session carry prior finalized user turns forward automatically; use `agent_context` for the agent's side of the conversation.",
+      "source": "aai-context",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the expected languages are known, pass them in `language_codes`; omit that setting for unrestricted multilingual transcription and native code-switching.",
+      "source": "aai-mode",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "As a voice-agent flow changes stages, update `prompt` or replace the `keyterms_prompt` list mid-session; an empty keyterms list clears it.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "`prompt` does not set punctuation, verbatim behavior or output formatting; those instructions are unsupported because transcription behavior is managed internally.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A keyterms list with common or too many terms can overcorrect or hallucinate; more than 100 terms returns an error, while terms over 50 characters are ignored.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The `universal-3-6-pro` model ID is for realtime streaming; the current pre-recorded preview uses `universal-3-6-pro-preview`.",
+      "source": "aai-roadmap",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set the model explicitly in wrappers: Pipecat 1.12 and the Node LiveKit plugin 1.9 still default to 3.5 Pro; inspect `Begin.configuration.model` to confirm the connected model.",
+      "source": "aai-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "`end_of_turn_confidence_threshold` is for Universal Streaming and has no effect on Universal-3.6 Pro; its turns use transcript-based detection.",
+      "source": "aai-skill",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With three or more languages, carried conversation context can occasionally steer the model toward translating instead of transcribing; if that drift appears, specify the transcription language in context.",
+      "source": "aai-context",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Terminate each streaming session when finished; open sessions are billed by connection duration and auto-close only after three hours.",
+      "source": "aai-quickstart",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "AssemblyAI Realtime Streaming API (v3 WebSocket)",
+      "values": {
+        "speech_model": "universal-3-6-pro",
+        "mode": "balanced"
+      },
+      "note": "Use the explicit model ID; `balanced` is the default middle ground for interactive voice agents.",
+      "source": "aai-mode",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "AssemblyAI Realtime Streaming API (v3 WebSocket)",
+      "values": {
+        "mode": "min_latency"
+      },
+      "note": "Choose when the lowest time-to-text matters more than catching every word.",
+      "source": "aai-mode",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "AssemblyAI Realtime Streaming API (v3 WebSocket)",
+      "values": {
+        "mode": "max_accuracy"
+      },
+      "note": "Choose for note-taking, scribes or post-call analysis when a small added delay is acceptable.",
+      "source": "aai-mode",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "AssemblyAI Realtime Streaming API (v3 WebSocket)",
+      "values": {
+        "prompt": "Cardiology consultation about chest pain symptoms.",
+        "keyterms_prompt": "[\"Dr. Smith\", \"AssemblyAI\", \"ECG\"]"
+      },
+      "note": "Use a short context description and a separate list of exact terms; start without either and add them as needed.",
+      "source": "aai-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "AssemblyAI Realtime Streaming API (v3 WebSocket)",
+      "values": {
+        "language_codes": "[\"en\", \"es\"]"
+      },
+      "note": "Example steering for a known English/Spanish session; omit the parameter for unrestricted multilingual detection.",
+      "source": "aai-mode",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "AssemblyAI Realtime Streaming API (v3 WebSocket)",
+      "values": {
+        "agent_context": "What's your email address?"
+      },
+      "note": "Seed the opening agent question and refresh the value after each spoken agent reply.",
+      "source": "aai-context",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "AssemblyAI Realtime Streaming API (v3 WebSocket)",
+      "values": {
+        "voice_focus": false
+      },
+      "note": "Off by default; intended to suppress other speakers, not general background noise.",
+      "source": "aai-release",
+      "date": "2026-09-29",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "aai-release",
+      "label": "AssemblyAI Universal-3.6 Pro Realtime release and benchmark results",
+      "url": "https://www.assemblyai.com/blog/universal-3-6-pro-realtime",
+      "date": "2026-09-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "aai-prompting",
+      "label": "AssemblyAI streaming prompting and keyterms guide",
+      "url": "https://www.assemblyai.com/docs/streaming/prompting-and-keyterms",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "aai-context",
+      "label": "AssemblyAI Universal-3.6 Pro conversation context guide",
+      "url": "https://www.assemblyai.com/docs/streaming/universal-3-5-pro/context-carryover",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "aai-mode",
+      "label": "AssemblyAI streaming accuracy, latency and language settings guide",
+      "url": "https://www.assemblyai.com/docs/streaming/getting-started/optimizing-accuracy-and-latency",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "aai-roadmap",
+      "label": "AssemblyAI product roadmap, including pre-recorded 3.6 Pro preview status",
+      "url": "https://www.assemblyai.com/roadmap",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "aai-skill",
+      "label": "AssemblyAI model and SDK integration guide repository",
+      "url": "https://github.com/AssemblyAI/assemblyai-skill/blob/main/skills/assemblyai/SKILL.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "aai-quickstart",
+      "label": "AssemblyAI streaming quickstart and session billing instructions",
+      "url": "https://www.assemblyai.com/docs/streaming/getting-started/transcribe-streaming-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "pipecat-benchmark",
+      "label": "Pipecat open streaming STT benchmark (August 2026 run)",
+      "url": "https://www.pipecat.ai/benchmarks/speech-to-text",
+      "date": "2026-08-26",
+      "kind": "independent"
+    },
+    {
+      "id": "cekura-benchmark",
+      "label": "Cekura 2026 speech-to-text benchmark with Pipecat and Ocular call sets",
+      "url": "https://benchmarks.cekura.ai/stt",
+      "date": "2026-09-16",
+      "kind": "independent"
+    }
+  ]
+}

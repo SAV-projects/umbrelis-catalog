@@ -1,0 +1,117 @@
+{
+  "models": [
+    "mossformer2-se-48k"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A 48 kHz speech enhancement model for removing background noise from speech audio.",
+  "describes": {
+    "mossformer2-se-48k": {
+      "name": "MossFormer2_SE_48K"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On the developers’ VoiceBank+DEMAND 48 kHz test, it beat Resemble Enhance and DeepFilterNet on PESQ (3.15 vs 2.84/3.03), STOI (.95 vs .94/.94), and SI-SDR (19.36 vs 12.42/15.71).",
+      "source": "clearvoice-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On the same 48 kHz test it narrowly trailed DeepFilterNet on SRMR (9.61 vs 9.66); the developers flag LLR and LSD as anomalous for their 48 kHz models, so avoid ranking by those values.",
+      "source": "clearvoice-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write a natural-language prompt: the documented ClearVoice interface takes an audio path or waveform and a task/model selection.",
+      "source": "clearvoice-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Select `speech_enhancement` with `MossFormer2_SE_48K`; ClearVoice lists speech separation and speech super-resolution as separate tasks with separate models.",
+      "source": "clearvoice-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For the direct waveform API, resample to 48,000 Hz, cast to float32, and pass audio as `[batch, length]`, as the provided NumPy example does.",
+      "source": "numpy-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The current 48 kHz reference decoder reads `input_len` from axis 0 before its 20-second cutoff, despite documenting `[batch, samples]` input; its segmented branch also indexes a 2D output with three indices. This suggests long direct-waveform inference may fail or return the wrong duration, so check its output.",
+      "source": "decode-code",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ClearerVoice-Studio NumPy API",
+      "values": {
+        "sampling_rate": 48000,
+        "dtype": "float32",
+        "input_shape": "[batch, length]"
+      },
+      "note": "The official waveform example resamples to 48 kHz, reshapes one-dimensional input to a batch, and casts it to float32.",
+      "source": "numpy-demo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ClearerVoice-Studio reference inference",
+      "values": {
+        "sampling_rate": 48000,
+        "one_time_decode_length": 20,
+        "decode_window": 4,
+        "win_type": "hamming",
+        "win_len": 1920,
+        "win_inc": 384,
+        "fft_len": 1920,
+        "num_mels": 60
+      },
+      "note": "These are the model-specific values in the official inference YAML; inputs longer than 20 seconds use segmented decoding.",
+      "source": "inference-yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "clearvoice-readme",
+      "label": "ClearVoice model guide, API and benchmark results",
+      "url": "https://github.com/modelscope/ClearerVoice-Studio/blob/main/clearvoice/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "numpy-demo",
+      "label": "ClearerVoice direct NumPy inference example",
+      "url": "https://github.com/modelscope/ClearerVoice-Studio/blob/main/clearvoice/demo_Numpy2Numpy.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference-yaml",
+      "label": "MossFormer2_SE_48K inference configuration",
+      "url": "https://github.com/modelscope/ClearerVoice-Studio/blob/main/clearvoice/clearvoice/config/inference/MossFormer2_SE_48K.yaml",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "decode-code",
+      "label": "ClearVoice 48 kHz decoder implementation",
+      "url": "https://github.com/modelscope/ClearerVoice-Studio/blob/main/clearvoice/clearvoice/utils/decode_batch.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

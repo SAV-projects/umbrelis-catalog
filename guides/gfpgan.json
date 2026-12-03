@@ -1,0 +1,164 @@
+{
+  "models": [
+    "gfpgan"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "GFPGAN restores supplied face images rather than following text prompts; V1.3 favors naturalness, V1.2 favors sharpness, and V1.4 improves detail and identity over V1.3.",
+  "describes": {
+    "gfpgan": {
+      "name": "GFPGAN",
+      "released": "2021-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "V1.4 adds slightly more detail and preserves identity somewhat better than V1.3.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "V1.3 produces more natural results than V1.2, performs better on very low-quality and relatively high-quality inputs, and can be applied twice.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose V1.2 when sharper output or a beauty-makeup look matters more than V1.3's naturalness.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The original paper model restores facial detail and enhances color in one forward pass, without the per-image optimization used by GAN inversion approaches.",
+      "source": "hf-card",
+      "date": "2021-01-11",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "V1.3 is not very sharp and can slightly change the person's identity.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Some V1.2 outputs look unnatural.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In its qualitative comparison, a 2025 paper found GFPGAN could show obvious artifacts under mild or severe degradation and fail to preserve identity in the tested examples.",
+      "source": "iccv-2025",
+      "date": "2025-08-12",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write positive or negative prompts for the upstream CLI: it accepts an image path or folder and restoration options, but no text-prompt argument.",
+      "source": "repo-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The CLI help lists versions 1, 1.2, and 1.3, but the implementation also handles 1.4; do not treat the help list as exhaustive.",
+      "source": "repo-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use aligned=true only for an already aligned face crop: that path resizes the supplied image to 512×512 and skips face detection, so a whole photo is treated as one crop.",
+      "source": "repo-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The default Real-ESRGAN background upsampler is disabled when CUDA is unavailable; the script warns and leaves the background unupsampled.",
+      "source": "repo-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The face helper skips faces with eye distance below 5 pixels and warns that incorrect detections and restorations can still occur; inspect small or difficult faces.",
+      "source": "repo-utils",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Original V1 is the paper model with colorization; do not assume every GFPGAN version handles color the same way.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "GFPGAN upstream inference CLI",
+      "values": {
+        "version": "1.3",
+        "upscale": 2,
+        "bg_upsampler": "realesrgan",
+        "bg_tile": 400,
+        "weight": 0.5,
+        "aligned": false,
+        "only_center_face": false
+      },
+      "note": "These are the CLI defaults; upscale is the final output scale, bg_tile sets the background sampler tile size, and weight is exposed as adjustable.",
+      "source": "repo-inference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "GFPGAN upstream inference CLI",
+      "values": {
+        "version": "1.4"
+      },
+      "note": "Select this version for the reported detail and identity improvement over V1.3.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo-readme",
+      "label": "TencentARC GFPGAN README and model comparison",
+      "url": "https://github.com/TencentARC/GFPGAN/blob/master/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "TencentARC GFPGANv1 Hugging Face model card",
+      "url": "https://huggingface.co/TencentARC/GFPGANv1",
+      "date": "2021-01-11",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-inference",
+      "label": "TencentARC upstream inference script",
+      "url": "https://github.com/TencentARC/GFPGAN/blob/master/inference_gfpgan.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-utils",
+      "label": "TencentARC GFPGANer face detection and restoration utility",
+      "url": "https://github.com/TencentARC/GFPGAN/blob/master/gfpgan/utils.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "iccv-2025",
+      "label": "Independent blind face restoration comparison paper, arXiv version 1",
+      "url": "https://arxiv.org/abs/2508.08556",
+      "date": "2025-08-12",
+      "kind": "independent"
+    }
+  ]
+}

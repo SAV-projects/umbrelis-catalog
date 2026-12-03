@@ -1,0 +1,199 @@
+{
+  "models": [
+    "meshlab-2025.07"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "MeshLab 2025.07 is a filter-driven desktop mesh processor; guide an operator by naming the repair scope and filter controls, then inspect each exported result.",
+  "describes": {
+    "meshlab-2025.07": {
+      "name": "MeshLab 2025.07",
+      "released": "2025-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Best for targeted cleanup of existing scans: removing stray pieces, reducing triangle count, or converting formats when you can identify which mesh regions should change.",
+      "source": "review",
+      "date": "2026-09-08",
+      "kind": "independent"
+    },
+    {
+      "text": "The developers target unstructured, not-so-small triangular meshes typical of 3D scanning and describe the GUI as a way to experiment interactively with mesh algorithms.",
+      "source": "repo",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For repeated trial-and-error reshaping, Blender is a better starting point: MeshLab 2025.07 has no general undo history for mesh edits.",
+      "source": "review",
+      "date": "2026-09-08",
+      "kind": "independent"
+    },
+    {
+      "text": "If a mesh is already usable and the goal is only to print it, start with a slicer; MeshLab focuses on processing existing surfaces rather than guided CAD design.",
+      "source": "review",
+      "date": "2026-09-08",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Ask the operator to work from a copy and save checkpoints before destructive filters; this release has no general undo history for mesh edits.",
+      "source": "review",
+      "date": "2026-09-08",
+      "kind": "independent"
+    },
+    {
+      "text": "Give one target operation per request: background-fragment removal and triangle-count reduction are separate jobs, and inspect each result before continuing.",
+      "source": "review",
+      "date": "2026-09-08",
+      "kind": "independent"
+    },
+    {
+      "text": "Name the file format to open or export; the 2025.07 release added a plugin for loading and saving 3MF.",
+      "source": "release-1608",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Close Holes, give a boundary-loop limit in edge count, not millimeters; the filter measures the boundary by number of edges.",
+      "source": "meshfilter",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the selection scope: selected-only hole filling closes holes with at least one selected boundary face, and decimation also has a selected-faces mode.",
+      "source": "meshfilter",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "For quadric decimation, give a target face count and say whether boundaries, normals, or topology must be preserved; the filter exposes each as a separate control.",
+      "source": "meshfilter",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "For textured scans, ask for the texture-aware decimation filter and compare the appearance after simplification.",
+      "source": "review",
+      "date": "2026-09-08",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Quadric decimation defaults to about half the active face count with boundary, normal, and topology preservation off; set any required preservation flags before applying it.",
+      "source": "meshfilter",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "text": "Close Holes creates a patch and does not recover missing scan data; inspect filled areas and preserve intentional openings.",
+      "source": "review",
+      "date": "2026-09-08",
+      "kind": "independent"
+    },
+    {
+      "text": "There is no general undo history for mesh edits in 2025.07, so save a working copy before applying destructive filters.",
+      "source": "review",
+      "date": "2026-09-08",
+      "kind": "independent"
+    },
+    {
+      "text": "A GitHub issue thread reports that on macOS ARM64, checking “Transform vertices instead of using transformation matrix” can distort some 3MF imports in 2025.07; the maintainer traced it to an uninitialized transform matrix and said a later fix was merged, so verify imported geometry on this release.",
+      "source": "issue-1610",
+      "date": "2025-12-19",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "MeshLab 2025.07 desktop GUI",
+      "values": {
+        "filter": "Close Holes",
+        "MaxHoleSize": 30,
+        "Selected": "defaults on when faces are selected",
+        "SelfIntersection": true,
+        "NewFaceSelected": true,
+        "RefineHole": false,
+        "RefineHoleEdgeLen": "3% of bounding-box diagonal"
+      },
+      "note": "These are implementation defaults. The size cap counts boundary edges; selected mode limits filling to holes with a selected boundary face; self-intersection prevention is heuristic.",
+      "source": "meshfilter",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MeshLab 2025.07 desktop GUI",
+      "values": {
+        "filter": "Simplification: Quadric Edge Collapse Decimation",
+        "TargetFaceNum": "half of selected faces, or half of all faces when none are selected",
+        "PreserveBoundary": false,
+        "PreserveNormal": false,
+        "PreserveTopology": false,
+        "OptimalPlacement": true
+      },
+      "note": "These are implementation defaults. Enable the relevant preservation controls deliberately; the filter notes optimal placement can create bad spikes in very flat areas.",
+      "source": "meshfilter",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MeshLab 2025.07 desktop GUI",
+      "values": {
+        "filter": "Repair non Manifold Edges",
+        "method": "Remove Faces"
+      },
+      "note": "The default iteratively removes the smallest-area faces until the edge is 2-manifold; Split Vertices instead turns each affected edge chain into a border.",
+      "source": "cleanfilter",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo",
+      "label": "Official MeshLab repository README at the 2025.07 tag",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/tree/MeshLab-2025.07",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "meshfilter",
+      "label": "MeshLab 2025.07 filter definitions and parameter defaults",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/MeshLab-2025.07/src/meshlabplugins/filter_meshing/meshfilter.cpp",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "cleanfilter",
+      "label": "MeshLab 2025.07 cleaning filter definitions and defaults",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/blob/MeshLab-2025.07/src/meshlabplugins/filter_clean/cleanfilter.cpp",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "release-1608",
+      "label": "Official MeshLab 2025.07 release announcement",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/discussions/1608",
+      "date": "2025-07-22",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-1610",
+      "label": "3MF transform issue thread and maintainer follow-up",
+      "url": "https://github.com/cnr-isti-vclab/meshlab/issues/1610",
+      "date": "2025-12-19",
+      "kind": "community"
+    },
+    {
+      "id": "review",
+      "label": "3D Printer World MeshLab review, verified 2026-09-08",
+      "url": "https://www.3dprinterworld.com/meshlab-review/",
+      "date": "2026-09-08",
+      "kind": "independent"
+    }
+  ]
+}

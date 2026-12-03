@@ -1,0 +1,287 @@
+{
+  "models": [
+    "gemma-4-12b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A local 12B instruction model with 256K context and native image, video, and audio input; use its Gemma 4 template, make thinking explicit, and tune visual detail to the task.",
+  "describes": {
+    "gemma-4-12b": {
+      "name": "Gemma 4 12B",
+      "released": "2026-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Within Gemma 4, 12B beats E2B/E4B on MMLU Pro (77.2 vs 60.0/69.4), AIME 2026 no-tools (77.5 vs 37.5/42.5), LiveCodeBench v6 (72 vs 44/52), and 128K MRCR (43.4 vs 19.1/25.4).",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "Among Gemma 4's 256K-context models, only 12B accepts audio; E2B/E4B accept audio at 128K, while 26B A4B/31B have no audio input.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "The card's audio benchmarks favor 12B over E4B/E2B: CoVoST is 38.5 vs 35.54/33.47 and FLEURS error is 0.069 vs 0.08/0.09 (Chinese excluded).",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one 105-loop llama.cpp measurement, no empty turns appeared; bare 12B committed after a dead-end read at turn 2 in all three seeds while bare 26B A4B wandered for all eight turns. The author limits this to one build, quant and synthetic tasks.",
+      "source": "google-forum-loop-measurement",
+      "date": "2026-09-13",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against 26B A4B/31B, 12B trails on MMLU Pro, AIME 2026 no-tools, LiveCodeBench v6, GPQA Diamond and 128K MRCR; choose a larger sibling when benchmark ceiling matters and audio is not needed.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "Recent r/ollama replies do not establish 12B as a coding/tool-use winner over Qwen or Ornith: some favor those for coding, while others choose Gemma for general assistant work. Test your own harness.",
+      "source": "reddit-local-comparisons",
+      "date": "2026-11-07",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use the instruction-tuned google/gemma-4-12B-it checkpoint for chat and let a Gemma 4-aware processor or template encode its native system and user turns.",
+      "source": "hf-12b-it-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put system instructions, the thinking toggle and tool declarations in one system turn; Gemma 4 treats thinking as a conversation-level setting.",
+      "source": "gemma4-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "At the native prompt level, start the system instruction with <|think|> to enable thinking; omit it to disable thinking.",
+      "source": "gemma4-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ordinary multi-turn history, strip raw thoughts from prior turns; preserve them within a tool-call turn, and summarize them as normal text when a long-running agent needs the context.",
+      "source": "gemma4-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pass real tool definitions through the Gemma-aware function-calling path and let the runtime parse tool calls and append responses; do not ask it to imitate tool markers in plain prose.",
+      "source": "gemma4-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "When mixing media and instructions, place image content before text and audio content after text.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "Raise the visual-token budget when small text or fine image detail matters; higher budgets preserve more detail at added compute cost.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "For transcription, name the language and request transcript-only output with no newlines; specify digits for numbers when that is the desired panel format.",
+      "source": "gemma4-audio-guide",
+      "date": "2026-10-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For speech translation, request the source-language transcript first, then the target-language translation, and specify the target label and line order.",
+      "source": "gemma4-audio-guide",
+      "date": "2026-10-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If thinking is too verbose, ask in the system instruction for efficient, lower-depth thinking; Google's LOW-style example reduced thinking tokens about 20% but is described as a proof of concept.",
+      "source": "gemma4-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Frame complex work with a clear request and expected output; the model card says open-ended or highly complex tasks can be challenging.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "With thinking disabled, 12B may still emit an empty thought-channel marker; parse the response and keep internal thought tags out of the person-facing panel.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "The current 12B IT processor config defaults images to max_soft_tokens 280 and video frames to 70; the image default is below the highest supported detail budget.",
+      "source": "hf-12b-it-processor",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Audio clips are limited to 30 seconds and processed as one channel; for manual encoding, trim, downmix and resample to mono 16 kHz float32 normalized to [-1, 1].",
+      "source": "gemma4-audio-guide",
+      "date": "2026-10-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The image/audio marker tokens are placeholders for media embeddings; typing them without passing the actual media through a processor does not attach an image or audio input.",
+      "source": "gemma4-prompt-format",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Ollama, a derived 12B GGUF name without 12b can select the small renderer because the file reports 11.9B; include 12b in the name or set RENDERER gemma4-large and PARSER gemma4.",
+      "source": "ollama-renderer-18824",
+      "date": "2026-10-06",
+      "kind": "community"
+    },
+    {
+      "text": "If tool calls loop or thought markers leak, check that the runtime uses the canonical Gemma 4 12B template; its July revision says it fixed tool-calling loops and thinking-content ordering.",
+      "source": "hf-12b-it-template",
+      "date": "2026-07-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card warns that factual responses can be incorrect or outdated; verify facts that matter instead of treating the model as a knowledge base.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 12B processes audio for tasks such as transcription and translation but generates text output; do not expect speech generation.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "any",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "note": "Google's standardized Gemma 4 sampling configuration.",
+      "source": "gemma4-model-card",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "enable_thinking": true
+      },
+      "note": "Enable for reasoning tasks; the plain-text example uses false.",
+      "source": "hf-12b-it-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "preserve_thinking": true
+      },
+      "note": "The current 12B template defaults this false; use it for tool-call turns that need reasoning carried between calls.",
+      "source": "hf-12b-it-template",
+      "date": "2026-07-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "max_soft_tokens": 1120
+      },
+      "note": "Highest supported per-image vision-token count in the Transformers processor.",
+      "source": "hf-transformers-gemma4",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "gemma4-prompt-format",
+      "label": "Google Gemma 4 prompt formatting guide",
+      "url": "https://ai.google.dev/gemma/docs/core/prompt-formatting-gemma4",
+      "date": "2026-06-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemma4-model-card",
+      "label": "Google Gemma 4 model card and benchmark table",
+      "url": "https://ai.google.dev/gemma/docs/core/model_card_4",
+      "date": "2026-07-30",
+      "kind": "vendor"
+    },
+    {
+      "id": "gemma4-audio-guide",
+      "label": "Google Gemma audio understanding guide",
+      "url": "https://ai.google.dev/gemma/docs/capabilities/audio?hl=en",
+      "date": "2026-10-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-12b-it-card",
+      "label": "Google Gemma 4 12B IT model card on Hugging Face",
+      "url": "https://huggingface.co/google/gemma-4-12B-it",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-12b-it-template",
+      "label": "Google Gemma 4 12B IT canonical chat template",
+      "url": "https://huggingface.co/google/gemma-4-12B-it/blob/main/chat_template.jinja",
+      "date": "2026-07-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-12b-it-processor",
+      "label": "Google Gemma 4 12B IT processor configuration",
+      "url": "https://huggingface.co/google/gemma-4-12B-it/blob/main/processor_config.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-transformers-gemma4",
+      "label": "Hugging Face Transformers Gemma4 Unified processor documentation",
+      "url": "https://huggingface.co/docs/transformers/model_doc/gemma4_unified",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "ollama-renderer-18824",
+      "label": "Ollama issue on renderer selection for derived Gemma 4 12B GGUFs",
+      "url": "https://github.com/ollama/ollama/issues/18824",
+      "date": "2026-10-06",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-local-comparisons",
+      "label": "Recent r/ollama comparison discussion on small local models",
+      "url": "https://www.reddit.com/r/ollama/comments/1xq09xw/what_are_currently_the_go_to_4b_and_9b_models/",
+      "date": "2026-11-07",
+      "kind": "community"
+    },
+    {
+      "id": "google-forum-loop-measurement",
+      "label": "Independent forum measurement of Gemma 4 12B and 26B A4B tool loops",
+      "url": "https://discuss.ai.google.dev/t/gemma-4-12b-qat-gguf-a-measured-governance-layer-c1-what-the-prompt-layer-does-and-does-not-add/182539",
+      "date": "2026-09-13",
+      "kind": "independent"
+    }
+  ]
+}

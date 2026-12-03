@@ -1,0 +1,194 @@
+{
+  "models": [
+    "ultratex"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Yibo Zhang et al.'s FLUX release makes image-guided 2K mesh textures in six views.",
+  "describes": {
+    "ultratex": {
+      "name": "UltraTex",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against Hunyuan3D 2.1, LumiTex and UniTEX on the authors' held-out tests, UltraTex scores best on most reported quality metrics; use it when detailed 2K textures and relighting fidelity matter.",
+      "source": "paper",
+      "date": "2026-09-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "It conditions six high-resolution views on an existing mesh's geometry and reference imagery, then projects the views back onto that mesh, specializing in texturing rather than geometry generation.",
+      "source": "paper",
+      "date": "2026-09-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "The FLUX.2 release has a dedicated metallic-roughness branch alongside albedo, so it can produce PBR material maps as well as color texture.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Background Token Dropping and Block-Sparse Attention make 2K inference faster than the dense baseline; the authors report 22.3×–74.6× speedups on common G-buffer TexVerse samples, not a universal desktop runtime.",
+      "source": "paper",
+      "date": "2026-09-19",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The authors list highly repetitive texture patterns as a failure case; they do not report a head-to-head comparison for that case, so do not assume it beats nearby methods on repeated motifs.",
+      "source": "paper",
+      "date": "2026-09-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "FLUX's compressed VAE representation can blur some high-frequency surface detail during encode/decode, even with UltraTex's foreground-aware decoder.",
+      "source": "paper",
+      "date": "2026-09-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors describe FLUX as best aligned to roughly 1K–2K; 4K inputs exceed its pretrained range, so this is not a reliable native 4K detail path.",
+      "source": "paper",
+      "date": "2026-09-19",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Leave text conditioning empty: two recent ComfyUI workflow guides converge on image-guided input, with the mesh and reference image carrying the useful conditioning.",
+      "source": "comfyui",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "Start with one clean front-view reference of the asset; the ComfyUI integrations align it to the canonical front view and support alpha or a foreground mask for isolation.",
+      "source": "comfyui",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "For metallic-roughness output, select the FLUX.2 `mr` task and its dedicated LoRA; adding material words to the albedo prompt does not select that branch.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Match the FLUX.2 LoRA to the FLUX.2-Klein base 9B checkpoint; the published 9B LoRA will not load into the 4B backbone.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not swap foreground-aware VAE decoders between FLUX.1 and FLUX.2; each decoder was trained for its backbone's different autoencoder.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A maintainer says fully unseen or occluded mesh regions may remain untextured even with more views; baking can fill small gaps but cannot recover unseen surface detail.",
+      "source": "bake-issue",
+      "date": "2026-10-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "An empty prompt is intentional in the ComfyUI path; do not wire an identical empty negative prompt just to fill the slot, because CFG then adds no control and can double per-step cost.",
+      "source": "comfyui",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "Name collision: the Hugging Face `hf-card` is Jingzhi Bao et al.'s separate UltraTex, while this guide follows Yibo Zhang et al.'s FLUX release (`repo`); do not mix their component folders.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official PyTorch inference (FLUX.2-Klein base 9B)",
+      "values": {
+        "resolution": "2048x2048",
+        "steps": 25,
+        "guidance": 4,
+        "task": "albedo",
+        "sparse_attention": true,
+        "sparse_attention_topk": 0.2
+      },
+      "note": "These are the released inference script defaults. Use task=mr with the separate flux2_mr LoRA when predicting metallic-roughness.",
+      "source": "inference",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (FLUX.2-Klein base 9B community workflows)",
+      "values": {
+        "resolution": "2048x2048 per view",
+        "steps": 25,
+        "views": 6,
+        "prompt": "",
+        "negative_prompt": "unconnected",
+        "texture_size": 2048
+      },
+      "note": "The two workflow guides use 2048 per view for final output and 25 steps for final-quality runs; 1024 or 4 steps are preview options in the low-VRAM workflow.",
+      "source": "comfyui-guide",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo",
+      "label": "Official Yibo Zhang et al. UltraTex repository",
+      "url": "https://github.com/yiboz2001/UltraTex",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "UltraTex: Unleashing 2K Multi-View Diffusion for 3D Texturing",
+      "url": "https://arxiv.org/abs/2609.23169",
+      "date": "2026-09-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference",
+      "label": "Official FLUX.2 inference script and defaults",
+      "url": "https://raw.githubusercontent.com/yiboz2001/UltraTex/main/inference_flux2.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui",
+      "label": "visualbruno ComfyUI UltraTex integration guide",
+      "url": "https://github.com/visualbruno/ComfyUI-UltraTex",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "comfyui-guide",
+      "label": "PixelArtistry UltraTex ComfyUI workflow guide",
+      "url": "https://github.com/pixelartistry/PixelArtistry-UltraTex",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "bake-issue",
+      "label": "Maintainer reply on uncovered areas and texture baking",
+      "url": "https://github.com/yiboz2001/UltraTex/issues/6",
+      "date": "2026-10-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Hugging Face card for the separate Jingzhi03/UltraTex release",
+      "url": "https://huggingface.co/Jingzhi03/UltraTex",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

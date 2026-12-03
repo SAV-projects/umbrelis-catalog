@@ -1,0 +1,138 @@
+{
+  "models": [
+    "hunyuan3d-2mv"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Multiview-controlled image-to-shape checkpoint.",
+  "describes": {
+    "hunyuan3d-2mv": {
+      "name": "Hunyuan3D-2mv",
+      "released": "2025-03"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with its Hunyuan3D-2 base checkpoint, use this variant when you have multiple angle images to control shape: Tencent describes it as finetuned for multiview-controlled shape generation.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Treat the direct shape pipeline as image-conditioned: pass an `image` map keyed by view (`front`, `left`, `back` in the model-card example), rather than a prose prompt.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Tencent's Gradio MV panel, put each input image in the matching Front, Left, Back, or Right slot; the MV tab uses view images and hides the separate Text Prompt tab.",
+      "source": "gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Tencent Gradio MV mode accepts any one view, but the result path later reads `image['front']` unconditionally; a Back/Left/Right-only input can fail after generation. Include Front.",
+      "source": "gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Gradio panel's Randomize seed checkbox is on by default and replaces the displayed seed with a random value; turn it off to reproduce seed 1234.",
+      "source": "gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Gradio selects MV mode with `'mv' in args.model_path`; a local model path without `mv` can show the single-view UI even when the MV subfolder is configured.",
+      "source": "gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The stock Tencent FastAPI server defaults to Hunyuan3D-2mini's Turbo subfolder and decodes one base64 `image`; it has no named-view inputs. Pointing it at Hunyuan3D-2mv alone does not make it a multiview endpoint.",
+      "source": "api-server",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tencent Gradio panel (base Hunyuan3D-2mv, non-Turbo)",
+      "values": {
+        "steps": 30,
+        "guidance_scale": 5,
+        "octree_resolution": 256,
+        "num_chunks": 8000,
+        "seed": 1234,
+        "randomize_seed": true,
+        "remove_background": true
+      },
+      "note": "Current panel widget defaults; seed randomization is enabled by default and replaces the displayed seed.",
+      "source": "gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python pipeline (Hugging Face model-card example)",
+      "values": {
+        "num_inference_steps": 30,
+        "octree_resolution": 380,
+        "num_chunks": 20000,
+        "seed": 12345,
+        "output_type": "trimesh"
+      },
+      "note": "Values shown in Tencent's usage example.",
+      "source": "hf-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python pipeline (Tencent multiview repository example)",
+      "values": {
+        "num_inference_steps": 50,
+        "octree_resolution": 380,
+        "num_chunks": 20000,
+        "seed": 12345,
+        "variant": "fp16",
+        "output_type": "trimesh"
+      },
+      "note": "Values used by the repository's `shape_gen_multiview.py` example.",
+      "source": "repo-mv",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "Tencent Hunyuan3D-2mv Hugging Face model card",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2mv",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo-mv",
+      "label": "Tencent Hunyuan3D-2 multiview Python example",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/examples/shape_gen_multiview.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "gradio-app",
+      "label": "Tencent Gradio app view inputs, defaults, and result handling",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/gradio_app.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-server",
+      "label": "Tencent FastAPI server defaults and image input path",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/api_server.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

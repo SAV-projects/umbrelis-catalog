@@ -1,0 +1,321 @@
+{
+  "models": [
+    "qwen3.5-4b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Use task-specific sampling and explicit output rules; set thinking and context through the engine, and verify exact edits and counts with tools.",
+  "describes": {
+    "qwen3.5-4b": {
+      "name": "Qwen3.5 4B",
+      "released": "2026-03"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Tiny Analysis's independent τ²-Bench measurement, it scores 92.1; the tiny-model leader is MiniCPM5 2B at 97.1.",
+      "source": "tiny-index",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "Qwen's table puts 4B close to 9B on visual math: MathVista 85.1 vs 85.7, DynaMath 83.3 vs 83.6, and We-Math 75.4 vs 75.2.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one Q4_K_M llama.cpp trial with --jinja and native tool calls, no malformed calls appeared across 10 agent harnesses; six harnesses passed all five tasks.",
+      "source": "agent-trial",
+      "date": "2026-10-21",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against Qwen3.5-9B in Qwen's table, 4B scores lower on LiveCodeBench v6 (55.8 vs 65.6), OJBench (24.1 vs 29.2), and HMMT Feb 25 (74.0 vs 83.2); choose 9B when code or contest math is the priority.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its independent IFBench score is 52.0, below the tiny-model leader's 75.8; validate strict output constraints mechanically.",
+      "source": "tiny-index",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "text": "In the same local agent trial, a rejected exact-text edit was repeated five times, a visible-test-only fix failed a hidden case, and a log count was off by three; use tools and tests for these operations.",
+      "source": "agent-trial",
+      "date": "2026-10-21",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For agent tasks, name the exact output file or directory; two harnesses put correct files beside the logs when the destination was unstated.",
+      "source": "agent-trial",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "text": "For math, ask it to reason step by step and require the final answer inside \\boxed{}.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multiple choice, request a JSON object with an answer field containing only the choice letter.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image questions, send the image and a direct text question together in the same user message.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In multi-turn history, keep prior final answers and omit prior <think> traces; Qwen's Jinja template does this, but other frameworks may need to.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For code fixes, require checks beyond the visible example; one trial fix passed the visible test and failed a hidden input.",
+      "source": "agent-trial",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "text": "For exact counts, direct the agent to use grep -c or another deterministic counter instead of estimating; one trial count was wrong by three.",
+      "source": "agent-trial",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "text": "In r/LocalLLaMA replies, agent builders converged on function- or AST-aware replacement as a better fit than brittle exact-match edits.",
+      "source": "edit-consensus",
+      "date": "2026-10-24",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Thinking is enabled by default; Qwen3.5 does not officially support Qwen3's /think and /nothink switches. Use the engine's enable_thinking setting for direct responses.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The thinking toggle is engine-specific: vLLM/SGLang OpenAI-compatible requests use chat_template_kwargs.enable_thinking, while Model Studio uses enable_thinking directly.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The card's Quickstart and Best Practices sections disagree on the non-thinking reasoning preset; do not treat either parameter tuple as the single settled value.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A higher presence_penalty can reduce endless repetition but may cause language mixing and slightly lower performance.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For custom multi-turn implementations, strip thinking content from earlier assistant turns; the official Jinja template keeps only the final output in history.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Static YaRN scaling can affect shorter-text performance; only change rope settings when the task exceeds the native context limit.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not confuse Qwen3.5-4B with Qwen3.5-4B-Base: the Base card describes a pretrained-only checkpoint for fine-tuning, in-context experiments, and research/development, not direct interaction.",
+      "source": "qwen-base",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "vLLM/SGLang OpenAI-compatible API",
+      "values": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1
+      },
+      "note": "Qwen's thinking-mode preset for general tasks; sampler support varies by framework.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM/SGLang OpenAI-compatible API",
+      "values": {
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 0,
+        "repetition_penalty": 1
+      },
+      "note": "Qwen's thinking-mode preset for precise coding tasks such as WebDev; sampler support varies by framework.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM/SGLang OpenAI-compatible API",
+      "values": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0,
+        "presence_penalty": 1.5,
+        "repetition_penalty": 1,
+        "chat_template_kwargs.enable_thinking": false
+      },
+      "note": "Qwen's instruct/non-thinking preset for general tasks.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM/SGLang OpenAI-compatible API",
+      "values": {
+        "temperature": 1,
+        "top_p": 1,
+        "top_k": 40,
+        "min_p": 0,
+        "presence_penalty": 2,
+        "repetition_penalty": 1,
+        "chat_template_kwargs.enable_thinking": false
+      },
+      "note": "Qwen's Best Practices preset for instruct/non-thinking reasoning tasks; the Quickstart section gives a conflicting top_p=0.95, top_k=20, presence_penalty=1.5 preset.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Alibaba Cloud Model Studio API",
+      "values": {
+        "enable_thinking": false
+      },
+      "note": "Use this API's direct enable_thinking key to request instruct/non-thinking mode.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "max_model_len": 262144,
+        "reasoning_parser": "qwen3",
+        "tool_call_parser": "qwen3_coder",
+        "enable_auto_tool_choice": true
+      },
+      "note": "Qwen's 4B tool-use recipe; reduce the context length if the server runs out of memory.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "SGLang",
+      "values": {
+        "context_length": 262144,
+        "reasoning_parser": "qwen3",
+        "tool_call_parser": "qwen3_coder"
+      },
+      "note": "Qwen's 4B tool-use recipe; reduce the context length if the server runs out of memory.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI-compatible chat completions API",
+      "values": {
+        "max_tokens": 32768
+      },
+      "note": "Qwen recommends this output length for most queries.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI-compatible chat completions API",
+      "values": {
+        "max_tokens": 81920
+      },
+      "note": "Qwen recommends this output length for highly complex math or programming competition benchmarks.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "VLLM_ALLOW_LONG_MAX_MODEL_LEN": "1",
+        "max_model_len": 1010000,
+        "text_config.rope_parameters.mrope_interleaved": true,
+        "text_config.rope_parameters.mrope_section": "[11,11,10]",
+        "text_config.rope_parameters.rope_type": "yarn",
+        "text_config.rope_parameters.rope_theta": 10000000,
+        "text_config.rope_parameters.partial_rotary_factor": 0.25,
+        "text_config.rope_parameters.factor": 4,
+        "text_config.rope_parameters.original_max_position_embeddings": 262144
+      },
+      "note": "Only to extend beyond native 262144-token context; static YaRN may hurt shorter requests, and Qwen advises matching factor to target length.",
+      "source": "qwen-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-card",
+      "label": "Qwen3.5-4B official Hugging Face model card and usage guide",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-base",
+      "label": "Qwen3.5-4B-Base official Hugging Face model card",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B-Base",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "tiny-index",
+      "label": "Tiny Analysis independent benchmark summary for Qwen3.5 4B",
+      "url": "https://www.tinyanalysis.com/models/qwen3.5-4b",
+      "date": "2026-11-01",
+      "kind": "independent"
+    },
+    {
+      "id": "agent-trial",
+      "label": "Ten-harness, 50-run local Qwen3.5-4B trial on r/LocalLLaMA",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xc0dc2/what_actually_breaks_agents_on_a_4b_model_notes/",
+      "date": "2026-10-21",
+      "kind": "independent"
+    },
+    {
+      "id": "edit-consensus",
+      "label": "r/LocalLLaMA discussion replies on exact-match edit failures",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xc0dc2/what_actually_breaks_agents_on_a_4b_model_notes/",
+      "date": "2026-10-24",
+      "kind": "community"
+    }
+  ]
+}

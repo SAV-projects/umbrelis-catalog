@@ -1,0 +1,197 @@
+{
+  "models": [
+    "claude-haiku-4.5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use it as a fast executor for well-scoped work; write explicit tasks and checks, and enable budgeted thinking on the Anthropic API only for harder reasoning.",
+  "describes": {
+    "claude-haiku-4.5": {
+      "name": "Claude Haiku 4.5"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "A fit for low-latency chat, pair programming, rapid prototyping and computer use; against Sonnet 4 it offers similar coding performance at one-third the cost and more than twice the speed.",
+      "source": "anthropic-launch",
+      "date": "2025-10-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its standout areas include agentic coding and computer use, and its speed suits workflows that divide independent subtasks among parallel Haiku instances.",
+      "source": "anthropic-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one independent five-prompt coding set, it passed every test for URL slugging, duration parsing and interval merging, with replies taking 1.5–2.3 seconds each.",
+      "source": "llmwise-coding",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "That same five-prompt set placed it 18th of 18: it passed the three everyday tasks but failed both harder cases, arithmetic expression evaluation and quoted multiline CSV parsing.",
+      "source": "llmwise-coding",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "State the task, deliverable, output format and constraints explicitly; number steps when order or completeness matters.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Explain why a formatting or behavior constraint matters so Claude can generalize it instead of following an unexplained prohibition.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you want an action, say what to do; a request to suggest changes can produce advice instead of implementation.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a few realistic, varied examples to steer format and tone; wrap them in <example> tags and include relevant edge cases.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For complex prompts, use descriptive XML tags to separate instructions, context, inputs and examples; nest tags to show document structure.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long-document tasks, put source material before the request, label each document, and ask for relevant quotes before synthesis.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For code and math, append a final check against concrete tests or acceptance criteria.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a long session with automatic compaction, tell it to save progress before refresh and continue; Haiku 4.5 tracks remaining context but may try to finish as the limit nears.",
+      "source": "anthropic-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "On the Anthropic API, thinking defaults off. Haiku 4.5 supports manual enabled thinking with budget_tokens; adaptive thinking returns HTTP 400, and the model has no effort parameter.",
+      "source": "anthropic-thinking",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The interleaved-thinking-2025-05-14 beta header is accepted but ignored for Haiku 4.5; manual extended thinking cannot reason between tool calls.",
+      "source": "anthropic-extended",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "budget_tokens must be at least 1,024 and less than max_tokens. Thinking tokens count toward the turn limit, so a low cap can stop the response before its final text.",
+      "source": "anthropic-extended",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model's knowledge cutoff is February 2025; provide sources or retrieval for newer facts.",
+      "source": "anthropic-transparency",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Anthropic API",
+      "values": {
+        "model": "claude-haiku-4-5"
+      },
+      "note": "Use the active API alias for this model; the guide slug differs from the API identifier.",
+      "source": "anthropic-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Anthropic API",
+      "values": {
+        "thinking.type": "enabled",
+        "thinking.budget_tokens": 16000
+      },
+      "note": "For complex reasoning, start with a 16K token budget and set max_tokens higher to leave room for the answer; larger budgets add latency and should be tuned to the task.",
+      "source": "anthropic-extended",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "anthropic-launch",
+      "label": "Claude Haiku 4.5 launch announcement",
+      "url": "https://www.anthropic.com/news/claude-haiku-4-5",
+      "date": "2025-10-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-card",
+      "label": "Claude Haiku 4.5 system card",
+      "url": "https://www-cdn.anthropic.com/7aad69bf12627d42234e01ee7c36305dc2f6a970.pdf",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-prompting",
+      "label": "Claude Platform prompting best practices",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-models",
+      "label": "Anthropic API model reference in the skills repository",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/models.md?plain=1",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-thinking",
+      "label": "Claude Platform thinking configuration troubleshooting",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-extended",
+      "label": "Claude Platform extended thinking documentation",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-transparency",
+      "label": "Anthropic Transparency Hub model details",
+      "url": "https://www.anthropic.com/transparency",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "llmwise-coding",
+      "label": "LLMWise five-prompt coding evaluation for Haiku 4.5",
+      "url": "https://llmwise.ai/models/claude-haiku-4-5/coding",
+      "date": "2026-10-08",
+      "kind": "independent"
+    }
+  ]
+}

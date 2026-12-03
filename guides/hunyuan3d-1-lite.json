@@ -1,0 +1,213 @@
+{
+  "models": [
+    "hunyuan3d-1-lite"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Source-backed notes for prompt writing, reference input, and Lite runtime settings.",
+  "describes": {
+    "hunyuan3d-1-lite": {
+      "name": "Hunyuan3D-1 Lite",
+      "released": "2024-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On the paper's OmniObject3D single-view benchmark, Lite reaches F-score tau=0.1 of 0.786, above TripoSR (0.776) and InstantMesh (0.678).",
+      "source": "paper",
+      "date": "2024-11-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Tencent reports about 10 seconds for Lite to make a mesh from one image, versus about 25 seconds for Standard.",
+      "source": "paper",
+      "date": "2024-11-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against Standard, Lite scores lower on both reported datasets; on OmniObject3D, CD is 0.150 vs 0.136 and F-score tau=0.1 is 0.786 vs 0.814.",
+      "source": "paper",
+      "date": "2024-11-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "On GSO, Lite's F-score tau=0.1 (0.661) is slightly below InstantMesh (0.670), although its CD is lower (0.199 vs 0.216).",
+      "source": "paper",
+      "date": "2024-11-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use --text_prompt for text-to-3D; Tencent's CLI example is the phrase 'a lovely rabbit'.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "English and Chinese text prompts are supported by the repository's text-to-3D path.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Name the object and add visible attributes when useful: official examples include 'a pot of green plants grows in a red flower pot' and 'a chair, front view'.",
+      "source": "examples",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Composition and style words appear in official examples; one Chinese prompt specifies centered composition and cartoon style.",
+      "source": "examples",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "To condition on a reference image, pass its file path with --image_prompt.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Expect six fixed output azimuths relative to the input view: +0, +60, +120, +180, +240, and +300 degrees.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The CLI defaults use_lite to false; without enabling it, the Standard branches are selected.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The CLI requires exactly one of --text_prompt or --image_prompt; both or neither trigger an assertion before inference.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For baking, Tencent's README says to enable both --do_bake and --do_texture_mapping; both default to false.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The CLI face-count default is 120000, while its help suggests 10000 for texture or baking color; set --max_faces_num explicitly for that output path.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The paper's roughly 10-second Lite mesh time excludes UV unwrapping and texture baking, which it reports take about 15 seconds.",
+      "source": "paper",
+      "date": "2024-11-04",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "official repository Python CLI",
+      "values": {
+        "use_lite": true
+      },
+      "note": "The parser defaults to false; enable Lite explicitly.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official repository Python CLI, text-to-3D",
+      "values": {
+        "t2i_steps": 25
+      },
+      "note": "Default sampling steps for the text-to-image stage.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official repository Python CLI, text or image-to-3D",
+      "values": {
+        "gen_steps": 50
+      },
+      "note": "Default sampling steps for multi-view generation.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official repository Python CLI, text or image-to-3D",
+      "values": {
+        "gen_seed": 0
+      },
+      "note": "Default seed passed to multi-view generation and mesh reconstruction.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official repository Python CLI, text-to-3D",
+      "values": {
+        "t2i_seed": 0
+      },
+      "note": "Default seed for the text-to-image stage.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official repository Python CLI, Lite mesh output",
+      "values": {
+        "max_faces_num": 120000
+      },
+      "note": "Parser default; its help suggests 120000 for vertex color and 10000 for texture or baking color.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "official repository Python CLI, Lite full pipeline",
+      "values": {
+        "save_memory": true
+      },
+      "note": "The README estimates 22 GB VRAM without this option and 18 GB with it; it also says inference takes longer.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "paper",
+      "label": "Tencent Hunyuan3D-1.0 technical report",
+      "url": "https://arxiv.org/abs/2411.02293",
+      "date": "2024-11-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "readme",
+      "label": "Tencent Hunyuan3D-1 repository README (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "cli",
+      "label": "Tencent Hunyuan3D-1 main.py CLI and inference pipeline (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/blob/main/main.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "examples",
+      "label": "Tencent Hunyuan3D-1 demo prompt examples (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/blob/main/demos/example_list.txt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

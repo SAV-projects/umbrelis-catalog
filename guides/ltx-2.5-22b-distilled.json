@@ -1,0 +1,308 @@
+{
+  "models": [
+    "ltx-2.5-22b-distilled"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "An 8-step fast-iteration checkpoint for motion-led prompts; ComfyUI video inpainting uses an LTX-2.3 IC-LoRA..",
+  "describes": {
+    "ltx-2.5-22b-distilled": {
+      "name": "LTX-2.5 22B Distilled",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with the full two-stage path, the distilled path is optimized for a few steps and quick iteration; the full path can yield finer detail and more nuanced motion.",
+      "source": "ltx-text-to-video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with earlier distilled LTX versions, this model retains more of the full model's visual quality, prompt adherence, and motion while using substantially less compute.",
+      "source": "ltx-overview",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For masked video edits, ComfyUI can fill or replace a region while preserving unmasked footage; this workflow pairs LTX-2.5 distilled with the LTX-2.3 In/Outpainting IC-LoRA.",
+      "source": "ltx-inpainting",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For finer detail or more nuanced motion, the official two-stage guide points to the full model path; distilled prioritizes fast, few-step iteration.",
+      "source": "ltx-text-to-video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Highly chaotic motion can introduce artifacts; simpler, more plausible physics is more reliable.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Exact on-screen spelling and consistency across frames are not guaranteed, even though LTX-2.5 improves short text over earlier versions.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start with the shot scale or type and the visual genre you want.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set the scene with its lighting, color palette, textures, and atmosphere.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep the scene focused on a few clear characters and actions.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep one coherent lighting logic within each shot.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe action as a chronological sequence of present-tense physical verbs; appearance alone gives the model little to animate.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Identify people with visible details such as age, hairstyle, clothing, and distinguishing features; express emotion through physical cues.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify how and when the camera moves relative to the subject, including how the subject appears after the move.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe ambient sound, music, and speech; put dialogue in quotation marks and specify language or accent when needed.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For one continuous take, use a flowing paragraph of about 4-8 descriptive sentences and match detail to shot scale.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write desired pauses and beats into the action or set an explicit duration; the duration predictor will not stretch a moment or add an unprompted pause.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-shot scenes, write events in chronological prose and name each edit in the text, such as a hard cut or match cut.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep a multi-shot generation to 2-4 shots and give each shot a clear job.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "At each cut, re-establish the framing and repeat identifying details for recurring subjects.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "At each cut, state whether music, dialogue, or ambience continues or changes.",
+      "source": "ltx-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "ComfyUI's T2V and I2V templates enable Prompt Enhance by default, so the text encoder receives an expanded prompt; turn it off when the original wording must be used.",
+      "source": "ltx-text-to-video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI T2V template automatically adds a negative prompt containing 'cartoon' and 'childish'; edit it for those styles.",
+      "source": "ltx-text-to-video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The distilled model bakes guidance into distillation: official ComfyUI guidance says CFG 1 is the default and raising CFG does not improve output in the usual way, while adding overhead.",
+      "source": "ltx-two-stage",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official LTX-2.5 inpainting workflow reuses the LTX-2.3 In/Outpainting IC-LoRA; the model and adapter versions differ by design.",
+      "source": "ltx-inpainting",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not load '*-comfy-int8-convrot' files through native ltx-pipelines or the PyTorch API; the model card marks those quantized files as ComfyUI-only.",
+      "source": "hf-model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI (official T2V/I2V templates)",
+      "values": {
+        "base_resolution": "768x512",
+        "final_resolution": "1536x1024",
+        "frames": 97,
+        "fps": 24,
+        "sampler": "euler_ancestral"
+      },
+      "note": "Official low-VRAM starting defaults; the two-stage template doubles width and height. Dimensions must be divisible by 32 and frame count must be 1 plus a multiple of 8.",
+      "source": "ltx-text-to-video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "any (LTX-2.5 distilled checkpoint)",
+      "values": {
+        "steps": 8,
+        "cfg": 1
+      },
+      "note": "The Hugging Face model card lists a fixed 8-step schedule and CFG 1 for this checkpoint.",
+      "source": "hf-model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (I2V template)",
+      "values": {
+        "image_conditioning_strength_stage_1": 0.7,
+        "image_conditioning_strength_stage_2": 1
+      },
+      "note": "The source image guides the base generation, then is re-injected at full strength to preserve detail during refinement.",
+      "source": "ltx-image-to-video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (video inpainting workflow)",
+      "values": {
+        "stage_1_steps": 8,
+        "stage_2_steps": 2,
+        "mask_white": "inpaint",
+        "mask_black": "preserve"
+      },
+      "note": "The official two-stage inpainting workflow uses 8 low-resolution steps and 2 high-resolution steps; the mask video must match the source frame count and aspect ratio.",
+      "source": "ltx-inpainting",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ltx-prompt-guide",
+      "label": "LTX Open Source Prompting Guide",
+      "url": "https://docs.ltx.io/open-source-model/usage-guides/prompting-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx-overview",
+      "label": "LTX Open Source documentation overview",
+      "url": "https://docs.ltx.io/open-source-model/getting-started/overview",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx-text-to-video",
+      "label": "LTX ComfyUI Text-to-Video workflow guide",
+      "url": "https://docs.ltx.io/open-source-model/usage-guides/text-to-video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx-image-to-video",
+      "label": "LTX ComfyUI Image-to-Video workflow guide",
+      "url": "https://docs.ltx.io/open-source-model/usage-guides/image-to-video",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx-two-stage",
+      "label": "LTX ComfyUI Two-Stage Generation guide",
+      "url": "https://docs.ltx.io/open-source-model/usage-guides/two-stage-generation",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx-inpainting",
+      "label": "LTX Inpainting and Outpainting guide",
+      "url": "https://docs.ltx.io/open-source-model/feature-guides/editing-effects/in-outpainting",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Lightricks/LTX-2.5 Hugging Face model card and files",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "ltx-repo",
+      "label": "Lightricks LTX-2 official repository README",
+      "url": "https://github.com/Lightricks/LTX-2/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-discussions",
+      "label": "LTX-2.5 Hugging Face community discussions page",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5/discussions",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "ltx-github-issues",
+      "label": "Open issues in the Lightricks LTX-2 repository",
+      "url": "https://github.com/Lightricks/LTX-2/issues",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-sd-nov6",
+      "label": "Recent r/StableDiffusion LTX-2.5 workflow report and replies",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1xp02du/update_ltx25_motion_and_consistency_fixed/",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "reddit-sd-nov8",
+      "label": "Recent r/StableDiffusion LTX-2.5 workflow question and replies",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1xqnnlk/ltx_25_music_video_good_character_consistency_but/",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ]
+}

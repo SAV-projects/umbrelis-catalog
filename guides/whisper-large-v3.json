@@ -1,0 +1,51 @@
+{
+  "models": [
+    "whisper-large-v3"
+  ],
+  "reviewed": "2026-11-08",
+  "summary": "Word-timestamped transcription; the strongest model is the one to gate generated speech on.",
+  "describes": {
+    "whisper-large-v3": {
+      "name": "Whisper large-v3",
+      "released": "2023-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Judging generated dialogue: scored with base on CPU a good take looked bad; large-v3 scored the same scripted line at WER 0.0.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Short clips: it is trained on 30 s windows, and word timestamps are a less validated path than the transcript. Forced alignment does better on short speech (93.2% / 65.4% against 85.4% / 62.8% precision and recall). Treat word times as approximate.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "faster-whisper",
+      "values": {
+        "word_timestamps": true,
+        "vad_filter": true
+      },
+      "note": "Measured WER by size runs about base and small 25%, medium 20%, large 15%.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ]
+}

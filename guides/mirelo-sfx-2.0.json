@@ -1,0 +1,259 @@
+{
+  "models": [
+    "mirelo-sfx-2.0"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use video-to-SFX for picture-timed foley and ambience, let the footage lead, and audition the dialogue and generated effects before replacing a soundtrack.",
+  "describes": {
+    "mirelo-sfx-2.0": {
+      "name": "Mirelo SFX 2.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Mirelo's blind-listening comparisons, listeners preferred SFX 2.0 to Sony Woosh (81%), Kling Foley (63%), and Sonilo (46%) on the evaluated clips; the page cautions these results do not cover every video.",
+      "source": "mirelo-sfx",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent five-clip test, water foley scored 10/10 and a rain-to-winter transition 9/10; water tied FLUX 3 Max's native soundtrack.",
+      "source": "promptowy-review",
+      "date": "2026-10-26",
+      "kind": "independent"
+    },
+    {
+      "text": "Mirelo's stated advantage over scoring clips separately is more continuous ambience across cuts when you process the stitched edit as a whole.",
+      "source": "mirelo-sfx",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the same five-clip test, FLUX 3 Max's native audio scored higher on a tram (9 vs 7), a stationary motorcycle (10 vs 2), and a rain-to-winter transition (10 vs 9); Mirelo added an accelerating-engine roar to the parked bike and missed drizzle.",
+      "source": "promptowy-review",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose video-to-SFX when effects should follow visible action; the video supplies the scene and timing.",
+      "source": "fal-video-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For video-to-SFX, start with an empty prompt and let the footage lead.",
+      "source": "comfy-video-template",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "Add one short hint only for an off-screen sound or a layer you want to push; the prompt steers the video-based result rather than replacing it.",
+      "source": "comfy-video-template",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "Use text-to-SFX for a sound made from a description alone, such as a one-shot or ambience bed.",
+      "source": "fal-text-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For text-to-SFX, describe the sound in one short line, not a story or visual scene.",
+      "source": "comfy-text-template",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "Build a text-to-SFX line from source, material or surface, space or distance, and intensity; add rhythm, layers, or mic distance only when useful.",
+      "source": "comfy-text-template",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "Prefer concrete audible nouns and one main event; add ambience as another layer only when needed.",
+      "source": "comfy-text-template",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "Use a short comma-separated negative prompt for sounds to leave out, such as music, wind, or crowd noise.",
+      "source": "comfy-video-template",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "Match text-to-SFX duration to the event, then compare two to four takes and change one prompt dimension at a time.",
+      "source": "comfy-text-template",
+      "date": "2026-10-22",
+      "kind": "community"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Preserve speech is not a verbatim passthrough: the generated mix may change words, voice quality, or timing. If the voice must stay exact, use the original dialogue with an effects-only result.",
+      "source": "mirelo-sfx",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On fal video-to-audio, a requested speech file is separated from the source; when speech preservation is on, the mix also renders dialogue, so the separate file will not cancel or layer cleanly over it.",
+      "source": "fal-video-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI Text to SFX prompt field starts blank, but execution requires at least one character; a blank prompt fails validation.",
+      "source": "comfy-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "In ComfyUI Video to SFX, the separate speech output is silent when no speech is found; check the main mix output for generated effects.",
+      "source": "comfy-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "text": "The ComfyUI template guide calls text-to-SFX negative prompts experimental and often weak; treat them as hints, not a reliable filter.",
+      "source": "comfy-text-template",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "text": "Fal Video to Video rejects source clips shorter than 1 second, clamps requested duration to the video length, and generates sound over 10 seconds in overlapping 10-second windows.",
+      "source": "fal-video-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI partner node - Video to SFX",
+      "values": {
+        "preserve_speech": true,
+        "seed": 42,
+        "prompt": "",
+        "negative_prompt": ""
+      },
+      "note": "Panel defaults are speech preservation on, seed 42, and blank prompts. It scores the whole video (1-600 seconds) and returns a mix plus a speech output.",
+      "source": "comfy-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI partner node - Text to SFX",
+      "values": {
+        "duration": 5,
+        "seed": 42,
+        "negative_prompt": ""
+      },
+      "note": "Duration ranges from 0.1 to 600 seconds in 0.1-second steps. The prompt must contain at least one character, although the panel field starts blank.",
+      "source": "comfy-node",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "engine": "fal.ai API - Video to Video",
+      "values": {
+        "preserve_speech": true,
+        "duration": 10,
+        "num_samples": 2,
+        "seed": -1
+      },
+      "note": "Duration defaults to 10 seconds and clamps to the video; sound beyond 10 seconds is generated in overlapping 10-second windows. Use 1-4 samples; -1 requests a random seed.",
+      "source": "fal-video-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "fal.ai API - Video to Audio",
+      "values": {
+        "preserve_speech": true,
+        "duration": 10,
+        "num_samples": 2,
+        "seed": -1,
+        "upload_audio_format": "wav"
+      },
+      "note": "Duration defaults to 10 seconds, clamps to the video, and supports 1-600 seconds; clips under 1 second are rejected. Use 1-4 samples; WAV is the default output format.",
+      "source": "fal-video-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "fal.ai API - Text to Audio",
+      "values": {
+        "duration": 30,
+        "num_samples": 2,
+        "seed": -1,
+        "upload_audio_format": "wav"
+      },
+      "note": "Duration defaults to 30 seconds and ranges from 0.1 to 600; use 1-4 samples. Each sample is billed separately; -1 requests a random seed.",
+      "source": "fal-text-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mirelo-sfx",
+      "label": "Mirelo SFX 2.0 product page and listening comparisons",
+      "url": "https://mirelo.ai/sfx",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "fal-video-video",
+      "label": "fal API model card and schema for Mirelo SFX 2.0 Video to Video",
+      "url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-video",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "fal-video-audio",
+      "label": "fal API schema for Mirelo SFX 2.0 Video to Audio",
+      "url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "fal-text-audio",
+      "label": "fal API model card for Mirelo SFX 2.0 Text to Audio",
+      "url": "https://fal.ai/models/mirelo-ai/sfx2.0/text-to-audio",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-node",
+      "label": "ComfyUI Mirelo partner-node implementation and panel schema",
+      "url": "https://github.com/Comfy-Org/ComfyUI/blob/master/comfy_api_nodes/nodes_mirelo.py",
+      "date": "2026-11-10",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-video-template",
+      "label": "ComfyUI workflow template guide for Mirelo Video to SFX",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/611c497cca4087967ecd85fd62bc12fa7130e885/templates/api_mirelo_video_to_sfx.json",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-text-template",
+      "label": "ComfyUI workflow template prompt guide for Mirelo Text to SFX",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/611c497cca4087967ecd85fd62bc12fa7130e885/templates/api_mirelo_text_to_sfx.json",
+      "date": "2026-10-22",
+      "kind": "community"
+    },
+    {
+      "id": "promptowy-review",
+      "label": "Independent five-clip review comparing Mirelo and FLUX 3 Max",
+      "url": "https://promptowy.com/mirelo-sfx-2/",
+      "date": "2026-10-26",
+      "kind": "independent"
+    }
+  ]
+}

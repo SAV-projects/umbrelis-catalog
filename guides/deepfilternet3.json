@@ -1,0 +1,154 @@
+{
+  "models": [
+    "deepfilternet3"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Operator notes for selecting an engine, preparing audio, preserving timing, and deciding how much background sound to suppress.",
+  "describes": {
+    "deepfilternet3": {
+      "name": "DeepFilterNet3",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On 824 VoiceBank-DEMAND clips, the reviewer's deep-filter 0.5.6 run scored 3.05 mean PESQ for DFN3 versus 2.46 for RNNoise 0.2, and DFN3 beat it on 784 clips.",
+      "source": "creativeai-review",
+      "date": "2026-09-30",
+      "kind": "independent"
+    },
+    {
+      "text": "In WorkAdventure's 50-pair VoiceBank+DEMAND AudioWorklet benchmark, DFN3 scored 0.66 ± 0.09 PESQ above DTLN and higher on 49 of 50 clips.",
+      "source": "workadventure-worklet",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the WorkAdventure libDF-WASM test, no attenuation limit (100 dB) gated the background into 39 digital-silence gaps longer than 5 ms, up to 620 ms; limits of 12, 20, or 30 dB had no gaps after start-up.",
+      "source": "workadventure-fullband",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "text": "In deep-filter 0.5.6 tests, full-strength DFN3 removed a median 41.8 dB from music-only clips; use -a 12 when the mix needs its music bed preserved, which capped removal at 12 dB in that test.",
+      "source": "creativeai-review",
+      "date": "2026-09-30",
+      "kind": "independent"
+    },
+    {
+      "text": "On 824 VoiceBank-DEMAND clips, Whisper small.en word error rate rose from 3.75% on noisy originals to 4.18% after full-strength DFN3; keep the original audio for transcription.",
+      "source": "creativeai-review",
+      "date": "2026-09-30",
+      "kind": "independent"
+    },
+    {
+      "text": "For 10 minutes of audio on one CPU core, deep-filter took 27.34 s and 263 MB versus RNNoise 0.2 at 2.55 s and 3 MB; choose RNNoise when that CPU or memory difference matters.",
+      "source": "creativeai-review",
+      "date": "2026-09-30",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Supply the noisy recording as an audio file; the upstream interface takes file paths and exposes engine options, not free-text prompt instructions.",
+      "source": "upstream-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Python CLI help says DeepFilterNet2 is the default, while the same module sets DEFAULT_MODEL to DeepFilterNet3; pass --model-base-dir DeepFilterNet3 to make the intended model explicit.",
+      "source": "upstream-python",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The deep-filter README lists DeepFilterNet2 as the default, while a review of version 0.5.6 reports its runtime log loading DeepFilterNet3_onnx; check the model log for the installed binary.",
+      "source": "creativeai-review",
+      "date": "2026-09-30",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "deep-filter CLI (Rust)",
+      "values": {
+        "sample_rate_hz": 48000
+      },
+      "note": "The bundled binary documents WAV input at 48 kHz only.",
+      "source": "upstream-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "deep-filter CLI (Rust)",
+      "values": {
+        "compensate-delay": true
+      },
+      "note": "Enable -D when output must align with picture; it compensates STFT and model lookahead delay.",
+      "source": "upstream-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python reference CLI (enhance.py)",
+      "values": {
+        "model_base_dir": "DeepFilterNet3"
+      },
+      "note": "Name this pretrained model explicitly when its identity matters.",
+      "source": "upstream-python",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python reference CLI (enhance.py)",
+      "values": {
+        "pf": false
+      },
+      "note": "The optional --pf post-filter is off by default; upstream help says it slightly over-attenuates very noisy sections.",
+      "source": "upstream-python",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "upstream-readme",
+      "label": "DeepFilterNet upstream README and CLI guide",
+      "url": "https://github.com/Rikorose/DeepFilterNet/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "upstream-python",
+      "label": "DeepFilterNet upstream Python reference implementation",
+      "url": "https://github.com/Rikorose/DeepFilterNet/blob/main/DeepFilterNet/df/enhance.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "workadventure-worklet",
+      "label": "WorkAdventure AudioWorklet engine benchmark",
+      "url": "https://github.com/workadventure/noise-suppression/blob/main/docs/experiments/engine-benchmark/README.md",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "workadventure-fullband",
+      "label": "WorkAdventure full-band denoiser experiment",
+      "url": "https://github.com/workadventure/noise-suppression/blob/main/docs/experiments/fullband-denoisers/README.md",
+      "date": "2026-11-10",
+      "kind": "independent"
+    },
+    {
+      "id": "creativeai-review",
+      "label": "Creative AI News DeepFilterNet and RNNoise benchmark",
+      "url": "https://www.creativeainews.com/articles/deepfilternet-vs-rnnoise-vs-ffmpeg-noise-removal-2026/",
+      "date": "2026-09-30",
+      "kind": "independent"
+    }
+  ]
+}

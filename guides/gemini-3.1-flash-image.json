@@ -1,0 +1,259 @@
+{
+  "models": [
+    "gemini-3.1-flash-image"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Describe a concrete scene, control framing and copy deliberately, iterate with focused edits, and inspect the final image for text, factual, and spatial mistakes.",
+  "describes": {
+    "gemini-3.1-flash-image": {
+      "name": "Gemini 3.1 Flash Image"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "A generalist for high-volume image work, balancing generation quality with speed and price.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On GenAI-Bench text-to-image, it scored above Gemini 3 Pro Image for overall preference (1073 vs 1021) and visual quality (1129 vs 1043).",
+      "source": "flash-card",
+      "date": "2026-02-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "It supports resemblance for up to four reference characters and high-fidelity handling of up to ten objects in one workflow, which suits multi-reference composites.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For data-heavy infographics, its factuality score was 1074 without search and 1114 with thinking plus text and image search; Gemini 3 Pro Image scored 1102. Enable grounding when current facts matter, then check them.",
+      "source": "flash-card",
+      "date": "2026-02-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Video-to-image generation can use a video's visual themes and key events to create a thumbnail, poster, or summary infographic.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the image-edit board's multi-image-edit category, its Web Search variant ranked #9 (1370.2 Elo) versus Gemini 3 Pro Image 2K at #11 (1363.6); this advantage applies to that benchmark slice.",
+      "source": "hf-image-edit",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Gemini 3 Pro Image is the premium choice for complex instructions, stronger brand consistency, and precise creative control.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the image-edit board's overall view, its Web Search variant ranked #18 (1386.6 Elo) versus Gemini 3 Pro Image 2K at #16 (1390.7); their displayed score ranges overlap, so this is not a clear overall gap.",
+      "source": "hf-image-edit",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "Small text is often blurry at 1K, and long paragraphs or page-length text remain weak; keep panel copy concise and inspect it at the final size.",
+      "source": "flash-card",
+      "date": "2026-02-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Character consistency from reference images is imperfect; check faces and distinctive details across generated edits.",
+      "source": "flash-card",
+      "date": "2026-02-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Masked or doodle-based edits may only partly follow instructions and can leave the original ink visible.",
+      "source": "flash-card",
+      "date": "2026-02-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "It can confuse spatial directions such as left and right, hallucinate, and still has limits in 3D reasoning and factuality; verify layout and data.",
+      "source": "flash-card",
+      "date": "2026-02-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Occasional slowness and timeouts are reported as model limitations.",
+      "source": "flash-card",
+      "date": "2026-02-26",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe one coherent scene in natural language instead of giving only a list of keywords.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the image's purpose, then name the main subject, its action, and the setting so the model has context and intent.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Add the visual details that matter: materials, colors, background, and mood. Specific descriptions give more control.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a photographic result, specify shot type, camera angle, lens, and lighting.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the composition and viewpoint, then choose the output aspect ratio that fits the panel or image slot.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For visible copy, settle the exact wording first, keep it short, and state its placement and style; generate the text before asking for the image.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an edit, provide the image, identify the element to change, describe the change, and say what should remain untouched.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a composite, assign a role to each reference image and specify which element to take from it and where it belongs in the final scene.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a complex scene, order the instructions from background to foreground to focal object.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "To exclude something, describe the intended scene positively, such as an empty street with no traffic, instead of relying on a separate negative-prompt list.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Refine conversationally with small, focused changes, and restate what must stay the same.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For recent or real-time subjects, enable Google Search grounding; it can use web and image search results to inform the generation.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The preview model ID gemini-3.1-flash-image-preview is retired; use the stable gemini-3.1-flash-image ID.",
+      "source": "cloud-release-notes",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model may not return the exact number of images requested; inspect the actual output parts.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Google Image Search grounding cannot use real-world images of people. When using image search, show the returned search suggestions and citations in the panel.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In hand-built multi-turn API history, pass any thought_signature back exactly as received or a follow-up may fail; the official SDK chat flow handles this automatically.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini API (Interactions)",
+      "values": {
+        "response_format.type": "image",
+        "response_format.aspect_ratio": "1:1, 1:4, 1:8, 2:3, 3:2, 3:4, 4:1, 4:3, 4:5, 5:4, 8:1, 9:16, 16:9, 21:9",
+        "response_format.image_size": "512, 1K, 2K, 4K",
+        "tools.google_search.search_types": "web_search, image_search"
+      },
+      "note": "Image size defaults to 1K; aspect ratio follows the input image or defaults to 1:1. Choose ratio and size for the target panel. This returns an image; request text plus image if you also need a written response.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Google Cloud Agent Platform (GenerateContent)",
+      "values": {
+        "response_modalities": "IMAGE, TEXT",
+        "image_config.aspect_ratio": "1:1, 1:4, 1:8, 2:3, 3:2, 3:4, 4:1, 4:3, 4:5, 5:4, 8:1, 9:16, 16:9, 21:9",
+        "image_config.image_size": "512, 1K, 2K, 4K",
+        "thinking_config.thinking_level": "HIGH, MINIMAL"
+      },
+      "note": "Include IMAGE for image output; add TEXT for a text-and-image response. Use HIGH for complex prompts requiring deeper reasoning and MINIMAL for low-complexity tasks.",
+      "source": "google-notebook",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "image-guide",
+      "label": "Gemini API image generation and editing guide",
+      "url": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "flash-card",
+      "label": "Gemini 3.1 Flash Image model card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-1-Flash-Image-Model-Card.pdf",
+      "date": "2026-02-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-notebook",
+      "label": "Google Cloud example notebook for Gemini 3.1 Flash Image",
+      "url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/getting-started/intro_gemini_3_1_flash_image_gen.ipynb",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-image-edit",
+      "label": "Hugging Face-hosted LM Arena image-edit leaderboard",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/image_edit/latest",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "cloud-release-notes",
+      "label": "Google Cloud Agent Platform release notes",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

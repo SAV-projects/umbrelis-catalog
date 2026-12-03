@@ -1,0 +1,197 @@
+{
+  "models": [
+    "kandinsky-6-pro-distill-29b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Describe a short video as a sequence of motion and camera cues, route speech and sound clearly, and keep Pro Distill settings distinct from full Pro.",
+  "describes": {
+    "kandinsky-6-pro-distill-29b": {
+      "name": "Kandinsky 6 Pro Distill 29B",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Pro Distill generates a five-second video with synchronized 44 kHz audio, including lip-synced speech, in one pass; use it when a shot needs picture and sound together.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one side-by-side samurai prompt, the Pro result read as stone while Lite looked metallic, so Pro tracked that material cue better in this example.",
+      "source": "vram16-review",
+      "date": "2026-10-29",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the repository's RTX 4090 timings, Pro Distill took 235 seconds for a five-second base-resolution clip versus Lite Distill's 68 seconds; weight loading and MP4 encoding are excluded.",
+      "source": "official-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On a 16 GB RTX 5080 using a community NVFP4 build, one five-second T2AV run took about 41 minutes at 1280×720 versus about six minutes at 864×480, with VRAM spill at 720p.",
+      "source": "vram16-review",
+      "date": "2026-10-29",
+      "kind": "independent"
+    },
+    {
+      "text": "In one speech test, an English line was verbatim while a Japanese line was unintelligible and detected as Korean; do not assume multilingual dialogue fidelity.",
+      "source": "vram16-review",
+      "date": "2026-10-29",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For T2AV, describe the subject and successive actions, then the camera move; the model-card example adds visual style and lighting, followed by an Audio: list of effects, music, or ambience.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For image-to-video, prompt what happens next from the reference image; the model card's example describes new actions and camera movement rather than restating the still.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, put the scene and motion in the video caption and describe the voice and other sounds in the audio caption.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write exact spoken words in the ComfyUI video caption between <S> and <E>, for example <S>Look there!<E>.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you want no speech, text, or logos, state that explicitly; the model-card prompt example ends with 'No dialogue, text, or logos.'",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Diffusers, set expand_prompts=True to let Qwen2.5-VL expand a short prompt into a detailed one; it adds latency but no extra model weights.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, inspect the expanded text in Preview as Text; set the Beautify Prompt node's enabled=false to use your captions directly.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For exact dialogue outside English, validate a short sample first: the reviewed English line was exact, while the Japanese line was not intelligible.",
+      "source": "vram16-review",
+      "date": "2026-10-29",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Do not use the full-Pro 50-step, guidance-5 recipe for Pro Distill; its model card specifies 10 steps and guidance 1.0.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, PiFlow is selected automatically for distilled Pro and MagCache is bypassed; connecting MagCache does not accelerate this checkpoint.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Diffusers image-to-video path resizes and center-crops the reference to the requested dimensions, so edge content may be cropped.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With native first-and-last-frame conditioning, the references condition generation; they are not pasted into the output's first and last frames.",
+      "source": "native-modes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a native first-and-last-frame pair, the prompt rewriter sees only the first image; set beautifier.name to none when your transition description must pass through unchanged.",
+      "source": "native-modes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Diffusers",
+      "values": {
+        "num_inference_steps": 10,
+        "guidance_scale": 1,
+        "height": 480,
+        "width": 864,
+        "num_frames": 121,
+        "fps": 24
+      },
+      "note": "The Pro Distill model-card example uses PiFlow at 480×864 and 121 frames; do not copy the 50-step, guidance-5 settings for other checkpoints.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI",
+      "values": {
+        "steps": 10,
+        "cfg": 1,
+        "denoise": 1,
+        "audio_vae.scaling": 0.417,
+        "sampler": "PiFlow (automatic for distilled Pro)"
+      },
+      "note": "Official distilled Pro defaults; sampler and scheduler selectors apply to non-distilled checkpoints.",
+      "source": "comfyui-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "official-repo",
+      "label": "Kandinsky Lab repository README, read 2026-11-10",
+      "url": "https://github.com/kandinskylab/kandinsky-6",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Kandinsky Lab Pro Distill Hugging Face model card, read 2026-11-10",
+      "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-Pro-distill-5s-Diffusers",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfyui-guide",
+      "label": "Kandinsky Lab ComfyUI guide, read 2026-11-10",
+      "url": "https://github.com/kandinskylab/kandinsky-6/blob/main/comfyui/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "native-modes",
+      "label": "Kandinsky Lab native pipeline generation modes guide, read 2026-11-10",
+      "url": "https://github.com/kandinskylab/kandinsky-6/blob/main/docs/generation_modes.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vram16-review",
+      "label": "Independent ComfyUI Pro Distill NVFP4 test, published and tested 2026-10-29",
+      "url": "https://vram16.ullu-egg.com/en/models/kandinsky-6-pro/",
+      "date": "2026-10-29",
+      "kind": "independent"
+    }
+  ]
+}

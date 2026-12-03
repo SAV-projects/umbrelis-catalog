@@ -1,0 +1,171 @@
+{
+  "models": [
+    "parakeet-realtime-eou-120m-v1"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A 120M English streaming ASR model built for low-latency voice-agent turns; it emits EOU/EOB control tokens and returns lowercase text without punctuation or capitalization.",
+  "describes": {
+    "parakeet-realtime-eou-120m-v1": {
+      "name": "Parakeet Realtime EOU 120M v1",
+      "released": "2025-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Among NVIDIA's shipped streaming voice-agent ASR options, choose it when the lowest end-of-turn latency and model-emitted EOU/EOB matter; the Nemotron 0.6B alternative has better ASR accuracy and punctuation/capitalization but no EOU.",
+      "source": "nemo-asr",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For transcript accuracy or polished text, the neighboring nvidia/nemotron-speech-streaming-en-0.6b has better ASR accuracy and outputs punctuation/capitalization; it does not predict EOU.",
+      "source": "nemo-asr",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It supports only English and does not emit punctuation or capitalization, so its transcript is lowercase and unpunctuated.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For noisy rooms, NVIDIA says its shipped ASR and diarization models are not noise-robust; it recommends a noise-canceling microphone or a quieter environment.",
+      "source": "nemo-troubleshooting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Send an audio waveform for transcription; NVIDIA documents one-dimensional audio as the input and shows the model used through NeMo's ASR transcribe() API.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Supply single-channel 16 kHz audio that is at least 160 ms long.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For live audio, use NeMo's cache-aware streaming path; it decodes incrementally in 80 ms chunks against a persistent encoder cache.",
+      "source": "nemo-asr",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a NeMo Labs voice agent, let turn_taking.type: nemo consume <EOU> and <EOB> as control markers; the turn-taking stage strips them when it promotes buffered interim text to a final transcript.",
+      "source": "nemo-turn",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For spoken identifiers, keep a voice-readability rule in the prompt and normalize case before tool lookups; the voice-agent guide reports homophone and letter-sequence errors, so compare the transcript with the audio before changing the LLM prompt.",
+      "source": "nemo-troubleshooting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Setting stt.ignore_eou_eob: true strips EOU/EOB and disables EOU-driven turn taking even for this model, silently falling back to VAD-only boundaries.",
+      "source": "nemo-asr",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The old turn_taking.enabled key is removed and ignored; an old enabled: false setting will still run the current default turn_taking.type: nemo.",
+      "source": "nemo-turn",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not pair stt.type: nemo with turn_taking.type: speech_timeout: Parakeet defers finalization to NeMo turn taking, while the speech-timeout strategy waits for a final transcript.",
+      "source": "nemo-turn",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "An occasional [EOU missing] log is normal; frequent occurrences mean the EOU head is not firing. Check the model name; set stt.ignore_eou_eob: true only when VAD-only boundaries are intended.",
+      "source": "nemo-asr",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 160 ms median EOU figure comes from TTS-generated DialogStudio audio with three seconds of silence appended; NVIDIA says real-world performance varies with acoustic environment and accent.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card allows an empty transcript when the input contains no speech; an empty result alone does not mean inference failed.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "NeMo Labs Voice Agent",
+      "values": {
+        "stt.type": "nemo",
+        "stt.model": "nvidia/parakeet_realtime_eou_120m-v1",
+        "stt.model_config": "nemo_cache_aware_streaming.yaml",
+        "stt.device": "cuda",
+        "stt.sample_rate": 16000,
+        "stt.att_context_size": "[70, 1]",
+        "stt.audio_chunk_size_in_secs": 0.08,
+        "stt.ignore_eou_eob": false
+      },
+      "note": "NVIDIA's shipped cache-aware NeMo configuration uses 16 kHz input, 80 ms chunks and [70, 1] attention context; EOU/EOB remain enabled. The config name is resolved under server_configs/stt_configs.",
+      "source": "nemo-asr",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "NeMo Labs Voice Agent",
+      "values": {
+        "turn_taking.type": "nemo",
+        "vad.stop_secs": 1.2
+      },
+      "note": "Pair this EOU-capable model with NeMo turn taking; VAD stop is the fallback when EOU does not arrive. The shipped default is 1.2 seconds.",
+      "source": "nemo-turn",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "NVIDIA Parakeet Realtime EOU 120M v1 model card",
+      "url": "https://huggingface.co/nvidia/parakeet_realtime_eou_120m-v1",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "nemo-asr",
+      "label": "NeMo Labs Voice Agent speech recognition guide",
+      "url": "https://docs.nvidia.com/nemo/labs-voice-agent/about/core-concepts/speech-pipeline/speech-recognition",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "nemo-turn",
+      "label": "NeMo Labs Voice Agent turn taking and backchannels guide",
+      "url": "https://docs.nvidia.com/nemo/labs-voice-agent/about/core-concepts/speech-pipeline/turn-taking-backchannels/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "nemo-troubleshooting",
+      "label": "NeMo Labs Voice Agent troubleshooting guide",
+      "url": "https://docs.nvidia.com/nemo/labs-voice-agent/troubleshooting/troubleshooting/",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

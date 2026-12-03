@@ -1,0 +1,246 @@
+{
+  "models": [
+    "hunyuan3d-1-standard"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "The guide records documented strengths, tradeoffs, prompt constraints, output limits, and official settings.",
+  "describes": {
+    "hunyuan3d-1-standard": {
+      "name": "Hunyuan3D-1 Standard",
+      "released": "2024-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On Tencent's GSO and OmniObject3D single-view tests, Standard led the listed methods, including Lite, InstantMesh, TripoSR, and OpenLRM, on Chamfer distance and F-scores at thresholds 0.1 and 0.2; this is the authors' benchmark, not a universal ranking.",
+      "source": "paper",
+      "date": "2025-01-23",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with per-object optimization methods that the paper describes as taking 5 minutes to an hour, this feed-forward pipeline is seconds-scale; Tencent reports roughly 25 seconds for Standard to produce a single-image mesh.",
+      "source": "paper",
+      "date": "2025-01-23",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Standard costs more than Lite: Tencent's repository estimates about 30 GB VRAM for Standard versus 22 GB for Lite, or 24 GB and 18 GB respectively with save_memory; save_memory increases inference time.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Scope inference: the paper says training-data curation filtered out complex scenes and evaluates asset generation, so it does not establish performance on multi-object scene prompts.",
+      "source": "paper",
+      "date": "2025-01-23",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Practical inference from the pipeline: if the desired appearance already exists as a reference image, use image-to-3D; the text path first synthesizes an image with Hunyuan-DiT, while image mode starts from the supplied image.",
+      "source": "paper",
+      "date": "2025-01-23",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep text-to-3D prompts within 70 words; the official Gradio text field labels this as its limit.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Practical inference from the official example: name one object, its key appearance, centered placement on white, and style or mood; the example describes a centered black-and-white cartoon panda.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use English or Chinese for text-to-3D; the repository says both are supported.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The six generated views use a fixed 0° elevation and azimuths 0°, 60°, 120°, 180°, 240°, and 300° relative to the input; practical implication: the panel is a fixed orbit, not a camera-control prompt.",
+      "source": "paper",
+      "date": "2025-01-23",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors' garlic ablation shows a flat top when top-view information is missing; inspect unseen surfaces instead of assuming the mesh recovered them accurately.",
+      "source": "paper",
+      "date": "2025-01-23",
+      "kind": "vendor"
+    },
+    {
+      "text": "The intermediate multiview images can be imperfectly consistent; the paper says reconstruction is trained to handle this noise, so inspect the 3×2 views before judging the mesh.",
+      "source": "paper",
+      "date": "2025-01-23",
+      "kind": "vendor"
+    },
+    {
+      "text": "The README's option table misspells --max_faces_num as --max_faces_numm; its runnable command examples use --max_faces_num.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The CLI defaults max_faces_num to 120000 while its help suggests 10000 for texture mapping or baking; choose the cap for the output mode instead of assuming one value fits all modes.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Gradio app disables its baking control when optional baking dependencies fail to load; a disabled control is an installation state, not a prompt issue.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Official Gradio app (Standard)",
+      "values": {
+        "t2i_steps": 25,
+        "gen_steps": 50,
+        "t2i_seed": 0,
+        "gen_seed": 0
+      },
+      "note": "Initial app values; the T2I slider permits 15–50 steps and the Gen slider 20–80.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Gradio app (Standard, Vertex color mode)",
+      "values": {
+        "texture_mode": "Vertex color",
+        "max_faces": 120000,
+        "render": false,
+        "bake": false
+      },
+      "note": "Selecting this mode sets the face cap to 120000 and disables rendering and baking.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Gradio app (Standard, Face color mode)",
+      "values": {
+        "texture_mode": "Face color",
+        "max_faces": 60000,
+        "render": true,
+        "bake": false
+      },
+      "note": "Selecting this mode sets the face cap to 60000 and enables rendering; the app presents face color as GLB.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Gradio app (Standard, Baking mode)",
+      "values": {
+        "texture_mode": "Baking",
+        "max_faces": 10000,
+        "render": true,
+        "bake": true
+      },
+      "note": "Baking mode sets a 10000-face cap; the bake control is enabled only when the optional baking dependencies are available.",
+      "source": "gradio",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Python CLI (Standard)",
+      "values": {
+        "t2i_steps": 25,
+        "gen_steps": 50,
+        "t2i_seed": 0,
+        "gen_seed": 0
+      },
+      "note": "These are the current main.py defaults for the two sampling stages and their separate seeds.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Python CLI (Standard, vertex-color output)",
+      "values": {
+        "max_faces_num": 120000,
+        "do_texture_mapping": false,
+        "do_bake": false
+      },
+      "note": "The CLI default and its help text recommend 120000 faces for vertex-color output.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Python CLI (Standard, texture mapping or baking)",
+      "values": {
+        "max_faces_num": 10000,
+        "bake_align_times": 3
+      },
+      "note": "CLI help suggests 10000 faces for texture or baking; bake_align_times defaults to 3, with 1–6 suggested.",
+      "source": "cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Python CLI (Standard, texture baking)",
+      "values": {
+        "do_texture_mapping": true,
+        "do_bake": true
+      },
+      "note": "Tencent says baking requires both flags.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official Python CLI (Standard)",
+      "values": {
+        "save_memory": true
+      },
+      "note": "Vendor estimates about 24 GB VRAM with save_memory versus 30 GB without, at the cost of longer inference.",
+      "source": "readme",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "readme",
+      "label": "Tencent Hunyuan3D-1 repository README (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "Tencent Hunyuan3D 1.0 technical report, arXiv v5",
+      "url": "https://arxiv.org/html/2411.02293",
+      "date": "2025-01-23",
+      "kind": "vendor"
+    },
+    {
+      "id": "cli",
+      "label": "Tencent Hunyuan3D-1 main.py CLI defaults (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/blob/main/main.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "gradio",
+      "label": "Tencent Hunyuan3D-1 Gradio app settings and prompt example (read 2026-11-09)",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/blob/main/app.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

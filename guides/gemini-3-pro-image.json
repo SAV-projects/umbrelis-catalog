@@ -1,0 +1,269 @@
+{
+  "models": [
+    "gemini-3-pro-image"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Prompt and output-control notes for generation, edits, and visual review.",
+  "describes": {
+    "gemini-3-pro-image": {
+      "name": "Gemini 3 Pro Image"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose Pro for complex or multi-turn image generation and editing; Google identifies those workflows as its target and lists multi-turn editing as supported.",
+      "source": "google-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Versus Gemini 2.5 Flash Image, Google's human Elo evaluation favored Pro across its listed existing tasks, with especially large leads on multi-character, chart and text editing, and infographics.",
+      "source": "model-card",
+      "date": "2025-11-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "Hugging Face's image-edit Arena snapshot puts the 2K Pro entry at rank 16 overall (Elo 1390.7), ahead of Gemini 3.1 Flash Image at rank 18 (1386.6).",
+      "source": "hf-arena",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "Supports up to 14 input images per prompt and Google Search grounding, useful when a design needs multiple references or current factual context.",
+      "source": "google-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "At 1K, small text is often blurry; long paragraphs and page-length text remain weak areas.",
+      "source": "model-card",
+      "date": "2025-11-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "Reference-image likeness is not fully consistent between inputs and generated outputs.",
+      "source": "model-card",
+      "date": "2025-11-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "Masked or doodle edits can follow only part of an instruction or leave input ink; edits can also occasionally copy or paste source-image content.",
+      "source": "model-card",
+      "date": "2025-11-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "Left/right spatial localization can be confused; check placement when direction matters.",
+      "source": "model-card",
+      "date": "2025-11-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "Google still lists advanced world knowledge, 3D reasoning, and factuality as limited; verify factual diagrams and geometry.",
+      "source": "model-card",
+      "date": "2025-11-20",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the same Hugging Face snapshot's multi-image-edit category, the 2K Pro entry ranked 11 (Elo 1363.6), below Gemini 3.1 Flash Image at rank 9 (1370.2); Pro did not lead this category.",
+      "source": "hf-arena",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Begin with an explicit image action such as 'Create an image of'; otherwise the multimodal model might answer with text.",
+      "source": "image-best",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the subject with concrete visual details; more specificity gives you more control than a broad label.",
+      "source": "image-best",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the image's purpose and context, such as the audience or brand it is for.",
+      "source": "image-best",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a complex scene, order the instructions by layers or steps, such as background first, then foreground objects.",
+      "source": "image-best",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify the camera view with terms such as wide-angle, macro, or low-angle perspective.",
+      "source": "image-best",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the desired scene positively instead of relying on a list of things to exclude.",
+      "source": "image-best",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For lettering, give the words and their intended composition; Google's example specifies the words and asks for all logos on one white background.",
+      "source": "dev-blog",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "When editing a reference image, name the change and what should stay; Google's example changes lighting while preserving the person's features and expression.",
+      "source": "dev-blog",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Refine with small follow-up changes, such as warming the lighting or changing an expression, instead of expecting a perfect first image.",
+      "source": "image-best",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For current factual visuals, enable Google Search grounding in the API request and ask for the desired visualization.",
+      "source": "google-search",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For programmatic multi-turn editing, pass thought signatures back to the model to preserve reasoning context.",
+      "source": "image-best",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The API accepts up to 14 input images overall, but at most 10 image links by HTTP or HTTPS URL; send references 11–14 inline or through Cloud Storage.",
+      "source": "google-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "With Cloud Storage output and thinking images enabled, intermediate images are also returned with thought:true; filter them out of the final panel.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "With Cloud Storage output, a text-only or safety-blocked response writes no image object; inspect response parts before showing success.",
+      "source": "image-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The GoogleCloudPlatform ComfyUI node exposes temperature, top_p, top_k, image size, and aspect ratio; it does not list diffusion steps, CFG, or sampler controls.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini Enterprise Agent Platform",
+      "values": {
+        "temperature": 1,
+        "topP": 0.95,
+        "candidateCount": 1,
+        "imageConfig.imageSize": "1K, 2K, 4K",
+        "imageConfig.aspectRatio": "1:1, 3:2, 2:3, 3:4, 1:4, 4:1, 4:3, 4:5, 5:4, 1:8, 8:1, 9:16, 16:9, 21:9"
+      },
+      "note": "Google lists the first three as parameter defaults and the image sizes and ratios as supported output controls; choose a listed size and ratio for the panel.",
+      "source": "google-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Enterprise Agent Platform",
+      "values": {
+        "tools.googleSearch": true
+      },
+      "note": "Enable for visuals that need current information; a prompt can trigger multiple Search queries, which are billed per query on Gemini 3.",
+      "source": "google-search",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (GoogleCloudPlatform custom node)",
+      "values": {
+        "aspect_ratio": "16:9",
+        "image_size": "1K",
+        "output_mime_type": "image/png",
+        "temperature": 0.7,
+        "top_p": 1,
+        "top_k": 32
+      },
+      "note": "These are the node's defaults; choose 2K or 4K when the requested delivery needs more pixels.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "image-best",
+      "label": "Google Gemini image generation best practices",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/gemini-image-generation-best-practices",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-card",
+      "label": "Google DeepMind Gemini 3 Pro Image model card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-pro-image/",
+      "date": "2025-11-20",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-node",
+      "label": "GoogleCloudPlatform ComfyUI custom nodes repository",
+      "url": "https://github.com/GoogleCloudPlatform/comfyui-google-genmedia-custom-nodes",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-model",
+      "label": "Gemini 3 Pro Image model information",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-pro-image",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "image-guide",
+      "label": "Google Gemini image generation guide",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/image-generation",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "google-search",
+      "label": "Google Cloud grounding with Google Search guide",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "dev-blog",
+      "label": "Google developers' guide with Nano Banana Pro prompt examples",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-3-pro-image-developers/",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-arena",
+      "label": "Hugging Face LMArena image-edit leaderboard dataset",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/image_edit/latest",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ]
+}

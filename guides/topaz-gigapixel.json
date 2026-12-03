@@ -1,0 +1,389 @@
+{
+  "models": [
+    "topaz-gigapixel"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Match the image to a core model, start with Auto Mode, and write an Image description only for Redefine.",
+  "describes": {
+    "topaz-gigapixel": {
+      "name": "Topaz Gigapixel"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Standard 2 is the general-purpose default for most photos and graphics, balancing clean enlargement with true-to-input structure and natural detail.",
+      "source": "core_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "High Fidelity 3 is a better fit than Wonder for clean, high-resolution sources such as modern photos and RAW images; it preserves structure and texture with less detail loss and fewer artifacts.",
+      "source": "core_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Low Resolution 2 targets small, compressed, or low-detail images, recovering usable detail while avoiding exaggerated artifacts; for false resolution, Topaz suggests Recover 2 or Wonder 3.",
+      "source": "core_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Text & Shapes is suited to typography, logos, UI, and geometric artwork where clean edges and legibility matter.",
+      "source": "core_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Art & CG is suited to illustrations, digital art, renders, and stylized graphics; it keeps flat colors and linework without adding photographic texture.",
+      "source": "core_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Wonder 3.5 improves on Wonder 3 with crisper detail, fewer repetitive patterns, and better handling of noisy, low-resolution, and heavily compressed sources, without a speed penalty or new settings.",
+      "source": "wonder35_release",
+      "date": "2026-08-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "Standard Max is an efficient alternative for smaller images when you want natural detail recovery; Topaz recommends comparing it with the core Standard model.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Recover 3 favors soft, realistic recovery over aggressive reconstruction, especially for fur, feathers, and other natural textures.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Redefine is the prompt-driven generative option for adding or rebuilding detail; choose Art & CG when artwork needs greater source accuracy.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compare lets you inspect two to four models on the same image before applying a choice; use the navigation and zoom controls to view the same area.",
+      "source": "compare",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Redefine can add new detail and rebuild structure, so it is a poor fit when a photograph or illustration must stay faithful to its source; use a core model for fidelity.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Gigapixel's core Denoise and Sharpen controls are limited enhancement sliders whose effects change with scale; Topaz points to Topaz Photo for dedicated denoising and sharpening.",
+      "source": "settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Generative models are aimed at smaller images; for higher-resolution sources, use a core model or crop/resample when the Large image warning appears.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Recover is designed for images at 1 MP or less; for larger false-resolution images, use Recover 2 pre-downscaling when both sides exceed 1000 px.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use an Image description only with Redefine; the other Gigapixel model families are not described as prompt-driven.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write a descriptive statement of the desired subject or appearance, rather than an instruction telling the model what edit to perform.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For Redefine Creative, use Creativity to set the amount of change and Texture to adjust how much detail is generated.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Redefine Realistic accepts an Image description only when its adjustment is set to Subtle.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If Redefine invents too much detail, lower the scale factor, Texture, or Creativity; Topaz also suggests stepping down from Low to Realistic Subtle.",
+      "source": "redefine_staff",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write a separate Image description for each image; descriptions cannot be batched.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Auto Mode for Redefine Creative clears the Image description and sets the Texture slider value.",
+      "source": "settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A Large image warning on a generative model means the source may need cropping or resampling to avoid processing errors.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Redefine results can differ between local and cloud rendering; compare outputs on the same rendering path.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Pixel density is PPI for print output, while Scale or Dimensions set the output pixel count; changing PPI alone does not add pixels.",
+      "source": "upscale",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Topaz recommends cloud rendering for Redefine images larger than 1 MP.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "MAX is an output-size option, not a quality setting; it stops at 6x or 32,000 px on the longest side and can require substantial GPU memory.",
+      "source": "batch",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Gigapixel v1.4.0 lists color shifts in export-queue thumbnails for CMYK files and color shifts on images with Apple wide-color sharing profiles.",
+      "source": "release_140",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Wonder 4 release post places the model in the developer API; use Gigapixel's desktop model list for panel choices.",
+      "source": "api_release",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The TopazLabs Hugging Face organization lists no public model repositories, so there is no first-party HF checkpoint to download.",
+      "source": "hf_org",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Topaz Gigapixel desktop",
+      "values": {
+        "model": "Auto",
+        "model_settings": "Auto"
+      },
+      "note": "Use the separate Auto controls to get a recommended model and recommended settings; the chosen model is marked RECOMMENDED.",
+      "source": "auto_mode",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · core models",
+      "values": {
+        "denoise": "1-100",
+        "sharpen": "1-100",
+        "fix_compression": "1-100"
+      },
+      "note": "These are slider intensity values. Their effects depend on scale factor; Auto Mode marks automatically applied settings with dots.",
+      "source": "settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · core models",
+      "values": {
+        "model": "Standard 2"
+      },
+      "note": "Use as the general-purpose choice for most photos and graphics.",
+      "source": "core_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · core models",
+      "values": {
+        "model": "High Fidelity 3"
+      },
+      "note": "Use for medium- to high-quality originals when preserving natural structure and texture is the priority.",
+      "source": "core_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · core models",
+      "values": {
+        "model": "Low Resolution 2"
+      },
+      "note": "Use for small, compressed, or detail-poor sources.",
+      "source": "core_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · Wonder",
+      "values": {
+        "model": "Wonder 3.5"
+      },
+      "note": "Added to Gigapixel as a drop-in Wonder upgrade; Topaz says it needs no new settings.",
+      "source": "wonder35_release",
+      "date": "2026-08-13",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · Recover",
+      "values": {
+        "model": "Recover 3",
+        "strength": "Low|Med|High"
+      },
+      "note": "Med is the default; strength controls the intensity of recovered detail.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · Recover 2",
+      "values": {
+        "pre_downscaling": "None|three intensity levels"
+      },
+      "note": "Consider it for false-resolution images over 1000 px on both sides, including old JPEGs, scans, or poorly upscaled files.",
+      "source": "settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · Redefine Realistic",
+      "values": {
+        "adjustment": "None|Subtle",
+        "image_description": "enabled with Subtle"
+      },
+      "note": "Subtle enables the Image description field.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Topaz Gigapixel desktop · Redefine Creative",
+      "values": {
+        "creativity": "Low|Medium|High|Max",
+        "texture": "slider",
+        "image_description": true
+      },
+      "note": "Use the description to guide the change; Texture adjusts the level of detail generated.",
+      "source": "generative_models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "core_models",
+      "label": "Topaz Gigapixel core model guide",
+      "url": "https://docs.topazlabs.com/topaz-gigapixel/enhancements/ai-models/core-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "generative_models",
+      "label": "Topaz Gigapixel generative model guide",
+      "url": "https://docs.topazlabs.com/topaz-gigapixel/enhancements/ai-models/generative-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "settings",
+      "label": "Topaz Gigapixel settings guide",
+      "url": "https://docs.topazlabs.com/topaz-gigapixel/enhancements/settings",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "auto_mode",
+      "label": "Topaz Gigapixel Auto Mode guide",
+      "url": "https://docs.topazlabs.com/gigapixel-ai/functions/auto-mode",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "upscale",
+      "label": "Topaz Gigapixel upscale and dimensions guide",
+      "url": "https://docs.topazlabs.com/topaz-gigapixel/enhancements/upscale",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "compare",
+      "label": "Topaz Gigapixel Compare tool guide",
+      "url": "https://docs.topazlabs.com/topaz-gigapixel/functions/compare",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "batch",
+      "label": "Topaz Gigapixel batch processing guide",
+      "url": "https://docs.topazlabs.com/topaz-gigapixel/functions/batch-processing",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "wonder35_release",
+      "label": "Gigapixel v1.3.4 Wonder 3.5 release note",
+      "url": "https://community.topazlabs.com/t/topaz-gigapixel-v1-3-4/104403",
+      "date": "2026-08-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "redefine_staff",
+      "label": "Topaz staff reply on Redefine workflow",
+      "url": "https://community.topazlabs.com/t/redefine-understanding-workflow/105637",
+      "date": "2026-11-02",
+      "kind": "vendor"
+    },
+    {
+      "id": "release_140",
+      "label": "Gigapixel v1.4.0 release notes and known issues",
+      "url": "https://community.topazlabs.com/t/topaz-gigapixel-v1-4-0/105136",
+      "date": "2026-10-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "api_release",
+      "label": "Topaz developer API Wonder 4 release announcement",
+      "url": "https://community.topazlabs.com/t/release-11-3-2026/105730",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf_org",
+      "label": "TopazLabs organization on Hugging Face",
+      "url": "https://huggingface.co/TopazLabs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ]
+}

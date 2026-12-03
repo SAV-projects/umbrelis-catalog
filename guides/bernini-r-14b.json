@@ -1,0 +1,228 @@
+{
+  "models": [
+    "bernini-r-14b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Renderer-only Wan 2.2 editor for image and video work; explicit task routing, reference roles, and preservation instructions help focus edits, while 14B video runs trade iteration speed and memory for detail.",
+  "describes": {
+    "bernini-r-14b": {
+      "name": "Bernini-R 14B",
+      "released": "2026-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with full Bernini, Bernini-R is the renderer-only option ByteDance recommends when simpler inference and output consistency matter more than complex instruction following.",
+      "source": "vendor-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one matched four-edit comparison, 14B produced finer clothing and hair detail and kept the indoor composition better than 1.3B on a winter restyle.",
+      "source": "independent-14b",
+      "date": "2026-07-23",
+      "kind": "independent"
+    },
+    {
+      "text": "A recent ComfyUI workflow review identifies reference-conditioned editing as its stronger path, demonstrating subject and background swaps with a source clip plus reference image and no mask.",
+      "source": "independent-workflow",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "text": "In ByteDance's benchmark table, Bernini-R 14B's values are numerically above full Bernini 7+14B on OpenS2V (62.94 vs 62.30) and VBench (84.64 vs 84.37), and nearly equal on EditVerse (7.99 vs 8.02).",
+      "source": "vendor-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Compared with full Bernini, Bernini-R omits semantic planning; ByteDance says it is weaker at following complex instructions.",
+      "source": "vendor-guide",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On ByteDance's benchmark table, Bernini-R 14B's values are lower than full Bernini 7+14B on OpenVE (3.78 vs 4.03), Bernini-v2v (3.25 vs 3.49), and Bernini-rv2v (3.34 vs 3.48).",
+      "source": "vendor-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "One matched test measured about 430 seconds per 14B Q4 edit versus 65–67 seconds for 1.3B; the reviewer reduced the 14B run to 384×672 and 25 frames to fit a 12GB GPU.",
+      "source": "independent-14b",
+      "date": "2026-07-23",
+      "kind": "independent"
+    },
+    {
+      "text": "A Reddit ComfyUI discussion describes source-video editing as compute and VRAM heavy because the source frames are part of the model input; participants report long runs and memory rising with input size.",
+      "source": "community-heavy",
+      "date": "2026-06-16",
+      "kind": "community"
+    },
+    {
+      "text": "In a ComfyUI comparison, the author found plain image-to-video weaker than reference-conditioned editing and reported the same image looked better through LTX 2.3.",
+      "source": "independent-workflow",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose `v2v` when the subject keeps its ordinary motion; choose `mv2v` when the requested edit changes that motion, which ByteDance says gives better results.",
+      "source": "vendor-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use `rv2v` for a source video plus reference image(s), and `r2v` when reference image(s) alone drive the new clip.",
+      "source": "vendor-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ComfyUI image edits, choose the task type and write an English description of the desired edit; say both what changes and what must stay, such as identity, pose, lighting, and composition.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When using multiple ComfyUI references, name them as `image0`, `image1`, and so on in batch order, and state the role each image should play.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ByteDance's inference scripts, enable `--use_pe` when available; the developers recommend it for best quality and specify a vision-capable chat model for the endpoint.",
+      "source": "vendor-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ComfyUI runs with video input, a workflow reviewer recommends using a multimodal LLM to draft the prompt and reports that raw prompts behaved oddly.",
+      "source": "independent-workflow",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The ComfyUI image-edit template enables Turbo by default but labels it a fast preview; turn it off for the template's final-quality path.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The ComfyUI image workflow defaults `length` to 1 and saves a one-frame clip; increase it when motion output is intended.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In ComfyUI, task type sets the system prompt prefix, while input wiring determines conditioning. Image edits use `source_image`; reference compositions use `reference_image(s)`, so the selector alone does not route media.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A recent workflow review warns that multi-image references may be silently ignored unless the image batch is connected to the reference-image input.",
+      "source": "independent-workflow",
+      "date": "2026-11-08",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ByteDance Bernini-R inference scripts",
+      "values": {
+        "max_image_size": 848,
+        "fps": 16
+      },
+      "note": "Documented video defaults: 480p at 16 fps unless an example overrides them.",
+      "source": "vendor-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI official Bernini-R image-edit template, preview",
+      "values": {
+        "turbo": true,
+        "steps.high_noise": 3,
+        "steps.low_noise": 3,
+        "cfg": 1,
+        "lightx2v_lora.high_noise": 3,
+        "lightx2v_lora.low_noise": 1.5
+      },
+      "note": "The template's fast prompt-iteration profile; Turbo is enabled by default.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI official Bernini-R image-edit template, final quality",
+      "values": {
+        "turbo": false,
+        "steps.high_noise": 20,
+        "steps.low_noise": 20,
+        "cfg": 5,
+        "lightx2v_lora": false
+      },
+      "note": "The template's final-quality profile; it says to turn Turbo off for final quality.",
+      "source": "comfy-template",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-guide",
+      "label": "ByteDance Bernini-R inference guide",
+      "url": "https://github.com/bytedance/Bernini/blob/main/docs/bernini_r.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-card",
+      "label": "ByteDance Bernini-R Hugging Face model card",
+      "url": "https://huggingface.co/ByteDance/Bernini-R",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-repo",
+      "label": "ByteDance Bernini repository README and benchmark table",
+      "url": "https://github.com/bytedance/Bernini/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-template",
+      "label": "ComfyUI official Bernini-R image-edit workflow template",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_bernini_r_image_editing.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-14b",
+      "label": "Independent ComfyUI comparison of Bernini-R 1.3B and 14B",
+      "url": "https://note.com/sepiablue/n/n8e868c192702",
+      "date": "2026-07-23",
+      "kind": "independent"
+    },
+    {
+      "id": "independent-workflow",
+      "label": "ComfyUI workflow review of Bernini-R reference video editing",
+      "url": "https://dev.to/ai-ksk/bernini-r-reference-video-editing-that-handles-subject-swap-background-swap-and-plain-v2v-4l9d",
+      "date": "2026-11-08",
+      "kind": "independent"
+    },
+    {
+      "id": "community-heavy",
+      "label": "r/StableDiffusion discussion of Bernini-R video-editing compute cost",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1u7ngi2/bernini_r_is_good_but_holy_this_stuff_is_heavy_am/",
+      "date": "2026-06-16",
+      "kind": "community"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "models": [
+    "octen-embedding-4b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A text retrieval encoder with saved query/document prompts; its page-level test trades a small ranking gap to 8B for faster evaluation and smaller vectors, so treat it as a dense signal rather than exact-match search.",
+  "describes": {
+    "octen-embedding-4b": {
+      "name": "Octen-Embedding 4B",
+      "released": "2026-01"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "On the 16 public RTEB datasets, its mean nDCG@10 is listed as 0.775, above Qwen3-Embedding-8B (0.731) and below Octen-Embedding-8B (0.795).",
+      "source": "octen-current",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On a four-document, page-level Estonian archive test (2,451 page chunks; 392 synthetic queries), it ranked second of nine dense models at nDCG@10 0.2194; total evaluation time was 320.0s versus 530.3s for 8B.",
+      "source": "arch-rag",
+      "date": "2026-05-30",
+      "kind": "independent"
+    },
+    {
+      "text": "4B (2,560 dimensions) is positioned for most production workloads, between 8B for highest accuracy and 0.6B for high-volume, low-cost use.",
+      "source": "octen-docs",
+      "date": "2026-09-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is positioned for semantic retrieval in legal, finance, healthcare and code, with multilingual and cross-lingual support.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "When dense-only ranking quality is the priority, it trails the 8B sibling on the same archive test: nDCG@10 0.2194 versus 0.2277, with 2,560 versus 4,096 dimensions.",
+      "source": "arch-rag",
+      "date": "2026-05-30",
+      "kind": "independent"
+    },
+    {
+      "text": "It is a retrieval encoder, not a text-generation model.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It handles text only; use a separate VL Embedding model for image and video retrieval.",
+      "source": "octen-docs",
+      "date": "2026-09-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "Dense search alone was weak for literal dates and numbers in archive RAG; 4B was included in the overall comparison, but those exact-match slice results were for 8B, not 4B.",
+      "source": "arch-rag",
+      "date": "2026-05-30",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For local Sentence Transformers, prepend the saved instruction Instruct: Given a web search query, retrieve relevant passages that answer the query, followed by Query:; use its one-space document template for passages.",
+      "source": "hf-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Sentence Transformers, use encode_query() for searches and encode_document() for passages, or select the matching prompt_name in encode(); these methods prepend the named prompt when available.",
+      "source": "st-docs",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "With the Octen API, set input_type=query for search and input_type=document for corpus text; the API applies the corresponding internal prompt.",
+      "source": "octen-docs",
+      "date": "2026-09-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "Split long documents into chunks that each carry one coherent idea and send them in batches.",
+      "source": "octen-docs",
+      "date": "2026-09-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "Encode queries with the same model used for the corpus and compare vectors with cosine similarity.",
+      "source": "octen-docs",
+      "date": "2026-09-21",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "default_prompt_name is unset, so a call that relies on a default will not select the stored query instruction.",
+      "source": "hf-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The listed context lengths differ: 32,768 tokens in the family table, 40,960 for this model, and 8,192 in the Transformers example; do not mistake that code cap for the advertised context.",
+      "source": "hf-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Octen SDK defaults truncation to true, so long inputs can be clipped; check or chunk long documents instead of assuming the full text was embedded.",
+      "source": "octen-sdk",
+      "date": "2026-11-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "RTEB rank is not a guarantee on your corpus; score 200–500 real queries against labeled documents and break NDCG@10 out by document type.",
+      "source": "octen-current",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "document_prompt": " ",
+        "similarity_fn_name": "cosine"
+      },
+      "note": "Select the matching query or document prompt explicitly; no default prompt is configured.",
+      "source": "hf-prompt",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "pooling": "last token",
+        "output_dimension": 2560
+      },
+      "note": "Last-token pooling produces 2,560-dimensional vectors.",
+      "source": "hf-pool",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Sentence Transformers",
+      "values": {
+        "normalize_embeddings": true
+      },
+      "note": "Vectors are L2-normalized.",
+      "source": "hf-norm",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Transformers",
+      "values": {
+        "padding_side": "left",
+        "max_length": 8192,
+        "truncation": true,
+        "pooling": "last token",
+        "normalize_embeddings": true
+      },
+      "note": "The sample uses an 8,192-token cap even though the stated model context is longer.",
+      "source": "hf-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Octen API",
+      "values": {
+        "model": "octen-embedding-4b",
+        "input_type": "query"
+      },
+      "note": "The query role selects the API's internal query prompt.",
+      "source": "octen-docs",
+      "date": "2026-09-21",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Octen API",
+      "values": {
+        "model": "octen-embedding-4b",
+        "input_type": "document"
+      },
+      "note": "The document role selects the API's internal document prompt.",
+      "source": "octen-docs",
+      "date": "2026-09-21",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf-card",
+      "label": "Octen-Embedding-4B model card on Hugging Face",
+      "url": "https://huggingface.co/Octen/Octen-Embedding-4B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-readme",
+      "label": "Model repository README with usage, context and limitations",
+      "url": "https://huggingface.co/Octen/Octen-Embedding-4B/raw/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-prompt",
+      "label": "Saved Sentence Transformers prompt and similarity configuration",
+      "url": "https://huggingface.co/Octen/Octen-Embedding-4B/raw/main/config_sentence_transformers.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-pool",
+      "label": "Saved last-token pooling module configuration",
+      "url": "https://huggingface.co/Octen/Octen-Embedding-4B/blob/main/1_Pooling/config.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-norm",
+      "label": "Saved normalization module configuration",
+      "url": "https://huggingface.co/Octen/Octen-Embedding-4B/blob/main/2_Normalize/config.json",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "st-docs",
+      "label": "Sentence Transformers prompt and query/document encoding documentation",
+      "url": "https://sbert.net/docs/package_reference/sentence_transformer/model.html",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "octen-sdk",
+      "label": "Official Octen Python SDK embedding API documentation",
+      "url": "https://pypi.org/project/octen/",
+      "date": "2026-11-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "octen-current",
+      "label": "Octen's 2026 embedding comparison with an October RTEB snapshot",
+      "url": "https://octen.ai/versus/best-embedding-models-for-retrieval-in-2026",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "octen-docs",
+      "label": "Official Octen text embedding guide and API role instructions",
+      "url": "https://docs.octen.ai/capabilities/embedding",
+      "date": "2026-09-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "arch-rag",
+      "label": "ArchXAI page-level archive RAG evaluation",
+      "url": "https://archxai.github.io/updates/embedding-rag-retrieval-follow-up/",
+      "date": "2026-05-30",
+      "kind": "independent"
+    }
+  ]
+}

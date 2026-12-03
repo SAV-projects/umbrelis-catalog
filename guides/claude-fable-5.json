@@ -1,0 +1,258 @@
+{
+  "models": [
+    "claude-fable-5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A high-capability model for complex, long-horizon work; fit effort to the task, explain why the result matters, and make verification, action boundaries, and readable reporting explicit.",
+  "describes": {
+    "claude-fable-5": {
+      "name": "Claude Fable 5"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with Claude Opus 4.8, Fable 5 sustains productive output over much longer horizons, including multiday goal-directed runs with strong instruction retention.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "On complex, well-specified problems it improves first-shot correctness over Opus 4.8; early testers reported single-pass implementations of work that had previously taken days of iteration.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with Opus 4.8, it is more accurate on dense technical images, web applications, and detailed screenshots, often using fewer output tokens.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It follows instructions and stays in scope on financial analysis, spreadsheets, slides, and documents, producing professional-grade work.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Outside the cybersecurity domains covered by safeguards, bug-finding recall is higher than Opus 4.8, including searches across codebases and repository history.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It handles complex, multithreaded requests well and can determine next steps when a request is ambiguous.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with prior models, it is more dependable at dispatching parallel subagents and maintaining communication with long-running agents and peers.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On routine work at high effort it can gather context and deliberate beyond what the task needs; medium or low effort fits better when a quicker, more interactive response matters.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For API use, Fable 5 costs more per token than Opus 5.5 ($10/$50 versus $4/$20 per million input/output tokens), making it a costly everyday default for routine tasks.",
+      "source": "fable5-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "False-positive safety fallbacks on harmless greetings, simple code review, and biology-adjacent questions can make Fable 5 less reliable than Opus 4.8 for those benign tasks.",
+      "source": "fable5-relaunch-discussion",
+      "date": "2026-07-01",
+      "kind": "community"
+    },
+    {
+      "text": "Heavy plan-usage consumption on complex prompts, especially subagent-heavy runs, can make Fable 5 poor value for casual work.",
+      "source": "fable5-relaunch-discussion",
+      "date": "2026-07-01",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Give the purpose, audience, and what the output enables before the request; context helps Fable 5 connect the task to relevant information instead of inferring intent.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For ambitious work, give it a goal and ask it to scope the task, ask needed clarifying questions, and execute; testing only on simple tasks can undersell its range.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When enough information is available, tell it to act without re-deriving established facts or reopening settled choices; ask for a recommendation instead of an exhaustive survey.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For focused fixes, explicitly forbid unrequested features, refactors, abstractions, and hypothetical future-proofing; validate at system boundaries.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "State when it should pause: destructive or irreversible actions, genuine scope changes, or information only the user can provide.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long work, require progress claims to be checked against tool results; label anything unverified and report failures or skipped steps plainly.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set an interval for a fresh-context verifier subagent to check work against the specification; separate verifier subagents outperform self-critique on long runs.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Delegate independent subtasks to subagents, give explicit delegation guidance, and keep working while they run; intervene if they drift or lack context.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Review prompts and skills written for earlier models; overly prescriptive instructions can reduce Fable 5's output quality.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For recurring work, keep lessons in simple Markdown notes: one lesson per file, a one-line summary first, and no duplicate notes for information already in the chat or repository.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Write final updates for a reader who missed the work: lead with the outcome, use complete sentences, and remove shorthand and details that do not change what the reader should do next.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If an asynchronous agent must deliver text verbatim mid-run, define a user-facing tool and explicitly tell it when to call it; defining the tool alone is insufficient.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Safety classifiers target offensive cybersecurity, biology and life-sciences content, and reasoning extraction; even benign cybersecurity or life-sciences requests may be flagged.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not ask for internal reasoning to be reproduced in the response; that wording can trigger a reasoning-extraction refusal. Ask for a concise conclusion or action summary instead.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "API responses can end with stop_reason set to refusal; inspect that field before treating the response content as an ordinary answer.",
+      "source": "anthropic-api-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Hard requests at higher effort can take many minutes and autonomous runs can last hours; allow for that in client timeouts, streaming, and progress displays.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In a deep session it may end with a text-only promise to call a tool or ask permission when it has enough to proceed; check that the tool call happened and prompt it to continue when appropriate.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A harness that displays remaining-token counts can prompt it to suggest a summary or new session; avoid showing explicit context-budget counts where possible.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Fable 5 is listed as a legacy model and Fable 5.2 as current; if this exact version is required, verify that the selected model ID is claude-fable-5.",
+      "source": "fable5-overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Claude API does not support sampling parameters or fixed thinking budgets for Fable 5; use adaptive thinking rather than carrying over unsupported controls.",
+      "source": "anthropic-api-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Claude API",
+      "values": {
+        "output_config.effort": "high"
+      },
+      "note": "High is the listed default. Use xhigh for capability-sensitive work and medium or low for routine work or faster interaction; lower effort if the task is taking longer than needed.",
+      "source": "fable5-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Claude API",
+      "values": {
+        "thinking.type": "adaptive"
+      },
+      "note": "Thinking is always on and adaptive is the supported mode; fixed thinking budgets and disabled thinking are not supported.",
+      "source": "anthropic-api-models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "fable5-prompting",
+      "label": "Anthropic's Claude Fable 5 prompting guide",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "fable5-overview",
+      "label": "Anthropic's Claude Fable 5 model overview and pricing",
+      "url": "https://platform.claude.com/docs/en/models/fable-5/overview",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "anthropic-api-models",
+      "label": "Anthropic's Claude API skill repository model reference",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/models.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "fable5-relaunch-discussion",
+      "label": "r/ClaudeAI Fable 5 relaunch discussion and comment consensus summary",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ukvjyn/fable_5_is_back/",
+      "date": "2026-07-01",
+      "kind": "community"
+    }
+  ]
+}

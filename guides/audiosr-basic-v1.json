@@ -1,0 +1,180 @@
+{
+  "models": [
+    "audiosr-basic-v1"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "AudioSR basic is the general-audio super-resolution checkpoint; feed it source audio, match the input cutoff to its low-pass training pattern, and set ComfyUI model and overlap controls explicitly.",
+  "describes": {
+    "audiosr-basic-v1": {
+      "name": "AudioSR basic-v1",
+      "released": "2023-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Basic is the general-audio checkpoint for arbitrary audio types and sampling rates; the authors describe 2–16 kHz input bandwidth to 24 kHz bandwidth output at 48 kHz sampling.",
+      "source": "audio-paper",
+      "date": "2023-09-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the paper's music benchmark, AudioSR reached the best reported scores across tested cutoff frequencies, outperforming NVSR baselines.",
+      "source": "audio-paper",
+      "date": "2023-09-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "The authors' listener-preference study found perceptual improvement when AudioSR followed AudioLDM, FastSpeech2 and MusicGen outputs.",
+      "source": "audio-paper",
+      "date": "2023-09-13",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For speech, the authors report AudioSR-Speech outperforming basic AudioSR on their 24→48 kHz task; choose the speech sibling when spoken-word fidelity is the priority.",
+      "source": "audio-paper",
+      "date": "2023-09-13",
+      "kind": "vendor"
+    },
+    {
+      "text": "An independent VCTK comparison reported lower LSD and higher MOS for Wave-U-Mamba than the AudioSR baseline for 8–24 kHz speech inputs; that result is speech-specific.",
+      "source": "wave-u-mamba",
+      "date": "2025-02-03",
+      "kind": "independent"
+    },
+    {
+      "text": "The developers warn that severe noise or reverb and unfamiliar cutoff patterns, including MP3 compression patterns, can degrade results or leave high frequencies unfilled.",
+      "source": "developer-readme",
+      "date": "2024-12-16",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "The upstream CLI has no free-text prompt field; supply an audio file or file list and use steps, guidance and seed as controls.",
+      "source": "developer-cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the Saganaki22 ComfyUI node, connect an AUDIO source such as Load Audio; the node accepts audio plus inference controls and exposes no text prompt.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "For compressed input with an unfamiliar cutoff, low-pass-filter the audio before AudioSR so its spectrum resembles the low-pass degradation used during training.",
+      "source": "developer-readme",
+      "date": "2024-12-16",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The ComfyUI node builds model choices from filesystem enumeration and falls back to the first file found; explicitly select the basic checkpoint when both variants are installed.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "ComfyUI's overlap widget and function default to 0 seconds, but the function docstring says 2 seconds and the widget recommends 2–3 for long files; set overlap explicitly to avoid seams.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "In the ComfyUI node, seed 0 selects a random seed; use a fixed nonzero seed when comparing outputs.",
+      "source": "comfy-node",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "AudioSR Python CLI",
+      "values": {
+        "model_name": "basic",
+        "ddim_steps": 50,
+        "guidance_scale": 3.5,
+        "seed": 42
+      },
+      "note": "Select basic for this general-audio checkpoint; 50 steps, 3.5 guidance and seed 42 are the CLI defaults.",
+      "source": "developer-cli",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI (Saganaki22 AudioSR node)",
+      "values": {
+        "model": "audiosr_basic_fp32.safetensors",
+        "ddim_steps": 50,
+        "guidance_scale": 3.5,
+        "seed": 0,
+        "chunk_size": 15,
+        "overlap": 0,
+        "dtype": "fp32",
+        "attention_backend": "sdpa"
+      },
+      "note": "These are the node defaults. Its guide rates 100 steps as better but slower, and recommends 2–3 seconds of overlap for smoother long-audio joins; the widget's overlap default is 0.",
+      "source": "comfy-readme",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "engine": "ComfyUI (Saganaki22 AudioSR node, CUDA OOM recovery)",
+      "values": {
+        "chunk_size": 2.56,
+        "unload_model": true
+      },
+      "note": "The node troubleshooting guide suggests reducing chunk size to 2.56 and enabling model unloading for CUDA OOM; smaller chunks use less memory, and unloading slows the next run.",
+      "source": "comfy-readme",
+      "date": "2026-11-09",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "audio-paper",
+      "label": "AudioSR authors' paper: operating range, comparisons and model variants",
+      "url": "https://arxiv.org/abs/2309.07314",
+      "date": "2023-09-13",
+      "kind": "vendor"
+    },
+    {
+      "id": "developer-readme",
+      "label": "AudioSR upstream README: cutoff-pattern failures and preprocessing",
+      "url": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/README.md#understanding-the-impact-of-cutoff-patterns-on-audiosr-performance",
+      "date": "2024-12-16",
+      "kind": "vendor"
+    },
+    {
+      "id": "developer-cli",
+      "label": "AudioSR upstream CLI interface and defaults",
+      "url": "https://github.com/haoheliu/versatile_audio_super_resolution/blob/main/audiosr/__main__.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-readme",
+      "label": "ComfyUI AudioSR node settings and troubleshooting guide",
+      "url": "https://github.com/Saganaki22/ComfyUI-AudioSR/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-node",
+      "label": "ComfyUI AudioSR node inputs, defaults and checkpoint selection code",
+      "url": "https://github.com/Saganaki22/ComfyUI-AudioSR/blob/main/vasr_node.py",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "wave-u-mamba",
+      "label": "Independent VCTK speech super-resolution benchmark including AudioSR",
+      "url": "https://arxiv.org/abs/2409.09337",
+      "date": "2025-02-03",
+      "kind": "independent"
+    }
+  ]
+}

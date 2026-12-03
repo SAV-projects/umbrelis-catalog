@@ -1,0 +1,152 @@
+{
+  "models": [
+    "hunyuan3d-2.1-paint-pbr"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Paint 2.1 textures a supplied mesh from a reference image; stock code fixes its caption to \"high quality.\" (vendor: paint-code, 2026-11-09)",
+  "describes": {
+    "hunyuan3d-2.1-paint-pbr": {
+      "name": "Hunyuan3D-2.1 Paint PBR",
+      "released": "2025-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Against SyncMVD-IPA, TexGen, and Hunyuan3D-2.0, Tencent reports Paint 2.1 leading on all four listed texture metrics (CLIP-FiD, CMMD, CLIP-I, LPIPS); these are vendor-reported results.",
+      "source": "repo-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Paint 2.1 upgrades the prior RGB-based Hunyuan texture path to PBR, which Tencent describes as supporting realistic light interactions such as metallic reflections and subsurface scattering.",
+      "source": "repo-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official pipeline generates separate albedo and metallic-roughness (mr) textures and bakes them onto the mesh.",
+      "source": "paint-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Supply an existing mesh and a reference image: the official Paint call takes mesh_path and image_path.",
+      "source": "paint-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The stock pipeline hardcodes its internal caption to \"high quality\"; its public call exposes no text-prompt argument.",
+      "source": "paint-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The reference image is resized to 512×512 and converted to RGB before conditioning.",
+      "source": "paint-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official Python call accepts the reference image as a file path or a PIL image.",
+      "source": "paint-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "RealESRGAN_x4plus.pth is a separate manual download; place it in the Paint ckpt directory (hy3dpaint/ckpt in the repository-root setup) before inference.",
+      "source": "paint-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The official model worker catches texture-generation exceptions and returns the initial untextured mesh; check logs and confirm the output has PBR materials.",
+      "source": "model-worker",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Tencent Python demo.py",
+      "values": {
+        "max_num_view": 6,
+        "resolution": 512
+      },
+      "note": "The official demo initializes Paint with this pair.",
+      "source": "python-demo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent Paint Python API",
+      "values": {
+        "max_num_view": "6–12",
+        "resolution": "512, 768"
+      },
+      "note": "The README documents these ranges and recommends at least 21 GB VRAM for 6 views at 512 resolution.",
+      "source": "paint-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Tencent Gradio app",
+      "values": {
+        "max_num_view": 8,
+        "resolution": 768
+      },
+      "note": "The current Gradio app source initializes the Paint pipeline with these values.",
+      "source": "gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo-guide",
+      "label": "Tencent Hunyuan3D-2.1 repository guide and benchmark",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "paint-guide",
+      "label": "Tencent Hunyuan3D-Paint 2.1 guide",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/hy3dpaint/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "paint-code",
+      "label": "Tencent Paint 2.1 pipeline implementation",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/hy3dpaint/textureGenPipeline.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "python-demo",
+      "label": "Tencent Paint 2.1 Python demo defaults",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/demo.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "gradio-app",
+      "label": "Tencent Gradio app Paint configuration",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/gradio_app.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-worker",
+      "label": "Tencent model worker texture failure handling",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/model_worker.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "models": [
+    "chatterbox-multilingual-v3-500m"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Select V3 explicitly, pass the target language and a matching voice reference, then start from documented CFG and exaggeration defaults.",
+  "describes": {
+    "chatterbox-multilingual-v3-500m": {
+      "name": "Chatterbox Multilingual V3 500M",
+      "released": "2026-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "At the same 0.5B size as V2, Resemble reports better cross-language speaker similarity and conversational naturalness, with fewer off-prompt continuations and repetitions; these are vendor-reported improvements.",
+      "source": "vendor-v3-post",
+      "date": "2026-06-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Within Resemble's Whisper CER evaluation of 100 held-out texts per language, German and Italian had the lowest errors (<0.20%), followed by English (0.65%) and Hebrew (0.93%); CER measures text fidelity, not prosody or speaker similarity.",
+      "source": "vendor-v3-post",
+      "date": "2026-06-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Resemble measured 70.90% CER for Korean and 75.21% for Vietnamese and advises against commercial deployment in either language until an improved checkpoint is available.",
+      "source": "vendor-v3-post",
+      "date": "2026-06-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Resemble labels Czech (32.21% CER), Japanese (21.87%), and Finnish (17.52%) usable with caveats and recommends careful testing on the intended content.",
+      "source": "vendor-v3-post",
+      "date": "2026-06-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Base Spanish scored 2.89% CER versus 0.28–0.55% for the dedicated Latin American and Spain Spanish packs; choose a pack when either regional variety matters.",
+      "source": "vendor-v3-post",
+      "date": "2026-06-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A small repeated community signal: two GitHub commenters report V3 Danish and Swedish pronunciation worse than V2 with native-language references; compare both versions with a native listener for these languages.",
+      "source": "community-v3-pronunciation",
+      "date": "2026-09-22",
+      "kind": "community"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put the words to be spoken in the text input; set the target language with language_id and the cloned speaker with audio_prompt_path.",
+      "source": "vendor-api-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose an explicit language_id from the Python API's supported-code list; the wrapper validates the code and passes it to its text tokenizer.",
+      "source": "vendor-api-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For cross-language cloning, use a reference clip in the target language when possible; Resemble warns that a mismatched reference can carry its accent into the generated speech.",
+      "source": "vendor-model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python API rewrites ellipses, semicolons, colons, and spaced hyphens as commas before tokenizing, so those marks will not remain as written.",
+      "source": "vendor-api-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The Python source API defaults to the V2 checkpoint when t3_model is omitted; a successful load does not by itself confirm that V3 is running.",
+      "source": "vendor-api-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The repository Gradio app also defaults to V2: its CHATTERBOX_MULTILINGUAL_T3_MODEL fallback is v2, so set it to v3 before comparing outputs.",
+      "source": "vendor-gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Gradio app recommends CFG weight 0 for language transfer, but its visible slider starts at 0.2; use the Python API if that exact workaround is needed.",
+      "source": "vendor-gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The repository Gradio app truncates text_input at 300 characters before generation; split longer passages or the tail is silently omitted.",
+      "source": "vendor-gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A November GitHub report says PyPI 0.1.7 lacks the t3_model argument used by the V3 README example; verify the installed API or use the repository source before relying on that call.",
+      "source": "community-v3-package",
+      "date": "2026-11-03",
+      "kind": "community"
+    },
+    {
+      "text": "Resemble's page says that, as of August 2026, Chatterbox is retired commercially and remains an open-source archive with no support or updates.",
+      "source": "vendor-v3-post",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Python API (repository source)",
+      "values": {
+        "t3_model": "v3",
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1
+      },
+      "note": "Select V3 explicitly; the listed generation values are the repository API defaults.",
+      "source": "vendor-api-code",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python API (fast reference speaker)",
+      "values": {
+        "cfg_weight": 0.3
+      },
+      "note": "Resemble says lowering CFG to about 0.3 can improve pacing when the reference speaker talks quickly.",
+      "source": "vendor-model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python API (expressive or dramatic speech)",
+      "values": {
+        "cfg_weight": 0.3,
+        "exaggeration": 0.7
+      },
+      "note": "Resemble suggests CFG around 0.3 and exaggeration around 0.7 or higher; higher exaggeration tends to speed speech.",
+      "source": "vendor-model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Python API (cross-language reference)",
+      "values": {
+        "cfg_weight": 0
+      },
+      "note": "Resemble gives zero CFG weight as a mitigation when a different-language reference transfers its accent.",
+      "source": "vendor-model-card",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official repository Gradio app",
+      "values": {
+        "CHATTERBOX_MULTILINGUAL_T3_MODEL": "v3",
+        "exaggeration_input": 0.5,
+        "cfgw_input": 0.5,
+        "temperature_input": 0.8,
+        "seed_num_input": 0
+      },
+      "note": "Set the environment variable to select V3; the app defaults to V2. The other values are its UI defaults.",
+      "source": "vendor-gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official repository Gradio app (fast reference speaker)",
+      "values": {
+        "cfgw_input": 0.3
+      },
+      "note": "The CFG/Pace control uses this internal field; Resemble suggests about 0.3 for a fast-speaking reference.",
+      "source": "vendor-gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Official repository Gradio app (expressive or dramatic speech)",
+      "values": {
+        "cfgw_input": 0.3,
+        "exaggeration_input": 0.7
+      },
+      "note": "Resemble suggests CFG around 0.3 and exaggeration around 0.7 or higher for expressive speech.",
+      "source": "vendor-gradio-app",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "vendor-v3-post",
+      "label": "Resemble AI V3 release, CER evaluation, language limitations, and archive notice (published 2026-06-10; archive notice says as of August 2026)",
+      "url": "https://www.resemble.ai/resources/chatterbox-multilingual-v3-tts-with-embedded-watermarking-for-25-languages",
+      "date": "2026-06-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-model-card",
+      "label": "ResembleAI/chatterbox Hugging Face model card and tuning tips; read 2026-11-09",
+      "url": "https://huggingface.co/ResembleAI/chatterbox",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-repo-readme",
+      "label": "Resemble AI Chatterbox repository README; read 2026-11-09",
+      "url": "https://github.com/resemble-ai/chatterbox/blob/master/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-api-code",
+      "label": "Current ChatterboxMultilingualTTS source: checkpoint selection, language codes, generation defaults, and text normalization; read 2026-11-09",
+      "url": "https://github.com/resemble-ai/chatterbox/blob/master/src/chatterbox/mtl_tts.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "vendor-gradio-app",
+      "label": "Current repository multilingual Gradio app: model environment variable, control defaults and bounds, and text truncation; read 2026-11-09",
+      "url": "https://github.com/resemble-ai/chatterbox/blob/master/multilingual_app.py",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "community-v3-pronunciation",
+      "label": "GitHub issue #551 with separate Danish and Swedish V3 pronunciation reports; latest report 2026-09-22",
+      "url": "https://github.com/resemble-ai/chatterbox/issues/551",
+      "date": "2026-09-22",
+      "kind": "community"
+    },
+    {
+      "id": "community-v3-package",
+      "label": "GitHub issue #578 reports the PyPI V3 selector mismatch and links earlier issue #530; opened 2026-11-03",
+      "url": "https://github.com/resemble-ai/chatterbox/issues/578",
+      "date": "2026-11-03",
+      "kind": "community"
+    }
+  ]
+}

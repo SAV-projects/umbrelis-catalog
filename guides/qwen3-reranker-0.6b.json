@@ -1,0 +1,172 @@
+{
+  "models": [
+    "qwen3-reranker-0.6b"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use it as an instruction-conditioned cross-encoder to score retrieved query–document pairs with the yes/no template, then rank candidates; its smaller size trades off against lower reported scores than Qwen’s larger siblings.",
+  "describes": {
+    "qwen3-reranker-0.6b": {
+      "name": "Qwen3-Reranker-0.6B",
+      "released": "2025-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In Qwen’s reported top-100 evaluation, it beats same-size BGE-reranker-v2-m3 on five of six columns; the largest listed gap is MTEB-Code (73.42 vs 41.38).",
+      "source": "qwen-guide",
+      "date": "2025-06-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card lists 100+ supported languages and positions the family for cross-lingual and code retrieval, making the 0.6B a candidate for multilingual or code search.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "A third-party review calls it the lightest Qwen reranker and suggests it when memory is tight, while noting it still prefers a GPU.",
+      "source": "independent-review",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Qwen’s table scores 0.6B below both Qwen3-Reranker-4B and -8B on all six reported metrics: MTEB-R, CMTEB-R, MMTEB-R, MLDR, MTEB-Code and FollowIR.",
+      "source": "qwen-guide",
+      "date": "2025-06-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "It trails same-size BGE-reranker-v2-m3 on the Chinese CMTEB-R score: 71.31 vs 72.16 in Qwen’s comparison.",
+      "source": "qwen-guide",
+      "date": "2025-06-05",
+      "kind": "vendor"
+    },
+    {
+      "text": "The published comparison is limited to top-100 candidates retrieved by Qwen3-Embedding-0.6B.",
+      "source": "qwen-guide",
+      "date": "2025-06-05",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Give each query a one-sentence task instruction tailored to the retrieval scenario; Qwen reports a roughly 1%–5% retrieval-performance drop in most scenarios when the instruction is omitted.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multilingual retrieval, write the instruction in English; Qwen says most instructions used during training were originally English.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Format each candidate as `<Instruct>: …\n<Query>: …\n<Document>: …`.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the relevance criterion as whether the document meets the requirements in the instruction and query; the scoring prompt expects only `yes` or `no`.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For web search, Qwen’s sample instruction is: `Given a web search query, retrieve relevant passages that answer the query`.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Score query–document pairs separately and rank the resulting scores; the model-card example constructs one pair per passage and calls `rank`.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The repository’s vLLM snippet loads a tokenizer from `Qwen/Qwen3-Reranking-4B` and sets the model to `Qwen/Qwen3-Reranking-0.6B`; the listed checkpoint is `Qwen/Qwen3-Reranker-0.6B`. Correct the IDs before copying the example.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The card advertises a 32K context, but the reference scorer caps combined inputs at 8,192 tokens and truncates longest-first.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model-card CrossEncoder example returns raw scores (7.625 and -11.375), while its manual Transformers scorer softmaxes the yes/no logits; these documented paths expose different score scales.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Transformers",
+      "values": {
+        "max_length": 8192,
+        "truncation": "longest_first",
+        "padding_side": "left",
+        "attn_implementation": "flash_attention_2",
+        "torch_dtype": "float16"
+      },
+      "note": "The reference scorer uses an 8,192-token input cap, longest-first truncation and left padding; its optional CUDA example uses FlashAttention 2 and float16 for speed and memory savings.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "vLLM",
+      "values": {
+        "max_model_len": 10000,
+        "max_length": 8192,
+        "temperature": 0,
+        "max_tokens": 1,
+        "logprobs": 20,
+        "enable_thinking": false
+      },
+      "note": "The example scores one next token, compares the yes/no token log-probabilities, disables thinking in the chat template and derives allowed token IDs from the tokenizer.",
+      "source": "qwen-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-guide",
+      "label": "Qwen developers’ Qwen3 Embedding and Reranker guide with benchmark comparisons",
+      "url": "https://qwenlm.github.io/blog/qwen3-embedding/",
+      "date": "2025-06-05",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-repo",
+      "label": "Qwen developers’ GitHub repository README and inference examples",
+      "url": "https://github.com/QwenLM/Qwen3-Embedding/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Qwen3-Reranker-0.6B model card on Hugging Face",
+      "url": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-review",
+      "label": "Third-party comparison and deployment review of Qwen3-Reranker sizes",
+      "url": "https://reranker.uk/models/qwen-reranker",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

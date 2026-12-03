@@ -1,0 +1,61 @@
+{
+  "models": [
+    "sam-3.1"
+  ],
+  "reviewed": "2026-11-08",
+  "summary": "Native ComfyUI segmentation from a short noun phrase, with no separate grounding model.",
+  "describes": {
+    "sam-3.1": {
+      "name": "SAM 3.1",
+      "released": "2026-03"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Open-vocabulary cutouts that keep the original pixels at full resolution, since nothing round-trips through a VAE.",
+      "source": "lanes",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Hair, fur and smoke at the edge: its boundary is binary. Refine in a matting pass; forcing its eroded mask solid and its dilated mask empty closed the halo (semi-transparent pixels 99,703 to 16,950).",
+      "source": "lanes",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Keep the phrase short, a noun phrase and not an instruction: dog, not cut out the dog. The encoder is 32 tokens, and dog:2 caps detections.",
+      "source": "lanes",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    }
+  ],
+  "traps": [
+    {
+      "text": "It depends on Triton, which is flaky on Windows; SAM 2 is the fallback.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ],
+  "sources": [
+    {
+      "id": "lanes",
+      "label": "Tool lanes (Kuleshov)",
+      "held": "Kuleshov docs/LANES.md",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ]
+}

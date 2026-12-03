@@ -1,0 +1,253 @@
+{
+  "models": [
+    "stable-audio-3-medium-1.4b"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Practical prompting, settings, and known limits for Stable Audio 3 Medium.",
+  "describes": {
+    "stable-audio-3-medium-1.4b": {
+      "name": "Stable Audio 3 Medium 1.4B",
+      "released": "2026-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Medium combines full music, isolated stems or instruments, and sound effects, while Small-Music and Small-SFX specialize by task; Medium reaches 380 seconds versus 120 seconds for either Small model.",
+      "source": "sa3-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In an independent text-prompt evaluation against ACE-Step and DiffRhythm, Medium hit requested tempo within 4% on 61% of clips and exact key on 64% of 240 prompts; these were automated scores, not a listening test.",
+      "source": "independent-control",
+      "date": "2026-06-25",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On H200 at 5 seconds, Small used 1.69 GB and took 0.41 seconds versus Medium at 5.07 GB and 0.60 seconds; Small supports CPU, while Stability's standard Medium inference route requires CUDA and Flash Attention 2.",
+      "source": "sa3-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The neighboring 2.7B Large is marked highest quality by Stability and has the same 380-second maximum, but it is API-only.",
+      "source": "sa3-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "This is not a speech or intelligible-vocal model; Stability describes Stable Audio 3 as primarily instrumental and says it may produce non-lexical vocal textures.",
+      "source": "stability-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Stability says the stereo model's training used no explicit binaural or HRTF data.",
+      "source": "hf-binaural",
+      "date": "2026-05-28",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose the output first: use TrackType: Music, TrackType: Instrument, or TrackType: SFX when the format needs clarification; tags are optional, and Format: Duo can request two instruments.",
+      "source": "stability-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In the stock ComfyUI Medium workflow, choose Music, Instrument, SFX, or One-shot; Qwen expands a short idea using the selected category when reprompt is enabled.",
+      "source": "comfy-workflow",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For music, write in this order: genre, main instruments and rhythmic elements, mood and energy, arrangement and production; add performance or texture details when they matter.",
+      "source": "stability-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Anchor an abstract music idea with an era, location, recording style, or listening context when those references help define the sound.",
+      "source": "stability-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If tempo or key matters, state the BPM and key explicitly, then check the render: an independent 240-prompt test measured requested tempo within 4% on 61% and exact key on 64% of clips.",
+      "source": "independent-control",
+      "date": "2026-06-25",
+      "kind": "independent"
+    },
+    {
+      "text": "For instrumental music, Stability's guide recommends TrackType: Music, VocalType: Instrumental as a tag combination that tends to improve quality and semantic coherence.",
+      "source": "sa3-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a solo instrument or stem, lead with TrackType: Instrument, name the instrument and playing approach, then add technique, room or recording character, and effects.",
+      "source": "sa3-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For an SFX, name its source, action and duration or decay, then describe the room, microphone perspective, and processing.",
+      "source": "stability-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set a duration that fits the described material; Stability says results tend to be better when the duration matches the idea, and Medium's maximum is 380 seconds.",
+      "source": "sa3-prompt",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For audio-to-audio restyling, lower init_noise_level preserves more of the source performance, including rhythm and melody; higher values make a larger change toward the new prompt.",
+      "source": "stability-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For inpainting, if a small masked section barely changes, widen the region and refine it afterward; a prompt far from the surrounding audio or a mask that is too small may be ignored.",
+      "source": "stability-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For continuation, describe a next section that fits the existing audio; a compatible build or drop is more likely to join smoothly than an unrelated direction.",
+      "source": "stability-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a fixed seed when you need to reproduce a take; the default is random and the same prompt can produce different audio.",
+      "source": "sa3-controls",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "On the upstream Python route, a static glitch is a documented Medium-only failure that Stability links to broken or missing Flash Attention 2; verify flash_attn imports before changing the prompt.",
+      "source": "sa3-repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The stock ComfyUI workflow has reprompt enabled, so Qwen expands the short panel idea using its selected category before Stable Audio generation.",
+      "source": "comfy-workflow",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not apply base-checkpoint sampling settings to post-trained Medium: the post-trained default is 8 steps and more may not improve it, while the repository suggests about 50 steps for a -base checkpoint.",
+      "source": "sa3-controls",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI (Comfy-Org stock post-trained Medium workflow)",
+      "values": {
+        "steps": 8,
+        "cfg": 1,
+        "sampler": "lcm",
+        "scheduler": "simple",
+        "denoise": 1,
+        "duration_seconds": 150,
+        "reprompt": true,
+        "category": "Music"
+      },
+      "note": "The current stock workflow uses these sampler values and starts at 150 seconds with Qwen reprompt enabled; its category can be Music, Instrument, SFX, or One-shot.",
+      "source": "comfy-workflow",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stable Audio 3 Python API / Gradio (post-trained Medium)",
+      "values": {
+        "steps": 8,
+        "cfg_scale": 1,
+        "duration_seconds": 120,
+        "seed": -1
+      },
+      "note": "These are the documented defaults. More than 8 steps does not necessarily improve the post-trained model; try cfg_scale 7 for stronger prompt adherence, and set a fixed seed for repeatability.",
+      "source": "sa3-controls",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Stable Audio 3 Python API / Gradio (audio-to-audio)",
+      "values": {
+        "init_noise_level": 0.5
+      },
+      "note": "At 0.5, the output is halfway between the source and pure generation; lower values preserve more of the source. The default 1.0 removes the source's influence.",
+      "source": "sa3-controls",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "stability-prompt-guide",
+      "label": "Stability AI Stable Audio 3.0 Prompt Guide",
+      "url": "https://stability.ai/guides/stable-audio-3-prompt-guide",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-model-card",
+      "label": "Hugging Face Stable Audio 3 Medium model card",
+      "url": "https://huggingface.co/stabilityai/stable-audio-3-medium",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "sa3-prompt",
+      "label": "Stable Audio 3 repository prompt guide",
+      "url": "https://github.com/Stability-AI/stable-audio-3/blob/main/docs/guides/prompting.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "sa3-repo",
+      "label": "Stable Audio 3 official repository and model table",
+      "url": "https://github.com/Stability-AI/stable-audio-3",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "sa3-controls",
+      "label": "Stable Audio 3 inference methods and controls",
+      "url": "https://github.com/Stability-AI/stable-audio-3/blob/main/docs/workflows/inference.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-workflow",
+      "label": "Comfy-Org Stable Audio 3 Medium stock workflow",
+      "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/audio_stable_audio_3_medium.json",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-binaural",
+      "label": "Hugging Face discussion with Stability AI on binaural training",
+      "url": "https://huggingface.co/stabilityai/stable-audio-3-medium/discussions/3",
+      "date": "2026-05-28",
+      "kind": "vendor"
+    },
+    {
+      "id": "independent-control",
+      "label": "Transformer Lab evaluation of instrumental music control",
+      "url": "https://lab.cloud/research/beyond-fad-and-clap/",
+      "date": "2026-06-25",
+      "kind": "independent"
+    }
+  ]
+}

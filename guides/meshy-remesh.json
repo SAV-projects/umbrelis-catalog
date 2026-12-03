@@ -1,0 +1,249 @@
+{
+  "models": [
+    "meshy-remesh"
+  ],
+  "reviewed": "2026-11-09",
+  "summary": "Meshy Remesh rebuilds an existing 3D mesh at a chosen face budget and topology; use triangles for game-facing detail, quads for editing, then inspect the result against the original.",
+  "describes": {
+    "meshy-remesh": {
+      "name": "Meshy Remesh"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Rebuild an existing model at a chosen face count and cleaner topology; the web app keeps the original and saves the remesh as a separate model.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Triangle topology keeps more detail at the same face count and suits game engines; quad topology gives evenly spaced faces that are easier to edit.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In Meshy's two-character comparison at 20,000 triangles, Remesh copies kept sharper textures from the full-detail source, while Smart Topology produced cleaner facial topology.",
+      "source": "mesh-comparison",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with Blender Decimate on the same full-detail models, Meshy reports its Remesh preserved texture alignment by rebaking onto the new mesh; Decimate shifted texture patches across seams.",
+      "source": "mesh-comparison",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For a new character at a 5,000-triangle budget, Meshy's two-character test favored Smart Topology: it concentrated triangles around facial features, had no holes, and used about half the vertices of triangle Remesh.",
+      "source": "mesh-comparison",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Quad Remesh makes an even grid rather than artist-directed loops. In Meshy's character comparison, low-budget quads smoothed away facial features; the grid did not follow eyes, mouth, or joints.",
+      "source": "mesh-comparison",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Very low targets trade away visible shape detail; Meshy's web guide classifies targets under 5,000 faces as having noticeable detail loss.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Address the request to an existing model: provide a successful API task in `input_task_id` or a model file in `model_url`, then specify topology, target count, and output formats.",
+      "source": "mesh-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "State the downstream use and an explicit face target. Meshy's web guide groups under 5K for mobile AR or casual games, 5K–20K for mobile/web, and 20K–50K for PC/console; use Adaptive only when an exact count is unnecessary.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose Triangle when game runtime or detail at a given count matters; choose Quad when editing or subdivision in a DCC tool matters.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a triangle budget using quads, set about half that count: `target_polycount` counts faces, and each quad becomes two triangles in GLB/game output.",
+      "source": "mesh-comparison",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Request FBX or OBJ when the next step needs actual quads; GLB export triangulates them.",
+      "source": "mesh-quad-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "If texture continuity matters, use a textured source: Meshy's comparison says Remesh paints a new texture from the full-detail model onto the remeshed surface.",
+      "source": "mesh-comparison",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compare the finished remesh with the original in the viewer; inspect the silhouette and details you need, then raise the target if they were lost.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The web Remesh guide says the button is unavailable for Meshy T2 models and split parts; remesh other models before splitting, or generate T2 at the desired face count.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not treat `target_polycount` as an exact cap: the API says output can differ with geometry. Compare the returned mesh before relying on a strict budget.",
+      "source": "mesh-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "A low target can erase details; non-manifold input can produce holes, and small accessories may disappear when the face budget is spread across a complex model.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "GLB does not preserve quad face data and displays quads as triangles; use FBX or OBJ when the quad topology itself must survive export.",
+      "source": "mesh-quad-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a watertight 3D-print mesh, Meshy directs users to Make Printable in the Printability card; Remesh changes topology and face count.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meshy web app",
+      "values": {
+        "target_mode": "Fixed or Adaptive",
+        "fixed_targets": "3K, 10K, 30K, 100K",
+        "custom_range": "100–300000",
+        "adaptive_levels": "Low, Medium, High, Ultra",
+        "topology": "Triangle or Quad"
+      },
+      "note": "Fixed sets a count; Adaptive chooses from model structure. The free plan exposes only 10K.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy web app",
+      "values": {
+        "credits_per_remesh": 0
+      },
+      "note": "The web guide lists Remesh as free and about one minute; the panel displays time and credit cost before confirmation.",
+      "source": "mesh-webapp",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "topology": "triangle (default)",
+        "target_polycount": 30000,
+        "target_range": "100–300000"
+      },
+      "note": "The API defaults to triangle and 30,000 faces. The result is an aim and can differ with model geometry.",
+      "source": "mesh-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "decimation_mode": "1=ultra, 2=high, 3=medium, 4=low"
+      },
+      "note": "This selects adaptive face density; when supplied, Meshy ignores `target_polycount`.",
+      "source": "mesh-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "target_formats": "glb (default), fbx, obj, usdz, blend, stl, 3mf"
+      },
+      "note": "Request only the output formats the next tool needs; omitted formats default to GLB.",
+      "source": "mesh-api",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy web app",
+      "values": {
+        "download_format": "FBX or OBJ"
+      },
+      "note": "Choose these when a DCC workflow needs quad data; GLB triangulates quads on export.",
+      "source": "mesh-quad-help",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Meshy API",
+      "values": {
+        "credits_per_remesh": 5
+      },
+      "note": "The API pricing page lists a fixed 5-credit charge per Remesh request.",
+      "source": "mesh-api-pricing",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mesh-webapp",
+      "label": "Meshy Remesh web app guide",
+      "url": "https://docs.meshy.ai/en/webapp/guides/3d-model/remesh",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "mesh-api",
+      "label": "Meshy Remesh API reference",
+      "url": "https://docs.meshy.ai/en/api/remesh",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "mesh-api-pricing",
+      "label": "Meshy API pricing page",
+      "url": "https://docs.meshy.ai/en/api/pricing",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "mesh-comparison",
+      "label": "Meshy developer comparison of Remesh and Smart Topology",
+      "url": "https://www.meshy.ai/developers/blog/remesh-vs-smart-topology-game-character/",
+      "date": "2026-10-29",
+      "kind": "vendor"
+    },
+    {
+      "id": "mesh-quad-help",
+      "label": "Meshy Help Center guide to downloading quad meshes",
+      "url": "https://help.meshy.ai/en/articles/9992029-how-to-download-a-quad-mesh-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

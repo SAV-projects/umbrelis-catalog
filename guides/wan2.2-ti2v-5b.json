@@ -1,0 +1,77 @@
+{
+  "models": [
+    "wan2.2-ti2v-5b"
+  ],
+  "reviewed": "2026-11-08",
+  "summary": "A cheap local draft for testing motion wording; finished shots come from a stronger video model.",
+  "describes": {
+    "wan2.2-ti2v-5b": {
+      "name": "Wan2.2-TI2V-5B",
+      "released": "2025-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Iterating on motion words at about 9 GB, text to video or from a still.",
+      "source": "gen",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Its negative matters: bright oversaturated colors, static, subtitles, watermark, text, deformed, morphing, warping, flickering, color drift, sudden scene change, frozen frame, duplicate subject.",
+      "source": "gen",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    }
+  ],
+  "traps": [
+    {
+      "text": "It needs wan2.2_vae (48 channels). Pairing wan_2.1_vae dies after the full sampling pass.",
+      "source": "gen",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI text to video",
+      "values": {
+        "steps": 20,
+        "cfg": 5,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "shift": 8,
+        "fps": 24
+      },
+      "source": "gen",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    },
+    {
+      "engine": "ComfyUI image to video (Wan22ImageToVideoLatent)",
+      "values": {
+        "steps": 30,
+        "cfg": 5,
+        "sampler": "uni_pc",
+        "scheduler": "simple",
+        "shift": 8,
+        "fps": 24
+      },
+      "note": "The official 5B example.",
+      "source": "gen",
+      "date": "2026-08-07",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "gen",
+      "label": "ComfyUI graphs that ran here (Kuleshov)",
+      "held": "Kuleshov fabricate/comfy_gen.py",
+      "date": "2026-08-07",
+      "kind": "umbrelis"
+    }
+  ]
+}

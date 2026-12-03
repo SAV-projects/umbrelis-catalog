@@ -1,0 +1,398 @@
+{
+  "models": [
+    "minimax-h3-fl2va-pruned"
+  ],
+  "reviewed": "2026-11-12",
+  "summary": "Endpoint-keyframe video with synchronized sound: choose FL2VA when a shot must land on supplied frames and keep the action ask small.",
+  "describes": {
+    "minimax-h3-fl2va-pruned": {
+      "name": "MiniMax H3 FL2VA pruned",
+      "released": "2026-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose FL2VA when the shot must begin and end on supplied images: it supports text-only, first-frame, last-frame, and first-plus-last-frame generation, with video and audio output.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The community H3 integration index describes the AdaLN-pruned variant as roughly 40% smaller than the full transformer; use it when a smaller ComfyUI checkpoint footprint matters.",
+      "source": "integration-index",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "text": "In our runs, a finished still moved with synchronized sound in one pass when the action ask stayed small.",
+      "source": "h3",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "The model outputs 24 FPS video with synchronized 32 kHz stereo audio in 4–15-second clips.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Use Ref2VA when you need multiple identity, style, motion, video, or audio references; FL2VA is the endpoint-frame variant, while Ref2VA is the omni-reference sibling.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "In our FL2VA runs, style morphs resolved the appearance change in one frame and spent the remaining clip on camera motion; plan a camera move and create the style change in editing.",
+      "source": "h3",
+      "date": "2026-08-15",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Our tests did not reliably control blink timing or keep a head still across two seeds; do not treat those as locked beats.",
+      "source": "h3",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Direction words (to the left) were not followed in a start-picture clip: the subject walked toward the lens; put the direction in the start picture.",
+      "source": "h3",
+      "date": "2026-11-12",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Off-screen phone voices appeared to lip-sync the on-screen man: his mouth was open at 1.2–4.8 s across both phone lines; stills did not settle lip sync by ear.",
+      "source": "h3",
+      "date": "2026-11-12",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "A 10 s start-picture clip held its thumbs up motionless from about 6.3 s; the whole clip measured 44% still. Keep one continuous action per clip or cut at 6 s.",
+      "source": "h3",
+      "date": "2026-11-12",
+      "kind": "umbrelis"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start with the FL2VA alignment line: How the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video. Set N to the final shot and S.SS to the effective duration.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "After the alignment line and a blank line, use one prompt with integrated_multimodal_description, overall_soundscape, and non_diegetic_music in that order.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe the path between the opening and ending frames: subject movement, pose changes, object handling, composition, and lighting; FL2VA generally favors one continuous shot and the final shot must reach the last frame.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Open integrated_multimodal_description with [Shot 1], the overall style, and the starting composition; do not timestamp Shot 1, and give later shots sequential labels with increasing cut times inside the clip.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Describe camera movement in natural English by type, amplitude, and speed when meaningful; the guide omits medium amplitude and normal speed unless they matter.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Accepted in j866: (S1), grinning and thrilled, says: <d>[English] No way. Look at him go.</d> In j869: the phone speaker plays his mother, (S2), a warm, slightly tinny woman's voice, who says in an off-screen voiceover: <d>[English] Hi honey! Are you eating?</d> Keep speaker identity and delivery outside <d>; only the language tag and words go inside.",
+      "source": "h3",
+      "date": "2026-11-12",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "For voiceover, use the exact phrase says in an off-screen voiceover and immediately state after the <d> block that the on-screen character's lips remain closed.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the same dialogue crosses a cut, mark both joins with <scenetrans> and explicitly say the audio continues across the cut.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put actually visible signs, labels, subtitles, or other on-screen text in double quotes and preserve the exact wording and punctuation.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use overall_soundscape for ambient, physical-action, and non-verbal human sounds across the clip; keep dialogue and diegetic music in the timeline description, and use N/A only when the user requests complete silence.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use non_diegetic_music only for audience-only score; describe instrumentation, speed, rhythm, and changes, or use N/A when there is no score.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a first-frame-only request, identify what frame 0 shows in the still's own terms, then describe how the scene develops forward.",
+      "source": "guide",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "text": "In our tested prompt format, put preservation constraints in the positive prompt: close the list of what may move and finish with a concise do-not line for framing, palette, and text.",
+      "source": "h3",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Our comparisons found that reducing the ask worked better than stronger wording: one moving element with framing and palette in the do-not line held where two moving elements in a wide scene drifted.",
+      "source": "h3",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    }
+  ],
+  "traps": [
+    {
+      "text": "ComfyUI stretches first_frame to the canvas without preserving aspect ratio and center-crops last_frame; fit the endpoint images to the target canvas before sampling.",
+      "source": "comfy-native",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Both dimensions must divide by 32 in the tested ComfyUI path: 720x1280 failed in the sampler with a reshape error. Local 9:16 alternatives were 704x1280, 576x1024, and 864x1536.",
+      "source": "h3",
+      "date": "2026-08-15",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "ComfyUI duration snaps to H3's 17k+5 frame grid at 24 fps; in our run, a clip one frame short of its cut froze on the last image. Size to the grid and verify the landing.",
+      "source": "h3",
+      "date": "2026-08-15",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "Open H3-Base weights generate at a 768-pixel short side by default; 2K requires the separate H3-Regenerate-2K stage/API, not a larger native-resolution setting on the local checkpoint.",
+      "source": "repo",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Older ComfyUI builds can split H3's special dialogue tokens; PR #15808 added the MiniMax token set. Check that the installed build includes that fix before treating garbled speech as a model failure.",
+      "source": "comfy-tokenizer",
+      "date": "2026-08-22",
+      "kind": "community"
+    },
+    {
+      "text": "The official guide prints <cutoff>, but our tokenizer check found the dedicated token is <|cutoff|>; <scenetrans> is plain text, so also describe audio continuity in words.",
+      "source": "h3",
+      "date": "2026-08-26",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "The HF thread reports seed-dependent clipped speech in roughly the first 0.5 seconds, but its title and examples are reference-to-video; treat this as a cross-variant warning, not a confirmed FL2VA failure.",
+      "source": "hf-audio-76",
+      "date": "2026-08-12",
+      "kind": "community"
+    },
+    {
+      "text": "In our collected voiceover reports, the recommended off-screen phrase and closed-lips clause still lip-synced the visible character in about half of takes; review every voiceover render.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "Our collected audio reports found spoken clips sometimes reduced ambience to near silence, and similar prompts varied by about 20 dB; restore room tone and set levels in the mix.",
+      "source": "bugs",
+      "date": "2026-08-26",
+      "kind": "community"
+    },
+    {
+      "text": "In our ComfyUI speed-up tests, EasyCache and TeaCache damaged output and silently disabled Spectrum; keep audio blend at zero in that tested setup and re-check after node updates.",
+      "source": "h3",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    },
+    {
+      "text": "The cited HF resolution-adherence thread measured Ref2VA and several replies echoed weaker structure at higher resolution; verify FL2VA blocking at the size you will ship instead of generalizing its 352–416p comparison.",
+      "source": "hf-res-65",
+      "date": "2026-08-08",
+      "kind": "community"
+    },
+    {
+      "text": "MiniMax-H3 issue #17 concerns Ref2VA multi-subject voice routing; it does not establish the same voice-bleed bug for this FL2VA checkpoint.",
+      "source": "gh-issue17",
+      "date": "2026-08-09",
+      "kind": "community"
+    },
+    {
+      "text": "Footstep cues yielded drum-like hits and no evident continuous street ambience; name continuous ambience explicitly in overall_soundscape. The hits were not confirmed as footsteps by ear.",
+      "source": "h3",
+      "date": "2026-11-12",
+      "kind": "umbrelis"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ComfyUI native FL2VA",
+      "values": {
+        "steps": 20,
+        "resolution": "1344x768",
+        "fps": 24
+      },
+      "note": "ComfyUI's current native guide uses 20 steps and 1344x768 for native 16:9; round dimensions to multiples of 32 and use the 17k+5 frame grid.",
+      "source": "comfy-native",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI native FL2VA (Kuleshov measured setup)",
+      "values": {
+        "steps": 20,
+        "cfg": 1,
+        "sampler": "res_multistep",
+        "scheduler": "simple",
+        "shift": "12/3",
+        "fps": 24
+      },
+      "note": "CFG-distilled baseline. In local tests, 30 steps helped hands, water, and fabric; 50 added little.",
+      "source": "h3",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    },
+    {
+      "engine": "ComfyUI native FL2VA turbo_mode (official Lightning LoRA)",
+      "values": {
+        "turbo_mode": true,
+        "turbo_steps": 8,
+        "turbo_model_strength": 1
+      },
+      "note": "The current ComfyUI guide uses this optional 8-step path; it is faster with slightly softer motion and audio. The guide suggests more steps, such as 25, when motion quality matters.",
+      "source": "comfy-native",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ComfyUI, larryvrh Turbo v4 step600 EMA through its own node pack",
+      "values": {
+        "steps": 6,
+        "cfg": 1
+      },
+      "note": "Locally measured at 2.6x faster for drafts and seed hunting; blocking adherence dropped and voices flattened, so keep native sampling for finals with voice. A generic LoRA loader silently drops half the delta on the pruned base.",
+      "source": "h3",
+      "date": "2026-09-03",
+      "kind": "umbrelis"
+    },
+    {
+      "engine": "ComfyUI Spectrum node v0.2.3",
+      "values": {
+        "degree": 4,
+        "warmup_steps": 5,
+        "tail_actual_steps": 1,
+        "blend_weight": 0
+      },
+      "note": "Measured 22.6% faster for about 1% detail loss. Later versions changed defaults, so repeat the comparison after an update.",
+      "source": "h3",
+      "date": "2026-08-08",
+      "kind": "umbrelis"
+    },
+    {
+      "engine": "ComfyUI native, local INT8 on a 24 GB GPU",
+      "values": {
+        "resolution_9_16": "864x1536",
+        "resolution_16_9": "896x512"
+      },
+      "note": "Verified locally at 124 to 345 frames; other cards and precision variants need their own check.",
+      "source": "h3",
+      "date": "2026-10-03",
+      "kind": "umbrelis"
+    }
+  ],
+  "sources": [
+    {
+      "id": "guide",
+      "label": "MiniMax H3 Video Prompt Writing Guide for T2VA, I2VA, FL2VA, and L2VA",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md",
+      "date": "2026-08-03",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-card",
+      "label": "MiniMaxAI/MiniMax-H3 Hugging Face model card",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "repo",
+      "label": "MiniMax-AI/MiniMax-H3 official repository README",
+      "url": "https://github.com/MiniMax-AI/MiniMax-H3/blob/main/README.md",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "comfy-native",
+      "label": "ComfyUI native MiniMax H3 workflow guide",
+      "url": "https://docs.comfy.org/tutorials/video/minimax/minimax-h3-native",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "integration-index",
+      "label": "Community-maintained MiniMax H3 integrations and checkpoint index",
+      "url": "https://github.com/MiniMax-AI/awesome-minimax-h3-integration",
+      "date": "2026-11-09",
+      "kind": "community"
+    },
+    {
+      "id": "hf-res-65",
+      "label": "Hugging Face discussion #65 on resolution and prompt adherence (Ref2VA test, with follow-up reports)",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/discussions/65",
+      "date": "2026-08-08",
+      "kind": "community"
+    },
+    {
+      "id": "hf-audio-76",
+      "label": "Hugging Face discussion #76 on clipped speech at the start of reference-to-video generations",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/discussions/76",
+      "date": "2026-08-12",
+      "kind": "community"
+    },
+    {
+      "id": "comfy-tokenizer",
+      "label": "ComfyUI PR #15808 adding MiniMax H3 special tokens to the tokenizer",
+      "url": "https://github.com/Comfy-Org/ComfyUI/pull/15808",
+      "date": "2026-08-22",
+      "kind": "community"
+    },
+    {
+      "id": "gh-issue17",
+      "label": "MiniMax-H3 issue #17 on multi-subject voice identity in Ref2VA",
+      "url": "https://github.com/MiniMax-AI/MiniMax-H3/issues/17",
+      "date": "2026-08-09",
+      "kind": "community"
+    },
+    {
+      "id": "h3",
+      "label": "H3 prompting: what we measured beside the guides (Kuleshov)",
+      "held": "Future Guy field-notes.md and run records j866/j869; Kuleshov docs/H3_PROMPTING.md",
+      "date": "2026-11-12",
+      "kind": "umbrelis"
+    },
+    {
+      "id": "bugs",
+      "label": "Known bugs and correct settings, with each issue it cites (Kuleshov)",
+      "held": "Kuleshov docs/MODEL_BUGS.md",
+      "date": "2026-08-26",
+      "kind": "community"
+    }
+  ]
+}

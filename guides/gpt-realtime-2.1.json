@@ -1,0 +1,231 @@
+{
+  "models": [
+    "gpt-realtime-2.1"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Voice reasoning model for live speech-to-speech, with OpenAI-documented gains over Realtime 2 in alphanumeric recognition, silence/noise handling, and interruptions; one benchmark found faster tool responses but lower tool-use success.",
+  "describes": {
+    "gpt-realtime-2.1": {
+      "name": "GPT Realtime 2.1"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Compared with GPT-Realtime-2, the documented improvements are alphanumeric recognition, silence and noise handling, and interruption behavior.",
+      "source": "openai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "OpenAI positions it for speech-to-speech voice-agent workflows that need configurable reasoning, instruction following, and tool use.",
+      "source": "openai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "In OpenMOSS's FDB v3 comparison, GPT-Realtime-2.1 had the lowest reported tool-use response latency among six models: 1.61 seconds.",
+      "source": "hf-fdb-benchmark",
+      "date": "2026-11-07",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In that FDB v3 table, tool-use success was 39%, below GPT-Live-1 at 45% and MOSS-Live at 51%; argument accuracy was also lower at 61% versus 68.5% and 72.17%.",
+      "source": "hf-fdb-benchmark",
+      "date": "2026-11-07",
+      "kind": "independent"
+    },
+    {
+      "text": "Higher reasoning effort can increase latency and output-token use compared with lower-effort settings.",
+      "source": "openai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start with a minimal prompt in short, labeled sections; add instructions only after evaluations expose a behavior that needs correction.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Define the agent's responsibility and success condition, then write precise trigger, action, and exception rules instead of broad guidance such as 'be helpful'.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Remove overlapping 'always', 'never', 'only', and 'must' rules unless they are genuinely required; state which rule takes priority when constraints compete.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Start reasoning effort at low for most production voice agents, then raise it only when deeper planning improves the task enough to justify added latency and cost.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Specify each tool's trigger, when to ask for missing details, confirmation requirements, and recovery after failure; separate read-only lookup rules from write-action rules.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep tool names and descriptions synchronized with the tools actually supplied, and tell the agent to treat unavailable tools as unavailable rather than inventing or simulating them.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For IDs, codes, phone numbers, and email addresses, collect one value at a time, normalize only what is clear, and confirm the final value before lookup or a write action.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For unclear or cut-off speech, ask a brief clarification question; do not guess missing words, capture an entity, reason from the uncertain audio, or call a tool.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Give silence, background noise, hold music, and side conversations a no-op wait tool; use a separate clarification rule for unintelligible speech addressed to the assistant.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use a brief action-status preamble before a slow tool call or multi-step task, but skip it for direct answers, unclear audio, and lightweight calls; never ask for private reasoning aloud.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Define spoken answer length by task type, such as direct answers, tool results, troubleshooting, and comparisons, instead of relying on the vague instruction 'be concise'.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Say an action is complete only after its tool call succeeds; if a tool fails, give the user a clear next step.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "After a tool failure, explain it briefly, do not repeat the same call with the same arguments, and retry once only when the failure may be temporary.",
+      "source": "openai-realtime-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "If session instructions are omitted, the server still supplies default instructions; inspect session.created to see what the model actually received.",
+      "source": "openai-realtime-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The instructions field is guidance, not a guarantee that the model will follow it.",
+      "source": "openai-realtime-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model page lists function calling as supported but structured outputs and video as unsupported; image input is supported.",
+      "source": "openai-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The output voice locks after the model has spoken once; set it before the first audio response.",
+      "source": "openai-realtime-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The speed setting is a post-processing playback adjustment and can only be changed between turns.",
+      "source": "openai-realtime-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "reasoning.effort": "low"
+      },
+      "note": "Default for reasoning-capable Realtime sessions; accepted levels are minimal, low, medium, high, and xhigh.",
+      "source": "openai-realtime-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "audio.output.voice": "marin | cedar"
+      },
+      "note": "OpenAI recommends these voices for best quality. Choose before the first audio response because the voice cannot be changed afterward.",
+      "source": "openai-realtime-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "audio.output.speed": "1.0 (range 0.25–1.5)"
+      },
+      "note": "1.0 is the default playback-rate adjustment; change it only between turns. Prompt separately for speaking pace or brevity.",
+      "source": "openai-realtime-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenAI Realtime API",
+      "values": {
+        "audio.input.turn_detection.type": "semantic_vad",
+        "audio.input.turn_detection.eagerness": "auto"
+      },
+      "note": "For semantic VAD, auto is the default and equals medium; low waits longer for the user, while high responds sooner.",
+      "source": "openai-realtime-reference",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "openai-model",
+      "label": "OpenAI GPT-Realtime-2.1 model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "openai-realtime-prompting",
+      "label": "OpenAI Prompting Realtime models guide",
+      "url": "https://developers.openai.com/api/docs/guides/voice-prompting",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "openai-realtime-reference",
+      "label": "OpenAI Realtime API client events reference",
+      "url": "https://developers.openai.com/api/reference/resources/realtime/client-events",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-fdb-benchmark",
+      "label": "OpenMOSS FDB benchmark comparison on Hugging Face",
+      "url": "https://huggingface.co/blog/OpenMOSS-Team/moss-live",
+      "date": "2026-11-07",
+      "kind": "independent"
+    }
+  ]
+}

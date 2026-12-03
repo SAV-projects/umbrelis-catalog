@@ -1,0 +1,206 @@
+{
+  "models": [
+    "viitorvoice-nar"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use ViiTorVoice-NAR for text-led local speech edits, voice cloning and tagged vocal control; pass explicit language and complete edit text, and tune guidance only when matching tags are present.",
+  "describes": {
+    "viitorvoice-nar": {
+      "name": "ViiTorVoice-NAR",
+      "released": "2026-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "For a short correction in recorded speech, its local-edit path finds the changed text span and regenerates that region using the surrounding audio, instead of rebuilding the whole utterance.",
+      "source": "technical-notes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its masked non-autoregressive path supports first-block output without waiting for token-by-token generation; the developers report about 60 ms end-to-end first-frame latency.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Voice cloning accepts reference audio without a transcript, reducing the input needed to create speech in the reference speaker's voice.",
+      "source": "technical-notes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "On Seed-TTS word error rate, the reported 1.32% English and 0.99% Chinese results trail Fish Audio S2 (0.99% English, 0.54% Chinese) and Qwen3-TTS (0.77% Chinese); the review says ViiTorVoice's own scores were not independently verified.",
+      "source": "techtimes-review",
+      "date": "2026-07-02",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For voice cloning, provide reference audio or a prompt audio codebook, together with the target text to synthesize.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you do not have the reference transcript, leave ref_text empty or omit it; the HTTP API defaults to no-reference-text cloning.",
+      "source": "http-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Set language to the target text's language; the HTTP API defaults it to en.",
+      "source": "http-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face model metadata lists zh, en, ja and ko as the checkpoint's languages.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the HTTP API's instruct field for a short style direction; its example is speak calmly.",
+      "source": "http-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For emotion control, put the matching tag in the text, as in <|emotion-happy|>.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Raise emotion_guidance_scale or nvv_guidance_scale to strengthen a matching emotion or non-verbal tag; tune the scale against audio quality and naturalness.",
+      "source": "technical-notes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For local editing, send the source audio, its original text, and the complete edited text; edited_text is the full revised transcript, not just the replacement words.",
+      "source": "technical-notes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For local edits, Chinese, Japanese and Korean default to character-level alignment, while English defaults to word-level; the API allows align_granularity to be overridden.",
+      "source": "technical-notes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "emotion_guidance_scale and nvv_guidance_scale are ignored when the corresponding tag is absent; available tags depend on training data and model configuration.",
+      "source": "technical-notes",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The HTTP edit endpoint derives the replacement span from a text diff; identical original and edited text cannot request a resynthesis through this endpoint.",
+      "source": "http-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The HTTP API defaults language to en; pass the intended language for non-English text rather than relying on that default.",
+      "source": "http-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ViiTorVoice HTTP API",
+      "values": {
+        "language": "en",
+        "num_steps": 32,
+        "cfg_scale": 2,
+        "position_temperature": 1,
+        "class_temperature": 0,
+        "t_shift": 0.1,
+        "layer_penalty_factor": 5
+      },
+      "note": "Documented voice-clone defaults; set language to the target text's language.",
+      "source": "http-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ViiTorVoice HTTP API",
+      "values": {
+        "allow_missing_ref_text": true,
+        "ref_text_mask_len": 10
+      },
+      "note": "HTTP defaults for cloning without a reference transcript.",
+      "source": "http-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ViiTorVoice HTTP API",
+      "values": {
+        "emotion_guidance_scale": 6,
+        "nvv_guidance_scale": 2
+      },
+      "note": "Values shown in the developer's happy-emotion example; they are example guidance strengths, not universal optima.",
+      "source": "repo-readme",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "ViiTorVoice HTTP API",
+      "values": {
+        "align_granularity": "word",
+        "expand_mask_ratio": 1.5,
+        "padding_ms": 250
+      },
+      "note": "Values shown in an English local-edit example; alignment granularity depends on language.",
+      "source": "http-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "repo-readme",
+      "label": "ViiTorVoice-NAR upstream README",
+      "url": "https://github.com/viitor-ai/viitor-voice-nar",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "technical-notes",
+      "label": "Upstream technical notes",
+      "url": "https://github.com/viitor-ai/viitor-voice-nar/blob/main/docs/tech_en.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "http-api",
+      "label": "Upstream HTTP API usage guide",
+      "url": "https://github.com/viitor-ai/viitor-voice-nar/blob/main/docs/api_usage/en/http_usage.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Hugging Face model README",
+      "url": "https://huggingface.co/ZzWater/ViiTorVoice-NAR/blob/main/README.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "techtimes-review",
+      "label": "TechTimes independent review and Seed-TTS comparison",
+      "url": "https://www.techtimes.com/articles/319524/20260702/text-speech-ai-edits-single-words-mid-recording-viitorvoice-goes-open-source.htm",
+      "date": "2026-07-02",
+      "kind": "independent"
+    }
+  ]
+}

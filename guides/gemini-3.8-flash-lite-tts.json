@@ -1,0 +1,230 @@
+{
+  "models": [
+    "gemini-3.8-flash-lite-tts"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A fast, cost-efficient TTS workhorse for high-volume speech and voice agents; keep the transcript literal, use structured style metadata, and choose Flash for more demanding performances.",
+  "describes": {
+    "gemini-3.8-flash-lite-tts": {
+      "name": "Gemini 3.8 Flash-Lite TTS"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use Lite as the fast, cost-efficient workhorse for high-volume batch speech, voice-agent cascades, read-aloud, voice replication, and everyday single-speaker output across major languages.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For voice selection, it supports 30 prebuilt voices, more than 2,000 library presets, and custom designed or replicated voice IDs.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Agent Platform, it auto-detects input language and documents 103 supported languages.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Choose Gemini 3.8 Flash TTS for maximum acoustic fidelity, nuanced acting, expressive control, complex dialogue, frequent vocal bursts, difficult pronunciations, regional or minority dialects, and stable long-form narration.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Its documented Agent Platform language coverage is narrower than Flash TTS: 103 languages versus 132.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "It is not for live audio-input conversations: TTS accepts text and returns audio; Google directs interactive real-time audio to Gemini Live.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For overlapping or interleaved backchannels, the Gemini API guide says the effect works best with Gemini 3.8 Flash TTS.",
+      "source": "api-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Put only the exact words to be spoken in text; stage directions and speaker labels written there may be read aloud.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Put whole-turn emotion, delivery, prosody, pacing, and volume in speech_metadata.style.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use angle-bracket tags only for momentary human vocalizations and exact pauses, such as <sigh> or <short pause>; avoid non-vocal sound effects.",
+      "source": "api-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use punctuation such as commas, dashes, and ellipses for natural hesitation; use <short pause> or <long pause> when a pause must land at a precise point.",
+      "source": "api-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For two-speaker scripts, configure exactly two voices, split the transcript into turns, and set matching speaker metadata on every turn.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a consistent character across turns, design a reusable voice first and use style for optional turn-level delivery changes.",
+      "source": "api-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the transcript is not English, keep inline vocal tags in English.",
+      "source": "api-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "When migrating from 3.1 TTS, move turn style and speaker labels out of transcript text into speech_metadata; every multi-speaker turn must identify its speaker.",
+      "source": "api-repo",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Unary requests already return a complete WAV; do not add another WAV header. Streaming responses are headerless PCM chunks and need a separate handling path.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Agent Platform ignores sampleRate and does not support MP3 or Ogg Opus; resample client-side if needed.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "Agent Platform TTS does not support system instructions.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model page lists an input token limit of 8,192; keep each request within that limit.",
+      "source": "lite-model",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "The model card flags possible hallucinations and occasional slowness or timeouts.",
+      "source": "model-card",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "text": "Voice replication uses both reference audio and consent audio from the speaker.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "text": "On Agent Platform, user-owned designed and replicated voices are available only in the global location.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Gemini API (Interactions)",
+      "values": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "response_format.type": "audio",
+        "generation_config.speech_config[0].voice": "Kore"
+      },
+      "note": "Documented single-speaker request; Kore is an example voice. Unary output defaults to WAV.",
+      "source": "api-tts",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Enterprise Agent Platform",
+      "values": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "method": "generateContent",
+        "generationConfig.responseModalities": "AUDIO",
+        "generationConfig.speechConfig.voiceConfig.voice": "Kore"
+      },
+      "note": "Unary requests return complete 16-bit PCM WAV at 24 kHz mono. Kore is an example; use the selected voice.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Gemini Enterprise Agent Platform",
+      "values": {
+        "model": "gemini-3.8-flash-lite-tts",
+        "method": "streamGenerateContent",
+        "location": "us",
+        "generationConfig.responseModalities": "AUDIO",
+        "generationConfig.speechConfig.voiceConfig.voice": "Kore"
+      },
+      "note": "Streaming emits headerless 16-bit PCM chunks at 24 kHz mono; us or eu can lower time to first audio versus global. User-owned custom voices require global.",
+      "source": "agent-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api-tts",
+      "label": "Gemini API text-to-speech generation guide",
+      "url": "https://ai.google.dev/gemini-api/docs/speech-generation",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "agent-tts",
+      "label": "Gemini Enterprise Agent Platform TTS guide",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/text-to-speech/overview",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-card",
+      "label": "Gemini 3.8 Audio model card",
+      "url": "https://deepmind.google/models/model-cards/gemini-3-8-audio/",
+      "date": "2026-09-15",
+      "kind": "vendor"
+    },
+    {
+      "id": "api-repo",
+      "label": "Google Gemini API developer skill migration reference",
+      "url": "https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-api-dev/references/migration.md",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "lite-model",
+      "label": "Gemini 3.8 Flash-Lite TTS model page",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash-lite-tts",
+      "date": "2026-11-09",
+      "kind": "vendor"
+    }
+  ]
+}

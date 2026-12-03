@@ -1,0 +1,198 @@
+{
+  "models": [
+    "cohere-rerank-4-pro"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "A text reranker: pass a search query and candidate documents, then use the returned ordering to select what reaches a separate answer model.",
+  "describes": {
+    "cohere-rerank-4-pro": {
+      "name": "Cohere Rerank 4 Pro"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Within Rerank 4, Cohere positions Pro for high ranking quality and complex use cases; Fast is the sibling tier for low latency and high throughput.",
+      "source": "rerank-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It reranks English and non-English text and semi-structured JSON, with a 32,768-token context.",
+      "source": "rerank-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "It can rerank candidates from keyword, vector, or hybrid search without re-indexing the corpus.",
+      "source": "model-catalog",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "For low-latency or high-throughput workloads, Cohere positions the Fast sibling ahead of Pro.",
+      "source": "rerank-model",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Cohere's current catalog calls v4 Pro a previous generation and recommends v5 Pro for new projects.",
+      "source": "model-catalog",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Cohere says Rerank 5 Fast outperforms the previous-generation Rerank 4 Pro.",
+      "source": "v5-release",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "text": "On one 300-query MIRACL-id test with BM25 top-100 candidates, Pro scored 0.665 nDCG@10 versus 0.664 for v3.5; the page describes this as a query slice and recommends broader evaluation before generalizing.",
+      "source": "hf-benchmark",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Send the search query in query and the retrieved candidates in documents; the endpoint compares each candidate to the query and returns ranked results with relevance scores.",
+      "source": "rerank-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For structured records, send each document as a YAML string and preserve the field order; Cohere notes that order matters when long strings are truncated. In Python, use yaml.dump(..., sort_keys=False).",
+      "source": "rerank-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Keep a request to at most 1,000 documents for optimal endpoint performance.",
+      "source": "rerank-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Chunk long documents yourself when you need more control over how the model splits them.",
+      "source": "rerank-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Read the returned absolute rank first; relevance scores vary with the query, so do not compare raw scores across unrelated queries or treat a score ratio as a relevance ratio.",
+      "source": "rerank-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you need a relevance cutoff, calibrate it with 30-50 representative domain queries paired with borderline-relevant documents; Cohere suggests using their average score as a reference.",
+      "source": "rerank-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "A v4 query longer than 16,384 tokens is truncated to its first 16,384 tokens; the query and document share a 32,768-token context.",
+      "source": "rerank-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "For long documents, Cohere chunks the text and uses the maximum chunk relevance score as the document score; a strong chunk can therefore set the whole document's rank.",
+      "source": "rerank-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "The product of document count and max_chunks_per_doc must not exceed 10,000 or the endpoint returns an error; the v4-era default is one chunk per document.",
+      "source": "rerank-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not expect relevant_spans or Context Focus from v4; Cohere documents that feature for Rerank 5 and newer only.",
+      "source": "rerank-api",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Cohere Rerank API v2",
+      "values": {
+        "model": "rerank-v4.0-pro"
+      },
+      "note": "Cohere API model ID for Rerank 4 Pro.",
+      "source": "model-catalog",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "OpenRouter",
+      "values": {
+        "model": "cohere/rerank-4-pro"
+      },
+      "note": "OpenRouter model ID corresponding to Cohere's rerank-v4.0-pro.",
+      "source": "model-catalog",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "engine": "Cohere Rerank API v2",
+      "values": {
+        "max_chunks_per_doc": 1
+      },
+      "note": "Default for Rerank v4; the request limit is document count multiplied by max_chunks_per_doc, with a maximum of 10,000.",
+      "source": "rerank-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "rerank-model",
+      "label": "Cohere Rerank model details",
+      "url": "https://docs.cohere.com/v2/docs/rerank",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "model-catalog",
+      "label": "Cohere model overview and platform IDs",
+      "url": "https://docs.cohere.com/docs/models",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "v5-release",
+      "label": "Cohere Rerank 5 release announcement",
+      "url": "https://docs.cohere.com/v2/changelog/rerank-v5",
+      "date": "2026-10-21",
+      "kind": "vendor"
+    },
+    {
+      "id": "rerank-practices",
+      "label": "Cohere Rerank best practices",
+      "url": "https://docs.cohere.com/docs/reranking-best-practices",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "rerank-api",
+      "label": "Cohere Rerank API v2 reference",
+      "url": "https://docs.cohere.com/reference/rerank",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-benchmark",
+      "label": "Independent MIRACL-id reranker comparison hosted on Hugging Face",
+      "url": "https://huggingface.co/madebyaris/rerank-indonesia",
+      "date": "2026-11-10",
+      "kind": "independent"
+    }
+  ]
+}

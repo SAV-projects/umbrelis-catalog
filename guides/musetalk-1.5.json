@@ -1,0 +1,242 @@
+{
+  "models": [
+    "musetalk-1.5"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "MuseTalk 1.5 is a fast, one-step video dubbing model: choose the source motion and target speech, then review the complete clip because mouth detail and temporal stability remain limited.",
+  "describes": {
+    "musetalk-1.5": {
+      "name": "MuseTalk 1.5",
+      "released": "2025-03"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "In the authors' benchmark, MuseTalk had better visual-fidelity FID than Wav2Lip (6.52 vs 11.55 on HDTF); their 10-rater study also gave it the highest visual-quality and identity scores.",
+      "source": "tech-report",
+      "date": "2025-03-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with multi-step diffusion lip-sync methods, MuseTalk uses one-step latent inpainting; the authors report 30 fps at 256×256 on a Tesla V100 with data preloaded.",
+      "source": "tech-report",
+      "date": "2025-03-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "In one matched stationary-portrait RTX 3090 comparison, an independent test judged MuseTalk 1.5's face and mouth detail crisper than Wav2Lip's; the review excludes moving heads, profiles, and long clips from that verdict.",
+      "source": "wav2lip-test",
+      "date": "2026-10-22",
+      "kind": "independent"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Against LatentSync, the authors' HDTF table reports lower lip-sync confidence for MuseTalk (LSE-C 6.53 vs 7.90); LatentSync scored better on that metric but was not real-time in their test.",
+      "source": "tech-report",
+      "date": "2025-03-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "MuseTalk synthesizes a 256×256 face crop, which the developers say has not reached its full resolution potential; mustache, lip shape, and lip color may be lost.",
+      "source": "upstream-readme",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "On the upstream realtime_inference.py issue thread, several users report lip jitter or drift; no v1.5-specific setting fix is confirmed there.",
+      "source": "issue-jitter",
+      "date": "2026-07-08",
+      "kind": "community"
+    },
+    {
+      "text": "Several commenters on an upstream 1920×1080 issue (version unspecified) repeat blurry or unnatural mouth reports; no verified fix is recorded there.",
+      "source": "issue-1080p",
+      "date": "2026-04-02",
+      "kind": "community"
+    },
+    {
+      "text": "In one short offline RTX 3090 test, MuseTalk took a 66.452 s median on a 3.6 s clip versus 11.134 s for Wav2Lip; this stationary-portrait result is not a live-stream estimate.",
+      "source": "wav2lip-test",
+      "date": "2026-10-22",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Do not write an image-generation prompt: inference takes a source video or image plus target audio, and MuseTalk is one-step lip inpainting rather than a diffusion sampler.",
+      "source": "upstream-readme",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "Choose source footage whose head and eye motion you want to keep; the paper defines MuseTalk as video-to-video dubbing that selectively changes lip movement.",
+      "source": "tech-report",
+      "date": "2025-03-26",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use 25 fps source video, the training frame rate; the project guide recommends interpolating or converting lower-rate inputs to 25 fps.",
+      "source": "upstream-readme",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "For a first comparison, use the independent guide's documented test input: a front-facing face, clear mouth, and even lighting; treat it as a sample, not a universal prescription.",
+      "source": "quality-guide",
+      "date": "2026-10-22",
+      "kind": "independent"
+    },
+    {
+      "text": "When tuning, change one supported v1.5 control at a time and compare the same media and timestamps; the guide cautions against copying one universal preset.",
+      "source": "quality-guide",
+      "date": "2026-10-22",
+      "kind": "independent"
+    }
+  ],
+  "traps": [
+    {
+      "text": "In the official v1.5 inference path, bbox_shift is fixed at 0; the README's positive/negative bbox_shift tuning example is marked for v1.0.",
+      "source": "upstream-script",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python CLI uses --version v15, while the shell wrapper accepts v1.5; keep the version argument and checkpoint paths paired.",
+      "source": "upstream-readme",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Python CLI's fallback --unet_config points to ./models/musetalk/config.json even though its default model weights are v1.5; pass the v1.5 config path explicitly.",
+      "source": "upstream-script",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "text": "The Hugging Face card still describes the original release and says training code is coming soon; it does not document v1.5 controls, so use the current upstream repository for those.",
+      "source": "hf-card",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Do not judge sync or flicker from a still preview: inspect the full clip with sound and compare both the whole frame and mouth crop.",
+      "source": "quality-guide",
+      "date": "2026-10-22",
+      "kind": "independent"
+    },
+    {
+      "text": "A still image repeats its base frame and does not add natural head motion or blinking; use a driving video when those motions matter.",
+      "source": "quality-guide",
+      "date": "2026-10-22",
+      "kind": "independent"
+    },
+    {
+      "text": "In tested direct-image runs, the MP4 decoded successfully but Python raised a post-write cleanup error about save_dir_full; check the saved audio and video before treating that late error as generation failure.",
+      "source": "quality-guide",
+      "date": "2026-10-22",
+      "kind": "independent"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "MuseTalk official inference",
+      "values": {
+        "fps": 25
+      },
+      "note": "Recommended source-video rate, matching training. The inference code reads a video's stored frame rate; this value applies to image sequences and real-time inference.",
+      "source": "upstream-readme",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MuseTalk official Python inference",
+      "values": {
+        "use_float16": false
+      },
+      "note": "Omitting --use_float16 selects full precision; the README says this can improve quality but uses more VRAM and time. Enable FP16 for faster, lower-memory inference.",
+      "source": "upstream-readme",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MuseTalk official Python inference v1.5",
+      "values": {
+        "extra_margin": 10,
+        "parsing_mode": "jaw"
+      },
+      "note": "Script defaults: extra_margin extends the lower crop in source-image pixels before resizing; jaw is the default face-parsing blend mode.",
+      "source": "upstream-script",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "engine": "MuseTalk official real-time inference",
+      "values": {
+        "preparation": true
+      },
+      "note": "Set true when preparing a new avatar; after preparation, set false to reuse it for later audio clips.",
+      "source": "upstream-readme",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "upstream-readme",
+      "label": "Tencent Music Entertainment Lyra Lab MuseTalk repository README",
+      "url": "https://github.com/TMElyralab/MuseTalk/blob/main/README.md",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "upstream-script",
+      "label": "Official MuseTalk Python inference script",
+      "url": "https://github.com/TMElyralab/MuseTalk/blob/main/scripts/inference.py",
+      "date": "2025-04-12",
+      "kind": "vendor"
+    },
+    {
+      "id": "tech-report",
+      "label": "MuseTalk technical report, version 3",
+      "url": "https://arxiv.org/abs/2410.10122",
+      "date": "2025-03-26",
+      "kind": "vendor"
+    },
+    {
+      "id": "hf-card",
+      "label": "Official Hugging Face MuseTalk model card",
+      "url": "https://huggingface.co/TMElyralab/MuseTalk",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "issue-jitter",
+      "label": "Upstream GitHub issue on frame-to-frame lip jitter and drift",
+      "url": "https://github.com/TMElyralab/MuseTalk/issues/389",
+      "date": "2026-07-08",
+      "kind": "community"
+    },
+    {
+      "id": "issue-1080p",
+      "label": "Upstream GitHub issue on blurry mouths with 1080p input",
+      "url": "https://github.com/TMElyralab/MuseTalk/issues/404",
+      "date": "2026-04-02",
+      "kind": "community"
+    },
+    {
+      "id": "quality-guide",
+      "label": "Independent MuseTalk 1.5 quality examples and setting notes",
+      "url": "https://musetalkai.com/musetalk-quality-guide/",
+      "date": "2026-10-22",
+      "kind": "independent"
+    },
+    {
+      "id": "wav2lip-test",
+      "label": "Independent matched MuseTalk 1.5 and Wav2Lip RTX 3090 test",
+      "url": "https://musetalkai.com/musetalk-vs-wav2lip/",
+      "date": "2026-10-22",
+      "kind": "independent"
+    }
+  ]
+}

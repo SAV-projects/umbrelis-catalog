@@ -1,0 +1,175 @@
+{
+  "models": [
+    "qwen-image-layered"
+  ],
+  "reviewed": "2026-11-10",
+  "summary": "Use it to decompose an existing image into editable RGBA layers: caption the whole scene, choose a layer count, then inspect transparency and reconstructed background before editing.",
+  "describes": {
+    "qwen-image-layered": {
+      "name": "Qwen-Image-Layered",
+      "released": "2025-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Decomposes one source image into a variable-count stack of RGBA layers, separating semantic or structural parts for independent manipulation.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Once separated, individual layers support resizing, repositioning, recoloring, and removal while leaving other layer content unchanged.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Compared with a segmentation mask, it returns transparent RGBA layers with a reconstructed background, so moving or removing a part does not simply leave a mask-shaped hole.",
+      "source": "datacamp",
+      "date": "2026-01-19",
+      "kind": "independent"
+    },
+    {
+      "text": "Any output layer can be decomposed again when you need to split a grouped item into finer parts.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Read the outputs as a compositing stack: each layer has RGBA channels at the input image dimensions, and their ordered alpha blend reconstructs the image.",
+      "source": "qwen-paper",
+      "date": "2025-12-17",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The released checkpoint is fine-tuned for image-to-multi-RGBA decomposition; the developers say its text-to-multi-RGBA generation performance is limited.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "A hands-on product-photo test found faint shadows left in the reconstructed background where foreground objects had been; inspect shadow-heavy scenes before swapping backgrounds.",
+      "source": "datacamp",
+      "date": "2026-01-19",
+      "kind": "independent"
+    },
+    {
+      "text": "Compared with point- or box-guided segmentation, the documented pipeline allocates an automatic whole-image layer stack instead of targeting one user-selected object.",
+      "source": "datacamp",
+      "date": "2026-01-19",
+      "kind": "independent"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Start with the image you want decomposed; these released weights are tuned for image-to-layer work rather than text-only layer generation.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Use the prompt to describe the overall image and its content, not to prescribe a separate semantic label for each output layer.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Include known partially occluded content in the description, such as text hidden behind a foreground object.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "Avoid instructions such as assigning a named object to a numbered layer; the prompt is not designed to control individual layer semantics.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "text": "If you leave the prompt blank, set `use_en_prompt` for automatic caption language: true selects English and false selects Chinese.",
+      "source": "qwen-app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The official app exports sequential names such as `Layer 1`; these are output indices, not recognized object identities.",
+      "source": "qwen-app",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "text": "Treat pixels reconstructed beneath an extracted object as generated fill, not recovered source pixels; inspect them before reusing the background.",
+      "source": "datacamp",
+      "date": "2026-01-19",
+      "kind": "independent"
+    },
+    {
+      "text": "Do not assume the 1024 resolution bucket improves results: the upstream example recommends 640 for this model version.",
+      "source": "qwen-repo",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Diffusers",
+      "values": {
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "num_inference_steps": 50,
+        "true_cfg_scale": 4,
+        "layers": 4,
+        "resolution": 640,
+        "cfg_normalize": true,
+        "use_en_prompt": true,
+        "num_images_per_prompt": 1,
+        "negative_prompt": " "
+      },
+      "note": "Upstream Diffusers example values; the developers explicitly recommend the 640 resolution bucket for this model version. Four layers is an example baseline, not a semantic mapping.",
+      "source": "qwen-card",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "qwen-repo",
+      "label": "QwenLM official Qwen-Image-Layered repository README",
+      "url": "https://github.com/QwenLM/Qwen-Image-Layered/blob/main/README.md",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-card",
+      "label": "Qwen-Image-Layered Hugging Face model card",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-Layered",
+      "date": "2025-12-19",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-paper",
+      "label": "Qwen-Image-Layered research paper, HTML version",
+      "url": "https://arxiv.org/html/2512.15603v1",
+      "date": "2025-12-17",
+      "kind": "vendor"
+    },
+    {
+      "id": "qwen-app",
+      "label": "QwenLM official Gradio app source, read for UI labels and controls",
+      "url": "https://github.com/QwenLM/Qwen-Image-Layered/blob/main/src/app.py",
+      "date": "2026-11-10",
+      "kind": "vendor"
+    },
+    {
+      "id": "datacamp",
+      "label": "DataCamp hands-on Qwen-Image-Layered guide",
+      "url": "https://www.datacamp.com/tutorial/qwen-image-layered",
+      "date": "2026-01-19",
+      "kind": "independent"
+    }
+  ]
+}
