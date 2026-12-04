@@ -1,0 +1,46 @@
+{
+  "models": [
+    "matchering-2.0"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Reference-based mastering that adjusts a finished mix toward the sound of a chosen track.",
+  "describes": {
+    "matchering-2.0": {
+      "name": "Matchering 2.0",
+      "released": "2020-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The processor adjusts the mix’s average signal level, frequency response, peak level and stereo width toward the reference.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The workflow requires two audio files. The mastering result depends on the supplied reference.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The target is the track that gets mastered. The reference supplies the sound profile for the result.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "developer",
+      "label": "Matchering 2.0 developer documentation",
+      "url": "https://github.com/sergree/matchering",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

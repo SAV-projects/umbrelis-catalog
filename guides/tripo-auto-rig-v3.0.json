@@ -1,0 +1,72 @@
+{
+  "models": [
+    "tripo-auto-rig-v3.0"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Rig a humanoid mesh and choose a skeleton convention for the application that will animate it.",
+  "describes": {
+    "tripo-auto-rig-v3.0": {
+      "name": "Tripo Auto Rig v3.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The v3.0 release is Tripo's recommended humanoid rig. Its biped output supports skeleton conventions for Mixamo, ActorCore, Unity, Unreal and VRM.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Skeleton conventions apply to biped rigs. A creature rig uses its own topology.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Run the rig check on the mesh first. It reports whether the asset is riggable and recommends a skeleton type.",
+      "source": "check",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Select v3.0 explicitly and match the biped skeleton convention and GLB or FBX export to the destination.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Omitting the model field selects v1.0. An older v2.5 biped rig needs a v3.0 rerig for the v3 humanoid presets.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "A prior generation task can supply the mesh during its seven-day asset retention period. A saved mesh can be uploaded again after expiration.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "rig",
+      "label": "Tripo API Auto Rig",
+      "url": "https://developers.tripo3d.ai/en/docs/animations-rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "check",
+      "label": "Tripo API Rig Check",
+      "url": "https://developers.tripo3d.ai/en/docs/animations-rig-check",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "models": [
+    "sam-3d-objects"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Reconstruct selected objects in a single photograph as 3D meshes.",
+  "describes": {
+    "sam-3d-objects": {
+      "name": "SAM 3D Objects",
+      "released": "2025-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "SAM 3D Objects reconstructs a selected object from a single image.",
+      "source": "meta",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The fal endpoint returns separate object meshes when several objects are selected.",
+      "source": "fal",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose the object or objects in the image that should become meshes.",
+      "source": "fal",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Fal bills per reconstruction. Selecting multiple objects can create more than one billed result.",
+      "source": "fal",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "meta",
+      "label": "Meta SAM 3D Objects model card",
+      "url": "https://huggingface.co/facebook/sam-3d-objects",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "fal",
+      "label": "fal SAM 3D Objects endpoint and pricing",
+      "url": "https://fal.ai/models/fal-ai/sam-3/3d-objects",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

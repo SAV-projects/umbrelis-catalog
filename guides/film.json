@@ -1,0 +1,58 @@
+{
+  "models": [
+    "film"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "FILM creates slow-motion frames between images of the same scene, including pairs with substantial motion.",
+  "describes": {
+    "film": {
+      "name": "FILM",
+      "released": "2022-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use pairs of near-duplicate pictures of the same scene to create a slow-motion transition.",
+      "source": "project",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The reference demo inserts the midpoint or recursively fills shorter intervals to create several intermediate frames.",
+      "source": "demo",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In the authors' examples, extreme motion can deform the synthesized subject. Check the interpolated frames around moving edges.",
+      "source": "paper",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "project",
+      "label": "FILM project and examples",
+      "url": "https://film-net.github.io/",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "demo",
+      "label": "FILM reference inference",
+      "url": "https://github.com/google-research/frame-interpolation#running-the-codes",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "FILM paper, limitations",
+      "url": "https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136670244.pdf#page=14",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

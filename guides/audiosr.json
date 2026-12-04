@@ -6,7 +6,8 @@
   "summary": "AudioSR restores high-frequency bandwidth to 48 kHz across speech, music, and sound effects; feed it audio, use engine-specific sampling controls, and watch for cutoff-pattern limits.",
   "describes": {
     "audiosr": {
-      "name": "AudioSR"
+      "name": "AudioSR",
+      "released": "2023-09"
     }
   },
   "bestAt": [

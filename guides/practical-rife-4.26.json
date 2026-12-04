@@ -1,0 +1,51 @@
+{
+  "models": [
+    "practical-rife-4.26"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Practical-RIFE 4.26 creates intermediate frames from neighboring video frames.",
+  "describes": {
+    "practical-rife-4.26": {
+      "name": "Practical-RIFE 4.26",
+      "released": "2024-09"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The upstream release notes report good post-processing results on some diffusion-generated videos for versions 4.24 and later.",
+      "source": "release",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upstream video script places requested intermediate frames at evenly spaced times within each source interval.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The upstream script repeats the earlier frame when two endpoints differ sharply. Split hard cuts before interpolation if preserving the exact cut matters.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "release",
+      "label": "Practical-RIFE checkpoint notes",
+      "url": "https://github.com/hzwer/Practical-RIFE#trained-model",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "inference",
+      "label": "Practical-RIFE video inference",
+      "url": "https://github.com/hzwer/Practical-RIFE/blob/main/inference_video.py#L219-L236",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

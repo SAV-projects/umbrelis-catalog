@@ -6,7 +6,8 @@
   "summary": "Use it as a fast executor for well-scoped work; write explicit tasks and checks, and enable budgeted thinking on the Anthropic API only for harder reasoning.",
   "describes": {
     "claude-haiku-4.5": {
-      "name": "Claude Haiku 4.5"
+      "name": "Claude Haiku 4.5",
+      "released": "2025-10"
     }
   },
   "bestAt": [

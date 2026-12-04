@@ -1,0 +1,45 @@
+{
+  "models": [
+    "chatterbox-turbo"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "English speech synthesis with a small decoder and support for vocal cues such as laughter.",
+  "describes": {
+    "chatterbox-turbo": {
+      "name": "Chatterbox Turbo"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Turbo uses a 350M-parameter model with a one-step decoder from speech tokens to mel spectrograms for low-latency English speech.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Turbo’s published language coverage is English.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Bracketed cues for laughter and coughing can produce those sounds in the audio. Resemble AI has retired active maintenance of Chatterbox.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "developer",
+      "label": "Resemble AI’s Chatterbox model documentation",
+      "url": "https://github.com/resemble-ai/chatterbox#chatterbox-tts",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

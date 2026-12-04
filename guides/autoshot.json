@@ -1,0 +1,66 @@
+{
+  "models": [
+    "autoshot"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "AutoShot finds shot boundaries in edited video. The authors developed and evaluated it on a benchmark of short videos.",
+  "describes": {
+    "autoshot": {
+      "name": "AutoShot",
+      "released": "2023-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Start with AutoShot for edited short-form clips similar to the footage in its SHOT evaluation.",
+      "source": "paper",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Gradual edits can span the interval between the last clear frame of one shot and the first clear frame of the next. Inspect that interval before trimming.",
+      "source": "examples",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The published score accepts a prediction within two frames of the labeled boundary or inside a gradual transition. Verify the exact frame before making an edit.",
+      "source": "examples",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The upstream evaluator defaults to saved predictions. Enable model inference when scoring new footage.",
+      "source": "code",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "paper",
+      "label": "AutoShot paper",
+      "url": "https://arxiv.org/abs/2304.06116",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "examples",
+      "label": "AutoShot annotation rules and examples",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023W/NAS/supplemental/Zhu_AutoShot_A_Short_CVPRW_2023_supplemental.pdf",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "code",
+      "label": "AutoShot reference evaluator",
+      "url": "https://github.com/wentaozhu/AutoShot",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

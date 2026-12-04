@@ -6,7 +6,8 @@
   "summary": "Practical guidance for choosing a voice, writing literal speech, directing delivery, and reviewing dialogue output.",
   "describes": {
     "gemini-3.8-flash-tts": {
-      "name": "Gemini 3.8 Flash TTS"
+      "name": "Gemini 3.8 Flash TTS",
+      "released": "2026-09"
     }
   },
   "bestAt": [

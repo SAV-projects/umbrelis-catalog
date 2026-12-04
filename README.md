@@ -20,3 +20,4 @@ The catalog is built and signed from the Umbrelis repository (`npm run store:cat
 `npm run store:sign`); see its `docs/STORE.md`.
 - 2026-10-19: sequence 1792372894, 227 listings, from the frontier research of 2026-10-18-deep.
 - 2026-12-03: sequence 1796330680, 310 listings, from the frontier research of 2026-12-03-first-publish.
+- 2026-12-04: sequence 1796413830, 316 listings, from the frontier research of 2026-12-04-connector-release.

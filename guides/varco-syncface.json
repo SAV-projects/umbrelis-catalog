@@ -1,0 +1,60 @@
+{
+  "models": [
+    "varco-syncface"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Turn recorded speech into ARKit facial blendshape animation for a compatible rig.",
+  "describes": {
+    "varco-syncface": {
+      "name": "VARCO SyncFace"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "SyncFace reads input audio and outputs animation for the ARKit 52 facial blendshapes.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Rendering a talking character still requires a character with compatible blendshapes.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use an audio recording as the source and map the returned blendshapes onto the character rig.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "NC AI publishes a rate per 1,000 input audio seconds and says a minimum charge may apply.",
+      "source": "pricing",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api",
+      "label": "NC AI Voice to Face API",
+      "url": "https://platform.nc-ai.com/en/docs/voice-to-face?version=1.1",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "pricing",
+      "label": "NC AI API Pricing",
+      "url": "https://platform.nc-ai.com/en/docs/pricing",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

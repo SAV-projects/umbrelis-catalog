@@ -1,0 +1,80 @@
+{
+  "models": [
+    "rodin-gen-2.5"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Rodin Gen-2.5 creates textured meshes from text or up to five pictures, with controls for the surface detail, face count and material.",
+  "describes": {
+    "rodin-gen-2.5": {
+      "name": "Rodin Gen-2.5",
+      "released": "2026-05"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The High tier is intended for rich structure and smoother surfaces. Choose mesh topology and face budget separately from the tier.",
+      "source": "hyper3d",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Fal caps its Fast text endpoint at 20,000 faces for prototypes. The standard endpoint offers higher mesh budgets.",
+      "source": "fal-fast",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "On Hyper3D, give a text prompt for text-to-3D. With pictures, use the prompt only to guide properties such as symmetry or edge sharpness.",
+      "source": "hyper3d",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Send a Gen-2.5 tier explicitly on the Hyper3D API. Leaving it out falls back to an earlier generation.",
+      "source": "hyper3d",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Hyper3D turns a text-only prompt into an image before creating the mesh.",
+      "source": "hyper3d",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "On fal standard text, HighPack adds a separate charge to the generation.",
+      "source": "fal-text",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "hyper3d",
+      "label": "Hyper3D Rodin Gen-2.5 API",
+      "url": "https://docs.hyper3d.ai/en/api-specification/rodin-gen2-5",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "fal-fast",
+      "label": "Fal Rodin Gen-2.5 Fast mesh settings",
+      "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d/fast/api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "fal-text",
+      "label": "Fal Rodin Gen-2.5 text pricing",
+      "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

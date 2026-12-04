@@ -1,0 +1,59 @@
+{
+  "models": [
+    "tripo-mesh-segment-v2.0"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Separate a mesh into semantic parts for editing or for a later part-specific texturing or completion step.",
+  "describes": {
+    "tripo-mesh-segment-v2.0": {
+      "name": "Tripo Mesh Segment v2.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Version 2 combines semantic part labeling with a geometry split. The result includes a segmented model and a rendered preview.",
+      "source": "segment",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "A reference image takes over segmentation guidance, so the request cannot use that image and independently control granularity or connectivity.",
+      "source": "segment",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Choose simple, balanced or detailed segmentation to match the parts you want to edit. The connectivity option can split disconnected geometry into separate parts.",
+      "source": "segment",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "A color-coded mask aligned to the mesh view can guide semantic boundaries when the automatic split misses the intended parts.",
+      "source": "segment",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The endpoint defaults to v2.0. Requests that still pin the retired v1.0 model are rejected.",
+      "source": "segment",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "segment",
+      "label": "Tripo API Segmentation",
+      "url": "https://developers.tripo3d.ai/en/docs/mesh-segment",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

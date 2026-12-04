@@ -1,0 +1,65 @@
+{
+  "models": [
+    "transnetv2"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "TransNetV2 scores where edited footage changes shots. Its official inference returns a representative boundary score and a score for all frames involved in a transition.",
+  "describes": {
+    "transnetv2": {
+      "name": "TransNetV2",
+      "released": "2020-08"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use a continuous video to get a scene list, then inspect both score series around a dissolve when the exact trim matters.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "When providing a custom frame sequence to the reference implementation, keep frames in chronological order with 48 by 27 RGB pixels stored as unsigned 8-bit values.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Official scene boundaries count from zero and include both endpoints. Add one to the end when handing the range to an editor that excludes its end frame.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The reference scene conversion uses single-frame scores strictly above 0.5. Use that threshold when reproducing its scene list.",
+      "source": "reference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Different frame extraction methods and FFmpeg versions can shift the predictions. Match the extraction path when comparing two runs.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "inference",
+      "label": "TransNetV2 inference guide",
+      "url": "https://raw.githubusercontent.com/soCzech/TransNetV2/master/inference/README.md",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "reference",
+      "label": "TransNetV2 reference inference code",
+      "url": "https://raw.githubusercontent.com/soCzech/TransNetV2/master/inference/transnetv2.py",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

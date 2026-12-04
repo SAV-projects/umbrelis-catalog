@@ -6,7 +6,8 @@
   "summary": "A high-capability model for complex, long-horizon work; fit effort to the task, explain why the result matters, and make verification, action boundaries, and readable reporting explicit.",
   "describes": {
     "claude-fable-5": {
-      "name": "Claude Fable 5"
+      "name": "Claude Fable 5",
+      "released": "2026-06"
     }
   },
   "bestAt": [

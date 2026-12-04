@@ -1,0 +1,66 @@
+{
+  "models": [
+    "tripo-auto-rig-v2.5"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Rig a creature mesh using the topology recommended by Tripo's rig check.",
+  "describes": {
+    "tripo-auto-rig-v2.5": {
+      "name": "Tripo Auto Rig v2.5"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The v2.5 version covers quadrupeds, six- and eight-legged creatures, birds, serpentine bodies and aquatic bodies.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Biped requests on v2.5 are routed to v3.0. The named humanoid skeleton conventions apply only to biped rigs.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use the rig check to choose the topology for the actual mesh and see whether Tripo can rig it.",
+      "source": "check",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Supply the matching creature rig type alongside the v2.5 version. Choose GLB or FBX according to the destination.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The request defaults to a biped rig type when that field is omitted. Specify the creature type to keep the intended route.",
+      "source": "rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "rig",
+      "label": "Tripo API Auto Rig",
+      "url": "https://developers.tripo3d.ai/en/docs/animations-rig",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "check",
+      "label": "Tripo API Rig Check",
+      "url": "https://developers.tripo3d.ai/en/docs/animations-rig-check",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "models": [
+    "musicgen-melody"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Instrumental audio generation from a text description, with an optional melody recording for guidance.",
+  "describes": {
+    "musicgen-melody": {
+      "name": "MusicGen Melody 1.5B",
+      "released": "2023-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The Melody checkpoint accepts a recording of a tune alongside the text description and generates 32 kHz music audio.",
+      "source": "meta",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Meta reports weak realistic vocals and weaker results from descriptions in languages other than English.",
+      "source": "meta",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the genre, mood and instruments in English. Melody conditioning takes a separate audio input.",
+      "source": "meta",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The melody conditioner extracts a chromagram from the recording. Its pitch-class information guides the generated part.",
+      "source": "audiocraft",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Listen through the end of the result. Meta reports that a generated ending can collapse into silence.",
+      "source": "meta",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "meta",
+      "label": "Meta’s MusicGen Melody model card",
+      "url": "https://huggingface.co/facebook/musicgen-melody",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "audiocraft",
+      "label": "Meta’s AudioCraft MusicGen documentation",
+      "url": "https://github.com/facebookresearch/audiocraft/blob/main/docs/MUSICGEN.md",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

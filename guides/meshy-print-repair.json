@@ -1,0 +1,60 @@
+{
+  "models": [
+    "meshy-print-repair"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Rebuild a mesh as watertight geometry for 3D printing.",
+  "describes": {
+    "meshy-print-repair": {
+      "name": "Meshy Print Repair"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The repair endpoint takes a source mesh and rebuilds its geometry for printability.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Rebuilding the mesh removes its source textures.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use the mesh whose geometry needs print repair as the input.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Meshy lists 10 credits for one printability repair task.",
+      "source": "pricing",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api",
+      "label": "Meshy Repair Printability API",
+      "url": "https://docs.meshy.ai/en/api/v2/repair-printability",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "pricing",
+      "label": "Meshy API Pricing",
+      "url": "https://docs.meshy.ai/en/api/pricing",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

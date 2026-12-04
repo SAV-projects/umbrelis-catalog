@@ -6,7 +6,8 @@
   "summary": "Use video-to-SFX for picture-timed foley and ambience, let the footage lead, and audition the dialogue and generated effects before replacing a soundtrack.",
   "describes": {
     "mirelo-sfx-2.0": {
-      "name": "Mirelo SFX 2.0"
+      "name": "Mirelo SFX 2.0",
+      "released": "2026-10"
     }
   },
   "bestAt": [

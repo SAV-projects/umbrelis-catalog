@@ -1,0 +1,80 @@
+{
+  "models": [
+    "latentsync-1.6"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Dub footage with replacement speech. LatentSync 1.6 regenerates the mouth region of the filmed face.",
+  "describes": {
+    "latentsync-1.6": {
+      "name": "LatentSync 1.6",
+      "released": "2025-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "ByteDance trained 1.6 at 512 × 512 to improve the teeth and lip detail that was blurred in 1.5.",
+      "source": "release",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Higher guidance can improve alignment but distort the video or introduce jitter.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Provide the filmed clip and the final spoken audio. Speech in that recording drives the lip motion.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Match the checkpoint with the U-Net configuration resolution. Versions 1.5 and 1.6 share code, but use different training resolutions.",
+      "source": "release",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "ByteDance lists 18 GB of VRAM as the minimum for 1.6 inference. The published 8 GB minimum applies to 1.5.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "ByteDance LatentSync CLI",
+      "values": {
+        "inference_steps": "20–50",
+        "guidance_scale": "1.0–3.0"
+      },
+      "note": "More steps trade speed for visual quality. Raise guidance cautiously and check the mouth for jitter.",
+      "source": "inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "inference",
+      "label": "ByteDance LatentSync repository and inference guide",
+      "url": "https://github.com/bytedance/LatentSync",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "release",
+      "label": "ByteDance LatentSync 1.6 changelog",
+      "url": "https://github.com/bytedance/LatentSync/blob/main/docs/changelog_v1.6.md",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

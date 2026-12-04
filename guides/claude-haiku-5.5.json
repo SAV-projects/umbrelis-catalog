@@ -6,7 +6,8 @@
   "summary": "Fast, low-cost Haiku for focused high-volume work and subagents; start at medium effort, use explicit search and verification instructions, and move complex multi-step coding to Sonnet or Opus.",
   "describes": {
     "claude-haiku-5.5": {
-      "name": "Claude Haiku 5.5"
+      "name": "Claude Haiku 5.5",
+      "released": "2026-10"
     }
   },
   "bestAt": [

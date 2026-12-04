@@ -1,0 +1,46 @@
+{
+  "models": [
+    "text2midi"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Generates editable MIDI from a written description of a composition.",
+  "describes": {
+    "text2midi": {
+      "name": "Text2midi",
+      "released": "2024-12"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "A caption can describe instrumentation, musical style and mood alongside key, tempo and time signature. The result is MIDI.",
+      "source": "amaai",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The authors’ listening study scored chord matching lower than tempo matching. Check the MIDI when an exact progression matters.",
+      "source": "amaai",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the instruments together with the desired key, meter and tempo. The authors’ example combines those details in a single caption.",
+      "source": "amaai",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "amaai",
+      "label": "AMAAI Lab’s Text2midi documentation and evaluations",
+      "url": "https://github.com/AMAAI-Lab/Text2midi",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

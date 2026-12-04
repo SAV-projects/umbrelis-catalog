@@ -1,0 +1,46 @@
+{
+  "models": [
+    "muscriptor-large"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Turns a recording of several instruments into editable MIDI.",
+  "describes": {
+    "muscriptor-large": {
+      "name": "MuScriptor large",
+      "released": "2026-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Returns pitched notes with start and end times and maps instruments to 36 instrument groups. Known instrument groups can guide the transcription.",
+      "source": "card",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The note representation omits velocity and collapses overlapping notes of the same pitch in the same instrument group. Drum output gives onset times.",
+      "source": "card",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Check instrument assignments and note boundaries in dense mixes or heavily processed audio. The authors report more errors on these inputs.",
+      "source": "card",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "card",
+      "label": "Mirelo and Kyutai’s MuScriptor Large model card",
+      "url": "https://huggingface.co/MuScriptor/muscriptor-large",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "models": [
+    "musecoco-linear-mask-1b"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "The MuseCoco checkpoint that turns structured musical attributes into MIDI.",
+  "describes": {
+    "musecoco-linear-mask-1b": {
+      "name": "MuseCoco linear_mask 1B",
+      "released": "2023-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The linear_mask 1B checkpoint generates MIDI from attributes prepared for the second stage of MuseCoco.",
+      "source": "readme",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Name musical characteristics such as instruments and time signature so the text stage can infer those attributes.",
+      "source": "authors",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "A prose description goes through the text-to-attribute stage before the checkpoint receives it. MuseCoco’s example runs the stages with separate model files.",
+      "source": "readme",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "readme",
+      "label": "Microsoft Muzic’s MuseCoco checkpoint and inference documentation",
+      "url": "https://github.com/microsoft/muzic/blob/main/musecoco/README.md#inference",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "authors",
+      "label": "MuseCoco authors’ project and examples",
+      "url": "https://musecoco.github.io/",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "models": [
+    "amt-g"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "AMT-G fills the midpoint between neighboring video frames.",
+  "describes": {
+    "amt-g": {
+      "name": "AMT-G",
+      "released": "2023-04"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use the Vimeo90K AMT-G checkpoint to insert one frame halfway between each pair of adjacent source frames.",
+      "source": "release",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "AMT estimates several motions at each location to handle parts of a scene that moving objects cover or reveal.",
+      "source": "paper",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The released AMT-G checkpoint is fixed-time. The checkpoint table lists arbitrary-time support for a separate AMT-S model trained on GoPro footage.",
+      "source": "release",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The upstream demo increases frame density by repeating midpoint interpolation over the resulting shorter intervals.",
+      "source": "release",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "release",
+      "label": "AMT checkpoint table and video demo",
+      "url": "https://github.com/MCG-NKU/AMT#pretrained-models",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "paper",
+      "label": "AMT paper",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Li_AMT_All-Pairs_Multi-Field_Transforms_for_Efficient_Frame_Interpolation_CVPR_2023_paper.pdf",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}
