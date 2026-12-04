@@ -1,0 +1,46 @@
+{
+  "models": [
+    "basic-pitch"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Audio-to-MIDI transcription for a recorded instrument, including chords and pitch bends.",
+  "describes": {
+    "basic-pitch": {
+      "name": "Basic Pitch",
+      "released": "2022-06"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Basic Pitch detects several simultaneous notes and can store pitch bends in the resulting MIDI.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Spotify reports that transcription works best on one instrument at a time.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Stereo recordings are mixed to one channel and resampled to 22,050 Hz before transcription.",
+      "source": "developer",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "developer",
+      "label": "Spotify Audio Intelligence Lab’s Basic Pitch documentation",
+      "url": "https://github.com/spotify/basic-pitch#basic-pitch",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

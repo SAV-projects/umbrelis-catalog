@@ -1,0 +1,74 @@
+{
+  "models": [
+    "pyscenedetect-0.7.2"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "PySceneDetect 0.7.2 Adaptive locates fast cuts by comparing frame changes with nearby changes. Its rolling comparison helps on footage with camera motion.",
+  "describes": {
+    "pyscenedetect-0.7.2": {
+      "name": "PySceneDetect 0.7.2",
+      "released": "2026-10"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use the Adaptive detector for abrupt cuts amid camera movement. It compares frame-to-frame color changes with a rolling neighborhood to reduce false cut detections.",
+      "source": "detectors",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "PySceneDetect offers a separate threshold detector for fades through black. Choose that detector in the PySceneDetect CLI for that type of transition.",
+      "source": "cli",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Export frame statistics and inspect adaptive_ratio and content_val around an actual missed or false cut before changing sensitivity.",
+      "source": "cli",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The CLI uses a default minimum scene length of 0.6 seconds. Set it shorter only when the video contains real cuts closer together.",
+      "source": "cli",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The 0.7.2 CLI defaults to 0.1 seconds below threshold for fade detection. The Python ThresholdDetector default uses zero. Set an explicit duration when comparing them.",
+      "source": "release",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "detectors",
+      "label": "PySceneDetect 0.7.2 detector API",
+      "url": "https://www.scenedetect.com/docs/0.7.2/api/detectors.html",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "cli",
+      "label": "PySceneDetect 0.7.2 command reference",
+      "url": "https://www.scenedetect.com/docs/0.7.2/cli.html",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "release",
+      "label": "PySceneDetect 0.7.2 release notes",
+      "url": "https://github.com/Breakthrough/PySceneDetect/releases/tag/v0.7.2",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

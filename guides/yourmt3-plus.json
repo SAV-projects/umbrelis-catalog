@@ -1,0 +1,46 @@
+{
+  "models": [
+    "yourmt3-plus"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Transcribes notes for multiple instruments and singing parts from a music recording.",
+  "describes": {
+    "yourmt3-plus": {
+      "name": "YourMT3+",
+      "released": "2024-07"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The model’s output represents the pitch, timing and instrument of notes from a mixture. Singing melody and chorus have separate programs.",
+      "source": "paper",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The velocity tokens indicate note state. Performance dynamics are absent from the transcribed notes.",
+      "source": "paper",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Note timing is represented on a 10 ms grid. Use the recording to confirm finer timing.",
+      "source": "paper",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "paper",
+      "label": "YourMT3+ paper, output tokens and decoding",
+      "url": "https://arxiv.org/html/2407.04822v2#S3.SS3",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

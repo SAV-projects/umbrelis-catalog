@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29",
-  "sequence": 1796330680,
+  "generatedAt": "2026-12-04",
+  "sequence": 1796413830,
   "listings": [
     {
       "id": "umbrelis/chat",
@@ -15254,7 +15254,7 @@
     {
       "id": "mcp/playwright",
       "kind": "mcp-server",
-      "version": "0.0.84",
+      "version": "0.0.85",
       "title": "Playwright browser",
       "summary": "Lets a model open web pages in a browser, read them, click, type and fill forms.",
       "description": "Runs on this PC through Node.js. The browser visits whatever sites the model is asked to open.",
@@ -15320,7 +15320,13 @@
           "fileSha256": null,
           "runtimeArguments": [],
           "packageArguments": [],
-          "environmentVariables": []
+          "environmentVariables": [],
+          "archive": {
+            "url": "https://github.com/SAV-projects/umbrelis-catalog/releases/download/connectors-playwright-mcp-0.0.84/playwright-mcp-0.0.84.zip",
+            "sizeBytes": 4263769,
+            "sha256": "101ce9e260f8c489d720e43e57cc29c6e38adbb9fb2c8d9f38c9ecf16f244281",
+            "entry": "node_modules/@playwright/mcp/cli.js"
+          }
         }
       },
       "abilities": []
@@ -15328,7 +15334,7 @@
     {
       "id": "mcp/brave-search",
       "kind": "mcp-server",
-      "version": "2.1.3",
+      "version": "2.1.4",
       "title": "Brave Search",
       "summary": "Web, image, video and news results from the Brave Search API.",
       "description": "Runs on this PC through Node.js and needs a Brave Search API key.",
@@ -15402,7 +15408,13 @@
               "isSecret": true,
               "name": "BRAVE_API_KEY"
             }
-          ]
+          ],
+          "archive": {
+            "url": "https://github.com/SAV-projects/umbrelis-catalog/releases/download/connectors-brave-brave-search-mcp-server-2.1.3/brave-brave-search-mcp-server-2.1.3.zip",
+            "sizeBytes": 5290173,
+            "sha256": "b2cdd277ed74bb484289567f3e2890320f355863509af1d590557060a746aa0d",
+            "entry": "node_modules/@brave/brave-search-mcp-server/dist/index.js"
+          }
         }
       },
       "abilities": []
@@ -15410,7 +15422,7 @@
     {
       "id": "mcp/sentry",
       "kind": "mcp-server",
-      "version": "0.42.0",
+      "version": "0.42.1",
       "title": "Sentry",
       "summary": "Look up errors, issues and releases in your Sentry organisation while debugging.",
       "description": "Runs on this PC through Node.js and needs a Sentry user auth token.",
@@ -15484,7 +15496,13 @@
               "isSecret": true,
               "name": "SENTRY_ACCESS_TOKEN"
             }
-          ]
+          ],
+          "archive": {
+            "url": "https://github.com/SAV-projects/umbrelis-catalog/releases/download/connectors-sentry-mcp-server-0.42.0/sentry-mcp-server-0.42.0.zip",
+            "sizeBytes": 26992653,
+            "sha256": "c6a88a7ca1fc76d4e75d7a184fc30b23a1c1dca0f22ad0a41ce50770f3cdad8f",
+            "entry": "node_modules/@sentry/mcp-server/dist/index.js"
+          }
         }
       },
       "abilities": []
@@ -16527,6 +16545,10 @@
           "url": "https://nodejs.org/dist/v24.22.2/node-v24.22.2-win-x64.zip",
           "sizeBytes": 37754834,
           "sha256": "ca1bff5d8ead13c9f2ea404a176db46bd430704d5b5113734049fa365e7799e2",
+          "target": {
+            "os": "win32",
+            "cpu": "x64"
+          },
           "name": null
         },
         "bin": "."
@@ -26474,6 +26496,460 @@
         }
       },
       "abilities": []
+    },
+    {
+      "id": "anthropic/claude-code",
+      "kind": "app",
+      "version": "2.1.336",
+      "title": "Claude Code",
+      "summary": "Anthropic's Claude Code command line for Windows x64. Sign in through the Claude Code Terminal preset to use it in Code.",
+      "description": "The Store verifies Anthropic's release archive and keeps a private copy for this profile. Claude Code uses your existing Anthropic sign-in and settings.",
+      "category": "engines",
+      "icon": null,
+      "tags": [
+        "cli",
+        "coding",
+        "harness"
+      ],
+      "keywords": [],
+      "publisher": {
+        "id": "anthropic",
+        "name": "Anthropic",
+        "verified": false,
+        "url": "https://www.anthropic.com"
+      },
+      "license": {
+        "spdx": null,
+        "name": null,
+        "url": "https://github.com/anthropics/claude-code/blob/main/LICENSE.md",
+        "note": "Anthropic's Claude Code terms apply."
+      },
+      "homepage": "https://code.claude.com/docs/en/setup",
+      "variants": [],
+      "requires": [],
+      "cloud": [],
+      "hardware": {
+        "vramGB": {
+          "min": null,
+          "recommended": null
+        },
+        "ramGB": null,
+        "gpu": null,
+        "platforms": [
+          "win32"
+        ]
+      },
+      "permissions": [
+        {
+          "id": "runs-code",
+          "detail": null
+        }
+      ],
+      "stats": null,
+      "replacedBy": null,
+      "deprecated": false,
+      "hidden": false,
+      "payload": {
+        "appId": "claude-code",
+        "version": "2.1.336",
+        "minVersion": null,
+        "archive": {
+          "url": "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-win32-x64.zip",
+          "sizeBytes": 169769558,
+          "sha256": "d2ca784c621944c5cf25f56658863d6b2332c6ed1af5e0b21add85e3da4332c6",
+          "name": null,
+          "sha512": null,
+          "digestSource": null,
+          "digestUrl": null
+        },
+        "exe": "claude.exe",
+        "downloadPage": "https://code.claude.com/docs/en/setup",
+        "platforms": [
+          "win32"
+        ]
+      },
+      "abilities": []
+    },
+    {
+      "id": "openai/codex",
+      "kind": "app",
+      "version": "0.174.0",
+      "title": "Codex CLI",
+      "summary": "OpenAI's Codex command line for Windows x64. Sign in through the Codex Terminal preset to use it in Code.",
+      "description": "The Store verifies OpenAI's release archive and keeps a private copy for this profile. Codex uses your existing OpenAI sign-in and settings.",
+      "category": "engines",
+      "icon": null,
+      "tags": [
+        "cli",
+        "coding",
+        "harness"
+      ],
+      "keywords": [],
+      "publisher": {
+        "id": "openai",
+        "name": "OpenAI",
+        "verified": false,
+        "url": "https://openai.com"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": null,
+        "url": "https://github.com/openai/codex/blob/main/LICENSE",
+        "note": null
+      },
+      "homepage": "https://github.com/openai/codex",
+      "variants": [],
+      "requires": [],
+      "cloud": [],
+      "hardware": {
+        "vramGB": {
+          "min": null,
+          "recommended": null
+        },
+        "ramGB": null,
+        "gpu": null,
+        "platforms": [
+          "win32"
+        ]
+      },
+      "permissions": [
+        {
+          "id": "runs-code",
+          "detail": null
+        }
+      ],
+      "stats": null,
+      "replacedBy": null,
+      "deprecated": false,
+      "hidden": false,
+      "payload": {
+        "appId": "codex-acp",
+        "version": "0.174.0",
+        "minVersion": null,
+        "archive": {
+          "url": "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-x86_64-pc-windows-msvc.exe.zip",
+          "sizeBytes": 196404855,
+          "sha256": "7b56889f601a17391cbf18dbd7d6ba72df02390147e038594f3f9eda34bb554a",
+          "name": null,
+          "sha512": null,
+          "digestSource": null,
+          "digestUrl": null
+        },
+        "exe": "codex-x86_64-pc-windows-msvc.exe",
+        "downloadPage": "https://github.com/openai/codex/releases/latest",
+        "platforms": [
+          "win32"
+        ]
+      },
+      "abilities": []
+    },
+    {
+      "id": "earendil-works/pi",
+      "kind": "app",
+      "version": "1.8.0",
+      "title": "Pi",
+      "summary": "Earendil's Pi coding harness for Windows x64, ready for the Code window's gated Pi integration.",
+      "description": "The Store verifies Earendil's Pi release archive and keeps a private copy for this profile. Choose a configured model in Code. Shell commands in Pi need a supported shell on this device.",
+      "category": "engines",
+      "icon": null,
+      "tags": [
+        "cli",
+        "coding",
+        "harness"
+      ],
+      "keywords": [],
+      "publisher": {
+        "id": "earendil-works",
+        "name": "Earendil",
+        "verified": false,
+        "url": "https://earendil.com"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": null,
+        "url": "https://github.com/earendil-works/pi/blob/main/LICENSE",
+        "note": null
+      },
+      "homepage": "https://pi.dev",
+      "variants": [],
+      "requires": [],
+      "cloud": [],
+      "hardware": {
+        "vramGB": {
+          "min": null,
+          "recommended": null
+        },
+        "ramGB": null,
+        "gpu": null,
+        "platforms": [
+          "win32"
+        ]
+      },
+      "permissions": [
+        {
+          "id": "runs-code",
+          "detail": null
+        }
+      ],
+      "stats": null,
+      "replacedBy": null,
+      "deprecated": false,
+      "hidden": false,
+      "payload": {
+        "appId": "pi",
+        "version": "1.8.0",
+        "minVersion": null,
+        "archive": {
+          "url": "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-windows-x64.zip",
+          "sizeBytes": 62045181,
+          "sha256": "0281e77aa0f6f0c7d7dbdc06dd1506595641fc33668bade8ab5e319d686ed879",
+          "name": null,
+          "sha512": null,
+          "digestSource": null,
+          "digestUrl": null
+        },
+        "exe": "pi.exe",
+        "downloadPage": "https://pi.dev",
+        "platforms": [
+          "win32"
+        ]
+      },
+      "abilities": []
+    },
+    {
+      "id": "mcp/dav-calendar-contacts",
+      "kind": "mcp-server",
+      "version": "1.1.0",
+      "title": "Calendar and Contacts",
+      "summary": "Read and update events, contacts and to-dos on your CalDAV and CardDAV accounts.",
+      "description": "Runs dav-mcp on this device with Node.js 22 or later. Use the CalDAV address and app password from your calendar provider. A separate CardDAV address and login are optional when your contacts use a different endpoint or account.",
+      "category": "agents",
+      "icon": "calendar",
+      "tags": [
+        "mcp",
+        "calendar",
+        "contacts",
+        "caldav",
+        "carddav"
+      ],
+      "keywords": [],
+      "publisher": {
+        "id": "philflowio",
+        "name": "PhilflowIO",
+        "verified": false,
+        "url": "https://github.com/PhilflowIO"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": null,
+        "url": "https://github.com/PhilflowIO/dav-mcp/blob/v6.0.0/LICENSE",
+        "note": null
+      },
+      "homepage": "https://github.com/PhilflowIO/dav-mcp",
+      "variants": [],
+      "requires": [
+        "runtime:node"
+      ],
+      "cloud": [],
+      "hardware": null,
+      "permissions": [
+        {
+          "id": "local-server",
+          "detail": null
+        },
+        {
+          "id": "runs-code",
+          "detail": null
+        },
+        {
+          "id": "network",
+          "detail": "the CalDAV and CardDAV servers you enter"
+        }
+      ],
+      "stats": null,
+      "replacedBy": null,
+      "deprecated": false,
+      "hidden": false,
+      "payload": {
+        "registryName": null,
+        "version": null,
+        "remote": null,
+        "package": {
+          "registryType": "npm",
+          "identifier": "dav-mcp",
+          "version": "6.0.0",
+          "fileSha256": null,
+          "runtimeArguments": [],
+          "packageArguments": [],
+          "environmentVariables": [
+            {
+              "name": "AUTH_METHOD",
+              "value": "Basic"
+            },
+            {
+              "name": "CALDAV_SERVER_URL",
+              "label": "CalDAV address",
+              "description": "The HTTPS address from your calendar provider.",
+              "isRequired": true,
+              "isUrl": true
+            },
+            {
+              "name": "CALDAV_USERNAME",
+              "label": "Calendar account",
+              "description": "The username your calendar provider gives you, often your email address.",
+              "isRequired": true
+            },
+            {
+              "name": "CALDAV_PASSWORD",
+              "label": "Calendar app password",
+              "description": "The app password you created for this calendar connection.",
+              "isRequired": true,
+              "isSecret": true
+            },
+            {
+              "name": "CARDDAV_SERVER_URL",
+              "label": "CardDAV address",
+              "description": "The HTTPS address from your contacts provider if it differs from CalDAV.",
+              "isUrl": true
+            },
+            {
+              "name": "CARDDAV_USERNAME",
+              "label": "Contacts account",
+              "description": "The contacts username if it differs from the calendar account."
+            },
+            {
+              "name": "CARDDAV_PASSWORD",
+              "label": "Contacts app password",
+              "description": "The contacts app password if it differs from the calendar app password.",
+              "isSecret": true
+            }
+          ],
+          "archive": {
+            "url": "https://github.com/SAV-projects/umbrelis-catalog/releases/download/connectors-dav-mcp-6.0.0/dav-mcp-6.0.0.zip",
+            "sizeBytes": 6854452,
+            "sha256": "a2b4c859b377c9e66883b8d57f1a84e9b22bc8bd1dccec5a4f3b8d26aa5ac43d",
+            "entry": "node_modules/dav-mcp/src/server-stdio.js"
+          }
+        },
+        "tools": {
+          "addressbook_multi_get": "read",
+          "addressbook_query": "read",
+          "calendar_multi_get": "read",
+          "calendar_query": "read",
+          "create_contact": "change",
+          "create_event": "change",
+          "create_todo": "change",
+          "delete_calendar": "change",
+          "delete_contact": "change",
+          "delete_event": "change",
+          "delete_todo": "change",
+          "freebusy_query": "read",
+          "list_addressbooks": "read",
+          "list_calendars": "read",
+          "list_contacts": "read",
+          "list_events": "read",
+          "list_todos": "read",
+          "make_calendar": "change",
+          "todo_multi_get": "read",
+          "todo_query": "read",
+          "update_calendar": "change",
+          "update_contact": "change",
+          "update_contact_raw": "change",
+          "update_event": "change",
+          "update_event_raw": "change",
+          "update_todo": "change",
+          "update_todo_raw": "change"
+        }
+      },
+      "abilities": []
+    },
+    {
+      "id": "agentclientprotocol/claude-agent-acp",
+      "kind": "acp-adapter",
+      "version": "0.93.0",
+      "title": "Claude Agent ACP",
+      "summary": "Runs the coding agent through the Agent Client Protocol.",
+      "requires": [
+        "runtime:node"
+      ],
+      "category": "agents",
+      "permissions": [
+        {
+          "id": "runs-code"
+        }
+      ],
+      "payload": {
+        "package": {
+          "identifier": "@agentclientprotocol/claude-agent-acp",
+          "version": "0.93.0",
+          "archives": [
+            {
+              "sizeBytes": 136351599,
+              "sha256": "8e777b51484229a3b0874bed6b086cd3b81268a58a32b3e6772932329a577fc9",
+              "entry": "node_modules/@agentclientprotocol/claude-agent-acp/dist/index.js",
+              "target": {
+                "os": "win32",
+                "cpu": "x64"
+              },
+              "url": "https://github.com/SAV-projects/umbrelis-catalog/releases/download/adapters-claude-agent-acp-0.93.0/agentclientprotocol-claude-agent-acp-0.93.0-win32-x64.zip"
+            },
+            {
+              "sizeBytes": 131373341,
+              "sha256": "1441f2ca7e430251b33b8c2a0c7769b15fe43501e48ccec0cfd3a823158e0084",
+              "entry": "node_modules/@agentclientprotocol/claude-agent-acp/dist/index.js",
+              "target": {
+                "os": "win32",
+                "cpu": "arm64"
+              },
+              "url": "https://github.com/SAV-projects/umbrelis-catalog/releases/download/adapters-claude-agent-acp-0.93.0/agentclientprotocol-claude-agent-acp-0.93.0-win32-arm64.zip"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "agentclientprotocol/codex-acp",
+      "kind": "acp-adapter",
+      "version": "2.7.0",
+      "title": "Codex ACP",
+      "summary": "Runs the coding agent through the Agent Client Protocol.",
+      "requires": [
+        "runtime:node"
+      ],
+      "category": "agents",
+      "permissions": [
+        {
+          "id": "runs-code"
+        }
+      ],
+      "payload": {
+        "package": {
+          "identifier": "@agentclientprotocol/codex-acp",
+          "version": "2.7.0",
+          "archives": [
+            {
+              "sizeBytes": 178271214,
+              "sha256": "54399bfa5b06323768a445e30f3de6ecb0e8ce1b80d5d89aeef1edbce162806c",
+              "entry": "node_modules/@agentclientprotocol/codex-acp/dist/index.js",
+              "target": {
+                "os": "win32",
+                "cpu": "x64"
+              },
+              "url": "https://github.com/SAV-projects/umbrelis-catalog/releases/download/adapters-codex-acp-2.7.0/agentclientprotocol-codex-acp-2.7.0-win32-x64.zip"
+            },
+            {
+              "sizeBytes": 165112189,
+              "sha256": "f02f86dc799df68af0aa04976d8abe13b2a2ac90a622f276947852f4029248e2",
+              "entry": "node_modules/@agentclientprotocol/codex-acp/dist/index.js",
+              "target": {
+                "os": "win32",
+                "cpu": "arm64"
+              },
+              "url": "https://github.com/SAV-projects/umbrelis-catalog/releases/download/adapters-codex-acp-2.7.0/agentclientprotocol-codex-acp-2.7.0-win32-arm64.zip"
+            }
+          ]
+        }
+      }
     }
   ],
   "frontier": {
@@ -26762,7 +27238,8 @@
               },
               "conditions": "textured, 2K or 4K; Meshy's Pro plan lists 1,000 credits for $20 a month",
               "url": "https://help.meshy.ai/en/articles/16815622-how-many-credits-does-each-meshy-api-task-cost",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -26862,7 +27339,8 @@
               },
               "conditions": "Tripo sells API credits at $0.01 each",
               "url": "https://platform.tripo3d.ai/docs/billing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -26916,9 +27394,81 @@
                 "measure": "result",
                 "quantity": 1
               },
-              "whole": true,
+              "also": [
+                {
+                  "id": "standard-texture",
+                  "amount": 0.3,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Standard textures."
+                },
+                {
+                  "id": "detailed-texture",
+                  "amount": 0.4,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Detailed textures."
+                },
+                {
+                  "id": "8k-texture",
+                  "amount": 0.5,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "8K textures."
+                },
+                {
+                  "id": "detailed-geometry",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when detailed geometry is selected."
+                },
+                {
+                  "id": "quad-mesh",
+                  "amount": 0.05,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when a quad mesh is selected."
+                },
+                {
+                  "id": "smart-low-poly",
+                  "amount": 0.1,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when smart low-poly is selected."
+                },
+                {
+                  "id": "generate-parts",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when generation in parts is selected."
+                }
+              ],
+              "conditions": "Untextured geometry only. Texture and PBR are off.",
               "url": "https://developers.tripo3d.ai/en/models/v3-1",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "tier": {
@@ -26963,9 +27513,51 @@
                 "measure": "result",
                 "quantity": 1
               },
-              "whole": true,
+              "also": [
+                {
+                  "id": "standard-texture",
+                  "amount": 0.3,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Standard textures."
+                },
+                {
+                  "id": "hd-texture",
+                  "amount": 0.4,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "HD textures."
+                },
+                {
+                  "id": "detailed-geometry",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when detailed geometry is selected."
+                },
+                {
+                  "id": "quad-mesh",
+                  "amount": 0.05,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when a quad mesh is selected."
+                }
+              ],
+              "conditions": "Untextured geometry only. Texture and PBR are off.",
               "url": "https://fal.ai/models/tripo3d/h3.1/image-to-3d",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "tier": {
@@ -27056,15 +27648,15 @@
             "provider": "runware",
             "model": "microsoft:trellis-2@4b",
             "price": {
-              "amount": 0.0077,
+              "amount": 0.0193,
               "unit": "USD per 3D model",
               "per": {
                 "measure": "result",
                 "quantity": 1
               },
-              "conditions": "Runware's listed configuration, resolution 512; the cost varies with settings",
+              "conditions": "Runware lists this rate at resolution 512 for a 1024×1024 input. The charge varies with compute time.",
               "url": "https://runware.ai/pricing?category=3d",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "tier": {
@@ -27082,8 +27674,8 @@
             "sources": [
               {
                 "url": "https://runware.ai/pricing?category=3d",
-                "date": "2026-12-03",
-                "claim": "Lists TRELLIS.2 at USD 0.0077 per generation with resolution 512.",
+                "date": "2026-12-04",
+                "claim": "Runware lists USD 0.0193 per generation at resolution 512 with a 1024×1024 input.",
                 "kind": "vendor"
               },
               {
@@ -27101,6 +27693,12 @@
                 "covers": [
                   "TRELLIS.2-4B"
                 ]
+              },
+              {
+                "url": "https://runware.ai/docs/models/microsoft-trellis-2",
+                "date": "2026-12-04",
+                "claim": "Runware reports the same measured configuration and bills each request by compute time.",
+                "kind": "vendor"
               }
             ],
             "frontierModel": "trellis.2-4b",
@@ -27218,14 +27816,26 @@
             "model": "fal-ai/hyper3d/rodin/v2.5",
             "price": {
               "amount": 0.4,
-              "unit": "USD per 3D model",
+              "unit": "USD per generation",
               "per": {
                 "measure": "result",
                 "quantity": 1
               },
-              "whole": true,
+              "also": [
+                {
+                  "id": "high-pack",
+                  "amount": 0.8,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when HighPack is selected."
+                }
+              ],
+              "conditions": "Base request without HighPack.",
               "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "tier": {
@@ -27243,8 +27853,8 @@
             "sources": [
               {
                 "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5",
-                "date": "2026-12-03",
-                "claim": "Fal exposes a callable Rodin Gen-2.5 API endpoint with a USD 0.40 base generation price.",
+                "date": "2026-12-04",
+                "claim": "Fal charges USD 0.40 per generation and an additional USD 0.80 when HighPack is selected.",
                 "kind": "vendor"
               },
               {
@@ -27260,6 +27870,329 @@
             ],
             "frontierModel": "rodin-gen-2.5",
             "released": "2026-05"
+          },
+          {
+            "name": "SAM 3D Objects on fal",
+            "routeId": "image-to-3d-0b004c2dddb0210c",
+            "offerId": "fal-1df9a562ecaad9f6",
+            "priceId": "offer-price-6e78d41a9e909216",
+            "provider": "fal",
+            "model": "fal-ai/sam-3/3d-objects",
+            "price": {
+              "amount": 0.02,
+              "unit": "USD per reconstruction",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "url": "https://fal.ai/models/fal-ai/sam-3/3d-objects",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "Reconstructs selected objects from one photo as textured GLB meshes and Gaussian splats. Fal reports weaker results on reflective or transparent materials.",
+            "sources": [
+              {
+                "url": "https://fal.ai/models/fal-ai/sam-3/3d-objects",
+                "date": "2026-12-04",
+                "claim": "Fal lists USD 0.02 per reconstruction and supports meshes for multiple objects in one input image.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://huggingface.co/facebook/sam-3d-objects/blob/main/LICENSE",
+                "date": "2026-12-04",
+                "claim": "Meta's SAM 3D Objects model is distributed under the SAM License, which permits third-party hosting subject to its terms.",
+                "kind": "resale",
+                "by": "card",
+                "covers": [
+                  "SAM 3D Objects"
+                ]
+              },
+              {
+                "url": "https://fal.ai/learn/devs/sam-3d-developer-guide#sam-3d-objects-object-reconstruction",
+                "date": "2026-12-04",
+                "claim": "Fal documents object selection with prompts or masks, GLB and PLY outputs, and weaker depth estimates on reflective or transparent materials.",
+                "kind": "vendor"
+              }
+            ],
+            "frontierModel": "sam-3d-objects",
+            "released": "2025-11"
+          },
+          {
+            "name": "Tripo P2 Image-to-3D",
+            "routeId": "image-to-3d-5a2944a073739be6",
+            "offerId": "tripo-396c9c430710cdb2",
+            "priceId": "offer-price-d789c9aa40271ff1",
+            "provider": "tripo",
+            "model": "P2-20260801",
+            "price": {
+              "amount": 1,
+              "unit": "USD per 3D model",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "also": [
+                {
+                  "id": "standard-texture",
+                  "amount": 1.1,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Standard textures."
+                },
+                {
+                  "id": "detailed-texture",
+                  "amount": 1.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Detailed textures."
+                },
+                {
+                  "id": "8k-texture",
+                  "amount": 1.3,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "8K textures."
+                }
+              ],
+              "conditions": "Untextured geometry only. Texture and PBR are off.",
+              "url": "https://developers.tripo3d.ai/en/models/p2",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "The P2 endpoint accepts one image. The shared untextured price applies when texture and PBR are disabled.",
+            "sources": [
+              {
+                "url": "https://developers.tripo3d.ai/en/docs/generation-image-to-model/p",
+                "date": "2026-12-04",
+                "claim": "The P2 endpoint accepts one image. The shared untextured price applies when texture and PBR are disabled.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://developers.tripo3d.ai/en/models/p2",
+                "date": "2026-12-04",
+                "claim": "P2 lists the same USD 1.00 geometry-only price for text, image and multiview generation.",
+                "kind": "vendor"
+              }
+            ],
+            "frontierModel": "tripo-p2"
+          },
+          {
+            "name": "Hunyuan 3D 3.1 Pro Image to 3D on fal",
+            "routeId": "image-to-3d-2520c68ebcd45e77",
+            "offerId": "fal-4eb5eff48eed7d03",
+            "priceId": "offer-price-ef3e40e7529b17fd",
+            "provider": "fal",
+            "model": "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+            "price": {
+              "amount": 0.375,
+              "unit": "USD per generation",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "also": [
+                {
+                  "id": "pbr",
+                  "amount": 0.15,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "When PBR materials are enabled."
+                },
+                {
+                  "id": "custom-face-count",
+                  "amount": 0.15,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "When a custom face count is requested."
+                },
+                {
+                  "id": "multiview",
+                  "amount": 0.15,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "When the request uses multiple view images."
+                }
+              ],
+              "conditions": "Published base rate for a single input view.",
+              "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "sources": [
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/api",
+                "date": "2026-12-04",
+                "claim": "The image endpoint takes a front-view image and returns a generated 3D model.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+                "date": "2026-12-04",
+                "claim": "fal publishes the generation base amount and the option surcharges for this endpoint.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+                "date": "2026-12-04",
+                "claim": "fal identifies the Hunyuan 3D 3.1 Pro endpoint as a Partner model.",
+                "kind": "resale",
+                "by": "platform",
+                "covers": [
+                  "Hunyuan3D 3.1 Pro"
+                ]
+              }
+            ],
+            "frontierModel": "hunyuan3d-3.1-pro"
+          },
+          {
+            "name": "SAM 3D Objects on Runware",
+            "routeId": "image-to-3d-5fcc971584293cec",
+            "offerId": "runware-4e28d1d2416381aa",
+            "priceId": "offer-price-628c35a6d42bfdc3",
+            "provider": "runware",
+            "model": "meta:sam@3d",
+            "price": {
+              "amount": 0.006,
+              "unit": "USD per generation",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "conditions": "Runware lists this rate for a 1024×1024 input. The charge varies with compute time.",
+              "url": "https://runware.ai/pricing?category=3d",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "Reconstructs an object from a single image with a mask and returns downloadable 3D files.",
+            "sources": [
+              {
+                "url": "https://runware.ai/pricing?category=3d",
+                "date": "2026-12-04",
+                "claim": "Runware lists USD 0.006 per generation for a 1024×1024 SAM 3D Objects input.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://runware.ai/docs/models/meta-sam-3d-objects",
+                "date": "2026-12-04",
+                "claim": "The meta:sam@3d API bills by compute time. The includeCost option reports the actual request cost in USD.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://huggingface.co/facebook/sam-3d-objects/blob/main/LICENSE",
+                "date": "2026-12-04",
+                "claim": "Meta publishes SAM 3D Objects under the SAM License, which permits third-party hosting subject to its terms.",
+                "kind": "resale",
+                "by": "card",
+                "covers": [
+                  "SAM 3D Objects"
+                ]
+              }
+            ],
+            "frontierModel": "sam-3d-objects",
+            "released": "2025-11"
+          },
+          {
+            "name": "TRELLIS.2 Image-to-3D on 4i",
+            "routeId": "image-to-3d-b06dff32cd558be5",
+            "offerId": "4i-923d9c21e1d06b54",
+            "priceId": "offer-price-36bf0d373b2fc62e",
+            "provider": "4i",
+            "model": "microsoft/trellis-2",
+            "price": {
+              "amount": 0.3,
+              "unit": "credits per 3D model",
+              "currency": "credits",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "conditions": "4i shows this rate at its default resolution of 512. Higher resolutions cost more.",
+              "url": "https://platform.4i.app/services/microsoft/trellis-2",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "Turns a single image into a textured GLB. The service offers three output resolutions.",
+            "sources": [
+              {
+                "url": "https://platform.4i.app/services/microsoft/trellis-2",
+                "date": "2026-12-04",
+                "claim": "The TRELLIS.2 service lists 0.30 credits per model at the default resolution of 512. Higher resolutions cost more.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+                "date": "2026-12-04",
+                "claim": "Microsoft publishes the TRELLIS.2-4B weights under MIT, which permits third-party hosting subject to its terms.",
+                "kind": "resale",
+                "by": "card",
+                "covers": [
+                  "TRELLIS.2-4B"
+                ]
+              }
+            ],
+            "frontierModel": "trellis.2-4b",
+            "released": "2025-12"
+          },
+          {
+            "name": "TRELLIS.2 Image-to-3D on FunAI",
+            "routeId": "image-to-3d-4889c4f68ac6b0ee",
+            "offerId": "funai-bdd99d2fdfc354e9",
+            "priceId": "offer-price-e3600253502c3a27",
+            "provider": "funai",
+            "model": "trellis-2",
+            "price": {
+              "amount": 0.315,
+              "unit": "USD per request",
+              "conditions": "FunAI quotes this for a typical single-model request. Its listed range is $0.2625 to $0.3675 per request, depending on options.",
+              "url": "https://docs.funai.art/models/trellis-2/",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "Creates a 3D asset from a single image. The job result includes a link to the finished file.",
+            "sources": [
+              {
+                "url": "https://docs.funai.art/models/trellis-2/",
+                "date": "2026-12-04",
+                "claim": "FunAI lists USD 0.315 for a typical request for one 3D model. The listed range is USD 0.2625 to USD 0.3675 depending on options.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://docs.funai.art/api/credits-pricing/",
+                "date": "2026-12-04",
+                "claim": "API-key requests are billed to a prepaid balance in US dollars.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+                "date": "2026-12-04",
+                "claim": "Microsoft publishes the TRELLIS.2-4B weights under MIT, which permits third-party hosting subject to its terms.",
+                "kind": "resale",
+                "by": "card",
+                "covers": [
+                  "TRELLIS.2-4B"
+                ]
+              }
+            ],
+            "frontierModel": "trellis.2-4b",
+            "released": "2025-12"
           }
         ],
         "hostedChecked": "2026-12-03",
@@ -27442,7 +28375,8 @@
               },
               "conditions": "Tripo sells API credits at $0.01 each",
               "url": "https://platform.tripo3d.ai/docs/billing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -27495,9 +28429,81 @@
                 "measure": "result",
                 "quantity": 1
               },
-              "whole": true,
+              "also": [
+                {
+                  "id": "standard-texture",
+                  "amount": 0.3,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Standard textures."
+                },
+                {
+                  "id": "detailed-texture",
+                  "amount": 0.4,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Detailed textures."
+                },
+                {
+                  "id": "8k-texture",
+                  "amount": 0.5,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "8K textures."
+                },
+                {
+                  "id": "detailed-geometry",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when detailed geometry is selected."
+                },
+                {
+                  "id": "quad-mesh",
+                  "amount": 0.05,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when a quad mesh is selected."
+                },
+                {
+                  "id": "smart-low-poly",
+                  "amount": 0.1,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when smart low-poly is selected."
+                },
+                {
+                  "id": "generate-parts",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when generation in parts is selected."
+                }
+              ],
+              "conditions": "Untextured geometry only. Texture and PBR are off.",
               "url": "https://developers.tripo3d.ai/en/models/v3-1",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "quality": "H3.1 accepts multiview input natively; the listed price is for an untextured mesh.",
@@ -27525,9 +28531,51 @@
                 "measure": "result",
                 "quantity": 1
               },
-              "whole": true,
-              "url": "https://fal.ai/pricing",
-              "date": "2026-12-03"
+              "also": [
+                {
+                  "id": "standard-texture",
+                  "amount": 0.3,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Standard textures."
+                },
+                {
+                  "id": "hd-texture",
+                  "amount": 0.4,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "HD textures."
+                },
+                {
+                  "id": "detailed-geometry",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when detailed geometry is selected."
+                },
+                {
+                  "id": "quad-mesh",
+                  "amount": 0.05,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when a quad mesh is selected."
+                }
+              ],
+              "conditions": "Untextured geometry only. Texture and PBR are off.",
+              "url": "https://fal.ai/models/tripo3d/h3.1/multiview-to-3d",
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "quality": "Fal serves Tripo H3.1 multiview generation; the base rate is for geometry-only output.",
@@ -27574,7 +28622,8 @@
               },
               "conditions": "Meshy's Pro plan lists 1,000 credits for $20 a month",
               "url": "https://docs.meshy.ai/en/api/multi-image-to-3d",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -27739,21 +28788,34 @@
             "model": "fal-ai/hyper3d/rodin/v2.5",
             "price": {
               "amount": 0.4,
-              "unit": "USD per 3D model",
+              "unit": "USD per generation",
               "per": {
                 "measure": "result",
                 "quantity": 1
               },
-              "whole": true,
+              "also": [
+                {
+                  "id": "high-pack",
+                  "amount": 0.8,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when HighPack is selected."
+                }
+              ],
+              "conditions": "Base request without HighPack.",
               "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
+            "quality": "Accepts up to five reference pictures of an object.",
             "sources": [
               {
                 "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5",
-                "date": "2026-12-03",
-                "claim": "Documents the callable Rodin Gen-2.5 route and USD 0.40 base price.",
+                "date": "2026-12-04",
+                "claim": "Fal charges USD 0.40 per generation and an additional USD 0.80 when HighPack is selected.",
                 "kind": "vendor"
               },
               {
@@ -27765,10 +28827,161 @@
                 "covers": [
                   "Rodin Gen-2.5"
                 ]
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/api",
+                "date": "2026-12-04",
+                "claim": "The image endpoint accepts up to five image URLs.",
+                "kind": "vendor"
               }
             ],
             "frontierModel": "rodin-gen-2.5",
             "released": "2026-05"
+          },
+          {
+            "name": "Tripo P2 Multiview-to-3D",
+            "routeId": "views-to-3d-4966759f6026d5b5",
+            "offerId": "tripo-396c9c430710cdb2",
+            "priceId": "offer-price-d789c9aa40271ff1",
+            "provider": "tripo",
+            "model": "P2-20260801",
+            "price": {
+              "amount": 1,
+              "unit": "USD per 3D model",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "also": [
+                {
+                  "id": "standard-texture",
+                  "amount": 1.1,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Standard textures."
+                },
+                {
+                  "id": "detailed-texture",
+                  "amount": 1.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Detailed textures."
+                },
+                {
+                  "id": "8k-texture",
+                  "amount": 1.3,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "8K textures."
+                }
+              ],
+              "conditions": "Untextured geometry only. Texture and PBR are off.",
+              "url": "https://developers.tripo3d.ai/en/models/p2",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "The P2 endpoint accepts two to four views and requires the front view. The shared untextured price applies when texture and PBR are disabled.",
+            "sources": [
+              {
+                "url": "https://developers.tripo3d.ai/en/docs/generation-multiview-to-model/p",
+                "date": "2026-12-04",
+                "claim": "The P2 endpoint accepts two to four views and requires the front view. The shared untextured price applies when texture and PBR are disabled.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://developers.tripo3d.ai/en/models/p2",
+                "date": "2026-12-04",
+                "claim": "P2 lists the same USD 1.00 geometry-only price for text, image and multiview generation.",
+                "kind": "vendor"
+              }
+            ],
+            "frontierModel": "tripo-p2"
+          },
+          {
+            "name": "Hunyuan 3D 3.1 Pro Multiview to 3D on fal",
+            "routeId": "views-to-3d-204f93c2e39f3331",
+            "offerId": "fal-13454d4fc70d3ae7",
+            "priceId": "offer-price-08afc9d6dfaa7338",
+            "provider": "fal",
+            "model": "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+            "price": {
+              "amount": 0.375,
+              "unit": "USD per generation",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "also": [
+                {
+                  "id": "multiview",
+                  "amount": 0.15,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "When the request uses multiple view images."
+                },
+                {
+                  "id": "pbr",
+                  "amount": 0.15,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "When PBR materials are enabled."
+                },
+                {
+                  "id": "custom-face-count",
+                  "amount": 0.15,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "When a custom face count is requested."
+                }
+              ],
+              "conditions": "Published generation base rate. The multiview surcharge applies to this route.",
+              "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "sources": [
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/api",
+                "date": "2026-12-04",
+                "claim": "The image endpoint accepts a front image plus up to seven additional specified viewing angles.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+                "date": "2026-12-04",
+                "claim": "fal publishes the generation base amount and the option surcharges for this endpoint.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d",
+                "date": "2026-12-04",
+                "claim": "fal identifies the Hunyuan 3D 3.1 Pro endpoint as a Partner model.",
+                "kind": "resale",
+                "by": "platform",
+                "covers": [
+                  "Hunyuan3D 3.1 Pro"
+                ]
+              }
+            ],
+            "frontierModel": "hunyuan3d-3.1-pro"
           }
         ],
         "notes": "No prior frontier row existed. Hunyuan3D-2mv remains the strongest installable local choice: ComfyUI ships standard and Turbo multiview templates, though the docs publish only the broader 6 GB Hunyuan shape floor, not an MV-specific memory peak or timing. Pixal3D multi-view inference code arrived Sep 2026 and accepts calibrated views, but Umbrelis needs a ComfyUI integration before it is a ready lane. Cloud Tripo P1.0 and Meshy 7.1 support multiview; the best numeric comparison found was Meshy's Aug vendor test on Tripo 3.1 / Meshy 7, so don't treat those results as scores for their newer models.",
@@ -28132,9 +29345,81 @@
                 "measure": "result",
                 "quantity": 1
               },
-              "whole": true,
+              "also": [
+                {
+                  "id": "standard-texture",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Standard textures."
+                },
+                {
+                  "id": "detailed-texture",
+                  "amount": 0.3,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Detailed textures."
+                },
+                {
+                  "id": "8k-texture",
+                  "amount": 0.4,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "8K textures."
+                },
+                {
+                  "id": "detailed-geometry",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when detailed geometry is selected."
+                },
+                {
+                  "id": "quad-mesh",
+                  "amount": 0.05,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when a quad mesh is selected."
+                },
+                {
+                  "id": "smart-low-poly",
+                  "amount": 0.1,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when smart low-poly is selected."
+                },
+                {
+                  "id": "generate-parts",
+                  "amount": 0.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when generation in parts is selected."
+                }
+              ],
+              "conditions": "Untextured geometry only. Texture and PBR are off.",
               "url": "https://developers.tripo3d.ai/en/models/v3-1",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-11-04",
             "quality": "Tripo's flagship H3.1 supports text input; this is the geometry-only task price.",
@@ -28175,7 +29460,8 @@
               },
               "conditions": "20 preview credits and 10 texture credits; Meshy's Pro plan lists 1,000 credits for $20 a month",
               "url": "https://docs.meshy.ai/en/api/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "plan": "Meshy Pro · 20 USD per month · 1,000 monthly credits · API access",
             "planRate": {
@@ -28247,9 +29533,41 @@
                 "measure": "result",
                 "quantity": 1
               },
-              "whole": true,
+              "also": [
+                {
+                  "id": "standard-texture",
+                  "amount": 1.1,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Standard textures."
+                },
+                {
+                  "id": "detailed-texture",
+                  "amount": 1.2,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Detailed textures."
+                },
+                {
+                  "id": "8k-texture",
+                  "amount": 1.3,
+                  "unit": "USD per 3D model",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "8K textures."
+                }
+              ],
+              "conditions": "Untextured geometry only. Texture and PBR are off.",
               "url": "https://developers.tripo3d.ai/en/models/p2",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-11-04",
             "quality": "Tripo P2 remains a callable text-to-3D route; this price is for an untextured model.",
@@ -28289,7 +29607,8 @@
               },
               "conditions": "Tripo sells API credits at $0.01 each",
               "url": "https://platform.tripo3d.ai/docs/billing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -28318,6 +29637,179 @@
             ],
             "benchmarks": [],
             "frontierModel": "tripo-p1.0"
+          },
+          {
+            "name": "Rodin Gen-2.5 Text-to-3D on fal",
+            "routeId": "text-to-3d-307b18569bc981a9",
+            "offerId": "fal-62739b2cb04fb1fa",
+            "priceId": "offer-price-9a13e823de78bae0",
+            "provider": "fal",
+            "model": "fal-ai/hyper3d/rodin/v2.5/text-to-3d",
+            "price": {
+              "amount": 0.4,
+              "unit": "USD per generation",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "also": [
+                {
+                  "id": "high-pack",
+                  "amount": 0.8,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Additional charge when HighPack is selected."
+                }
+              ],
+              "conditions": "Base request without HighPack.",
+              "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "Accepts a text prompt. Hyper3D renders the prompt to an image before generating the mesh.",
+            "sources": [
+              {
+                "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d",
+                "date": "2026-12-04",
+                "claim": "Fal charges USD 0.40 per generation and an additional USD 0.80 when HighPack is selected.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://docs.hyper3d.ai/en/api-specification/rodin-gen2-5",
+                "date": "2026-12-04",
+                "claim": "Hyper3D names Rodin Gen-2.5 and documents an image-rendering step before mesh generation from text.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d",
+                "date": "2026-12-04",
+                "claim": "Fal names Hyper3D Rodin V2.5 and supplies the endpoint as a partner model.",
+                "kind": "resale",
+                "by": "platform",
+                "covers": [
+                  "Rodin Gen-2.5"
+                ]
+              }
+            ],
+            "frontierModel": "rodin-gen-2.5",
+            "released": "2026-05"
+          },
+          {
+            "name": "Rodin Gen-2.5 Text-to-3D Fast on fal",
+            "routeId": "text-to-3d-03ab565e2af46d6d",
+            "offerId": "fal-e12b95b8a8884792",
+            "priceId": "offer-price-728e470524af5fb5",
+            "provider": "fal",
+            "model": "fal-ai/hyper3d/rodin/v2.5/text-to-3d/fast",
+            "price": {
+              "amount": 0.1,
+              "unit": "USD per generation",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "whole": true,
+              "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d/fast",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "Fal describes this as a prototyping endpoint with a 20,000-face limit.",
+            "sources": [
+              {
+                "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d/fast",
+                "date": "2026-12-04",
+                "claim": "Fal lists USD 0.10 per generation for the Fast text endpoint.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d/fast/api",
+                "date": "2026-12-04",
+                "claim": "Fal documents a prompt-only Fast endpoint with mesh options up to 20,000 faces.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hyper3d/rodin/v2.5/text-to-3d/fast",
+                "date": "2026-12-04",
+                "claim": "Fal names Hyper3D Rodin V2.5 and supplies the endpoint as a partner model.",
+                "kind": "resale",
+                "by": "platform",
+                "covers": [
+                  "Rodin Gen-2.5"
+                ]
+              }
+            ],
+            "frontierModel": "rodin-gen-2.5",
+            "released": "2026-05"
+          },
+          {
+            "name": "Hunyuan 3D 3.1 Pro Text to 3D on fal",
+            "routeId": "text-to-3d-d1acc977bbc0e92b",
+            "offerId": "fal-1c988d6683f9ef01",
+            "priceId": "offer-price-751863f59dc9dc09",
+            "provider": "fal",
+            "model": "fal-ai/hunyuan-3d/v3.1/pro/text-to-3d",
+            "price": {
+              "amount": 0.375,
+              "unit": "USD per generation",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "also": [
+                {
+                  "id": "pbr",
+                  "amount": 0.15,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "When PBR materials are enabled."
+                },
+                {
+                  "id": "custom-face-count",
+                  "amount": 0.15,
+                  "unit": "USD per generation",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "When a custom face count is requested."
+                }
+              ],
+              "conditions": "Published base rate for a text generation.",
+              "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/text-to-3d",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "sources": [
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/text-to-3d/api",
+                "date": "2026-12-04",
+                "claim": "The text endpoint takes a prompt and returns a generated 3D model.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/text-to-3d",
+                "date": "2026-12-04",
+                "claim": "fal publishes the generation base amount and the option surcharges for this endpoint.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/text-to-3d",
+                "date": "2026-12-04",
+                "claim": "fal identifies the Hunyuan 3D 3.1 Pro endpoint as a Partner model.",
+                "kind": "resale",
+                "by": "platform",
+                "covers": [
+                  "Hunyuan3D 3.1 Pro"
+                ]
+              }
+            ],
+            "frontierModel": "hunyuan3d-3.1-pro"
           }
         ],
         "notes": "Recommend Cube3D v0.5 for direct local text-to-shape: official BF16 CLI is documented for Windows; the lower-memory INT4 route has a recent Linux acceptance but no Windows TorchAO validation. For Umbrelis, the ComfyUI Cube port is still a feature branch, not a stable lane. This replaces the staged Hunyuan3D-1 Standard/Lite path and retires weak Shap-E; retain Meshy 7.1 and Tripo P1, with P2 as P1's current successor. Tripo accepts text directly but documents an internal text-to-image step; Hyper3D also renders a guide image. Cube is geometry-only, can fail on extreme bounding boxes, and its license terms are unsettled. No date-floor phone or CPU route was found. The former Meshy web-app Text-to-3D docs URL returned 404; API docs were reachable. Newest moving evidence: Meshy changelog Nov 3, read Nov 4, 2026.",
@@ -28750,7 +30242,8 @@
               },
               "conditions": "Tripo lists 10 credits at ¥0.70",
               "url": "https://developers.tripo3d.com/en/models/texture",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "since": "2026-11-04",
             "quality": "Current v3.5 supports PBR, lighting control, text or image guidance, and 2–4 reference views. The October product guide identifies Standard output as 2K; multi-view inputs reduce guesses on hidden surfaces.",
@@ -28784,7 +30277,8 @@
                 "quantity": 1
               },
               "url": "https://hyper3d.ai/pricing?lang=en",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -28826,7 +30320,8 @@
               },
               "conditions": "Meshy's Pro plan lists 1,000 credits for $20 a month",
               "url": "https://help.meshy.ai/en/articles/12062933-which-meshy-plan-is-right-for-you-free-vs-pro-vs-premium-vs-ultra",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -29268,7 +30763,8 @@
               },
               "conditions": "Tripo lists a credit at ¥0.07",
               "url": "https://developers.tripo3d.com/en/models/rig",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "since": "2026-11-04",
             "quality": "Tripo recommends v3.0 for humanoids and reports about 30 seconds per task. It supports seven named creature types plus `others`; run its free Rig Check first. These are vendor claims, not an independent rigging comparison.",
@@ -29308,7 +30804,8 @@
               },
               "conditions": "Tripo lists a credit at ¥0.07",
               "url": "https://developers.tripo3d.com/en/models/rig",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Keep v2.5 for its quadruped, hexapod, octopod, avian, serpentine and aquatic types. Tripo says v3.0 improves humanoids; other rig types keep v2.5 quality and speed.",
@@ -29350,7 +30847,8 @@
               },
               "conditions": "Meshy's Pro plan lists 1,000 credits for $20 a month",
               "url": "https://help.meshy.ai/en/articles/12062933-which-meshy-plan-is-right-for-you-free-vs-pro-vs-premium-vs-ultra",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "plan": "Meshy Pro · 20 USD per month · 1,000 monthly credits · API access",
             "planRate": {
@@ -29847,7 +31345,8 @@
               },
               "conditions": "for retargeting, not Studio Text-to-Motion; Tripo sells API credits at $0.01 each",
               "url": "https://developers.tripo3d.ai/en/pricing",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "plan": "Tripo Studio Professional · 20 USD per month · 3,000 Studio credits",
             "planRate": {
@@ -29907,7 +31406,8 @@
               },
               "conditions": "the API lists 10 or 3 credits per motion task; Meshy's Pro plan lists 1,000 credits for $20 a month",
               "url": "https://docs.meshy.ai/en/api/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "plan": "Meshy Pro · 20 USD per month · 1,000 monthly credits · API access",
             "planRate": {
@@ -29964,7 +31464,8 @@
                 "quantity": 1
               },
               "url": "https://www.mixamo.com/",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Useful free preset library with custom-character auto-rigging and downloadable animations, but it does not generate motion from words or a reference clip. Current homepage confirms the service; detailed rig compatibility documentation found was older than the date floor, so do not assume support beyond the demonstrated humanoid workflow.",
@@ -30114,7 +31615,8 @@
                 "quantity": 1
               },
               "url": "https://developers.tripo3d.ai/",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "The current API accepts a Tripo task ID, uploaded file token or public model URL and returns a GLB; smart mode preserves geometry/detail while rebuilding topology and targets 500–20,000 triangles (or up to 10,000 quads). Vendor-documented quality, not independent benchmarking.",
@@ -30150,7 +31652,8 @@
               },
               "conditions": "Meshy's Pro plan lists 1,000 credits for $20 a month",
               "url": "https://docs.meshy.ai/en/api/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Meshy's direct API lists remesh at 5 credits per operation; no USD-per-credit conversion is published.",
@@ -30302,7 +31805,8 @@
               "currency": "credits",
               "conditions": "segmentation is listed at 40 to 50 credits",
               "url": "https://developers.tripo3d.ai/",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "sources": [
@@ -30337,7 +31841,8 @@
               },
               "conditions": "Meshy's Pro plan lists 1,000 credits for $20 a month",
               "url": "https://docs.meshy.ai/en/api/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Meshy's direct API lists print auto-split at 10 credits per operation; no USD-per-credit conversion is published.",
@@ -32127,7 +33632,8 @@
               },
               "conditions": "the output image only; prompt tokens are billed too",
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -32830,7 +34336,8 @@
               },
               "conditions": "1K, low quality",
               "url": "https://docs.x.ai/developers/models/grok-imagine-image-2.0",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "xAI supports prompt-based generation and editing with configurable resolution and quality; the listed rate is the low-quality 1K tier.",
@@ -32924,7 +34431,8 @@
               },
               "conditions": "the output image only; prompt tokens are billed too",
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -33969,7 +35477,8 @@
               },
               "conditions": "the input image is billed separately",
               "url": "https://docs.x.ai/developers/models/grok-imagine-image-2.0",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "xAI documents image-to-image edits and per-output pricing.",
@@ -34824,7 +36333,8 @@
               "whole": true,
               "conditions": "rounded up to the next whole megapixel",
               "url": "https://fal.ai/models/fal-ai/flux-general/image-to-image",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Fal documents image guidance and ControlNet inputs; the rate is for the named endpoint.",
@@ -35455,7 +36965,8 @@
                 "quantity": 1
               },
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Google documents image references and image generation.",
@@ -36254,7 +37765,8 @@
                 "quantity": 1
               },
               "url": "https://fal.ai/models/fal-ai/flux-pro/v1/fill",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Fal documents prompt-guided inpainting with an image and mask.",
@@ -38516,7 +40028,8 @@
                 "quantity": 1000000
               },
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -38561,7 +40074,8 @@
                 "quantity": 1000000
               },
               "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -38601,7 +40115,8 @@
                 "quantity": 1000000
               },
               "url": "https://developers.openai.com/api/docs/models",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -41378,7 +42893,8 @@
                 }
               ],
               "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "sources": [
@@ -41419,7 +42935,8 @@
                 "quantity": 1000000
               },
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -41466,7 +42983,8 @@
                 "quantity": 1000000
               },
               "url": "https://developers.openai.com/api/docs/models",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -41513,7 +43031,8 @@
                 "quantity": 1000000
               },
               "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "Anthropic describes Opus 5.5 as an agentic coding and knowledge-work model; it accepts text and images. Output tokens are priced separately.",
@@ -42880,7 +44399,8 @@
                 "quantity": 1000000
               },
               "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -42920,7 +44440,8 @@
                 "quantity": 1000000
               },
               "url": "https://developers.openai.com/api/docs/models",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -42967,7 +44488,8 @@
                 "quantity": 1000000
               },
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -43023,7 +44545,8 @@
                 }
               ],
               "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "sources": [
@@ -43388,7 +44911,8 @@
                 "quantity": 1000000
               },
               "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -43492,7 +45016,8 @@
                 "quantity": 1000000
               },
               "url": "https://developers.openai.com/api/docs/models",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -43545,7 +45070,8 @@
               ],
               "whole": true,
               "url": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -43954,7 +45480,8 @@
                 "quantity": 1000000
               },
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -44001,7 +45528,8 @@
                 "quantity": 1000000
               },
               "url": "https://cohere.com/blog/embed-5",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "sources": [
@@ -44039,7 +45567,8 @@
                 "quantity": 1000000
               },
               "url": "https://cohere.com/blog/embed-5",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Cohere reports 84.5 RCP-nDCG@10 on its ViDoRe V3 parsed-document evaluation and 2.4× average document throughput versus Pro across roughly 200-token and 1K-token inputs; both are vendor measurements. Fast shares its vector space with Pro.",
@@ -45235,7 +46764,8 @@
               },
               "conditions": "Stability sells API credits at $0.01 each",
               "url": "https://platform.stability.ai/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -45720,7 +47250,8 @@
               },
               "conditions": "Stability sells API credits at $0.01 each",
               "url": "https://platform.stability.ai/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -45999,6 +47530,41 @@
             "benchmarks": [],
             "license": "CC-BY-NC-4.0 model weights; MIT code",
             "released": "2026-04"
+          },
+          {
+            "name": "Stable Audio 3 Small SFX (Umbrelis sound effects workflow)",
+            "routeId": "text-to-sound-stable-audio-3-small-sfx-comfyui",
+            "variantId": "setup-umbrelis-lane-text-to-sound-sa3",
+            "ref": {
+              "listing": "umbrelis/lane-text-to-sound-sa3"
+            },
+            "memory": {
+              "minGB": 4,
+              "recommendedGB": 6,
+              "kind": "vram"
+            },
+            "runtime": "comfyui",
+            "source": {
+              "kind": "hf",
+              "id": "Comfy-Org/stable-audio-3/checkpoints/stable_audio_3_small_sfx.safetensors",
+              "files": [
+                "stable_audio_3_small_sfx.safetensors"
+              ],
+              "url": "https://huggingface.co/Comfy-Org/stable-audio-3/blob/main/checkpoints/stable_audio_3_small_sfx.safetensors"
+            },
+            "model": "stable-audio-3-small-sfx-433m",
+            "since": "2026-12-04",
+            "sources": [
+              {
+                "url": "https://huggingface.co/Comfy-Org/stable-audio-3/tree/3932b75/checkpoints",
+                "date": "2026-12-04",
+                "claim": "Comfy Org publishes the Small SFX checkpoint used by the bundled ComfyUI sound effects workflow.",
+                "kind": "vendor"
+              }
+            ],
+            "benchmarks": [],
+            "license": "Stability AI Community License",
+            "released": "2026-05"
           }
         ],
         "cloud": [
@@ -46018,7 +47584,8 @@
               },
               "whole": true,
               "url": "https://platform.sonilo.com/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -46066,7 +47633,8 @@
               },
               "whole": true,
               "url": "https://elevenlabs.io/pricing/api",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -46768,7 +48336,8 @@
               },
               "conditions": "sold in packs; every requested stem is included",
               "url": "https://stemsplit.io/pricing",
-              "date": "2026-10-04"
+              "date": "2026-10-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "tier": {
@@ -47619,7 +49188,8 @@
               },
               "conditions": "plan credits or launch offers may change the effective rate",
               "url": "https://elevenlabs.io/pricing/api",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "ElevenLabs describes v4 as its expressive multilingual TTS model; the price uses the standard multilingual tier.",
@@ -47653,7 +49223,8 @@
               "unit": "USD per 1M audio tokens",
               "conditions": "through 2026-12-31; text input is billed too, at $0.50 per 1M tokens",
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "Google documents expressive speech generation; the price includes the stated output-audio and input-text token rates.",
@@ -47712,7 +49283,8 @@
               "unit": "USD per 1M audio tokens",
               "conditions": "through 2026-12-31; text input is billed too, at $0.50 per 1M tokens",
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Google documents multilingual speech generation and multi-speaker output; the price includes the stated output-audio and input-text token rates.",
@@ -47974,8 +49546,52 @@
         "hostedNotes": "Existing routes remain callable. Eleven v4 is now $0.08/1,000 characters. Google’s promotional Gemini rates end 2026-12-31. Cartesia lists a monthly credit plan, not a unit price. No redistribution-cleared independent ranking was used to reorder these routes."
       },
       "clone-voice": {
-        "checked": "2026-10-18",
+        "checked": "2026-12-04",
         "local": [
+          {
+            "name": "VoxCPM2 2B (reference-audio cloning)",
+            "routeId": "clone-voice-5e5b92a5c98176ad",
+            "variantId": "voxcpm2-2b-e17ed9df22bf99cc",
+            "memory": {
+              "minGB": 4,
+              "recommendedGB": 8,
+              "kind": "vram",
+              "at": "BF16 2B-parameter weights; minimum derived as 2B × 2 bytes, recommended as 2× the weight floor. Streaming speech generat"
+            },
+            "runtime": "sidecar",
+            "platforms": [
+              "windows",
+              "linux"
+            ],
+            "source": {
+              "kind": "hf",
+              "id": "openbmb/VoxCPM2",
+              "url": "https://huggingface.co/openbmb/VoxCPM2"
+            },
+            "model": "voxcpm2-2b",
+            "since": "2026-12-04",
+            "quality": "Research pick for zero-shot cloning from a reference voice. OpenBMB reports about 8 GB VRAM and a 0.30 real-time factor on RTX 4090. Long prompts can skip or invent speech. Use shorter passages with the same reference. This configuration has no verified Umbrelis setup.",
+            "sources": [
+              {
+                "url": "https://github.com/OpenBMB/VoxCPM#performance",
+                "date": "2026-12-04",
+                "claim": "OpenBMB documents isolated-reference cloning and reports the RTX 4090 real-time factor and VRAM."
+              },
+              {
+                "url": "https://huggingface.co/openbmb/VoxCPM2",
+                "date": "2026-12-04",
+                "claim": "The model card documents zero-shot cloning from a reference and lists Apache-2.0 weights."
+              },
+              {
+                "url": "https://arxiv.org/abs/2609.16989",
+                "date": "2026-12-04",
+                "claim": "The paper reports more skipped or hallucinated speech on long VoxCPM2 prompts."
+              }
+            ],
+            "benchmarks": [],
+            "license": "Apache-2.0",
+            "released": "2026-04"
+          },
           {
             "name": "Fish Audio Drama 3 FP8/BF16",
             "routeId": "clone-voice-c841d1f19fba783a",
@@ -48239,7 +49855,8 @@
               },
               "conditions": "plan credits or launch offers may change the effective rate",
               "url": "https://elevenlabs.io/pricing/api",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "ElevenLabs supports instant and professional voice cloning; the listed rate is for v4 standard multilingual generation.",
@@ -48298,7 +49915,8 @@
               "unit": "USD per 1M audio tokens",
               "conditions": "through 2026-12-31; text input is billed too, at $0.50 per 1M tokens",
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "Google documents voice replication as a preview capability; the rates shown cover text input and generated audio.",
@@ -48398,6 +50016,7 @@
             "released": "2026-10"
           }
         ],
+        "notes": "VoxCPM2 is the research pick for zero-shot cloning with a saved reference clip. Reverb-TTS is an alternative for its documented languages. Its weights use CC BY-NC 4.0. Reuse the same reference across shorter passages and check long narration for omitted or added speech.",
         "hostedChecked": "2026-12-03",
         "hostedNotes": "The per-minute comparisons use the listed 828 output characters where the provider bills by text. Gemini voice replication is preview. Cartesia sells credits by plan. Fish Audio bills UTF-8 bytes, so its exact total depends on the sample text encoding."
       },
@@ -49062,7 +50681,8 @@
               "unit": "USD per run",
               "conditions": "Replicate calls this approximate; it depends on the input",
               "url": "https://replicate.com/nateraw/audio-super-resolution",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Replicate offers the AudioSR super-resolution model; the published cost is approximate, not a fixed one-minute rate.",
@@ -50666,11 +52286,10 @@
             "model": "dreamina-seedance-2-5-260628",
             "price": {
               "amount": 10.7,
-              "unit": "USD per 1M tokens for 480p and 720p video without a video",
-              "conditions": "The tokens used vary with the request",
-              "derived": "input",
+              "unit": "USD per 1M tokens",
+              "conditions": "For 480p or 720p output without a video input. Billed token consumption varies by request.",
               "url": "https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-pricing",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "tier": {
@@ -50827,7 +52446,8 @@
               },
               "conditions": "fal calls this approximate for 720p 16:9; billing is by tokens and varies with the frame area",
               "url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Produces synchronized native audio with text-to-video output up to 30 seconds. The $0.473 per-second figure is the documented approximation for common 720p 16:9 output; token cost varies with frame area.",
@@ -50928,7 +52548,8 @@
               },
               "conditions": "a limited-time promotional rate, 30% off the list price; no end date is recorded; video input is billed by its duration too",
               "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Supports native dialogue, music and sound effects, up to 1080p/30fps and 30 seconds. It also offers first/last-frame and reference modes; the capability guide was last updated September 28.",
@@ -51262,7 +52883,8 @@
                 "quantity": 1
               },
               "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "Generates video with audio at 480p, 720p or 1080p for 3–15 seconds at 24fps. The 1080p rate is the current US Virginia price.",
@@ -52313,11 +53935,10 @@
             "model": "dreamina-seedance-2-5-260628",
             "price": {
               "amount": 10.7,
-              "unit": "USD per 1M tokens for 480p and 720p video without a video",
-              "conditions": "The tokens used vary with the request",
-              "derived": "input",
+              "unit": "USD per 1M tokens",
+              "conditions": "For 480p or 720p output without a video input. Billed token consumption varies by request.",
               "url": "https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-pricing",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "tier": {
@@ -52474,7 +54095,8 @@
               },
               "conditions": "fal calls this approximate for 720p 16:9; billing is by tokens and varies with the frame area; input images are not billed",
               "url": "https://fal.ai/models/bytedance/seedance-2.5/image-to-video",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Uses a start image, accepts an optional end image, and generates synchronized audio with output up to 30 seconds. Clean, high-resolution input images help preserve the intended identity and composition.",
@@ -52575,7 +54197,8 @@
               },
               "conditions": "a limited-time promotional rate, 30% off the list price; no end date is recorded; video input is billed by its duration too",
               "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Accepts a first-frame image, generates native audio, and supports up to 1080p/30fps and 30 seconds. It also offers first/last-frame and reference modes; the capability guide was last updated September 28.",
@@ -52757,7 +54380,8 @@
                 "quantity": 1
               },
               "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "The first-frame endpoint supports native audio at 480p, 720p or 1080p for 3–15 seconds at 24fps. It does not provide a separate last-frame control mode.",
@@ -53120,7 +54744,8 @@
               },
               "conditions": "a limited-time promotional rate, 30% off the list price; no end date is recorded",
               "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "The API accepts both first_frame and last_frame images and produces up to 1080p/30fps, with native audio. First/last mode cannot be combined with other reference media types; the capability guide was last updated September 28.",
@@ -53301,11 +54926,10 @@
             "model": "dreamina-seedance-2-5-260628",
             "price": {
               "amount": 10.7,
-              "unit": "USD per 1M tokens for 480p and 720p video without a video",
-              "conditions": "The tokens used vary with the request",
-              "derived": "input",
+              "unit": "USD per 1M tokens",
+              "conditions": "For 480p or 720p output without a video input. Billed token consumption varies by request.",
               "url": "https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-pricing",
-              "date": "2026-12-03"
+              "date": "2026-12-04"
             },
             "since": "2026-12-03",
             "tier": {
@@ -53462,7 +55086,8 @@
               },
               "conditions": "fal calls this approximate for 720p 16:9; billing is by tokens and varies with the frame area; input images are not billed",
               "url": "https://fal.ai/models/bytedance/seedance-2.5/image-to-video",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Accepts a required start image and optional end image, with synchronized audio and up to 30 seconds of output. The per-second price is for common 720p 16:9 output.",
@@ -54024,7 +55649,8 @@
               },
               "conditions": "a limited-time promotional rate, 30% off the list price; no end date is recorded; the input video's duration is billed too",
               "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Supports forward, backward or middle insertion extension, native audio and up to 1080p. For video input, total input plus output duration is capped at 30 seconds; capability guide last updated September 28.",
@@ -54219,7 +55845,8 @@
               },
               "conditions": "fal gives this rate as approximate; with a video reference; the reference video's duration is billed too",
               "url": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "The endpoint can use a reference video and prompt to continue or edit it, with output up to 30 seconds and native audio. The per-second figure is approximate for 720p 16:9 with video references; input video seconds are billed too.",
@@ -54802,7 +56429,8 @@
               },
               "conditions": "fal gives this rate as approximate; with video references; the input video's duration is billed too",
               "url": "https://fal.ai/models/bytedance/seedance-2.5/reference-to-video",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Supports up to 50 image, video, audio and style references, native audio and up to 30 seconds of output. Video reference seconds are billed alongside output, so trim inputs to the segment needed.",
@@ -54843,7 +56471,8 @@
               },
               "conditions": "a limited-time promotional rate, 30% off the list price; no end date is recorded; video input is billed by its duration",
               "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-04",
             "quality": "Accepts up to 20 reference assets including images, videos, audio, documents and public web pages, and generates native audio up to 1080p/30fps. Reference types have combination limits; the capability guide was last updated September 28.",
@@ -55087,7 +56716,8 @@
                 "quantity": 1
               },
               "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "Reference-image generation accepts up to nine images and supports audio, 480p/720p/1080p, 3–15 seconds and 24fps. It has fewer reference inputs than Seedance or Wan3.0.",
@@ -56434,8 +58064,88 @@
         "hostedNotes": "Kling v3 Pro motion control remains available on fal; WaveSpeed also exposes Kling v3.0 Pro motion control. No licensed independent comparison was found for these routes."
       },
       "lip-sync": {
-        "checked": "2026-11-04",
+        "checked": "2026-12-04",
         "local": [
+          {
+            "name": "LatentSync 1.6 (source video + speech)",
+            "routeId": "lip-sync-1a7e0347042f9895",
+            "variantId": "latentsync-1.6-c7394a5fceb02a75",
+            "memory": {
+              "minGB": 18,
+              "recommendedGB": 18,
+              "kind": "vram",
+              "at": "ByteDance’s minimum for LatentSync 1.6 inference."
+            },
+            "runtime": "other",
+            "platforms": [
+              "linux"
+            ],
+            "source": {
+              "kind": "hf",
+              "id": "ByteDance/LatentSync-1.6",
+              "url": "https://huggingface.co/ByteDance/LatentSync-1.6"
+            },
+            "model": "latentsync-1.6",
+            "since": "2026-12-04",
+            "quality": "Research pick for dubbing an existing clip. It re-renders the face against the supplied speech and preserves the surrounding shot. ByteDance reports sharper mouth detail in the 512 × 512 face crop. Umbrelis has no verified setup for this model.",
+            "sources": [
+              {
+                "url": "https://github.com/bytedance/LatentSync",
+                "date": "2026-12-04",
+                "claim": "ByteDance dates the 1.6 release to June 2025 and states 18 GB minimum VRAM for inference."
+              },
+              {
+                "url": "https://github.com/bytedance/LatentSync/blob/main/docs/changelog_v1.6.md",
+                "date": "2026-12-04",
+                "claim": "The authors describe the 512 × 512 training update and face detail changes."
+              },
+              {
+                "url": "https://huggingface.co/ByteDance/LatentSync-1.6",
+                "date": "2026-12-04",
+                "claim": "The model repository identifies the weights as OpenRAIL++. The full terms are not linked in the model card."
+              }
+            ],
+            "benchmarks": [],
+            "license": "OpenRAIL++",
+            "released": "2025-06"
+          },
+          {
+            "name": "LongCat-Video-Avatar 1.6 INT8 (portrait + speech)",
+            "routeId": "lip-sync-caeb753170695538",
+            "variantId": "longcat-video-avatar-1.6-4e930324f98a0a7a",
+            "memory": {
+              "unknown": true,
+              "kind": "vram",
+              "at": "The cited Windows ComfyUI run reports a hardware and workload configuration without a numeric peak for this exact route."
+            },
+            "runtime": "comfyui",
+            "platforms": [
+              "windows"
+            ],
+            "source": {
+              "kind": "hf",
+              "id": "meituan-longcat/LongCat-Video-Avatar-1.6",
+              "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6"
+            },
+            "model": "longcat-video-avatar-1.6",
+            "since": "2026-12-04",
+            "quality": "Research pick for animating a portrait from speech. The Windows ComfyUI node author ran the INT8 graph at 480p with one or two segments. The portrait workflow synthesizes new frames. Umbrelis has no verified setup for this model.",
+            "sources": [
+              {
+                "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
+                "date": "2026-12-04",
+                "claim": "Meituan publishes the 1.6 weights under MIT and documents portrait-to-video generation."
+              },
+              {
+                "url": "https://github.com/rookiestar28/ComfyUI-LongCat-Avatar/releases/tag/v0.5.0",
+                "date": "2026-12-04",
+                "claim": "The node author reports successful Windows INT8 480p single-audio runs on an RTX PRO 6000 Blackwell and documents the 1.6 example workflow."
+              }
+            ],
+            "benchmarks": [],
+            "license": "MIT",
+            "released": "2026-11"
+          },
           {
             "name": "MuseTalk 1.5 FP16 (256×256 face ROI)",
             "routeId": "lip-sync-b4fb4c6faef3b5d7",
@@ -56946,7 +58656,8 @@
               },
               "whole": true,
               "url": "https://fal.ai/models/fal-ai/sync-lipsync/v3",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -57037,7 +58748,7 @@
             "frontierModel": "minimax-h3-max"
           }
         ],
-        "notes": "Recommend fal Sync-3 for existing video plus new speech; use H3 Max only when the input is a still. This replaces Auto's reference-to-video selection for dubbing. The shipped InfiniteTalk and S2V graphs (`data/comfy-lanes/lip-sync-infinitetalk.json` and `lip-sync-s2v.json`) both use LoadImage+LoadAudio and have no LoadVideo; upstream InfiniteTalk supports video-to-video, but its current lane does not. The walk's missing-weights/no-fetch behavior blocks both local lanes. Sync-3 fails as an option offline; MuseTalk is the local video-to-video fallback, but edits only a 256² mouth ROI and needs its own Windows Python/runtime packaging. The installed S2V lane uses FP8 plus LightX2V, not the frontier's BF16/1024×704 profile. LongCat's Comfy pack validates Windows Python 3.12/3.13 startup, not inference; its 41-GiB figure is the separate Linux vLLM path. No published timing matched 1280×720/5s on an allowed card. Newest dated evidence found: November 3; sources read November 4.",
+        "notes": "LatentSync 1.6 is the local research pick for an existing video with new speech. LongCat-Video-Avatar 1.6 is the local research pick for a portrait with speech. The shipped InfiniteTalk and S2V graphs take a still image and audio. An existing-video dub can use fal Sync-3 online. The local research picks have no verified Store setup or matching 1280×720 five-second timing.",
         "hostedChecked": "2026-12-03",
         "hostedNotes": "The existing fal routes remain available at their current published prices. GoEnhance also lists a self-serve video lip-sync API; no independent quality comparison was found."
       },
@@ -57177,7 +58888,8 @@
               },
               "conditions": "per sample, and several samples multiply the cost; promotional rate from 2026-10-14 to 2026-12-13, then $0.015",
               "url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-video",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -59530,7 +61242,8 @@
                 "quantity": 60
               },
               "url": "https://deepgram.com/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -60643,7 +62356,8 @@
               },
               "conditions": "Topaz lists 500 credits for $50",
               "url": "https://www.topazlabs.com/api",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "A hosted commercial enhancement option for detail recovery and upscaling. The pricing page does not provide a same-input comparison against the local models here.",
@@ -60843,7 +62557,8 @@
                 "quantity": 1
               },
               "url": "https://fal.ai/models/openai/gpt-image-2.5/flare/edit",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "quality": "Fal documents reference-guided image editing; the listed price is for its high-quality tier.",
@@ -61091,7 +62806,8 @@
               "unit": "USD per 1M output audio tokens through 2026-12-31",
               "conditions": "through 2026-12-31; text input is $0.50 per 1M tokens",
               "url": "https://ai.google.dev/gemini-api/docs/pricing",
-              "date": "2026-10-18"
+              "date": "2026-10-18",
+              "stale": true
             },
             "since": "2026-10-18",
             "tier": {
@@ -62740,7 +64456,8 @@
               ],
               "conditions": "1K at low quality; a medium-quality output image is $0.06",
               "url": "https://docs.x.ai/developers/pricing",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "since": "2026-11-04",
             "quality": "xAI documents image edits; colorization is a prompt-led edit.",
@@ -68588,7 +70305,8 @@
               ],
               "conditions": "Google states 25 audio tokens a second in each direction",
               "url": "https://ai.google.dev/gemini-api/docs/pricing.md",
-              "date": "2026-11-04"
+              "date": "2026-11-04",
+              "stale": true
             },
             "since": "2026-11-04",
             "quality": "Google documents real-time speech-to-speech translation; price includes the published input and output audio-token rates.",
@@ -73506,8 +75224,106 @@
             "released": "2026-10"
           }
         ],
-        "cloud": [],
-        "notes": "First entry. Remi is the broadest local repair route found, with multiple repair methods in a Blender add-on. Meshy adds a cloud API for watertight print repair, but it strips textures and targets printability; Tripo's endpoint fills missing regions after segmentation. No trustworthy peak-memory or per-mesh processing-time evidence was published."
+        "cloud": [
+          {
+            "name": "Meshy Repair Printability API",
+            "routeId": "repair-3d-e286d72f4b814bc1",
+            "offerId": "meshy-9f5d2f90a8dbceb6",
+            "priceId": "offer-price-35ed40038c1724f0",
+            "provider": "meshy",
+            "model": "repair-printability",
+            "price": {
+              "amount": 10,
+              "unit": "credits per repair task",
+              "currency": "credits",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "url": "https://docs.meshy.ai/en/api/pricing",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "Repairs geometry for printing and returns a watertight mesh. Meshy removes textures when it rebuilds the geometry.",
+            "sources": [
+              {
+                "url": "https://docs.meshy.ai/en/api/pricing",
+                "date": "2026-12-04",
+                "claim": "Repair Printability API costs 10 credits.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://docs.meshy.ai/en/api/v2/repair-printability",
+                "date": "2026-12-04",
+                "claim": "Meshy documents the printability repair operation and its output.",
+                "kind": "vendor"
+              }
+            ],
+            "frontierModel": "meshy-repair-printability"
+          },
+          {
+            "name": "Tripo Mesh Completion v1.0",
+            "routeId": "repair-3d-d0ac64fe75c2500f",
+            "offerId": "tripo-990593020e717a8b",
+            "priceId": "offer-price-387004fa31364b43",
+            "provider": "tripo",
+            "model": "v1.0-20250506",
+            "price": {
+              "amount": 50,
+              "unit": "credits per completion task",
+              "currency": "credits",
+              "per": {
+                "measure": "result",
+                "quantity": 1
+              },
+              "also": [
+                {
+                  "id": "quick-cap",
+                  "amount": 30,
+                  "unit": "credits per Quick Cap task",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Quick Cap closes open boundaries. The input must be a completed segmentation task."
+                },
+                {
+                  "id": "segmentation",
+                  "amount": 40,
+                  "unit": "credits per segmentation task",
+                  "per": {
+                    "measure": "result",
+                    "quantity": 1
+                  },
+                  "conditions": "Run segmentation first if you do not already have its task ID."
+                }
+              ],
+              "conditions": "Default AI completion. The input must be a completed segmentation task.",
+              "url": "https://developers.tripo3d.ai/en/pricing",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "Fills missing regions in a segmented mesh. Tripo also offers a fast cap for open boundaries.",
+            "sources": [
+              {
+                "url": "https://developers.tripo3d.ai/en/docs/mesh-complete",
+                "date": "2026-12-04",
+                "claim": "Tripo Mesh Complete fills missing regions and requires a preceding segmentation task.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://developers.tripo3d.ai/en/pricing",
+                "date": "2026-12-04",
+                "claim": "Tripo lists 50 credits for default completion and 30 credits for Quick Cap.",
+                "kind": "vendor"
+              }
+            ],
+            "frontierModel": "tripo-mesh-completion-v1.0"
+          }
+        ],
+        "notes": "First entry. Remi is the broadest local repair route found, with multiple repair methods in a Blender add-on. Meshy adds a cloud API for watertight print repair, but it strips textures and targets printability; Tripo's endpoint fills missing regions after segmentation. No trustworthy peak-memory or per-mesh processing-time evidence was published.",
+        "hostedChecked": "2026-12-04",
+        "hostedNotes": "Meshy repairs for printability and strips textures. Tripo offers AI completion or Quick Cap after a separately billed segmentation task."
       },
       "video-to-motion": {
         "checked": "2026-10-22",
@@ -73970,8 +75786,53 @@
             "released": "2025-09"
           }
         ],
-        "cloud": [],
-        "notes": "Checked 2026-11-05. Hidden and unavailable: BruzWJ packages the pinned Windows runtime, and its source has not been accepted. No inspected mouth motion exists. Do not start a run to clear this state; source acceptance and an authorized inspected result are required first."
+        "cloud": [
+          {
+            "name": "VARCO SyncFace",
+            "routeId": "lip-sync-3d-0c2ed1f93182fb58",
+            "offerId": "nc-ai-c4fcea0a166063da",
+            "priceId": "offer-price-e3e09defed6c1f6f",
+            "provider": "nc-ai",
+            "model": "VARCO SyncFace",
+            "price": {
+              "amount": 19.23,
+              "unit": "USD per 1000 input seconds",
+              "per": {
+                "measure": "inputSeconds",
+                "quantity": 1000
+              },
+              "conditions": "The provider says a minimum charge may apply and does not publish a SyncFace minimum.",
+              "url": "https://platform.nc-ai.com/en/docs/pricing",
+              "date": "2026-12-04"
+            },
+            "since": "2026-12-04",
+            "quality": "SyncFace produces ARKit 52 blendshape animation from audio. Apply the result to a compatible character rig.",
+            "sources": [
+              {
+                "url": "https://platform.nc-ai.com/en/docs/pricing",
+                "date": "2026-12-04",
+                "claim": "NC AI lists USD 19.23 per 1,000 input audio seconds.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://platform.nc-ai.com/en/docs/voice-to-face?version=1.1",
+                "date": "2026-12-04",
+                "claim": "VARCO SyncFace API accepts voice audio and returns facial animation blendshape data.",
+                "kind": "vendor"
+              },
+              {
+                "url": "https://nc-ai.com/en/newsroom/press/nc-ai-siggraph-2025-ai",
+                "date": "2026-12-04",
+                "claim": "NC AI introduced VARCO SyncFace as an audio-to-face product.",
+                "kind": "vendor"
+              }
+            ],
+            "frontierModel": "varco-syncface"
+          }
+        ],
+        "notes": "Checked 2026-11-05. Hidden and unavailable: BruzWJ packages the pinned Windows runtime, and its source has not been accepted. No inspected mouth motion exists. Do not start a run to clear this state; source acceptance and an authorized inspected result are required first.",
+        "hostedChecked": "2026-12-04",
+        "hostedNotes": "NC AI SyncFace returns ARKit 52 blendshape animation. Its published audio-duration rate may have an unspecified minimum. NVIDIA also lists Audio2Face-3D on its platform without a public usage rate."
       },
       "text-to-vector": {
         "checked": "2026-11-04",
@@ -82220,6 +84081,105 @@
             "how": "native"
           }
         ]
+      },
+      {
+        "id": "meshy-repair-printability",
+        "name": "Meshy Repair Printability",
+        "family": "meshy-repair",
+        "maker": "Meshy",
+        "modalities": {
+          "in": [
+            "3d"
+          ],
+          "out": [
+            "3d"
+          ]
+        },
+        "abilities": [],
+        "claims": [
+          {
+            "ability": "repair-3d",
+            "how": "native"
+          }
+        ]
+      },
+      {
+        "id": "tripo-mesh-completion-v1.0",
+        "name": "Tripo Mesh Completion v1.0",
+        "family": "tripo-mesh-completion",
+        "maker": "Tripo",
+        "modalities": {
+          "in": [
+            "3d"
+          ],
+          "out": [
+            "3d"
+          ]
+        },
+        "abilities": [],
+        "claims": [
+          {
+            "ability": "repair-3d",
+            "how": "chain"
+          }
+        ]
+      },
+      {
+        "id": "varco-syncface",
+        "name": "VARCO SyncFace",
+        "maker": "NC AI",
+        "modalities": {
+          "in": [
+            "audio"
+          ],
+          "out": [
+            "3d"
+          ]
+        },
+        "abilities": [],
+        "claims": [
+          {
+            "ability": "lip-sync-3d",
+            "how": "native"
+          }
+        ]
+      },
+      {
+        "id": "latentsync-1.6",
+        "name": "LatentSync 1.6",
+        "released": "2025-06",
+        "license": "OpenRAIL++",
+        "abilities": []
+      },
+      {
+        "id": "longcat-video-avatar-1.6",
+        "name": "LongCat-Video-Avatar 1.6",
+        "released": "2026-11",
+        "license": "MIT",
+        "abilities": []
+      },
+      {
+        "id": "sam-3d-objects",
+        "name": "SAM 3D Objects",
+        "family": "sam-3d",
+        "maker": "Meta",
+        "released": "2025-11",
+        "license": "SAM License",
+        "modalities": {
+          "in": [
+            "image"
+          ],
+          "out": [
+            "3d"
+          ]
+        },
+        "abilities": [],
+        "claims": [
+          {
+            "ability": "image-to-3d",
+            "how": "native"
+          }
+        ]
       }
     ],
     "plans": {
@@ -82475,6 +84435,30 @@
         "pricingUrl": "https://platform.minimax.io/subscribe/token-plan?tab=api-enterprise",
         "keyUrl": "https://platform.minimax.io/user-center/basic-information/interface-key",
         "date": "2026-12-03"
+      },
+      "nc-ai": {
+        "name": "NC AI",
+        "kind": "lab",
+        "url": "https://nc-ai.com/",
+        "pricingUrl": "https://platform.nc-ai.com/en/docs/pricing",
+        "keyUrl": "https://platform.nc-ai.com/en/user/dashboard",
+        "date": "2026-12-04"
+      },
+      "4i": {
+        "name": "4i",
+        "kind": "aggregator",
+        "url": "https://platform.4i.app/",
+        "pricingUrl": "https://platform.4i.app/services/microsoft/trellis-2",
+        "keyUrl": "https://platform.4i.app/keys",
+        "date": "2026-12-04"
+      },
+      "funai": {
+        "name": "FunAI",
+        "kind": "aggregator",
+        "url": "https://docs.funai.art/",
+        "pricingUrl": "https://docs.funai.art/api/credits-pricing/",
+        "keyUrl": "https://developers.funai.art/",
+        "date": "2026-12-04"
       }
     },
     "providerSites": {
@@ -91778,7 +93762,7 @@
         }
       }
     },
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "boardFreshDays": 90,
     "abilitiesCatalog": [
       {
@@ -97911,6 +99895,24 @@
         "bytes": 8484
       },
       {
+        "id": "all-in-one",
+        "models": [
+          "all-in-one"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "b89e670fb3df446cdd2950783318f59c22968b81f2e72a944f29b7cf9f397b4a",
+        "bytes": 1146
+      },
+      {
+        "id": "amt-g",
+        "models": [
+          "amt-g"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "61bfb473aa4c8412d4fbbbd8fe999a18e26a3009805a1c1a6f74420d053ab71c",
+        "bytes": 1697
+      },
+      {
         "id": "ardy-soma-rp-30fps-horizon60",
         "models": [
           "ardy-soma-rp-30fps-horizon60"
@@ -97952,8 +99954,8 @@
           "audiosr"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "8f5a2fe0b4da1eb88902100b64908b7436e7e59cc04551387ad55062d84de739",
-        "bytes": 7383
+        "sha256": "c2168b66350d35b2f6c1be7f76eca0692430497d2afddd73fea1751e1c8666df",
+        "bytes": 7412
       },
       {
         "id": "auk-flash",
@@ -97972,6 +99974,24 @@
         "reviewed": "2026-11-10",
         "sha256": "b99347ea05aba5391b75affe1e893ed8a9fc36f195516677cad8de6a9742da6e",
         "bytes": 6919
+      },
+      {
+        "id": "autoshot",
+        "models": [
+          "autoshot"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "b4f9128db481f6549199076c8850c2cc5119a43563088f78fca313197b09bad8",
+        "bytes": 1941
+      },
+      {
+        "id": "basic-pitch",
+        "models": [
+          "basic-pitch"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "3b7d13636fc0f8c908064d6dca4ece84109ff6259ef933b8af58923b3ba93be0",
+        "bytes": 1178
       },
       {
         "id": "bernini-r-14b",
@@ -98024,8 +100044,8 @@
           "cartesia-sonic-3.6"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "ddbb3b8a8afae3088b01954cfb265d030f0aec7dc47c835e27cbdeffe4d81130",
-        "bytes": 11409
+        "sha256": "fa0f5cb878a28787dfd081e8567ba3a0a919674af0f41d20e5e2205f58a649f0",
+        "bytes": 11438
       },
       {
         "id": "charactersheet-quadview",
@@ -98046,13 +100066,22 @@
         "bytes": 9911
       },
       {
+        "id": "chatterbox-turbo",
+        "models": [
+          "chatterbox-turbo"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "1889ec1e62af18b3ff4d3935f2d4b9689f230bfac327bb50c38b60a50f8e9365",
+        "bytes": 1212
+      },
+      {
         "id": "claude-fable-5",
         "models": [
           "claude-fable-5"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "b658e25176fc1be877e2addc2f679fc5e16fc773f228560fa6d1486ede77336e",
-        "bytes": 10861
+        "sha256": "a17160de754665fbd1214ab9a47d5fee5e3ef125617972252106c9cc1ce8a061",
+        "bytes": 10890
       },
       {
         "id": "claude-haiku-4.5",
@@ -98060,8 +100089,8 @@
           "claude-haiku-4.5"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "d30e36f76d37a733d1481b380738d25de07968e3e82b642609ba60b53202b4bf",
-        "bytes": 7357
+        "sha256": "7bc5f888d7690a018b5870d741bf8907ebb7c23a7ce2b2e2cb8a0d172a404398",
+        "bytes": 7386
       },
       {
         "id": "claude-haiku-5.5",
@@ -98069,8 +100098,8 @@
           "claude-haiku-5.5"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "87182d7edfc5724be66ce7b1477d4c991a8abbf6cb8b6a5f444db6b344a104c5",
-        "bytes": 12399
+        "sha256": "c9bfe92c3d56b1904a43d3a383fb0b969a654811683f9fcd5d31b42bee5de24e",
+        "bytes": 12428
       },
       {
         "id": "claude-opus-5.5",
@@ -98240,8 +100269,8 @@
           "eleven-v4"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "97b802c523841f485e9211f5eb1efa54c93d99ea092b57cc04700a12374d6190",
-        "bytes": 11863
+        "sha256": "86c8c130c4a823003beeb2754bc3e90d8bff315ac3d7a1f6c36c681b37749c5f",
+        "bytes": 11892
       },
       {
         "id": "elevenlabs-sound-effects-v2",
@@ -98258,8 +100287,8 @@
           "elevenlabs-voice-isolator"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "5597b439137bd5827c307b9e8961b84fcdd5abfdbaabdc108d11feb3614b70e0",
-        "bytes": 6506
+        "sha256": "6598686a4c63d1687a0906c74c6b8b08d330f797886ab91d39c78a695fb93e64",
+        "bytes": 6535
       },
       {
         "id": "embeddinggemma-2-270m",
@@ -98269,6 +100298,15 @@
         "reviewed": "2026-11-10",
         "sha256": "bb188eda73fd5391d1dcd645671afcde8a9049843cbd9ba5643fc3e83a4f265d",
         "bytes": 9654
+      },
+      {
+        "id": "film",
+        "models": [
+          "film"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "7c5aa9fc4085d269acde67f820b451a74bc9156a8f6d9649b041c1b40fb408f4",
+        "bytes": 1599
       },
       {
         "id": "flashsr",
@@ -98375,8 +100413,8 @@
           "gemini-3.8-flash-lite-tts"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "312cbb6d2c3200cd60daa3a95f75ff949d347fb89a0ad3da4cf94612333b6a82",
-        "bytes": 8311
+        "sha256": "b16ee645c6b584c0e582970abd52893f768e810e6a75af2edb52d3ab365a6835",
+        "bytes": 8340
       },
       {
         "id": "gemini-3.8-flash-tts",
@@ -98384,8 +100422,8 @@
           "gemini-3.8-flash-tts"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "631c1a78d2c2e98717b250d217b86c78db1798f95c2ca677c55a1b49d664596f",
-        "bytes": 10513
+        "sha256": "911b9b7e9811ab5aa8ed600dfc0a73d3ca2dc06eec54e8350999b1ae19dbd579",
+        "bytes": 10542
       },
       {
         "id": "gemini-3.8-live",
@@ -98811,6 +100849,15 @@
         "bytes": 7258
       },
       {
+        "id": "latentsync-1.6",
+        "models": [
+          "latentsync-1.6"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "7e8ed9e0d546d0e923ffe919e2f88523486263e3f14abb97bb99c26e2e960d14",
+        "bytes": 2280
+      },
+      {
         "id": "lavasr-v2",
         "models": [
           "lavasr-v2"
@@ -98845,6 +100892,15 @@
         "reviewed": "2026-11-10",
         "sha256": "3698a61461d5322a8bbe7468e1a706c235198417be5ae77f061dda05842e1ade",
         "bytes": 8875
+      },
+      {
+        "id": "longcat-video-avatar-1.6",
+        "models": [
+          "longcat-video-avatar-1.6"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "eea6eead64de878cf90ebaaa4675193b411839a8fc640bf32d182161f2cefc95",
+        "bytes": 2575
       },
       {
         "id": "ltx-2.3-pro",
@@ -98901,6 +100957,15 @@
         "bytes": 2157
       },
       {
+        "id": "matchering-2.0",
+        "models": [
+          "matchering-2.0"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "4aef5bf554786b10a33ce36ded33cb2b055844df38ecc81c9a6af4f59e0326d4",
+        "bytes": 1212
+      },
+      {
         "id": "mesh2motion-0.1.10",
         "models": [
           "mesh2motion-0.1.10"
@@ -98946,6 +101011,15 @@
         "bytes": 8011
       },
       {
+        "id": "meshy-print-repair",
+        "models": [
+          "meshy-print-repair"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "368919aefdaf3ec727d9bd4ad13a4427b8b7b3552cabf542547b4aa43dee40b5",
+        "bytes": 1375
+      },
+      {
         "id": "meshy-remesh",
         "models": [
           "meshy-remesh"
@@ -98953,6 +101027,15 @@
         "reviewed": "2026-11-09",
         "sha256": "e9b60c5b097564bf2a41be505f3d34f0c1167b441ce4fdfa2105171b0ce1a29c",
         "bytes": 9176
+      },
+      {
+        "id": "meshy-repair-printability",
+        "models": [
+          "meshy-repair-printability"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "9ae8f3449b8c0d8b048b9d102c973a1c60c651b3befd17cad46a891d9cf38e7c",
+        "bytes": 1789
       },
       {
         "id": "meshy-retexture",
@@ -99032,8 +101115,8 @@
           "mirelo-sfx-2.0"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "b8012e263a39ff38b1a896e6b6a9aa2f43f0978a4276cba26ccee93314a972ee",
-        "bytes": 9710
+        "sha256": "87a8cc37f6a58d30dc8a9bb24ccca4f9736b134aa62e69b74e85c35e309f7914",
+        "bytes": 9739
       },
       {
         "id": "mixamo",
@@ -99126,6 +101209,24 @@
         "bytes": 4552
       },
       {
+        "id": "muscriptor-large",
+        "models": [
+          "muscriptor-large"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "5dc89be5ccc7086ca931d9d3348e8bf79dedbdb338870f682e2cbad0cd585b70",
+        "bytes": 1307
+      },
+      {
+        "id": "musecoco-linear-mask-1b",
+        "models": [
+          "musecoco-linear-mask-1b"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "427181ccb9170670b1c0f852f266f0d2669b3bdc60e5044bab0c4c98d42e8495",
+        "bytes": 1529
+      },
+      {
         "id": "musetalk-1.5",
         "models": [
           "musetalk-1.5"
@@ -99133,6 +101234,15 @@
         "reviewed": "2026-11-10",
         "sha256": "fba38995ab28b0835e4afa214e9e9cd03ad6359b6a7ad80a14a831d27424ecfb",
         "bytes": 9442
+      },
+      {
+        "id": "musicgen-melody",
+        "models": [
+          "musicgen-melody"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "e0ababe223371182cc528ed07b405669cf67b45d0b30d21d5c61d2b610ee4f9e",
+        "bytes": 1923
       },
       {
         "id": "nemotron-3-embed-8b",
@@ -99261,6 +101371,15 @@
         "bytes": 7135
       },
       {
+        "id": "practical-rife-4.26",
+        "models": [
+          "practical-rife-4.26"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "0b244e90ac1066ab51f2b0c2cbbb1b120f4aac687c8f417ec9c1974dd72ad320",
+        "bytes": 1512
+      },
+      {
         "id": "prism-preview-alpha",
         "models": [
           "prism-preview-alpha"
@@ -99277,6 +101396,15 @@
         "reviewed": "2026-11-10",
         "sha256": "a983ed7518a68ab8319b7d220364ebdedba9a3bccd80ed9f7a010fbb6c3ef168",
         "bytes": 9659
+      },
+      {
+        "id": "pyscenedetect-0.7.2",
+        "models": [
+          "pyscenedetect-0.7.2"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "0b9860bead89ebb5c577e99f415c1ce34489f08b0dc82b7c2b5d2b9d1f861a94",
+        "bytes": 2377
       },
       {
         "id": "qwen-image-2.1-turbo",
@@ -99478,6 +101606,15 @@
         "bytes": 5285
       },
       {
+        "id": "rodin-gen-2.5",
+        "models": [
+          "rodin-gen-2.5"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "cb67f83aa2dfd88dc36a8d701d38eae91e35577fc94707ab37ebf2a7e1bbe572",
+        "bytes": 2349
+      },
+      {
         "id": "rodin-texture-generation",
         "models": [
           "rodin-texture-generation"
@@ -99512,6 +101649,15 @@
         "reviewed": "2026-11-08",
         "sha256": "567c65819934b9498f176deaa8675fb0b9d68463c88ded6357f9f5a861926d93",
         "bytes": 1703
+      },
+      {
+        "id": "sam-3d-objects",
+        "models": [
+          "sam-3d-objects"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "4b9e957a06a6831e00a46bc590e2006f53cd86f84098c9fcfe78ac9bbdcf9a3e",
+        "bytes": 1489
       },
       {
         "id": "scail-2",
@@ -99645,8 +101791,8 @@
           "suno-v6"
         ],
         "reviewed": "2026-11-10",
-        "sha256": "69abc355ad79d11f7436bbb97713f7bd19e3b230b98292192c1df2490061778a",
-        "bytes": 8568
+        "sha256": "1f9fc91f6ab36f6370e0cdec0f54ac8f3f5402b280f9df72acc66cf277c96c44",
+        "bytes": 8597
       },
       {
         "id": "supir",
@@ -99685,6 +101831,15 @@
         "bytes": 4426
       },
       {
+        "id": "text2midi",
+        "models": [
+          "text2midi"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "a2046d8549ddff2aea544b4b6b4d8fdcde3d4ef22a27b4e019a84d223c9ede23",
+        "bytes": 1252
+      },
+      {
         "id": "topaz-gigapixel",
         "models": [
           "topaz-gigapixel"
@@ -99692,6 +101847,15 @@
         "reviewed": "2026-11-10",
         "sha256": "7622d4125188a8e493d2ba5331f4393ef41dae2ae26298c7493785f27fe330fa",
         "bytes": 13876
+      },
+      {
+        "id": "transnetv2",
+        "models": [
+          "transnetv2"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "471feeddee74d741b09369a639f7a7c2a555e6b4ce4fe64b68b56d44cdc0be9c",
+        "bytes": 2157
       },
       {
         "id": "trellis-text-large",
@@ -99721,6 +101885,51 @@
         "bytes": 7846
       },
       {
+        "id": "tripo-auto-rig-v2.5",
+        "models": [
+          "tripo-auto-rig-v2.5"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "c5e2ac377062c3233b3449a20e9f3301b8bdedf13458d19864734c4cdd29502c",
+        "bytes": 1814
+      },
+      {
+        "id": "tripo-auto-rig-v3.0",
+        "models": [
+          "tripo-auto-rig-v3.0"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "6a17568f0582f5b2397d84a15950fd9ac63f9eced8154531c42c0608c9a8ebb2",
+        "bytes": 2080
+      },
+      {
+        "id": "tripo-h3.1",
+        "models": [
+          "tripo-h3.1"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "e4b72a3b61706e800b747110300d2c4ffcda0f1301397b77bc4cbf59f4dfbeef",
+        "bytes": 1790
+      },
+      {
+        "id": "tripo-mesh-completion-v1.0",
+        "models": [
+          "tripo-mesh-completion-v1.0"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "2cc024dec23fcdcf661ee2eb8e1450dab2d93e7bee4b1b08032301e57cb92368",
+        "bytes": 1558
+      },
+      {
+        "id": "tripo-mesh-segment-v2.0",
+        "models": [
+          "tripo-mesh-segment-v2.0"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "b551a9484db6a56c823b4daf34cad5682e92531be51a7b5cb80deb8b4f72306b",
+        "bytes": 1783
+      },
+      {
         "id": "tripo-p1.0",
         "models": [
           "tripo-p1.0"
@@ -99730,6 +101939,15 @@
         "bytes": 10263
       },
       {
+        "id": "tripo-p2",
+        "models": [
+          "tripo-p2"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "86ea802e85443bce0f911f13f8a7180ee7e0d651d50c470b8ce8ffb45dada3c7",
+        "bytes": 1863
+      },
+      {
         "id": "tripo-smart-retopology-v2.0",
         "models": [
           "tripo-smart-retopology-v2.0"
@@ -99737,6 +101955,15 @@
         "reviewed": "2026-11-09",
         "sha256": "5212c315b328f0f71a608813834c26374d32dc6a5f039830aa3099e3beea1b0c",
         "bytes": 7891
+      },
+      {
+        "id": "tripo-texture-v3.5",
+        "models": [
+          "tripo-texture-v3.5"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "0094164138dc62ce5b5c55589e96241f3dc8b6de4e97b61826a92a0c4d6ad2d8",
+        "bytes": 2267
       },
       {
         "id": "ultrasharp-v2",
@@ -99775,6 +102002,15 @@
         "bytes": 5477
       },
       {
+        "id": "varco-syncface",
+        "models": [
+          "varco-syncface"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "de88ba27286fbf123fe9872102a1f04ac283da741b7979d5a6e90aa424b30fc5",
+        "bytes": 1504
+      },
+      {
         "id": "vibevoice-asr-streaming-1.5b",
         "models": [
           "vibevoice-asr-streaming-1.5b"
@@ -99806,9 +102042,9 @@
         "models": [
           "voxcpm2-2b"
         ],
-        "reviewed": "2026-11-09",
-        "sha256": "8a36de766c73c84e0db8ff39014e86624bfcd672eb98706d2bc5a8de0efa8543",
-        "bytes": 9683
+        "reviewed": "2026-12-04",
+        "sha256": "e14cce70c66228dcd91b07e4ac9d3851d3f6c6bb5bae86bd525ffcac113a333e",
+        "bytes": 10153
       },
       {
         "id": "voxtral-mini-transcribe-2",
@@ -99861,8 +102097,8 @@
           "wan3.0-video"
         ],
         "reviewed": "2026-11-09",
-        "sha256": "18296c542140127aa4fe62202b2facbd847ad8ad60853e0edcc9744dd07baa71",
-        "bytes": 12002
+        "sha256": "ed194230a7c7619fb3ff9a77bfeb1bddaeec345c78e5cae23c5fd76e3f56857b",
+        "bytes": 12031
       },
       {
         "id": "whisper-large-v3",
@@ -99881,6 +102117,15 @@
         "reviewed": "2026-11-10",
         "sha256": "e1f96116780284db2cf12857a07f9b100c58a63cf12d9d55a6b6785afc745a0b",
         "bytes": 7150
+      },
+      {
+        "id": "yourmt3-plus",
+        "models": [
+          "yourmt3-plus"
+        ],
+        "reviewed": "2026-12-04",
+        "sha256": "8023b58c12dcc04935326fed8c0293b726014dc588137c50ebba516f3ba39f89",
+        "bytes": 1196
       },
       {
         "id": "z-image-turbo",

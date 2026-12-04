@@ -2,8 +2,8 @@
   "models": [
     "voxcpm2-2b"
   ],
-  "reviewed": "2026-11-09",
-  "summary": "Strong speaker-match evidence in one Turkish test; a recent Reddit comparison reports no clear local-cloner winner.",
+  "reviewed": "2026-12-04",
+  "summary": "Zero-shot reference speech cloning and style directions. Review long passages for skipped or added words.",
   "describes": {
     "voxcpm2-2b": {
       "name": "VoxCPM2 2B",
@@ -47,6 +47,12 @@
       "text": "In a four-language complex-text test, VoxCPM2 had higher CER than OmniVoice for Thai, Vietnamese, and Swahili (14.97/29.39/14.62% vs 7.13/2.09/6.02%), but lower Indonesian CER; its Indonesian language-ID accuracy was 84.17%.",
       "source": "complex-text",
       "date": "2026-09-10",
+      "kind": "independent"
+    },
+    {
+      "text": "A long-form evaluation found skipped or hallucinated speech in 15.3% of baseline VoxCPM2 runs on prompts of 1,000–1,300 words.",
+      "source": "long-form",
+      "date": "2026-09-15",
       "kind": "independent"
     }
   ],
@@ -237,6 +243,13 @@
       "url": "https://www.reddit.com/r/StableDiffusion/comments/1xo2aco/best_voice_cloner/",
       "date": "2026-11-05",
       "kind": "community"
+    },
+    {
+      "id": "long-form",
+      "label": "Taming Long-form Text-to-Speech, VoxCPM2 baseline and long-form evaluation",
+      "url": "https://arxiv.org/abs/2609.16989",
+      "date": "2026-09-15",
+      "kind": "independent"
     }
   ]
 }

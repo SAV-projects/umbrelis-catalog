@@ -1,0 +1,71 @@
+{
+  "models": [
+    "tripo-texture-v3.5"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Generate new textures for an existing Tripo or uploaded mesh. Guide the materials with a text description, one image, or matching views.",
+  "describes": {
+    "tripo-texture-v3.5": {
+      "name": "Tripo Texture v3.5"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "The texture operation offers PBR materials and can target named parts from an earlier segmentation pass. It textures every part when no names are supplied.",
+      "source": "texture",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Texture generation takes an existing mesh. Use a geometry operation first when the shape needs repair or new parts.",
+      "source": "texture",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Describe the material and finish in text, or supply a reference image. Text mode can also take an optional style image.",
+      "source": "texture",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "For multi-angle guidance, include the front and at least one other view. Use named views or the four-position array consistently.",
+      "source": "texture",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The color-alignment option favors the colors in the reference. Geometry alignment favors the shape of the mesh.",
+      "source": "texture",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Fast uses the standard texture dimensions with less detail. Extreme provides up to 8K textures.",
+      "source": "texture",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "When the version is explicit, the lighting-removal default differs from the implicit default. Setting it explicitly keeps the desired shading when changing the version selector.",
+      "source": "texture",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "texture",
+      "label": "Tripo API Texture",
+      "url": "https://developers.tripo3d.ai/en/docs/models-texture",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

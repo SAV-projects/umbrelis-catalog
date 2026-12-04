@@ -1,0 +1,86 @@
+{
+  "models": [
+    "longcat-video-avatar-1.6"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Animate a portrait with speech, with generated head and body motion and optional multi-segment continuation.",
+  "describes": {
+    "longcat-video-avatar-1.6": {
+      "name": "LongCat-Video-Avatar 1.6",
+      "released": "2026-11"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Meituan reports more natural mouth motion and better continuity across long sequences than Avatar 1.5.",
+      "source": "card",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "In ComfyUI v0.5.0, active LoRA mixing disables the attention cache for continuation segments and increases their run time.",
+      "source": "pack",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Use the single-person speech-image mode when you have a reference portrait. Supply the speech track and the portrait together.",
+      "source": "card",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Select avatar-v1.6 in LongCat Avatar Audio Encode to match the 1.6 sampler. The v0.5.0 audio encoder defaults to 1.5.",
+      "source": "pack",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The vendor runner supports enabling either FP8 or INT8. FP8 requires Transformer Engine, and the two modes cannot be combined.",
+      "source": "card",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "The published ComfyUI INT8 runs cover one RTX PRO 6000 Blackwell at 480p and establish completion on that configuration.",
+      "source": "pack",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "settings": [
+    {
+      "engine": "Meituan Avatar 1.6 distilled runner",
+      "values": {
+        "mix_steps": 4,
+        "mix_alpha": 1
+      },
+      "note": "The default uses DMD for the first four denoising steps and OPSD for the last four.",
+      "source": "card",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "card",
+      "label": "Meituan model card and inference notes",
+      "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "pack",
+      "label": "ComfyUI LongCat Avatar v0.5.0 release notes",
+      "url": "https://github.com/rookiestar28/ComfyUI-LongCat-Avatar/releases/tag/v0.5.0",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

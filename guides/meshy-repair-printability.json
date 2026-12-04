@@ -1,0 +1,59 @@
+{
+  "models": [
+    "meshy-repair-printability"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Meshy Repair Printability rebuilds damaged geometry and can thicken walls for a specified print size and printer type.",
+  "describes": {
+    "meshy-repair-printability": {
+      "name": "Meshy Repair Printability"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use Analyze Printability to check the mesh first. A supported completed analysis can supply the source model and intended print settings to Repair Printability.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Rebuilding geometry removes textures. Keep a separate textured original when the mesh also serves a visual use.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Supply either a successful task with a GLB result or a model URL. Specify the intended printer type and print size for the wall-thickness check.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "If a source download link has expired, use a retained task ID or a copy of the file. Reading the task again returns the same URL.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Check the repair report. The topology-only route can indicate that wall thickness could not be measured.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api",
+      "label": "Meshy Repair Printability v2 API",
+      "url": "https://docs.meshy.ai/en/api/v2/repair-printability",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

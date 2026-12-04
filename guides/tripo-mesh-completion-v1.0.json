@@ -1,0 +1,53 @@
+{
+  "models": [
+    "tripo-mesh-completion-v1.0"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Tripo Mesh Completion fills missing geometry on an already segmented mesh, with a quick option that seals open boundaries.",
+  "describes": {
+    "tripo-mesh-completion-v1.0": {
+      "name": "Tripo Mesh Completion v1.0"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose AI completion for missing shape detail. Quick Cap seals the opening without generating new geometry detail.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The completion endpoint needs a completed segmentation task. A file URL, upload token or import ID cannot be used directly.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "Name only the parts that need completion using their exact names from the segmentation result. An omitted part list completes every part.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "Complete the mesh while its segmentation task is still within the seven-day asset retention period. After expiry, segment the saved mesh again.",
+      "source": "api",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "api",
+      "label": "Tripo Mesh Part Completion API",
+      "url": "https://developers.tripo3d.ai/en/docs/mesh-complete",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

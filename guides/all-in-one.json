@@ -1,0 +1,45 @@
+{
+  "models": [
+    "all-in-one"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Finds song sections, beats and downbeats in recorded audio.",
+  "describes": {
+    "all-in-one": {
+      "name": "All-In-One"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Returns tempo, beat and downbeat times, and the start, end and predicted label of each song section.",
+      "source": "allin1",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Section labels are limited to the fixed Harmonix vocabulary, which includes intro, verse, chorus and bridge.",
+      "source": "allin1",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "For beat times that must align with another tool, use the same WAV file in both. Different MP3 decoders can shift the apparent start.",
+      "source": "allin1",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "allin1",
+      "label": "All-In-One project documentation",
+      "url": "https://github.com/mir-aidj/all-in-one",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

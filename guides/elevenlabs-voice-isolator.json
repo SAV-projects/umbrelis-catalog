@@ -6,7 +6,8 @@
   "summary": "Send a recording through Voice Isolator to reduce background sound around speech, then compare the result with the original; text prompts and creative generation controls are not part of the documented interface.",
   "describes": {
     "elevenlabs-voice-isolator": {
-      "name": "ElevenLabs Voice Isolator"
+      "name": "ElevenLabs Voice Isolator",
+      "released": "2024-07"
     }
   },
   "bestAt": [

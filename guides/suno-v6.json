@@ -6,7 +6,8 @@
   "summary": "An official-first guide to choosing among Suno’s v6 variants, steering a song with clear musical instructions, and checking the Create controls and longer renders.",
   "describes": {
     "suno-v6": {
-      "name": "Suno v6"
+      "name": "Suno v6",
+      "released": "2026-09"
     }
   },
   "bestAt": [

@@ -1,0 +1,66 @@
+{
+  "models": [
+    "tripo-h3.1"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Tripo H3.1 generates detailed meshes from a prompt, a picture or several views, with an optional PBR texture pass.",
+  "describes": {
+    "tripo-h3.1": {
+      "name": "Tripo H3.1"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Use H3.1 for high-detail geometry. The vendor allows up to two million triangles with detailed geometry enabled.",
+      "source": "model",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "Standard triangle geometry is capped at 1.5 million faces. Quad output has a separate 150,000-face ceiling.",
+      "source": "model",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For several views, supply the front and at least one other view of the same object under consistent lighting.",
+      "source": "views",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "PBR forces texture generation. For an untextured mesh, switch off both texture and PBR.",
+      "source": "model",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "Part generation requires an untextured request.",
+      "source": "model",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "model",
+      "label": "Tripo H3.1 capability and parameters",
+      "url": "https://developers.tripo3d.ai/en/models/v3-1",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "views",
+      "label": "Tripo H-series multiview input",
+      "url": "https://developers.tripo3d.ai/en/docs/generation-multiview-to-model/standard",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

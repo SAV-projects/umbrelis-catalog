@@ -6,7 +6,8 @@
   "summary": "A fast, cost-efficient TTS workhorse for high-volume speech and voice agents; keep the transcript literal, use structured style metadata, and choose Flash for more demanding performances.",
   "describes": {
     "gemini-3.8-flash-lite-tts": {
-      "name": "Gemini 3.8 Flash-Lite TTS"
+      "name": "Gemini 3.8 Flash-Lite TTS",
+      "released": "2026-09"
     }
   },
   "bestAt": [

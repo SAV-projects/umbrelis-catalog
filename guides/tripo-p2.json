@@ -1,0 +1,66 @@
+{
+  "models": [
+    "tripo-p2"
+  ],
+  "reviewed": "2026-12-04",
+  "summary": "Tripo P2 makes low-poly quad or triangle meshes from words, a picture or several views for games and real-time assets.",
+  "describes": {
+    "tripo-p2": {
+      "name": "Tripo P2"
+    }
+  },
+  "bestAt": [
+    {
+      "text": "Choose native quad topology when you plan to edit or rig the mesh and need a controllable face budget.",
+      "source": "model",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "badAt": [
+    {
+      "text": "The triangle mode tops out at 50,000 faces and quad mode at 25,000. P2 lacks the H-series detailed-geometry and part-generation options.",
+      "source": "model",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "prompting": [
+    {
+      "text": "For multiview generation, use two to four views of one object, include the front, and keep the lighting consistent.",
+      "source": "views",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "traps": [
+    {
+      "text": "The geometry-only charge applies with both texture and PBR disabled.",
+      "source": "model",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "text": "A small face budget can lose visible geometry. Set the budget for the complexity of the object and inspect the result.",
+      "source": "views",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ],
+  "sources": [
+    {
+      "id": "model",
+      "label": "Tripo P2 capability, pricing and parameters",
+      "url": "https://developers.tripo3d.ai/en/models/p2",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    },
+    {
+      "id": "views",
+      "label": "Tripo P-series multiview input",
+      "url": "https://developers.tripo3d.ai/en/docs/generation-multiview-to-model/p",
+      "date": "2026-12-04",
+      "kind": "vendor"
+    }
+  ]
+}

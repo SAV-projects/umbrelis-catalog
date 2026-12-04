@@ -6,7 +6,8 @@
   "summary": "Practical prompting and panel notes for voice choice, locale, expression, and reliable read-outs.",
   "describes": {
     "cartesia-sonic-3.6": {
-      "name": "Cartesia Sonic 3.6"
+      "name": "Cartesia Sonic 3.6",
+      "released": "2026-09"
     }
   },
   "bestAt": [

@@ -6,7 +6,8 @@
   "summary": "Use timed shots and typed references on the documented Model Studio route; Megaton's public comparison ranks it third overall on an evaluation run Sept. 1.",
   "describes": {
     "wan3.0-video": {
-      "name": "Wan3.0 Video"
+      "name": "Wan3.0 Video",
+      "released": "2026-08"
     }
   },
   "bestAt": [
